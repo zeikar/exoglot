@@ -1,0 +1,206 @@
+import { describe, expect, it } from 'vitest';
+import { getLanguage } from '../lang';
+import { diskCache } from '../morphology/cache';
+import { ReykunyuMorphology } from '../morphology/reykunyu';
+import type { Morphology } from '../morphology/types';
+import type { GenerateRequest } from './llm';
+import { translate, type GenerateTranslation } from './pipeline';
+import { PREFIX } from './prompt';
+import type { Translation } from './schema';
+
+const casesFile = new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url);
+const replay = new ReykunyuMorphology(diskCache(casesFile, null).source);
+
+// cases.json has no record of a lone `!`; its unit is the one that ends `oel ngati kameie !`.
+const withBang: Morphology = {
+  async analyze(sentence) {
+    if (sentence !== '!') return replay.analyze(sentence);
+    const analysis = await replay.analyze('oel ngati kameie !');
+    if (!analysis.ok) throw new Error(analysis.failure.detail);
+    return { ok: true, units: [analysis.units[3]!] };
+  },
+};
+const down: Morphology = { analyze: async () => ({ ok: false, failure: { reason: 'timeout', detail: 'stubbed' } }) };
+
+const english = getLanguage('en')!;
+const MODEL = 'test-model';
+
+type Token = Translation['tokens'][number];
+const token = (surface: string, lemma: string, affixes: string[] = [], pos = 'n'): Token => ({ surface, lemma, pos, intended_affixes: affixes });
+
+function fake(sentence: string, tokens: Token[] = [], untranslatable: Translation['untranslatable'] = []) {
+  const calls: GenerateRequest<Translation>[] = [];
+  const generate: GenerateTranslation = async (request) => {
+    calls.push(request);
+    return { output: { sentence, tokens, untranslatable }, model: request.model, usage: { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 } };
+  };
+  return { generate, calls };
+}
+
+const toNavi = (generate: GenerateTranslation, morphology: Morphology = replay) =>
+  translate({ text: 'I see you.', direction: 'to_navi', language: english }, { generate, morphology, model: MODEL });
+const fromNavi = (text: string, generate: GenerateTranslation, morphology: Morphology = withBang) =>
+  translate({ text, direction: 'from_navi', language: english }, { generate, morphology, model: MODEL });
+
+const seeYou = [token('oel', 'oe', ['-l'], 'pn'), token('ngati', 'nga', ['-ti'], 'pn'), token('kameie', 'kame', ['‹ei›'], 'v:tr')];
+
+describe('human to Na\'vi', () => {
+  it('returns a clean output as a validated sentence, asking the model it was given', async () => {
+    const { generate, calls } = fake('oel ngati kameie', seeYou);
+    const result = await toNavi(generate);
+    expect(result).toEqual({
+      direction: 'to_navi',
+      status: 'validated',
+      caseCheck: 'passed',
+      sentence: 'oel ngati kameie',
+      errors: [],
+      warnings: [],
+      untranslatable: [],
+    });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toMatchObject({ model: MODEL, prefix: PREFIX, schemaName: 'translation' });
+    expect(calls[0]!.content).toContain("Translate from English into Na'vi.");
+    expect(calls[0]!.content).toContain('I see you.');
+  });
+
+  it('keeps validated with caseCheck unchecked when the case rule cannot judge the shape', async () => {
+    const { generate } = fake('ngati kameie', seeYou.slice(1));
+    const result = await toNavi(generate);
+    expect(result).toMatchObject({ status: 'validated', caseCheck: 'unchecked', sentence: 'ngati kameie', errors: [] });
+  });
+
+  it('shows a case error on verified words as an unvalidated sentence with the error', async () => {
+    const { generate } = fake('oe ngati kameie', [token('oe', 'oe', [], 'pn'), ...seeYou.slice(1)]);
+    const result = await toNavi(generate);
+    expect(result).toMatchObject({ status: 'unvalidated', caseCheck: 'failed', sentence: 'oe ngati kameie' });
+    expect(result.errors.map((e) => e.code)).toEqual(['case_agreement']);
+    expect(result).not.toHaveProperty('draft');
+  });
+
+  it.each([
+    ['zorkanit', token('zorkanit', 'zorkanit'), 'unknown_word'],
+    ['kaeiyme', token('kaeiyme', 'kame', ['‹ei›'], 'v:tr'), 'corrected_form'],
+    ['bay', token('bay', 'pxay', [], 'adj'), 'dialect'],
+  ])('returns %s as an unvalidated draft, never a sentence', async (sentence, claimed, code) => {
+    const { generate } = fake(sentence, [claimed]);
+    const result = await toNavi(generate);
+    expect(result).toMatchObject({ status: 'unvalidated', draft: sentence });
+    expect(result).not.toHaveProperty('sentence');
+    expect(result.errors.map((e) => e.code)).toContain(code);
+  });
+
+  it('returns punctuation alone as an unvalidated draft with no_words', async () => {
+    const { generate } = fake('!');
+    const result = await toNavi(generate, withBang);
+    expect(result).toMatchObject({ status: 'unvalidated', draft: '!' });
+    expect(result).not.toHaveProperty('sentence');
+    expect(result.errors.map((e) => e.code)).toEqual(['no_words']);
+  });
+
+  it('returns a draft with validation_unavailable when Reykunyu fails', async () => {
+    const { generate } = fake('oel ngati kameie', seeYou);
+    const result = await toNavi(generate, down);
+    expect(result).toEqual({
+      direction: 'to_navi',
+      status: 'validation_unavailable',
+      caseCheck: 'unchecked',
+      draft: 'oel ngati kameie',
+      errors: [{ code: 'upstream', unit: null, reason: 'timeout', message: 'the dictionary could not check this: stubbed' }],
+      warnings: [],
+      untranslatable: [],
+    });
+  });
+
+  it('passes the model\'s untranslatable concepts through', async () => {
+    const gap = [{ concept: 'smartphone', reason: 'no Na\'vi word' }];
+    const { generate } = fake('oel ngati kameie', seeYou, gap);
+    expect((await toNavi(generate)).untranslatable).toEqual(gap);
+  });
+});
+
+describe('Na\'vi to human', () => {
+  it('sends the input with its analysis and returns the translation', async () => {
+    const { generate, calls } = fake('I see you, Brother.');
+    const result = await fromNavi('Oel ngati kameie, ma tsmukan.', generate);
+    expect(result).toEqual({
+      direction: 'from_navi',
+      status: 'validated',
+      caseCheck: 'unchecked',
+      translation: 'I see you, Brother.',
+      errors: [],
+      warnings: [],
+      untranslatable: [],
+      unverifiedInput: [],
+    });
+    const content = calls[0]!.content;
+    expect(content).toContain("Translate from Na'vi into English.");
+    expect(content).toContain('Input:\nOel ngati kameie, ma tsmukan.');
+    expect(content).toMatch(/^Oel: oe \[pn\] -l "/m);
+    expect(content).toMatch(/^kameie,: kame \[v:tr\] ‹ei› "/m);
+    expect(content).toMatch(/^tsmukan\.: tsmukan \[n\] "/m);
+  });
+
+  it('keeps a standalone ! in the text with no placeholder', async () => {
+    const { generate, calls } = fake('I see you!');
+    const result = await fromNavi('oel ngati kameie !', generate);
+    expect(result).toMatchObject({ status: 'validated', translation: 'I see you!', unverifiedInput: [] });
+    expect(calls[0]!.content).toContain('Input:\noel ngati kameie !');
+    expect(calls[0]!.content).not.toContain('⟦');
+    expect(calls[0]!.content).not.toContain('Placeholders:');
+  });
+
+  it('stops at no_words for an input that is only !, without calling the model', async () => {
+    const { generate, calls } = fake('anything');
+    const result = await fromNavi('!', generate);
+    expect(result).toMatchObject({ status: 'unvalidated', unverifiedInput: [] });
+    expect(result.errors.map((e) => e.code)).toEqual(['no_words']);
+    expect(result).not.toHaveProperty('translation');
+    expect(calls).toHaveLength(0);
+  });
+
+  it('returns validation_unavailable without calling the model when Reykunyu fails', async () => {
+    const { generate, calls } = fake('anything');
+    const result = await fromNavi('oel ngati kameie', generate, down);
+    expect(result).toMatchObject({ status: 'validation_unavailable', unverifiedInput: [] });
+    expect(result.errors).toEqual([expect.objectContaining({ code: 'upstream', reason: 'timeout' })]);
+    expect(result).not.toHaveProperty('translation');
+    expect(calls).toHaveLength(0);
+  });
+
+  it('hides an unknown word behind a placeholder and restores it in place', async () => {
+    const { generate, calls } = fake('The ⟦1⟧ is here.');
+    const result = await fromNavi('zorkanit', generate);
+    const content = calls[0]!.content;
+    expect(content).toContain('Input:\n⟦1⟧\n\nPlaceholders: ⟦1⟧\n');
+    expect(content).toContain('⟦1⟧: not in the dictionary');
+    expect(content).not.toContain('zorkanit');
+    expect(result).toMatchObject({
+      status: 'unvalidated',
+      translation: 'The zorkanit is here.',
+      unverifiedInput: [{ unit: 0, text: 'zorkanit', at: 4 }],
+    });
+    expect(result.errors.map((e) => e.code)).toEqual(['unknown_word']);
+  });
+
+  it.each([
+    ['drops the placeholder', 'The thing is here.', 'lost'],
+    ['repeats it', 'The ⟦1⟧ is ⟦1⟧.', 'repeated'],
+    ['writes the word itself', 'The zorkanit is here.', 'lost'],
+    ['writes a guess', 'The sword is here.', 'lost'],
+  ])('withholds the translation when the model %s', async (_, sentence, said) => {
+    const { generate } = fake(sentence);
+    const result = await fromNavi('zorkanit', generate);
+    expect(result).not.toHaveProperty('translation');
+    expect(result).toMatchObject({ status: 'unvalidated', unverifiedInput: [{ unit: 0, text: 'zorkanit', at: null }] });
+    const placeholder = result.errors.filter((e) => e.code === 'placeholder');
+    expect(placeholder).toHaveLength(1);
+    expect(placeholder[0]).toMatchObject({ unit: 0, message: expect.stringContaining(said) });
+  });
+
+  it('withholds the translation when the model invents a placeholder', async () => {
+    const { generate } = fake('The ⟦1⟧ and the ⟦2⟧.');
+    const result = await fromNavi('zorkanit', generate);
+    expect(result).not.toHaveProperty('translation');
+    expect(result.errors).toContainEqual({ code: 'placeholder', unit: null, message: expect.stringContaining('⟦2⟧') });
+  });
+});

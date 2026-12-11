@@ -1,1 +1,7 @@
 .hyperclaude/
+node_modules/
+dist/
+.cache/
+.env*.local
+.vercel/
+.DS_Store

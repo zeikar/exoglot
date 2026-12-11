@@ -35,6 +35,10 @@ The response status:
 
 Calibration: the rules were tuned on the train split of `eval/naviteri.jsonl` only, and are frozen from there; held-out and recent rows are measured, never tuned against. Every train sentence validates with zero errors (`src/validate/frommer.test.ts`), and none needed a narrowing of the rules.
 
+## Evaluation
+
+`npm run eval` runs the eval harness; `docs/EVAL.md` says what it measures and holds the results, and `eval/results/` the complete runs behind them. `npm run eval -- --config reference` puts Frommer's own Na'vi through the validator and needs no key; the model configs read `OPENAI_API_KEY` from the environment and keep their own spend under a daily token budget (`--max-tokens`, 1,000,000 by default).
+
 ## Data
 
 The lexicon in `data/` is a snapshot of Reykunyu's `words.json` (CC BY-NC-SA 3.0), with a trimmed copy for lookup; `data/SNAPSHOT.json` records the download date, entry count and SHA-256. Refresh it with `npm run build:lexicon`, which replaces the files and leaves older snapshots to git history. The non-commercial term means no ads and no paid tier while this data is used.

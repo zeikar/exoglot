@@ -46,8 +46,12 @@ export class LlmError extends Error {
   }
 }
 
+// The deadline a request is actually sent with.
+export const deadlineOf = (request: Pick<GenerateRequest<unknown>, 'timeoutMs'>): number =>
+  Math.min(request.timeoutMs ?? LLM_TIMEOUT_MS, LLM_TIMEOUT_MS);
+
 export async function generate<T>(request: GenerateRequest<T>): Promise<Generation<T>> {
-  const timeout = Math.min(request.timeoutMs ?? LLM_TIMEOUT_MS, LLM_TIMEOUT_MS);
+  const timeout = deadlineOf(request);
   let response: OpenAI.Responses.Response;
   try {
     // Built per call so the key is read from the environment at call time.

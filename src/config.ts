@@ -8,13 +8,16 @@ export const INPUT_CAP = 300;
 export const RETRIEVAL_CAP = 60;
 
 // Time budgets nest: the Korean keyword call, one generation and one Reykunyu call fit inside
-// the pipeline deadline (20 + 20 + 5 = 45 s < 50 s),
+// the pipeline deadline (45 + 45 + 5 = 95 s < 100 s),
 // the function's max duration is above it, and the browser's timeout is above the function's.
-export const LLM_TIMEOUT_MS = 20_000;
+// A human to Na'vi answer averaged 717 output tokens, mostly reasoning, and a 20 s call
+// deadline cut off a quarter of them (docs/EVAL.md).
+export const LLM_TIMEOUT_MS = 45_000;
 export const REYKUNYU_TIMEOUT_MS = 5_000;
-export const PIPELINE_DEADLINE_MS = 50_000;
-export const FUNCTION_MAX_DURATION_S = 60;
-export const BROWSER_TIMEOUT_MS = 65_000;
+export const PIPELINE_DEADLINE_MS = 100_000;
+// Must stay within the Vercel plan's function duration limit (checked at the ship task).
+export const FUNCTION_MAX_DURATION_S = 110;
+export const BROWSER_TIMEOUT_MS = 120_000;
 
 export const ALLOWED_ORIGINS = [
   'https://zeikar.dev',

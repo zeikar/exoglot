@@ -24,7 +24,7 @@ export interface PipelineDeps {
   model: string;
 }
 
-const SCHEMA_NAME = 'translation';
+export const SCHEMA_NAME = 'translation';
 
 export function translate(input: TranslateInput, deps: PipelineDeps): Promise<TranslateResult> {
   return input.direction === 'to_navi' ? toNavi(input.text, input.language, deps) : fromNavi(input.text, input.language, deps);

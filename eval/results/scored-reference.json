@@ -1,0 +1,411 @@
+{
+  "set": "scored",
+  "config": "reference",
+  "rows": 40,
+  "summary": [
+    {
+      "group": "heldout",
+      "n": 28,
+      "rejected": 0,
+      "notExact": 0,
+      "case": {
+        "passed": 10,
+        "failed": 0,
+        "unchecked": 18
+      },
+      "warned": 0
+    },
+    {
+      "group": "recent",
+      "n": 12,
+      "rejected": 1,
+      "notExact": 1,
+      "case": {
+        "passed": 2,
+        "failed": 0,
+        "unchecked": 10
+      },
+      "warned": 0
+    },
+    {
+      "group": "all",
+      "n": 40,
+      "rejected": 1,
+      "notExact": 1,
+      "case": {
+        "passed": 12,
+        "failed": 0,
+        "unchecked": 28
+      },
+      "warned": 0
+    }
+  ],
+  "records": [
+    {
+      "id": "heldout-021",
+      "group": "heldout",
+      "navi": "Lì'fyari leNa'vi nga tsan'ereiul fratrr.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-022",
+      "group": "heldout",
+      "navi": "Sawtuteri tìfkeytok ke tsan'olul kaw'it.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "heldout-023",
+      "group": "heldout",
+      "navi": "Tskxekengluke ke lu kea tìtsan'ul.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "heldout-024",
+      "group": "heldout",
+      "navi": "Tìtsan'ulìri lu ngaru aysämok srak?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "heldout-025",
+      "group": "heldout",
+      "navi": "Peyä sängä'änìri lu säfe'ul leyewla nìtxan.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-026",
+      "group": "heldout",
+      "navi": "Za'u tsatson ta Eywa.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "heldout-027",
+      "group": "heldout",
+      "navi": "Längu oeru tson a fìfmawnit piveng ngar.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-028",
+      "group": "heldout",
+      "navi": "Pol vewng fratrr ayevengit nìtson.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-029",
+      "group": "heldout",
+      "navi": "Sìltsana eyktan zene fnivan tìkxìmti.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-030",
+      "group": "heldout",
+      "navi": "Pori fpomtokx sì fpomron yo'.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "heldout-031",
+      "group": "heldout",
+      "navi": "Ngeyä tsmuke lu ken'aw lor släkop kanu.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "heldout-032",
+      "group": "heldout",
+      "navi": "Frakrr lu ngeyä sìpawm ngäzìk släkop letsranten.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-033",
+      "group": "heldout",
+      "navi": "Tìpähem Sawtuteyä kxap atxan larmu Na'viru.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-034",
+      "group": "heldout",
+      "navi": "Ngeyä aylì'ul akxapnga' txopu ke sleyku oet kaw'it.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-035",
+      "group": "heldout",
+      "navi": "Peyralä miktsangit amip ngal tsoleri srak?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "heldout-036",
+      "group": "heldout",
+      "navi": "Ngeyä ikranìl ngipit letam kin fte tsivun kllpivä.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-037",
+      "group": "heldout",
+      "navi": "Txepram pxor a krr, txana txekxumpay wrrza'u.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-038",
+      "group": "heldout",
+      "navi": "Uniltsola oel txonam futa tswayon Neytirihu.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-039",
+      "group": "heldout",
+      "navi": "Eywaru aho, ma 'itan, fte Nawma Sa'nokìl tìyevìng ngar tìtxurit.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-040",
+      "group": "heldout",
+      "navi": "Eywa tivìng syawn ngar, ma 'ite.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-041",
+      "group": "heldout",
+      "navi": "Oey 'eylan plltxe nìNa'vi na hufwe nìtxankeltrrtrr.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-042",
+      "group": "heldout",
+      "navi": "Txep ahì'i mì teptseng parmalon.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "heldout-043",
+      "group": "heldout",
+      "navi": "Na'viri lu fìutralä rìn rem letsranten.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "heldout-044",
+      "group": "heldout",
+      "navi": "Pori mesyokx rìkxi, ha ke tsayun yerikit tivakuk.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-045",
+      "group": "heldout",
+      "navi": "Fayhemìl peyä ke kenong tìsayt a fkol fngo' pota.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-046",
+      "group": "heldout",
+      "navi": "Tskoti fyep fìlikro.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-047",
+      "group": "heldout",
+      "navi": "Ro salik a mì säftxulì'u atì'iluke peyä, oe holum.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "heldout-048",
+      "group": "heldout",
+      "navi": "Krrlik lu trrpxì amrrve.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "recent-049",
+      "group": "recent",
+      "navi": "Ngeyä wayìl nuäslew pumit oeyä.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "recent-050",
+      "group": "recent",
+      "navi": "Srake nivew nga huslivew oeti ftxozäne?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "recent-051",
+      "group": "recent",
+      "navi": "Mì helku oeyä pxeswayì kelku si 'awsiteng.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "recent-052",
+      "group": "recent",
+      "navi": "Atxkxe ayoeyä tspu' nuä ayram.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "recent-053",
+      "group": "recent",
+      "navi": "Fìtìoeyktìng lesung srunga' lu nìtxan.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "recent-054",
+      "group": "recent",
+      "navi": "Fyawa fkol tsat sar loho oer.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "recent-055",
+      "group": "recent",
+      "navi": "Oey tsmukanìri säfwew ke flängä.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "recent-056",
+      "group": "recent",
+      "navi": "Penunyol tsun nga fpivaksye payäo?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "recent-057",
+      "group": "recent",
+      "navi": "Sa'nokìl oeru kolar fyawta sar fìrìkit sko angu.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "recent-058",
+      "group": "recent",
+      "navi": "Aysä'eko a ta Sawtute ke ftayang liven kawkrr.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "recent-059",
+      "group": "recent",
+      "navi": "Säsngap zize'ä tìsraw si nìngay.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "recent-060",
+      "group": "recent",
+      "navi": "Polpxaya 'itu lu ngar?",
+      "errors": [
+        {
+          "code": "unknown_word",
+          "unit": 0,
+          "message": "\"Polpxaya\" is not a word the analyzer knows"
+        }
+      ],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": false
+    }
+  ]
+}

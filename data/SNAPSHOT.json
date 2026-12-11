@@ -1,0 +1,9 @@
+{
+  "source": "https://reykunyu.lu/words.json",
+  "downloaded": "2026-12-11",
+  "entries": 3254,
+  "lexiconEntries": 3251,
+  "sha256": "059fefa3e34dfb007dc010dcf7cfdedd6f11c7cf7c62f9c3706076dfa24ed772",
+  "dialect": "words.json has no dialect field, so no entry is dropped as Reef-only. Reef material appears only in source citations and translations.",
+  "trimmed": "lexicon.json leaves out unofficial entries and entries with no English translation."
+}

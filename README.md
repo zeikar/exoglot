@@ -8,6 +8,10 @@ Exoglot is an unofficial fan project. It is not affiliated with, endorsed by or 
 
 Text you enter is sent to OpenAI and shared with it to improve its models. Do not enter anything private.
 
+## Data
+
+The lexicon in `data/` is a snapshot of Reykunyu's `words.json` (CC BY-NC-SA 3.0), with a trimmed copy for lookup; `data/SNAPSHOT.json` records the download date, entry count and SHA-256. Refresh it with `npm run build:lexicon`, which replaces the files and leaves older snapshots to git history. The non-commercial term means no ads and no paid tier while this data is used.
+
 ## Credits
 
 - Paul Frommer, who created the Na'vi language.

@@ -1,0 +1,26 @@
+Reykunyu lexicon snapshot
+=========================
+
+The files in this directory are derived from the dictionary data of Reykunyu
+(https://reykunyu.lu), a Na'vi dictionary by Wllìm and contributors, itself built
+on the Na'vi dictionary community's work (Paul Frommer's language, the
+learnnavi.org dictionary data).
+
+  data/reykunyu-words.json   words.json as downloaded
+  data/lexicon.json          a trimmed adaptation of it (headwords, type, infix
+                             dots, status, English translations)
+  data/SNAPSHOT.json         source URL, download date, counts, SHA-256
+
+They are licensed under the Creative Commons Attribution-NonCommercial-ShareAlike
+3.0 Unported license (CC BY-NC-SA 3.0):
+https://creativecommons.org/licenses/by-nc-sa/3.0/
+
+The trimmed copy and the recorded analyses in test/fixtures/reykunyu/ are
+adaptations of the original data and carry the same license. Changes: stress
+brackets and slashes removed from headwords, unofficial entries and entries with
+no English translation left out, only the fields listed above kept.
+
+Not included: audio, drawings, and the Annotated Dictionary.
+
+This license covers only the data in this directory. The project's code is MIT
+(see the LICENSE file at the repository root).

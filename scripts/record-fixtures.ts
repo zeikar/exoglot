@@ -1,0 +1,40 @@
+// Records Reykunyu's analyses of the test cases and the eval sentences into test/fixtures/reykunyu/.
+// Run with `npm run fixtures:record`; it replaces both files.
+import { readFileSync } from 'node:fs';
+import { normalize } from '../src/core/normalize';
+import { loadNaviteri } from '../src/eval/dataset';
+import { writeResponses } from '../src/morphology/cache';
+import { fetchFwew, mapResponse, type FwewResponse } from '../src/morphology/reykunyu';
+import type { Unit } from '../src/morphology/types';
+
+const dir = new URL('../test/fixtures/reykunyu/', import.meta.url);
+const PAUSE_MS = 2000;
+
+function describe(unit: Unit): string {
+  const text = unit.tokens.join(' ');
+  if (unit.kind === 'punctuation') return `${text}[punct]`;
+  if (unit.parses.length === 0) return `${text}[?]`;
+  const p = unit.parses.find((q) => q.exact) ?? unit.parses[0]!;
+  const respelled = unit.respelled === null ? '' : ` respelled ${unit.respelled}`;
+  return `${text}[${p.lemma}:${p.pos}${p.exact ? '' : ` ~${p.corrected}`}${respelled}]`;
+}
+
+let sent = 0;
+async function record(sentences: string[]): Promise<Map<string, FwewResponse>> {
+  const out = new Map<string, FwewResponse>();
+  for (const line of sentences) {
+    const text = normalize(line);
+    if (sent++ > 0) await new Promise((r) => setTimeout(r, PAUSE_MS));
+    const fetched = await fetchFwew(text);
+    if (!fetched.ok) throw new Error(`"${text}": ${fetched.failure.reason}: ${fetched.failure.detail}`);
+    const analysis = mapResponse(text, fetched.response);
+    if (!analysis.ok) throw new Error(`"${text}": ${analysis.failure.detail}`);
+    console.log(analysis.units.map(describe).join(' '));
+    out.set(text, fetched.response);
+  }
+  return out;
+}
+
+const cases = readFileSync(new URL('cases.txt', dir), 'utf8').split('\n').filter(Boolean);
+writeResponses(new URL('cases.json', dir), await record(cases));
+writeResponses(new URL('eval.json', dir), await record(loadNaviteri().map((r) => r.navi)));

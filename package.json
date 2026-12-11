@@ -13,6 +13,7 @@
     "build": "tsc --noEmit",
     "build:lexicon": "tsx scripts/build-lexicon.ts",
     "eval:collect": "tsx scripts/eval-collect.ts",
+    "fixtures:record": "tsx scripts/record-fixtures.ts",
     "test": "vitest run"
   },
   "dependencies": {

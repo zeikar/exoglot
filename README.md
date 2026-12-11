@@ -8,6 +8,33 @@ Exoglot is an unofficial fan project. It is not affiliated with, endorsed by or 
 
 Text you enter is sent to OpenAI and shared with it to improve its models. Do not enter anything private.
 
+## Validation
+
+Every Na'vi sentence is analyzed by Reykunyu in the Forest dialect, and the validator (`src/validate/`) reads that analysis. Reykunyu decides the units: a si-verb (`kaltxì si`) or a multi-word entry is checked as one unit, and standalone punctuation is skipped.
+
+Word rules:
+
+- Every word needs an exact parse: one whose form, as Reykunyu would write it, is the word as typed (ignoring capitals and `.,!?:;` at its edges). A word with no parse at all is an unknown word. A word Reykunyu reaches only by correcting it (`ka.meie`, `kaeiyme`) is an error; every correction Reykunyu offers is shown as a hint, since its first one is the closest spelling, not necessarily the word that was meant.
+- A word Reykunyu had to respell into Forest Na'vi (`bay` for `pxay`) is a dialect error, with the Forest form as its hint.
+- When the model says what each word is (lemma and affixes), one exact parse must match that claim (a case ending may be claimed in the form the word took, `-ti` or `-t`, `-ìl` or `-l`), and the words it lists must spell the sentence. A correction or Forest spelling is offered as a replacement only when the claim singles out exactly one of the analyzer's parses.
+- Words marked `unconfirmed`, `loan` or `unofficial` in the dictionary pass with a warning.
+- A text with no words at all is an error.
+
+Case rule, for simple clauses only, over the parses the word rules admitted (the one matching the claim, or every exact parse when nothing was claimed). The sentence needs exactly one verb, without a causative `‹eyk›` or reflexive `‹äp›` infix, and no word derived from a verb (participle, gerund, agent noun).
+
+- Intransitive verb, `lu` or si-verb, with at least one noun or pronoun: none of them may take `-l` or `-t/-ti`.
+- Transitive verb, with no adposition, no vocative `ma` and no conjunction: the core arguments are the nouns and pronouns that are unmarked or take `-l` or `-t/-ti` (genitive, dative and topical ones don't count). If there are exactly two, one must take `-l` and the other `-t/-ti`. So `oe ngati kameie` and `oe nga kameie` both fail.
+
+Case outcomes: `passed` and `failed` are given only on that evidence; everything else is `unchecked`. The shapes not judged: no verb or more than one; a modal, `si` alone or a verb of unknown type; a causative or reflexive; a verb-derived word; a dropped subject or object (`ngati kameie`); a transitive clause with an adposition, `ma` or a conjunction, or with more or fewer than two core arguments; an intransitive clause with no noun or pronoun; any word with no admitted parse or whose claim doesn't match; claimed words that don't spell the sentence; and any word whose admitted parses disagree on part of speech, case, verb type, derivation or a causative or reflexive infix (`kur` as "lie" or as `kxu` with `-ay` and `-r`), since no reading is picked just because it would pass.
+
+The response status:
+
+- `validated`: every word and the case marking were checked and nothing failed. That means the words were verified, not the meaning.
+- `unvalidated`: checked, with errors attached. A sentence is shown as the translation only if every word has an exact Forest parse; otherwise it is a marked draft. A sentence whose words are all verified but whose case marking fails is still shown, with the error marked.
+- `validation_unavailable`: Reykunyu could not be reached, or its answer could not be read, so nothing was checked.
+
+Calibration: the rules were tuned on the train split of `eval/naviteri.jsonl` only, and are frozen from there; held-out and recent rows are measured, never tuned against. Every train sentence validates with zero errors (`src/validate/frommer.test.ts`), and none needed a narrowing of the rules.
+
 ## Data
 
 The lexicon in `data/` is a snapshot of Reykunyu's `words.json` (CC BY-NC-SA 3.0), with a trimmed copy for lookup; `data/SNAPSHOT.json` records the download date, entry count and SHA-256. Refresh it with `npm run build:lexicon`, which replaces the files and leaves older snapshots to git history. The non-commercial term means no ads and no paid tier while this data is used.

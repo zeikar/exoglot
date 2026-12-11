@@ -138,8 +138,8 @@ export async function fetchFwew(sentence: string, fetchImpl: typeof fetch = fetc
 // Reykunyu drops these anywhere in a token before lookup; the comparison drops them at the edges
 // only, so `ka.meie` is not taken for a clean `kameie`.
 const EDGE_PUNCTUATION = /^[.,!?:;]+|[.,!?:;]+$/g;
-const fold = (token: string) => token.toLowerCase().replace(EDGE_PUNCTUATION, '');
-const PUNCTUATION_ONLY = /^\p{P}+$/u;
+export const fold = (token: string) => token.toLowerCase().replace(EDGE_PUNCTUATION, '');
+export const PUNCTUATION_ONLY = /^\p{P}+$/u;
 
 // affixList.ts lists a noun step's slots in this order, a verb step's in slot order.
 const SLOT_ORDER: Record<string, number[]> = { n: [3, 2, 1, 0, 4, 5, 6], v: [0, 1, 2] };

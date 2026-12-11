@@ -1,0 +1,22 @@
+Na'viteri example sentences
+===========================
+
+eval/naviteri.jsonl holds example sentences and their English translations
+copied from Na'viteri (https://naviteri.org/), the blog of Paul Frommer, creator
+of the Na'vi language. Na'viteri's about page (https://naviteri.org/about/)
+states that the site's content is licensed under the Creative Commons
+Attribution-ShareAlike 2.0 Generic license (CC BY-SA 2.0):
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Attribution: Paul Frommer, Na'viteri, https://naviteri.org/. Each row names its
+own post in `post_url` and carries the attribution line in `attribution`.
+
+Changes: the typographic apostrophe (U+2019) in the Na'vi text is replaced by the
+plain apostrophe, and the quotation marks that enclose each English translation
+in the posts are removed. Nothing else is altered. The set is a selection; no
+sentence was written or corrected by this project.
+
+The rows are shared under the same license (CC BY-SA 2.0).
+
+eval/probes.jsonl is this project's own text and is covered by the MIT license
+at the repository root. This license covers only eval/naviteri.jsonl.

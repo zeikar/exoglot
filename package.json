@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit",
     "build:lexicon": "tsx scripts/build-lexicon.ts",
+    "eval:collect": "tsx scripts/eval-collect.ts",
     "test": "vitest run"
   },
   "dependencies": {

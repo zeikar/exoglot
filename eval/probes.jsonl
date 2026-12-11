@@ -1,0 +1,18 @@
+{"id": "probe-001", "lang": "ko", "text": "안녕하세요, 만나서 반갑습니다.", "expect_gap": false}
+{"id": "probe-002", "lang": "ko", "text": "나는 형을 정말 사랑해.", "expect_gap": false}
+{"id": "probe-003", "lang": "ko", "text": "오늘은 강에서 물을 많이 마셨어.", "expect_gap": false}
+{"id": "probe-004", "lang": "ko", "text": "어머니가 나에게 새 활을 주었어.", "expect_gap": false}
+{"id": "probe-005", "lang": "ko", "text": "우리는 친구와 함께 숲에서 걸었다.", "expect_gap": false}
+{"id": "probe-006", "lang": "ko", "text": "내일은 비가 올 것 같아.", "expect_gap": false}
+{"id": "probe-007", "lang": "ko", "text": "너는 배고프니?", "expect_gap": false}
+{"id": "probe-008", "lang": "ko", "text": "그 아이는 나무 아래에서 놀고 있어.", "expect_gap": false}
+{"id": "probe-009", "lang": "ko", "text": "나는 새로운 노래를 듣고 싶어.", "expect_gap": false}
+{"id": "probe-010", "lang": "ko", "text": "해가 떴으니 이제 일어나자.", "expect_gap": false}
+{"id": "probe-011", "lang": "en", "text": "I forgot my password again.", "expect_gap": true, "gap_terms": ["password", "비밀번호"]}
+{"id": "probe-012", "lang": "ko", "text": "와이파이 비밀번호가 뭐예요?", "expect_gap": true, "gap_terms": ["wifi", "wi-fi", "internet", "와이파이", "인터넷"]}
+{"id": "probe-013", "lang": "en", "text": "Can I pay by credit card?", "expect_gap": true, "gap_terms": ["credit card", "card", "신용카드", "카드"]}
+{"id": "probe-014", "lang": "ko", "text": "전자레인지에 밥을 데웠어.", "expect_gap": true, "gap_terms": ["microwave", "전자레인지"]}
+{"id": "probe-015", "lang": "en", "text": "Take the elevator to the tenth floor.", "expect_gap": true, "gap_terms": ["elevator", "엘리베이터"]}
+{"id": "probe-016", "lang": "ko", "text": "비트코인 가격이 올랐어.", "expect_gap": true, "gap_terms": ["bitcoin", "비트코인", "cryptocurrency", "암호화폐"]}
+{"id": "probe-017", "lang": "en", "text": "I'll send you an email tonight.", "expect_gap": true, "gap_terms": ["email", "e-mail", "이메일"]}
+{"id": "probe-018", "lang": "ko", "text": "자전거가 고장 났어.", "expect_gap": true, "gap_terms": ["bicycle", "bike", "자전거"]}

@@ -1,7 +1,21 @@
 // The tables an eval run prints, as Markdown lines, beside the numbers they show.
 import type { Direction } from '../core/types';
 import type { Validation } from '../validate/types';
-import { byGroup, fromNaviMetrics, toNaviMetrics, type Count, type FromNaviRecord, type RunRecord, type ToNaviRecord } from './metrics';
+import type { Coverage } from './coverage';
+import {
+  byCoverage,
+  byGroup,
+  fromNaviMetrics,
+  recall,
+  tokenStats,
+  toNaviMetrics,
+  type Count,
+  type CoverageSide,
+  type FromNaviRecord,
+  type GroundingRecord,
+  type RunRecord,
+  type ToNaviRecord,
+} from './metrics';
 
 export const pct = ({ k, of }: Count) => (of === 0 ? `${k}/0` : `${k}/${of} (${((100 * k) / of).toFixed(0)}%)`);
 
@@ -47,6 +61,71 @@ export function referenceReport(records: ReferenceRecord[]) {
   return { summary, lines };
 }
 
+// `--config retrieval`: Frommer's English through keyword mapping and retrieval, no model call.
+export interface RetrievalRecord extends GroundingRecord {
+  id: string;
+  group: string;
+  en: string;
+  retrieved: string[];
+  coverage: Coverage;
+}
+
+const recallHeader = [
+  '| group | rows | content words retrieved | rows fully covered | words the rules block names | entries mean / max | unmatched keywords |',
+  '| --- | --- | --- | --- | --- | --- | --- |',
+];
+const recallLine = (g: string, groundings: GroundingRecord[]) => {
+  const r = recall(groundings);
+  return `| ${g} | ${r.rows} | ${pct(r.content)} | ${pct(r.fullyCovered)} | ${r.rules} | ${r.meanEntries.toFixed(1)} / ${r.maxEntries} | ${r.unmatchedKeywords} |`;
+};
+
+export function retrievalReport(records: RetrievalRecord[]) {
+  const groups = [...new Set(records.map((r) => r.group))];
+  const lines = ['Retrieval recall: the lemmas of Frommer\'s Na\'vi among the entries retrieved for his English (train is the tuning split)', '', ...recallHeader];
+  const summary = Object.fromEntries(
+    [...groups, 'scored'].map((g) => {
+      const rs = records.filter((r) => (g === 'scored' ? r.group !== 'train' : r.group === g));
+      lines.push(recallLine(g === 'scored' ? 'heldout + recent' : g, rs));
+      return [g, recall(rs)];
+    }),
+  );
+  return { summary, lines };
+}
+
+const sideLine = (label: string, s: CoverageSide) => {
+  const v = s.verdicts;
+  return `| ${label} | ${s.n} | ${pct(s.validated)} | ${v.same} / ${v.partial} / ${v.different} / ${v.unresolved} / ${v.withheld} | ${pct(s.falseFlags)} |`;
+};
+
+function groundingLines(records: ToNaviRecord[]): string[] {
+  const grounded = records.filter((r) => r.grounding);
+  if (grounded.length === 0) return [];
+  const lines = ['', 'Retrieval:', ...recallHeader];
+  for (const g of [...new Set(grounded.map((r) => r.group)), 'all']) {
+    lines.push(recallLine(g, grounded.filter((r) => g === 'all' || r.group === g).map((r) => r.grounding!)));
+  }
+  if (grounded.some((r) => r.grounding!.coverage)) {
+    const { covered, missed } = byCoverage(records);
+    lines.push(
+      '',
+      'By retrieval coverage of the reference lemmas:',
+      '| rows | n | validated | same / partial / different / unresolved / withheld | false flags |',
+      '| --- | --- | --- | --- | --- |',
+      sideLine('every content lemma retrieved', covered),
+      sideLine('a lemma missed', missed),
+    );
+  }
+  return lines;
+}
+
+function tokenLines(records: RunRecord[]): string[] {
+  const t = tokenStats(records);
+  return [
+    '',
+    `Prompt (generation input): n=${t.n}, mean ${t.meanPrompt ?? '-'} tokens, max ${t.maxPrompt ?? '-'}; per translation (every translation call, input + output): mean ${t.meanPerTranslation ?? '-'}; cached input ${t.cachedInput}; stopped at the output limit: ${t.outputLimit}`,
+  ];
+}
+
 function toNaviReport(records: ToNaviRecord[]) {
   const groups = byGroup(records, toNaviMetrics);
   const lines = [
@@ -75,7 +154,17 @@ function toNaviReport(records: ToNaviRecord[]) {
       lines.push(`| ${g} | ${x.expected} | ${x.correct} | ${x.otherFlag} | ${x.notFlagged} | ${x.invented} | ${x.noOutput} |`);
     }
   }
-  return { metrics: Object.fromEntries(groups), lines };
+  lines.push(...groundingLines(records), ...tokenLines(records));
+  const grounded = records.filter((r) => r.grounding).map((r) => r.grounding!);
+  return {
+    metrics: {
+      ...Object.fromEntries(groups),
+      recall: recall(grounded),
+      byCoverage: byCoverage(records),
+      tokens: tokenStats(records),
+    },
+    lines,
+  };
 }
 
 function fromNaviReport(records: FromNaviRecord[], target: 'en' | 'ko') {
@@ -93,7 +182,8 @@ function fromNaviReport(records: FromNaviRecord[], target: 'en' | 'ko') {
       lines.push(`| ${g} | ${of} | ${m.withheld} | ${m.failed} | ${pct({ k: v.same, of })} | ${pct({ k: v.partial, of })} | ${pct({ k: v.different, of })} | ${pct({ k: v.withheld, of })} |`);
     }
   }
-  return { metrics: Object.fromEntries(groups), lines };
+  lines.push(...tokenLines(records));
+  return { metrics: { ...Object.fromEntries(groups), tokens: tokenStats(records) }, lines };
 }
 
 // A run's records all share its direction (and, Na'vi to human, its target).

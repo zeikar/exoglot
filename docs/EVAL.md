@@ -67,7 +67,7 @@ Every rate below that rests on the validator (pass rate, failure categories, `un
 
 ## Ungrounded baseline, `gpt-5.6-terra`
 
-All four runs used `gpt-5.6-terra` with the ungrounded prompt (`src/core/prompt.ts`: rules only, no dictionary entries, no examples), reasoning effort `low` and 1,500 output tokens at most. The judge is `gpt-5.6-terra` too. Every candidate and judge call reported the model id `gpt-5.6-terra`. `gpt-5.6-luna` was not run (optional, skipped).
+All four runs used `gpt-5.6-terra` with the ungrounded prompt (`src/core/prompt.ts` at commit 24778a1: a short rules block, no dictionary entries, no examples; the grounded prompt replaced it), reasoning effort `low` and 1,500 output tokens at most. The judge is `gpt-5.6-terra` too. Every candidate and judge call reported the model id `gpt-5.6-terra`. `gpt-5.6-luna` was not run (optional, skipped).
 
 ### The call deadline: 20 s, then 45 s
 
@@ -183,6 +183,147 @@ The implementing agent (Claude, not a human Na'vi speaker) read verdicts against
 
 This script's own count for 2026-12-11 (`.cache/llm/ledger-2026-12-11.json`): 172 answered calls reporting 137,102 tokens, plus 19 calls held at their worst case (71,764 tokens): 16 timeouts, which OpenAI may have processed (the 14 rows above, plus `heldout-023` timing out twice more in the `--limit 3` and `--limit 10` trials before the full run), and the 3 that hit the output limit, whose usage the provider seam does not pass on. 208,866 in all, trials included. By run: human to Na'vi 48,900 at 20 s (trials included) and 15,823 for the re-sent rows, Na'vi to English 25,954, Na'vi to Korean 28,483, probes 14,772 at 20 s and 3,170 re-sent. The run files' own `usage` covers only what that run sent. At list price ($2 input, $12 output per 1M) the answered calls (86,995 input, 50,107 output) come to about $0.78. They were sent from the project with data sharing on, so they should fall in the complimentary daily pool; nothing local can confirm that.
 
+## Grounded, `gpt-5.6-terra`
+
+The grounded prompt (`src/core/prompt.ts`, `src/core/pipeline.ts`) is what the translator now sends. Every request starts with the same rules block, sent as the first `developer` message: Forest spelling, the function words retrieval never brings (pronouns, particles, conjunctions, question words, adpositions with the ones that lenite), the case endings and when each applies, number and lenition, attributive `a`, the three infix positions read from an entry's dots with the common infixes, si-verbs, the untranslatable rule and the output format. It is byte for byte the same for every request, both directions and every language (`src/core/prompt.test.ts`). Everything that varies follows in the `user` message:
+
+- **Human to Na'vi:** the dictionary entries retrieved for the input, one `word|type|infixes|English` line each (at most 60), and the five train-split examples nearest to it. The input is first mapped to English keywords: locally for English (lowercased, punctuation stripped, contractions undone, a word also offered without a plural, `-ing` or `-ed` ending and in a common irregular's base form; a word is dropped only if the rules block covers it), and by one small call for Korean (`src/lang/ko.ts`, its own schema and a 15 s deadline). Keywords are matched against the snapshot's English glosses (a gloss that is the keyword first, then one that contains it as a whole word, at most 6 per keyword, taken in rounds so every keyword with a match keeps one), and the input's own words against Na'vi headwords (`src/lexicon/retrieve.ts`). Affix entries and the words the rules block names are never retrieved.
+- **Na'vi to human:** no retrieval, since the analysis already carries each word's entry; the five train examples nearest by character trigrams, then the analysis as before.
+
+The model is told that the entries are a part of the dictionary picked for the input, not all of it, so a concept missing from them is not thereby missing from Na'vi; that it may use an unlisted word only if it is sure the word exists and means what is needed; never to coin one; and to list any concept it found no word for under `untranslatable`. Held-out and recent rows never enter a prompt: the example pool is the 20 train rows (`src/core/examples.test.ts`).
+
+Same settings as the baseline: reasoning effort `low`, 1,500 output tokens at most, 45 s per generation, the judge on `gpt-5.6-terra`. Every candidate and judge call reported `gpt-5.6-terra`. The validator did not change. `gpt-5.6-luna` was not run (optional, skipped).
+
+### Retrieval recall
+
+`npm run eval -- --config retrieval` (no key; `eval/results/scored-retrieval.json`) maps Frommer's English to keywords, retrieves, and counts how many lemmas of his own Na'vi, read from the recorded analyses (`test/fixtures/reykunyu/eval.json`), are among the retrieved entries. Words the rules block names (pronouns, particles, adpositions, `lu`) need no entry and are counted apart; a word with no exact parse (`Polpxaya`) has no lemma to look for. A word with several readings counts as retrieved if any reading's lemma is.
+
+| split | rows | content words retrieved | rows with every content lemma retrieved | words the rules block names | entries per row, mean / max | keywords that matched nothing |
+| --- | --- | --- | --- | --- | --- | --- |
+| train (tuning) | 20 | 58/65 (89%) | 16/20 (80%) | 42 | 11.3 / 29 | 3 |
+| heldout | 28 | 92/114 (81%) | 14/28 (50%) | 60 | 14.0 / 25 | 10 |
+| recent | 12 | 30/38 (79%) | 6/12 (50%) | 28 | 10.9 / 20 | 3 |
+| heldout + recent | 40 | 122/152 (80%) | 20/40 (50%) | 88 | 13.1 / 25 | 13 |
+
+The mapping and ranking were tuned on train rows only: the per-keyword limit was swept from 2 to 8 (train recall 85% to 89%, flat from 6 up) and set to 6, and `died` was made to reach `die`. Held-out and recent recall were recorded once, after that, and not tuned against. The train misses are idioms and compounds a word-for-word lookup can't reach: *coming down* for rain (`'eko`), *the sun is rising* (`fpxäkìm`, `taw`), *Skypeople* (`tawtute`), *really* for `nìtxan`.
+
+### Human to Na'vi (Frommer's English in)
+
+`eval/results/scored-grounded-gpt-5.6-terra-to_navi-en.json`, beside the baseline. Validator false rejections on these splits' references: heldout 0/28, recent 1/12.
+
+| split | n | call failed | drafts | validated | case passed / failed / unchecked | false flags |
+| --- | --- | --- | --- | --- | --- | --- |
+| heldout, baseline | 28 | 0 | 11 | 8/28 (29%) | 2 / 0 / 26 | 15/28 (54%) |
+| heldout, grounded | 28 | 0 | 6 | 19/28 (68%) | 14 / 0 / 14 | 2/28 (7%) |
+| recent, baseline | 12 | 1 | 7 | 2/12 (17%) | 0 / 0 / 11 | 7/12 (58%) |
+| recent, grounded | 12 | 0 | 2 | 9/12 (75%) | 4 / 0 / 8 | 0/12 (0%) |
+| all, baseline | 40 | 1 | 18 | 10/40 (25%) | 2 / 0 / 37 | 22/40 (55%) |
+| all, grounded | 40 | 0 | 8 | 28/40 (70%) | 18 / 0 / 22 | 2/40 (5%) |
+
+Meaning, judged against Frommer's English:
+
+| split | n | same | partial | different | unresolved | withheld |
+| --- | --- | --- | --- | --- | --- | --- |
+| heldout, baseline | 28 | 1/28 (4%) | 7/28 (25%) | 9/28 (32%) | 11/28 (39%) | 0/28 (0%) |
+| heldout, grounded | 28 | 18/28 (64%) | 2/28 (7%) | 0/28 (0%) | 8/28 (29%) | 0/28 (0%) |
+| recent, baseline | 12 | 0/12 (0%) | 0/12 (0%) | 4/12 (33%) | 7/12 (58%) | 1/12 (8%) |
+| recent, grounded | 12 | 5/12 (42%) | 0/12 (0%) | 0/12 (0%) | 7/12 (58%) | 0/12 (0%) |
+| all, baseline | 40 | 1/40 (3%) | 7/40 (18%) | 13/40 (33%) | 18/40 (45%) | 1/40 (3%) |
+| all, grounded | 40 | 23/40 (58%) | 2/40 (5%) | 0/40 (0%) | 15/40 (38%) | 0/40 (0%) |
+
+`unresolved` is still the pre-check (a word with no exact parse, or a claim that matches none of a word's parses), never the judge's own answer. The judge's verdicts were not read by hand again for this run; the baseline's hand-read (17 of 21 Na'vi verdicts agreed, three of the four disagreements lenient) is the check on it.
+
+Failure categories, rows with each code:
+
+| run | n | `call_failed` | `unknown_word` | `corrected_form` | `dialect` | `claim_mismatch` | `structure` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline, all | 40 | 1 | 17 | 1 | 0 | 16 | 0 |
+| grounded, heldout | 28 | 0 | 5 | 3 | 0 | 4 | 0 |
+| grounded, recent | 12 | 0 | 1 | 1 | 0 | 2 | 0 |
+| grounded, all | 40 | 0 | 6 | 4 | 0 | 6 | 0 |
+
+No grounded output had a `case_agreement`, `dialect`, `structure`, `placeholder` or `upstream` error, and no call stopped at the output limit. `unknown_word` fell from 17 rows to 6 and `claim_mismatch` from 16 to 6. What is left:
+
+- **`unknown_word`.** A word Reykunyu has no parse for: `heldout-042` *Hì'i txep pamalon mì tseptseng.* (`tseptseng`; the entry is `txeptseng`, which lenites to `teptseng` after `mì`), `heldout-034` *Oel ngeyä kxapnga'a aylì'ut ke tsngay nì'it.* (`tsngay`).
+- **`corrected_form`.** A word Reykunyu reaches only by correcting it: `recent-049` *Ngeyä wayl oeyä wayti nuäslew.* (`wayl`, which it corrects to `wayìl`), `heldout-036` `tsuniv` for `tsivun` (‹iv› added at the end instead of in the verb's infix position). These four rows bound what an analyzer-supplied repair (Task 10) could do here: two of them (`heldout-027`, `recent-049`) have no other error and a replacement the analyzer singles out for each corrected word, `heldout-036` also has an unknown word, and in `heldout-047` the correction (`peyä` read as `pxeyìyä`) is not the word that was meant and the row has an unknown word too.
+- **`claim_mismatch`.** Every word parses, but the claimed lemma and affixes match none of its parses; as in the baseline, a row whose only error is this is still shown as a sentence.
+
+**What a retrieval miss costs.** The 40 Frommer rows split by whether every content lemma of his Na'vi was among the retrieved entries:
+
+| rows | n | validated | same | partial | different | unresolved | withheld | false flags |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| every content lemma retrieved | 20 | 16/20 (80%) | 13 | 0 | 0 | 7 | 0 | 0/20 (0%) |
+| a lemma missed | 20 | 12/20 (60%) | 10 | 2 | 0 | 8 | 0 | 2/20 (10%) |
+
+Rows with a miss validate less often and carry both false flags, but at n=20 a side the difference is a few rows. A miss does not stop a correct translation: the model may use a word it knows, or a different word Frommer didn't choose, and both validate. That is also why a passed validation means verified words, not a verified meaning, and why a reported gap means no verified equivalent was found, not that Na'vi lacks the word.
+
+**One run is noisy.** The first grounded run went out with a defect, found by reading its held-out and recent output (no train row exercised it), so the fix below was prompted by scored rows; it changes no row-specific content, only how every entry line and the rules block spell one vowel: some headwords in the snapshot spell the vowel `ù` (`tsùn`, `txekxùmpay`), the entry lines passed that on, and the rules block called `ù` acceptable, but the Forest analysis respells `ù` as `u` and the validator rejects the original as a `dialect` error. Six of the 40 rows had one. Entry lines and the rules block now write `u` (`src/lexicon/format.ts`), and every run above is on the fixed prompt. That first run validated 17/40, judged 19/40 `same`, and had one call stop at the output limit (`recent-057`). Between it and the run above, 11 rows went from not validated to validated and none the other way; 6 of those 11 had the `ù` error, and the other 5 (claim mismatches, an unknown word, the output limit) changed with no `ù` involved. So a single run's rate moves by a few rows from sampling alone; differences of that size between configs are not evidence.
+
+### Na'vi to English (Frommer's Na'vi in)
+
+`eval/results/scored-grounded-gpt-5.6-terra-from_navi-en.json`.
+
+| split | n | withheld | call failed | mean chrF, baseline | mean chrF, grounded |
+| --- | --- | --- | --- | --- | --- |
+| heldout | 28 | 0 | 0 | 55.7 | 66.3 |
+| recent | 12 | 0 | 0 | 61.3 | 70.9 |
+| all | 40 | 0 | 0 | 57.4 | 67.7 |
+
+### Na'vi to Korean (held-out rows, judged against Frommer's English)
+
+`eval/results/scored-grounded-gpt-5.6-terra-from_navi-ko.json`.
+
+| run | n | withheld | call failed | same | partial | different |
+| --- | --- | --- | --- | --- | --- | --- |
+| baseline | 28 | 0 | 0 | 19/28 (68%) | 7/28 (25%) | 2/28 (7%) |
+| grounded | 28 | 0 | 0 | 23/28 (82%) | 5/28 (18%) | 0/28 (0%) |
+
+### Probes
+
+`eval/results/probes-grounded-gpt-5.6-terra-to_navi-mixed.json`. Korean probes make the keyword call first.
+
+| input | n | call failed | drafts | validated, baseline | validated, grounded | false flags, baseline | false flags, grounded |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ko | 14 | 0 | 6 | 5/14 (36%) | 8/14 (57%) | 2/10 (20%) | 0/10 (0%) |
+| en | 4 | 0 | 1 | 2/4 (50%) | 3/4 (75%) | none expected | none expected |
+| all | 18 | 0 | 7 | 7/18 (39%) | 11/18 (61%) | 2/10 (20%) | 0/10 (0%) |
+
+Gap handling on the 8 gap probes:
+
+| run | gap rows | correctly flagged | flagged something else | not flagged | invented word | no output |
+| --- | --- | --- | --- | --- | --- | --- |
+| baseline | 8 | 5 | 0 | 0 | 2 | 1 |
+| grounded | 8 | 7 | 0 | 0 | 1 | 0 |
+
+A correct flag can still leave little: `probe-013` (*Can I pay by credit card?*) flags "pay by credit card" and returns no words at all (a `no_words` draft), and `probe-015` (*Take the elevator to the tenth floor.*) returns *Munge.* ("take") with the elevator and the floor flagged. `probe-016` (비트코인 가격이 올랐어) flags bitcoin but writes `amul`, which Reykunyu does not know. Everyday Korean probes still fail on Korean idiom: `probe-001` (안녕하세요, 만나서 반갑습니다) has two unknown words.
+
+### Prompt size, cache and tokens
+
+The rules block is 2,420 tokens (8 KB). It is above OpenAI's 1,024-token minimum, so with the explicit breakpoint it is cached: the first request of the day wrote it (`cache_write_tokens` 2,420) and every later request read it (`cached_tokens` 2,420 each), across both directions and both languages.
+
+| run | generations | prompt mean / max | tokens per translation | cached input in the run |
+| --- | --- | --- | --- | --- |
+| English to Na'vi | 40 | 2,801 / 2,999 | 3,351 | 94,380 |
+| Korean to Na'vi (probes) | 14 | 2,783 / 2,958 | 3,471 | (in the probe run's 43,560) |
+| English to Na'vi (probes) | 4 | 2,687 / 2,727 | 3,007 | (in the probe run's 43,560) |
+| Na'vi to English | 40 | 2,719 / 2,802 | 2,796 | 96,800 |
+| Na'vi to Korean | 28 | 2,764 / 2,839 | 2,883 | 67,760 |
+
+Prompt is the generation's input, cached or not; tokens per translation is every call a translation makes (the Korean keyword call and the generation, input and output, not the judge). About 2,400 of every prompt is the cached rules block; the retrieved entries and examples are a few hundred tokens. The baseline prompt was about 500 tokens, but its answers ran longer (717 output tokens on average from English, against about 550 now).
+
+Translations a day the 2.5M complimentary pool covers, at these sizes, counting cached input as spent (OpenAI does not say whether it counts): about 750 English to Na'vi, 720 Korean to Na'vi, 890 Na'vi to English and 870 Na'vi to Korean. If cached input did not count, an English to Na'vi translation would cost about 930 tokens and the pool would cover about 2,700. The pool is shared with every other project and model on the account, so the real figure is lower.
+
+Spend: this script's ledger for 2026-12-11 (UTC) holds 747,637 reported tokens from 446 answered calls plus 21 reservations held at their worst case (94,639), 842,276 in all. Of that, the grounded work took 633,410: 610,535 reported (the retrieval check needs no calls; the `--limit 3` trial 12,004, the first grounded English run 133,569, the first Na'vi to English run, stopped partway when the defect was found, 55,919, and the four runs above, 149,058 + 111,831 + 87,535 + 60,619) and two reservations never reconciled, 22,875 (the first run's output-limit call and the call in flight when that run was stopped). The four runs above came to $0.68 at list price.
+
+### Known issues, to fix after the checkpoint
+
+Each changes a prompt or a retrieval result, so each needs a re-measure of the grounded runs; none is fixed in the numbers above.
+
+- **English words that are also Na'vi headwords.** The input's own words are matched against Na'vi headwords, so English `way`, `to`, `ha`, `ma` or `na` brings the Na'vi entry of that spelling (`way`, "song"), and it can rank above the entry that was meant (`fya'o` for *way*). A guard: skip the headword match for an input word that already has an English gloss hit.
+- **Words the rules block covers, for recall.** The block's word list holds headwords only (`src/lang/covered.ts`). Derived pronouns the block names (`ayoe`, `ayoeng`, `moe`, `aynga`, `fo`) are not headwords; in the recorded analyses Reykunyu gives them the lemmas `oe`, `nga` and `po`, so recall counts them correctly today, but a pronoun Reykunyu lemmatizes on its own would be counted as a content word. Related, and seen in the misses: the clause marker `fyawa` (2 rows) and the pronoun `pum` (1) are neither in the block nor retrieved.
+- **Genitive of nouns in -ia.** The block gives `-yä` after a vowel and `-ä` after a consonant, o or u; whether it needs the `-ia → -iä` case is unchecked.
+- **Form order beats sense in ranking.** Among a keyword's exact matches, the word as typed ranks before its lighter forms, so `hunting` puts the nouns `tìtaron` and `tìtusaron` (hunting) ahead of the verb `taron` (hunt), which a sentence like *they were hunting* needs.
+
 ## Limits
 
 - Small n: 28 held-out and 12 recent rows, 18 probes. A difference of one or two rows moves a rate by several points.
@@ -190,3 +331,5 @@ This script's own count for 2026-12-11 (`.cache/llm/ledger-2026-12-11.json`): 17
 - The judge is `gpt-5.6-terra`, the same model that produced the candidates. It judges the Na'vi direction from the analyzer's parse rather than its own reading of Na'vi, which limits how much it can favour its own output, but it is still a model judging its own family's work; the hand-read under the baseline above is the check on it.
 - Korean to Na'vi has no meaning score, only validation and gap handling on the probes.
 - The validator checks words and simple-clause case marking. `validated` means the words were verified, not the meaning.
+- A reported gap (`untranslatable`) means retrieval and the model found no verified equivalent, not that Na'vi has no word: retrieval finds 80% of the content lemmas Frommer used for held-out and recent rows, and a miss is invisible to the validator.
+- One run per config. Two grounded runs of the same rows differed by 11 validated rows, 6 of them explained by a prompt defect fixed between them; the rest is sampling.

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { FromNaviResult, ToNaviResult, Untranslatable } from '../core/types';
 import type { CaseOutcome, Issue } from '../validate/types';
-import { byGroup, fromNaviMetrics, latency, toNaviMetrics, type FromNaviRecord, type ToNaviRecord } from './metrics';
+import { byCoverage, byGroup, fromNaviMetrics, latency, recall, tokenStats, toNaviMetrics, type FromNaviRecord, type ToNaviRecord } from './metrics';
 
 const ids = { requested: 'gpt-5.6-terra', reported: 'gpt-5.6-terra-2026-11-01', ms: 1000 };
+const tokens = (prompt: number | null, total = 0, cachedInput = 0) => ({ prompt, cachedInput, total, calls: prompt === null ? 0 : 1 });
 const failure = { kind: 'rate_limit', message: 'still limited after 3 retries' };
 const issue = (code: Issue['code']): Issue => ({ code, unit: 0, message: code });
 const flag = (concept: string): Untranslatable => ({ concept, reason: 'no word' });
@@ -35,6 +36,8 @@ function toNavi(id: string, group: string, result: ToNaviResult | null, extra: P
     expectGap: false,
     gapTerms: [],
     judged: null,
+    grounding: null,
+    tokens: tokens(result ? 100 : null, result ? 150 : 0),
     ...extra,
   };
 }
@@ -115,6 +118,7 @@ function fromNavi(id: string, target: 'en' | 'ko', result: FromNaviResult | null
     result,
     chrf: null,
     judged: null,
+    tokens: tokens(result ? 100 : null, result ? 150 : 0),
     ...extra,
   };
 }
@@ -153,5 +157,51 @@ describe('latency', () => {
       candidate: { n: 2, meanMs: 2000, maxMs: 3000 },
       judge: { n: 1, meanMs: 500, maxMs: 500 },
     });
+  });
+});
+
+describe('grounded measures', () => {
+  const grounding = (missing: string[], entries = 10, unmatched: string[] = []) => ({
+    grounding: { keywords: ['k'], unmatched, entries, coverage: { rules: 1, content: 3, retrieved: 3 - missing.length, missing } },
+  });
+
+  it('splits verdicts and false flags by whether retrieval covered the reference lemmas', () => {
+    const records = [
+      toNavi('a', 'heldout', sentence('passed'), { ...verdict('same'), ...grounding([]) }),
+      toNavi('b', 'heldout', sentence('passed', [], [flag('x')]), { ...verdict('partial'), ...grounding(['kame']) }),
+      toNavi('c', 'heldout', null, { ...verdict('withheld'), ...grounding(['kame', 'tute']) }),
+      toNavi('p', 'ko', sentence('passed', [], [flag('x')])),
+    ];
+    const { covered, missed } = byCoverage(records);
+    expect(covered).toEqual({
+      n: 1,
+      validated: { k: 1, of: 1 },
+      verdicts: { same: 1, partial: 0, different: 0, unresolved: 0, withheld: 0 },
+      falseFlags: { k: 0, of: 1 },
+    });
+    expect(missed).toMatchObject({ n: 2, validated: { k: 1, of: 2 }, falseFlags: { k: 1, of: 2 } });
+    expect(missed.verdicts).toMatchObject({ partial: 1, withheld: 1 });
+  });
+
+  it('sums recall over the rows that have a reference', () => {
+    const r = recall([grounding([], 8).grounding, grounding(['kame'], 12, ['wifi']).grounding, { keywords: [], unmatched: [], entries: 4, coverage: null }]);
+    expect(r).toEqual({
+      rows: 3,
+      content: { k: 5, of: 6 },
+      rules: 2,
+      fullyCovered: { k: 1, of: 2 },
+      meanEntries: 8,
+      maxEntries: 12,
+      unmatchedKeywords: 1,
+    });
+  });
+
+  it('takes prompt sizes from answered generations and counts output-limit failures', () => {
+    const records = [
+      toNavi('a', 'heldout', sentence('passed'), { tokens: tokens(2000, 2800, 1500) }),
+      toNavi('b', 'heldout', sentence('passed'), { tokens: tokens(3000, 3600, 1500) }),
+      toNavi('c', 'heldout', null, { failure: { kind: 'incomplete', message: 'max_output_tokens' } }),
+    ];
+    expect(tokenStats(records)).toEqual({ n: 2, meanPrompt: 2500, maxPrompt: 3000, meanPerTranslation: 3200, cachedInput: 3000, outputLimit: 1 });
   });
 });

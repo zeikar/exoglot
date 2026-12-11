@@ -3,9 +3,10 @@ import { getLanguage } from '../lang';
 import { diskCache } from '../morphology/cache';
 import { ReykunyuMorphology } from '../morphology/reykunyu';
 import type { Morphology } from '../morphology/types';
-import type { GenerateRequest } from './llm';
-import { translate, type GenerateTranslation } from './pipeline';
-import { PREFIX } from './prompt';
+import { KEYWORD_TIMEOUT_MS } from '../config';
+import type { Generate, GenerateRequest } from './llm';
+import { translate, type Grounding } from './pipeline';
+import { rulesBlock } from './prompt';
 import type { Translation } from './schema';
 
 const casesFile = new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url);
@@ -28,18 +29,22 @@ const MODEL = 'test-model';
 type Token = Translation['tokens'][number];
 const token = (surface: string, lemma: string, affixes: string[] = [], pos = 'n'): Token => ({ surface, lemma, pos, intended_affixes: affixes });
 
-function fake(sentence: string, tokens: Token[] = [], untranslatable: Translation['untranslatable'] = []) {
-  const calls: GenerateRequest<Translation>[] = [];
-  const generate: GenerateTranslation = async (request) => {
+const usage = { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 };
+
+// Answers a keyword call with `keywords` and the translation call with the rest.
+function fake(sentence: string, tokens: Token[] = [], untranslatable: Translation['untranslatable'] = [], keywords: string[] = []) {
+  const calls: GenerateRequest<unknown>[] = [];
+  const generate: Generate = async (request) => {
     calls.push(request);
-    return { output: { sentence, tokens, untranslatable }, model: request.model, usage: { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 } };
+    const output = request.schemaName === 'keywords' ? { keywords } : { sentence, tokens, untranslatable };
+    return { output: request.schema.parse(output), model: request.model, usage };
   };
   return { generate, calls };
 }
 
-const toNavi = (generate: GenerateTranslation, morphology: Morphology = replay) =>
+const toNavi = (generate: Generate, morphology: Morphology = replay) =>
   translate({ text: 'I see you.', direction: 'to_navi', language: english }, { generate, morphology, model: MODEL });
-const fromNavi = (text: string, generate: GenerateTranslation, morphology: Morphology = withBang) =>
+const fromNavi = (text: string, generate: Generate, morphology: Morphology = withBang) =>
   translate({ text, direction: 'from_navi', language: english }, { generate, morphology, model: MODEL });
 
 const seeYou = [token('oel', 'oe', ['-l'], 'pn'), token('ngati', 'nga', ['-ti'], 'pn'), token('kameie', 'kame', ['‹ei›'], 'v:tr')];
@@ -58,9 +63,34 @@ describe('human to Na\'vi', () => {
       untranslatable: [],
     });
     expect(calls).toHaveLength(1);
-    expect(calls[0]).toMatchObject({ model: MODEL, prefix: PREFIX, schemaName: 'translation' });
+    expect(calls[0]).toMatchObject({ model: MODEL, prefix: rulesBlock(), schemaName: 'translation' });
     expect(calls[0]!.content).toContain("Translate from English into Na'vi.");
     expect(calls[0]!.content).toContain('I see you.');
+  });
+
+  it('grounds an English input with retrieved entries and train examples, with no keyword call', async () => {
+    const { generate, calls } = fake('oel ngati kameie', seeYou);
+    const seen: Grounding[] = [];
+    await translate({ text: 'I see you.', direction: 'to_navi', language: english }, { generate, morphology: replay, model: MODEL, onGrounding: (g) => seen.push(g) });
+    expect(calls.map((c) => c.schemaName)).toEqual(['translation']);
+    const content = calls[0]!.content;
+    expect(content).toMatch(/^Dictionary entries:\n/m);
+    expect(content).toMatch(/^kame\|v:tr\|k\.am\.e\|/m);
+    expect(content).toMatch(/^tse'a\|v:tr\|/m);
+    expect(content.match(/^English: /gm)).toHaveLength(5);
+    // `I` and `you` are pronouns the rules block carries: no keyword, no entry.
+    expect(seen).toEqual([{ keywords: ['see'], retrieval: expect.objectContaining({ unmatched: [] }) }]);
+    expect(content).not.toMatch(/^oe\|/m);
+  });
+
+  it('asks the Korean adapter for keywords through the same seam, with its own deadline', async () => {
+    const { generate, calls } = fake('oel ngati kameie', seeYou, [], ['see']);
+    await translate({ text: '당신이 보여요.', direction: 'to_navi', language: getLanguage('ko')! }, { generate, morphology: replay, model: MODEL });
+    expect(calls.map((c) => c.schemaName)).toEqual(['keywords', 'translation']);
+    expect(calls[0]).toMatchObject({ model: MODEL, timeoutMs: KEYWORD_TIMEOUT_MS });
+    expect(calls[0]!.content).toContain('당신이 보여요.');
+    expect(calls[1]!.content).toContain("Translate from Korean into Na'vi.");
+    expect(calls[1]!.content).toMatch(/^kame\|v:tr\|/m);
   });
 
   it('keeps validated with caseCheck unchecked when the case rule cannot judge the shape', async () => {
@@ -133,8 +163,11 @@ describe('Na\'vi to human', () => {
       unverifiedInput: [],
     });
     const content = calls[0]!.content;
+    expect(calls[0]!.prefix).toBe(rulesBlock());
     expect(content).toContain("Translate from Na'vi into English.");
     expect(content).toContain('Input:\nOel ngati kameie, ma tsmukan.');
+    expect(content).not.toContain('Dictionary entries');
+    expect(content.match(/^Na'vi: /gm)).toHaveLength(5);
     expect(content).toMatch(/^Oel: oe \[pn\] -l "/m);
     expect(content).toMatch(/^kameie,: kame \[v:tr\] ‹ei› "/m);
     expect(content).toMatch(/^tsmukan\.: tsmukan \[n\] "/m);

@@ -3,7 +3,7 @@ import { en } from './en';
 import { ko } from './ko';
 import type { LanguageAdapter } from './types';
 
-export type { LanguageAdapter } from './types';
+export type { Keyword, KeywordModel, LanguageAdapter } from './types';
 
 export const languages: readonly LanguageAdapter[] = [en, ko];
 

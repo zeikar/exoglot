@@ -52,7 +52,7 @@ function fakeSeam(translation: Translation | LlmError, verdict = 'same') {
   const calls: string[] = [];
   const seam: TimedSeam = async <T,>(r: GenerateRequest<T>): Promise<Answer<T>> => {
     calls.push(r.schemaName);
-    const usage = { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 };
+    const usage = { uncachedInput: 40, cachedRead: 60, cacheWrite: 0, output: 7 };
     if (r.schemaName === 'translation') {
       if (translation instanceof LlmError) throw translation;
       return { output: r.schema.parse(translation), model: `${r.model}-gen`, usage, ms: GEN_MS };
@@ -62,13 +62,13 @@ function fakeSeam(translation: Translation | LlmError, verdict = 'same') {
   return { seam, calls };
 }
 
-const spec = (direction: RunSpec['direction'], target: RunSpec['target'] = 'en'): RunSpec => ({ direction, target, model: MODEL, morphology });
+const spec = (direction: RunSpec['direction'], target: RunSpec['target'] = 'en'): RunSpec => ({ direction, target, model: MODEL, morphology, references: morphology });
 const timeout = () => new LlmError('timeout', 'no response within 45000 ms');
 
 describe("human to Na'vi rows", () => {
   it('pairs the candidate with the generation call and the verdict with the judge call', async () => {
     const { seam, calls } = fakeSeam(seeYou, 'same');
-    const record = (await workRow(naviteri('Oel ngati kameie.', 'I see you.'), seam, spec('to_navi'))) as ToNaviRecord;
+    const record = (await workRow(naviteri('oel ngati kameie', 'I see you.'), seam, spec('to_navi'))) as ToNaviRecord;
     expect(calls).toEqual(['translation', 'navi_verdict']);
     expect(record.model).toEqual({ requested: MODEL, reported: `${MODEL}-gen`, ms: GEN_MS });
     expect(record.judged).toEqual({ verdict: 'same', reason: 'stubbed', model: { requested: MODEL, reported: `${MODEL}-judge`, ms: JUDGE_MS } });
@@ -76,9 +76,28 @@ describe("human to Na'vi rows", () => {
     expect(record.result).toMatchObject({ status: 'validated', sentence: 'oel ngati kameie' });
   });
 
+  it('records what retrieval found against the reference, and the translation\'s tokens without the judge\'s', async () => {
+    const { seam } = fakeSeam(seeYou, 'same');
+    const record = (await workRow(naviteri('oel ngati kameie', 'I see you, smartphone.'), seam, spec('to_navi'))) as ToNaviRecord;
+    expect(record.grounding).toMatchObject({
+      keywords: ['see', 'smartphone'],
+      unmatched: ['smartphone'],
+      coverage: { rules: 2, content: 1, retrieved: 1, missing: [] },
+    });
+    expect(record.grounding!.entries).toBeGreaterThan(0);
+    expect(record.tokens).toEqual({ prompt: 100, cachedInput: 60, total: 107, calls: 1 });
+  });
+
+  it('keeps the grounding of a row whose generation failed, with no prompt size', async () => {
+    const { seam } = fakeSeam(timeout());
+    const record = (await workRow(probe, seam, spec('to_navi'))) as ToNaviRecord;
+    expect(record.grounding).toMatchObject({ keywords: ['see'], coverage: null });
+    expect(record.tokens).toEqual({ prompt: null, cachedInput: 0, total: 0, calls: 0 });
+  });
+
   it('withholds the verdict of a failed call without asking the judge', async () => {
     const { seam, calls } = fakeSeam(timeout());
-    const record = (await workRow(naviteri('Oel ngati kameie.', 'I see you.'), seam, spec('to_navi'))) as ToNaviRecord;
+    const record = (await workRow(naviteri('oel ngati kameie', 'I see you.'), seam, spec('to_navi'))) as ToNaviRecord;
     expect(calls).toEqual(['translation']);
     expect(record).toMatchObject({
       result: null,
@@ -90,7 +109,7 @@ describe("human to Na'vi rows", () => {
 
   it('calls a draft unresolved without asking the judge', async () => {
     const { seam, calls } = fakeSeam({ sentence: 'zorkanit', tokens: [], untranslatable: [] });
-    const record = (await workRow(naviteri('Oel ngati kameie.', 'I see you.'), seam, spec('to_navi'))) as ToNaviRecord;
+    const record = (await workRow(naviteri('oel ngati kameie', 'I see you.'), seam, spec('to_navi'))) as ToNaviRecord;
     expect(calls).toEqual(['translation']);
     expect(record.judged).toMatchObject({ verdict: 'unresolved', model: null });
   });
@@ -103,7 +122,7 @@ describe("human to Na'vi rows", () => {
       const usage = { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 };
       return { output: r.schema.parse(seeYou), model: MODEL, usage, ms: GEN_MS };
     };
-    const record = (await workRow(naviteri('Oel ngati kameie.', 'I see you.'), seam, spec('to_navi'))) as ToNaviRecord;
+    const record = (await workRow(naviteri('oel ngati kameie', 'I see you.'), seam, spec('to_navi'))) as ToNaviRecord;
     expect(calls).toEqual(['translation', 'navi_verdict']);
     expect(record.judged).toMatchObject({ verdict: 'withheld', reason: expect.stringContaining('the judge call failed: timeout'), model: null });
     expect(record.model.ms).toBe(GEN_MS);

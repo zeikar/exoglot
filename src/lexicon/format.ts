@@ -34,17 +34,25 @@ export function trimEntry(raw: RawEntry): LexiconEntry | null {
   };
 }
 
+// For comparing Na'vi words: lowercase, one apostrophe, and ù read as u (entries may spell it,
+// the analyzer's lemmas don't).
+export const foldNavi = (word: string) => word.normalize('NFC').toLowerCase().replace(/’/g, "'").replace(/ù/g, 'u');
+
 function escapeField(text: string): string {
   return text.replace(/\|/g, '\\|').replace(/\r?\n/g, '\\n');
 }
+
+// Reykunyu's headwords mark the vowel ù, which its Forest analysis respells as u and the
+// validator then rejects as a dialect error, so a prompt shows the u spelling.
+const forest = (navi: string) => navi.replace(/ù/g, 'u').replace(/Ù/g, 'U');
 
 // `word|type|infix-dots|en gloss`; the infix field is empty for non-verbs.
 export function promptLine(entry: LexiconEntry): string {
   const verb = entry.type.startsWith('v:');
   return [
-    escapeField(entry.word),
+    escapeField(forest(entry.word)),
     entry.type,
-    verb ? entry.infixes : '',
+    verb ? forest(entry.infixes) : '',
     escapeField(entry.en.join('; ')),
   ].join('|');
 }

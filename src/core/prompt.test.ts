@@ -1,0 +1,68 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { getLanguage } from '../lang';
+import type { LexiconEntry } from '../lexicon/format';
+import { foldNavi } from '../lexicon/format';
+import { diskCache } from '../morphology/cache';
+import { ReykunyuMorphology } from '../morphology/reykunyu';
+import type { Generate, GenerateRequest } from './llm';
+import { translate } from './pipeline';
+import { englishKeywords } from '../lang/en';
+import { retrieve } from '../lexicon/retrieve';
+import { RULE_ENGLISH, RULE_NAVI } from '../lang/covered';
+import { rulesBlock, toNaviContent } from './prompt';
+
+const lexicon = JSON.parse(readFileSync(new URL('../../data/lexicon.json', import.meta.url), 'utf8')) as LexiconEntry[];
+const replay = new ReykunyuMorphology(diskCache(new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url), null).source);
+
+const block = rulesBlock();
+const hasWord = (text: string, word: string) =>
+  new RegExp(`(^|[^\\p{L}'])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}'])`, 'iu').test(text);
+
+describe('the rules block', () => {
+  it('is byte-for-byte the same for requests that differ in direction, language and input', async () => {
+    const prefixes: string[] = [];
+    const generate: Generate = async <T,>(request: GenerateRequest<T>) => {
+      prefixes.push(request.prefix);
+      const output = request.schemaName === 'keywords' ? { keywords: ['see'] } : { sentence: 'oel ngati kameie', tokens: [], untranslatable: [] };
+      return { output: request.schema.parse(output), model: request.model, usage: { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 } };
+    };
+    const deps = { generate, morphology: replay, model: 'test-model' };
+    await translate({ text: 'I see you.', direction: 'to_navi', language: getLanguage('en')! }, deps);
+    await translate({ text: 'Oel ngati kameie, ma tsmukan.', direction: 'from_navi', language: getLanguage('ko')! }, deps);
+    expect(prefixes).toHaveLength(2);
+    expect(prefixes[0]).toBe(prefixes[1]);
+    expect(prefixes[0]).toBe(block);
+  });
+
+  it('names every English word the keyword mapping drops', () => {
+    expect(RULE_ENGLISH.filter((w) => !hasWord(block, w))).toEqual([]);
+  });
+
+  it('names only real headwords, each of which it shows', () => {
+    const heads = new Set(lexicon.map((e) => foldNavi(e.word)));
+    expect(RULE_NAVI.filter((w) => !heads.has(w))).toEqual([]);
+    expect(RULE_NAVI.filter((w) => !hasWord(block, w))).toEqual([]);
+  });
+
+  it('shows retrieved entries without ù', () => {
+    const text = 'Lava came out.';
+    const content = toNaviContent(text, getLanguage('en')!, retrieve(englishKeywords(text), text).entries, []);
+    expect(content).toMatch(/^txekxumpay\|n\|\|/m);
+    expect(content).not.toMatch(/ù/i);
+  });
+
+  it('writes no ù, which the Forest check rejects', () => {
+    expect(block.replace('never ù', '')).not.toMatch(/ù/i);
+  });
+
+  it('marks as leniting exactly the adpositions the lexicon types adp:len', () => {
+    const line = block.split('\n').find((l) => l.startsWith('- mì+'))!;
+    const listed = line.slice(2).split(';').map((item) => item.trim().split(' ')[0]!);
+    for (const item of listed) {
+      const word = item.replace(/\+$/, '');
+      const types = lexicon.filter((e) => foldNavi(e.word) === foldNavi(word) && e.type.startsWith('adp')).map((e) => e.type);
+      expect(types, word).toEqual([item.endsWith('+') ? 'adp:len' : 'adp']);
+    }
+  });
+});

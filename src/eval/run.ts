@@ -1,16 +1,17 @@
 // One eval row through the pipeline and, where the row is judged, the judge: the record a run
 // writes for it. Everything a row needs comes in as a parameter, so a fake seam can drive it.
-import { LlmError } from '../core/llm';
-import { SCHEMA_NAME as TRANSLATION_SCHEMA, translate } from '../core/pipeline';
+import { LlmError, type Usage } from '../core/llm';
+import { SCHEMA_NAME as TRANSLATION_SCHEMA, translate, type Grounding, type PipelineDeps } from '../core/pipeline';
 import type { Direction } from '../core/types';
 import { getLanguage, type LanguageAdapter } from '../lang';
 import type { Morphology } from '../morphology/types';
 import { validate } from '../validate';
 import type { TimedSeam } from './budget';
 import { chrf } from './chrf';
+import { coverage } from './coverage';
 import type { NaviteriRow, ProbeRow } from './dataset';
 import { judgeKorean, judgeNavi, type Judgement } from './judge';
-import type { CallFailure, FromNaviRecord, Judged, ModelIds, RunRecord, ToNaviRecord } from './metrics';
+import type { CallFailure, FromNaviRecord, GroundingRecord, Judged, ModelIds, RunRecord, ToNaviRecord, TranslationTokens } from './metrics';
 
 export type Row =
   | { kind: 'naviteri'; id: string; group: string; data: NaviteriRow }
@@ -22,10 +23,13 @@ export interface RunSpec {
   target: 'en' | 'ko';
   model: string;
   morphology: Morphology;
+  // Recorded analyses of Frommer's own Na'vi, for retrieval recall.
+  references: Morphology;
 }
 
 interface SeenCall extends ModelIds {
   schemaName: string;
+  usage: Usage;
 }
 
 // Records every answered call's model ids and time, and stops the run on a reported id that is
@@ -36,7 +40,7 @@ export function tapModels(seam: TimedSeam, seen: SeenCall[]): TimedSeam {
     if (!answer.model.startsWith(request.model)) {
       throw new Error(`requested ${request.model}, but the API reported ${answer.model}`);
     }
-    seen.push({ schemaName: request.schemaName, requested: request.model, reported: answer.model, ms: answer.ms });
+    seen.push({ schemaName: request.schemaName, requested: request.model, reported: answer.model, ms: answer.ms, usage: answer.usage });
     return answer;
   };
 }
@@ -74,10 +78,36 @@ function language(code: string): LanguageAdapter {
   return adapter;
 }
 
-async function toNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: Parameters<typeof translate>[1], candidate: () => ModelIds): Promise<ToNaviRecord> {
+const inputOf = (u: Usage) => u.uncachedInput + u.cachedRead + (u.cacheWrite ?? 0);
+
+function tokensOf(seen: SeenCall[]): TranslationTokens {
+  const generation = seen.find((s) => s.schemaName === TRANSLATION_SCHEMA);
+  return {
+    prompt: generation ? inputOf(generation.usage) : null,
+    cachedInput: seen.reduce((a, s) => a + s.usage.cachedRead, 0),
+    total: seen.reduce((a, s) => a + inputOf(s.usage) + s.usage.output, 0),
+    calls: seen.length,
+  };
+}
+
+async function groundingRecord(row: Row, grounding: Grounding, spec: RunSpec): Promise<GroundingRecord> {
+  const { keywords, retrieval } = grounding;
+  let covered: GroundingRecord['coverage'] = null;
+  if (row.kind === 'naviteri') {
+    const reference = await validate(spec.references, row.data.navi);
+    if (!reference.ok) throw new Error(`${row.id}: no recorded analysis of the reference: ${reference.failure.detail}`);
+    covered = coverage(reference, retrieval.entries);
+  }
+  return { keywords, unmatched: retrieval.unmatched, entries: retrieval.entries.length, coverage: covered };
+}
+
+async function toNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: PipelineDeps, candidate: () => ModelIds, tokens: () => TranslationTokens): Promise<ToNaviRecord> {
   const input = row.kind === 'naviteri' ? row.data.en : row.data.text;
   const lang = row.kind === 'naviteri' ? 'en' : row.data.lang;
-  const run = await attempt(() => translate({ text: input, direction: 'to_navi', language: language(lang) }, deps));
+  let grounding: Grounding | null = null;
+  const run = await attempt(() =>
+    translate({ text: input, direction: 'to_navi', language: language(lang) }, { ...deps, onGrounding: (g) => (grounding = g) }),
+  );
   // translate's result type covers both directions; this call's is always human to Na'vi.
   const result = run.value?.direction === 'to_navi' ? run.value : null;
   let judgement: ToNaviRecord['judged'] = null;
@@ -100,15 +130,17 @@ async function toNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: Paramet
     reference: row.kind === 'naviteri' ? row.data.en : null,
     model: candidate(),
     failure: run.failure,
+    tokens: tokens(),
     direction: 'to_navi',
     result,
     expectGap: row.kind === 'probe' ? row.data.expect_gap : false,
     gapTerms: row.kind === 'probe' ? (row.data.gap_terms ?? []) : [],
     judged: judgement,
+    grounding: grounding ? await groundingRecord(row, grounding, spec) : null,
   };
 }
 
-async function fromNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: Parameters<typeof translate>[1], candidate: () => ModelIds): Promise<FromNaviRecord> {
+async function fromNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: PipelineDeps, candidate: () => ModelIds, tokens: () => TranslationTokens): Promise<FromNaviRecord> {
   if (row.kind !== 'naviteri') throw new Error(`${row.id}: probes run human to Na'vi only`);
   const { navi, en } = row.data;
   const run = await attempt(() => translate({ text: navi, direction: 'from_navi', language: language(spec.target) }, deps));
@@ -121,6 +153,7 @@ async function fromNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: Param
     reference: en,
     model: candidate(),
     failure: run.failure,
+    tokens: tokens(),
     direction: 'from_navi',
     target: spec.target,
     result,
@@ -145,5 +178,8 @@ export async function workRow(row: Row, seam: TimedSeam, spec: RunSpec): Promise
     const call = seen.find((s) => s.schemaName === TRANSLATION_SCHEMA);
     return call ? idsOf(call) : { requested: spec.model, reported: null, ms: null };
   };
-  return spec.direction === 'to_navi' ? toNaviRow(row, seam, spec, deps, candidate) : fromNaviRow(row, seam, spec, deps, candidate);
+  const tokens = () => tokensOf(seen);
+  return spec.direction === 'to_navi'
+    ? toNaviRow(row, seam, spec, deps, candidate, tokens)
+    : fromNaviRow(row, seam, spec, deps, candidate, tokens);
 }

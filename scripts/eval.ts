@@ -1,25 +1,36 @@
-// Runs the eval. `npm run eval -- --config reference` needs no key; an LLM config reads
+// Runs the eval. `--config reference` and `--config retrieval` need no key; `grounded` reads
 // OPENAI_API_KEY from the environment (loading .env.local first, if it exists) and never writes it.
+// The ungrounded baseline ran at commit 24778a1, before the grounded prompt replaced its prompt;
+// its results stay in eval/results/.
 //
 //   --set scored|probes        scored: held-out + recent for --target en, held-out for --target ko
-//   --config reference|ungrounded
+//   --config reference|retrieval|grounded
+//                              retrieval also runs the train rows, the split its mapping was tuned on
 //   --model <id>               the candidate model (default: the production model)
 //   --direction to_navi|from_navi
 //   --target en|ko             the human language of a scored run
 //   --split heldout|recent     an ad hoc subset; the result goes under .cache/eval/
 //   --limit <n>                the first n rows; the result goes under .cache/eval/
 //   --max-tokens <n>           the day's budget for this script's own spend (default 1,000,000)
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { MAX_OUTPUT_TOKENS, MODEL } from '../src/config';
+import { MAX_OUTPUT_TOKENS, MODEL, RETRIEVAL_CAP } from '../src/config';
+import { EXAMPLE_COUNT, examplePool } from '../src/core/examples';
 import { generate as callOpenAI, LlmError } from '../src/core/llm';
+import { normalize } from '../src/core/normalize';
 import { SCHEMA_NAME as TRANSLATION_SCHEMA } from '../src/core/pipeline';
+import { rulesBlock } from '../src/core/prompt';
 import { createBudget, DEFAULT_MAX_TOKENS, REQUEST_OVERHEAD, runRows, Uncached, type Budget, type RunUsage, type TimedSeam } from '../src/eval/budget';
+import { coverage } from '../src/eval/coverage';
 import { loadNaviteri, loadProbes } from '../src/eval/dataset';
 import { JUDGE_MODEL, KOREAN_PREFIX, NAVI_PREFIX } from '../src/eval/judge';
 import { latency } from '../src/eval/metrics';
-import { referenceReport, runReport, type ReferenceRecord } from '../src/eval/report';
+import { referenceReport, retrievalReport, runReport, type ReferenceRecord, type RetrievalRecord } from '../src/eval/report';
 import { workRow, type Row, type RunSpec } from '../src/eval/run';
+import { englishKeywords } from '../src/lang/en';
+import { KEYWORD_SCHEMA_NAME } from '../src/lang/ko';
+import { promptLine, type LexiconEntry } from '../src/lexicon/format';
+import { retrieve } from '../src/lexicon/retrieve';
 import { diskCache } from '../src/morphology/cache';
 import { fetchFwew, ReykunyuMorphology } from '../src/morphology/reykunyu';
 import { validate } from '../src/validate';
@@ -63,26 +74,28 @@ const positive = (name: string, value: string): number =>
   /^[1-9]\d*$/.test(value) ? Number(value) : fail(`--${name} must be a positive integer (got ${value})`);
 
 const set = oneOf('set', values.set, ['scored', 'probes'] as const);
-const config = oneOf('config', values.config, ['reference', 'ungrounded'] as const);
+const config = oneOf('config', values.config, ['reference', 'retrieval', 'grounded'] as const);
+const keyless = config === 'reference' || config === 'retrieval';
 const model = values.model;
 const target = oneOf('target', values.target, ['en', 'ko'] as const);
 const split = values.split === undefined ? null : oneOf('split', values.split, ['heldout', 'recent'] as const);
 const limit = values.limit === undefined ? null : positive('limit', values.limit);
 const maxTokens = positive('max-tokens', values['max-tokens']);
 const direction =
-  config === 'reference' || set === 'probes'
+  keyless || set === 'probes'
     ? ('to_navi' as const)
     : oneOf('direction', values.direction, ['to_navi', 'from_navi'] as const);
-if (config === 'reference' && set === 'probes') fail('the reference config runs on the scored set only: probes have no Na\'vi');
+if (keyless && set === 'probes') fail(`the ${config} config runs on the scored set only: probes have no Na'vi`);
 if (set === 'probes' && values.direction === 'from_navi') fail('probes run human to Na\'vi only');
-if (set === 'scored' && config !== 'reference' && direction === 'to_navi' && target === 'ko') {
+if (set === 'scored' && !keyless && direction === 'to_navi' && target === 'ko') {
   fail("Korean to Na'vi has no reference translations; it is covered by the probes (--set probes)");
 }
 
 // --- Rows.
 
 function plannedRows(): Row[] {
-  const scoredSplits = target === 'ko' && config !== 'reference' ? ['heldout'] : ['heldout', 'recent'];
+  const scoredSplits =
+    config === 'retrieval' ? ['train', 'heldout', 'recent'] : target === 'ko' && config !== 'reference' ? ['heldout'] : ['heldout', 'recent'];
   let rows: Row[] =
     set === 'scored'
       ? loadNaviteri()
@@ -103,7 +116,9 @@ const reykunyuCache = diskCache(path('.cache/reykunyu.json'), async (sentence) =
   return fetchFwew(sentence);
 });
 const morphology = new ReykunyuMorphology(reykunyuCache.source);
-const spec: RunSpec = { direction, target, model, morphology };
+// Frommer's own Na'vi, from the recorded analyses: retrieval recall never calls Reykunyu.
+const references = new ReykunyuMorphology(diskCache(path('test/fixtures/reykunyu/eval.json'), null).source);
+const spec: RunSpec = { direction, target, model, morphology, references };
 
 function writeResult(name: string, finished: boolean, body: object): void {
   const published = full && finished;
@@ -140,6 +155,34 @@ async function runReference(): Promise<void> {
   writeResult('scored-reference', true, { set, config, rows: rows.length, summary, records });
 }
 
+// --- Retrieval: Frommer's English through the English mapping and retrieval, no model call.
+
+async function runRetrieval(): Promise<void> {
+  const records: RetrievalRecord[] = [];
+  for (const row of rows) {
+    if (row.kind !== 'naviteri') return fail(`${row.id}: the retrieval config runs on Na'viteri rows only`);
+    const reference = await validate(references, row.data.navi);
+    if (!reference.ok) return fail(`${row.id}: no recorded analysis of "${row.data.navi}": ${reference.failure.detail}`);
+    // As the pipeline does it: normalized input, the English adapter's keywords, then retrieval.
+    const input = normalize(row.data.en);
+    const keywords = englishKeywords(input);
+    const { entries, unmatched } = retrieve(keywords, input);
+    records.push({
+      id: row.id,
+      group: row.group,
+      en: row.data.en,
+      keywords: keywords.map((k) => k.word),
+      unmatched,
+      entries: entries.length,
+      retrieved: entries.map((e) => e.word),
+      coverage: coverage(reference, entries),
+    });
+  }
+  const { summary, lines } = retrievalReport(records);
+  console.log(`\n${lines.join('\n')}`);
+  writeResult('scored-retrieval', true, { set, config, rows: rows.length, summary, records });
+}
+
 // --- LLM configs.
 
 // A rate limit is retried here, after a pause; each retry is a new request to the budget.
@@ -164,6 +207,22 @@ function retrying(seam: TimedSeam): TimedSeam {
 const BYTES_PER_TOKEN = 4;
 const ANALYSIS_BYTES_PER_TOKEN = 8;
 
+// A Korean row's generation waits on its keywords, so it is counted at the largest the limits
+// allow: the rules block, the cap's worth of the longest entry lines, the longest examples and
+// the input, at a byte a token.
+let groundedBound: number | null = null;
+function koreanGenerationBound(row: Row): number {
+  if (groundedBound === null) {
+    const lexicon = JSON.parse(readFileSync(path('data/lexicon.json'), 'utf8')) as LexiconEntry[];
+    const longest = (xs: number[], n: number) => xs.sort((a, b) => b - a).slice(0, n).reduce((a, b) => a + b, 0);
+    const lines = longest(lexicon.map((e) => Buffer.byteLength(promptLine(e)) + 1), RETRIEVAL_CAP);
+    const examples = longest(examplePool().map((e) => Buffer.byteLength(`English: ${e.en}\nNa'vi: ${e.navi}\n\n`)), EXAMPLE_COUNT);
+    // 512 bytes for the content's own framing and the language note.
+    groundedBound = Buffer.byteLength(rulesBlock()) + lines + examples + 512 + REQUEST_OVERHEAD + MAX_OUTPUT_TOKENS;
+  }
+  return groundedBound + Buffer.byteLength(row.kind === 'probe' ? row.data.text : '');
+}
+
 // Before a run: what the calls not in the cache would need, beside what is left today.
 async function planningEstimate(budget: Budget): Promise<void> {
   const judgeBound = (row: Row): number => {
@@ -184,7 +243,8 @@ async function planningEstimate(budget: Budget): Promise<void> {
         if (!(error instanceof Uncached)) throw error;
         known++;
         knownTokens += error.worstCase;
-        const bound = error.request.schemaName === TRANSLATION_SCHEMA ? judgeBound(row) : 0;
+        const name = error.request.schemaName;
+        const bound = name === TRANSLATION_SCHEMA ? judgeBound(row) : name === KEYWORD_SCHEMA_NAME ? koreanGenerationBound(row) : 0;
         if (bound > 0) {
           dependent++;
           dependentTokens += bound;
@@ -197,7 +257,7 @@ async function planningEstimate(budget: Budget): Promise<void> {
   const n = (x: number) => x.toLocaleString('en-US');
   console.log(`Plan: ${rows.length} rows, ${set} set, ${config}, ${model}, ${direction}, target ${set === 'probes' ? 'per probe' : target}.`);
   console.log(`  uncached calls with a known prompt: ${known}, worst case ${n(knownTokens)} tokens`);
-  console.log(`  judge calls whose prompt depends on an answer: ${dependent}, up to ${n(dependentTokens)} tokens`);
+  console.log(`  calls whose prompt depends on an answer (a judge, a Korean generation): ${dependent}, up to ${n(dependentTokens)} tokens`);
   console.log(`  left of today's budget (UTC ${new Date().toISOString().slice(0, 10)}): ${n(budget.left())} of ${n(maxTokens)}`);
 }
 
@@ -213,7 +273,7 @@ function cost(usage: Record<string, RunUsage>): number | null {
 
 async function runModel(): Promise<void> {
   if (existsSync(path('.env.local'))) process.loadEnvFile(path('.env.local'));
-  if (!process.env.OPENAI_API_KEY) fail('OPENAI_API_KEY is not set (the reference config needs none)');
+  if (!process.env.OPENAI_API_KEY) fail('OPENAI_API_KEY is not set (the reference and retrieval configs need none)');
   const budget = createBudget({ dir: path('.cache/llm/'), maxTokens, seam: callOpenAI });
 
   await planningEstimate(budget);
@@ -276,4 +336,5 @@ async function runModel(): Promise<void> {
 }
 
 if (config === 'reference') await runReference();
+else if (config === 'retrieval') await runRetrieval();
 else await runModel();

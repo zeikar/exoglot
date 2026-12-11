@@ -17,6 +17,11 @@ describe('trimEntry and promptLine', () => {
     expect(promptLine(e!)).toBe('kame|v:tr|k.am.e|see, understand');
   });
 
+  it("writes ù as u, the Forest spelling the validator accepts", () => {
+    const e = trimEntry(raw({ "na'vi": '[tsùn]', type: 'v:m', infixes: 'ts..ùn', translations: [{ en: 'can, be able' }] }));
+    expect(promptLine(e!)).toBe('tsun|v:m|ts..un|can, be able');
+  });
+
   it('leaves the infix field empty for a noun', () => {
     expect(promptLine(trimEntry(raw({ "na'vi": '[kel]/ku', translations: [{ en: 'home, house' }] }))!)).toBe(
       'kelku|n||home, house',

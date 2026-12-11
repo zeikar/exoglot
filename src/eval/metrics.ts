@@ -3,6 +3,7 @@
 // still failed after the script's retries count as failures, never as missing data.
 import type { FromNaviResult, ToNaviResult } from '../core/types';
 import type { CaseOutcome, IssueCode } from '../validate/types';
+import type { Coverage } from './coverage';
 import type { KoreanVerdict, NaviVerdict } from './judge';
 
 export interface ModelIds {
@@ -28,6 +29,26 @@ export interface Judged<V> {
   model: ModelIds | null;
 }
 
+// What the translation's own calls reported (the Korean keyword call and the generation, never
+// the judge); replayed answers carry their original usage. A call that failed reports none.
+export interface TranslationTokens {
+  // The generation's input, cached or not; null when the generation did not answer.
+  prompt: number | null;
+  cachedInput: number;
+  // Input and output of every answered call.
+  total: number;
+  calls: number;
+}
+
+// What retrieval made of a human to Na'vi row.
+export interface GroundingRecord {
+  keywords: string[];
+  unmatched: string[];
+  entries: number;
+  // Frommer's own Na'vi against the entries; null for probes, which have none.
+  coverage: Coverage | null;
+}
+
 interface RecordBase {
   id: string;
   // The split for Na'viteri rows, the input language for probes.
@@ -37,6 +58,7 @@ interface RecordBase {
   reference: string | null;
   model: ModelIds;
   failure: CallFailure | null;
+  tokens: TranslationTokens;
 }
 
 export interface ToNaviRecord extends RecordBase {
@@ -46,6 +68,8 @@ export interface ToNaviRecord extends RecordBase {
   gapTerms: string[];
   // Null for probes, which have no reference to judge against.
   judged: Judged<NaviVerdict> | null;
+  // Null when the row failed before retrieval (a failed keyword call).
+  grounding: GroundingRecord | null;
 }
 
 export interface FromNaviRecord extends RecordBase {
@@ -162,6 +186,82 @@ export function fromNaviMetrics(records: FromNaviRecord[]): FromNaviMetrics {
     withheld: records.filter((r) => r.result && r.result.translation === undefined).length,
     meanChrf: scored.length > 0 ? scored.reduce((sum, r) => sum + (r.chrf ?? 0), 0) / scored.length : null,
     verdicts: judged.length > 0 ? tally(['same', 'partial', 'different', 'withheld'], judged.map((r) => r.judged!.verdict)) : null,
+  };
+}
+
+// What a retrieval miss costs: Na'viteri rows split by whether every content lemma of Frommer's
+// Na'vi was among the retrieved entries. Probes have no reference and are left out.
+export interface CoverageSide {
+  n: number;
+  validated: Count;
+  verdicts: Record<NaviVerdict | 'withheld', number>;
+  falseFlags: Count;
+}
+
+export function byCoverage(records: ToNaviRecord[]): { covered: CoverageSide; missed: CoverageSide } {
+  const side = (rs: ToNaviRecord[]): CoverageSide => ({
+    n: rs.length,
+    validated: { k: rs.filter((r) => r.result?.status === 'validated').length, of: rs.length },
+    verdicts: tally(['same', 'partial', 'different', 'unresolved', 'withheld'], rs.flatMap((r) => (r.judged ? [r.judged.verdict] : []))),
+    falseFlags: { k: rs.filter((r) => (r.result?.untranslatable.length ?? 0) > 0).length, of: rs.length },
+  });
+  const scored = records.filter((r) => r.grounding?.coverage);
+  return {
+    covered: side(scored.filter((r) => r.grounding!.coverage!.missing.length === 0)),
+    missed: side(scored.filter((r) => r.grounding!.coverage!.missing.length > 0)),
+  };
+}
+
+export interface Recall {
+  rows: number;
+  // Content words of Frommer's Na'vi, and those whose lemma was retrieved.
+  content: Count;
+  // Words the rules block names, which need no entry.
+  rules: number;
+  fullyCovered: Count;
+  meanEntries: number;
+  maxEntries: number;
+  unmatchedKeywords: number;
+}
+
+export function recall(groundings: GroundingRecord[]): Recall {
+  const covs = groundings.flatMap((g) => (g.coverage ? [g.coverage] : []));
+  const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+  const entries = groundings.map((g) => g.entries);
+  return {
+    rows: groundings.length,
+    content: { k: sum(covs.map((c) => c.retrieved)), of: sum(covs.map((c) => c.content)) },
+    rules: sum(covs.map((c) => c.rules)),
+    fullyCovered: { k: covs.filter((c) => c.missing.length === 0).length, of: covs.length },
+    meanEntries: entries.length > 0 ? sum(entries) / entries.length : 0,
+    maxEntries: entries.length > 0 ? Math.max(...entries) : 0,
+    unmatchedKeywords: sum(groundings.map((g) => g.unmatched.length)),
+  };
+}
+
+export interface TokenStats {
+  // Rows whose generation answered, and so report a prompt size.
+  n: number;
+  meanPrompt: number | null;
+  maxPrompt: number | null;
+  // Every translation call's input and output, per row with an answered generation.
+  meanPerTranslation: number | null;
+  cachedInput: number;
+  // Rows whose generation stopped at the output limit.
+  outputLimit: number;
+}
+
+export function tokenStats(records: RunRecord[]): TokenStats {
+  const answered = records.filter((r) => r.tokens.prompt !== null);
+  const prompts = answered.map((r) => r.tokens.prompt!);
+  const mean = (xs: number[]) => (xs.length > 0 ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
+  return {
+    n: answered.length,
+    meanPrompt: mean(prompts),
+    maxPrompt: prompts.length > 0 ? Math.max(...prompts) : null,
+    meanPerTranslation: mean(answered.map((r) => r.tokens.total)),
+    cachedInput: records.reduce((a, r) => a + r.tokens.cachedInput, 0),
+    outputLimit: records.filter((r) => r.failure?.kind === 'incomplete').length,
   };
 }
 

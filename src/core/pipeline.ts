@@ -1,15 +1,16 @@
-// One translation, checked once: no retrieval, no examples, no repair.
+// One translation, checked once, with no repair. Human-language input is grounded by keyword
+// retrieval from the lexicon and train-split examples; Na'vi input by its own analysis and examples.
 import type { LanguageAdapter } from '../lang';
+import { retrieve, type Retrieval } from '../lexicon/retrieve';
 import type { Morphology, UpstreamFailure } from '../morphology/types';
 import { validate, type Claim } from '../validate';
-import type { GenerateRequest, Generation } from './llm';
+import { examplesForKeywords, examplesForNavi } from './examples';
+import type { Generate } from './llm';
 import { normalize } from './normalize';
 import { maskUnknownWords, restoreSpans } from './placeholders';
-import { fromNaviContent, PREFIX, toNaviContent } from './prompt';
-import { translationSchema, type Translation } from './schema';
+import { fromNaviContent, rulesBlock, toNaviContent } from './prompt';
+import { translationSchema } from './schema';
 import type { Direction, FromNaviResult, ToNaviResult, TranslateResult, UpstreamIssue } from './types';
-
-export type GenerateTranslation = (request: GenerateRequest<Translation>) => Promise<Generation<Translation>>;
 
 export interface TranslateInput {
   text: string;
@@ -18,10 +19,21 @@ export interface TranslateInput {
   language: LanguageAdapter;
 }
 
+// What grounded one human to Na'vi request: the keywords as the adapter gave them and what
+// retrieval made of them.
+export interface Grounding {
+  keywords: string[];
+  retrieval: Retrieval;
+}
+
+// Every model call of a request goes through `generate`, the Korean keyword call included; the
+// time budgets in src/config.ts count that call inside the pipeline deadline.
 export interface PipelineDeps {
-  generate: GenerateTranslation;
+  generate: Generate;
   morphology: Morphology;
   model: string;
+  // The eval records what retrieval found; the function doesn't need it.
+  onGrounding?: (grounding: Grounding) => void;
 }
 
 export const SCHEMA_NAME = 'translation';
@@ -35,10 +47,15 @@ const upstream = (failure: UpstreamFailure): [UpstreamIssue] => [
 ];
 
 async function toNavi(text: string, language: LanguageAdapter, deps: PipelineDeps): Promise<ToNaviResult> {
+  const input = normalize(text);
+  const keywords = await language.keywords(input, deps);
+  const retrieval = retrieve(keywords, input);
+  deps.onGrounding?.({ keywords: keywords.map((k) => k.word), retrieval });
+  const examples = examplesForKeywords(keywords.flatMap((k) => k.forms));
   const { output } = await deps.generate({
     model: deps.model,
-    prefix: PREFIX,
-    content: toNaviContent(normalize(text), language),
+    prefix: rulesBlock(),
+    content: toNaviContent(input, language, retrieval.entries, examples),
     schema: translationSchema,
     schemaName: SCHEMA_NAME,
   });
@@ -86,8 +103,8 @@ async function fromNavi(text: string, language: LanguageAdapter, deps: PipelineD
   const masked = maskUnknownWords(validation);
   const { output } = await deps.generate({
     model: deps.model,
-    prefix: PREFIX,
-    content: fromNaviContent(masked.text, masked.analysis, masked.spans.map((s) => s.placeholder), language),
+    prefix: rulesBlock(),
+    content: fromNaviContent(masked.text, masked.analysis, masked.spans.map((s) => s.placeholder), language, examplesForNavi(masked.text)),
     schema: translationSchema,
     schemaName: SCHEMA_NAME,
   });

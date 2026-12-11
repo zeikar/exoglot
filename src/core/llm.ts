@@ -34,6 +34,9 @@ export interface Generation<T> {
   usage: Usage;
 }
 
+// The seam as callers hold it: `generate` below, or a wrapper around it (the eval's budget).
+export type Generate = <T>(request: GenerateRequest<T>) => Promise<Generation<T>>;
+
 export type LlmErrorKind = 'refusal' | 'incomplete' | 'schema' | 'timeout' | 'rate_limit' | 'provider';
 
 export class LlmError extends Error {

@@ -35,9 +35,13 @@ The response status:
 
 Calibration: the rules were tuned on the train split of `eval/naviteri.jsonl` only, and are frozen from there; held-out and recent rows are measured, never tuned against. Every train sentence validates with zero errors (`src/validate/frommer.test.ts`), and none needed a narrowing of the rules.
 
+## Grounding
+
+Every request starts with the same rules block (`src/core/prompt.ts`): the pronouns, common particles and adpositions, case endings, infix positions, lenition and the other grammar a dictionary entry doesn't carry. For English or Korean input, the dictionary entries for that input follow it: the text is mapped to English keywords (locally for English, by one small model call for Korean), the keywords are matched against the snapshot's English glosses and the input's own words against its Na'vi headwords, and at most 60 entries go into the prompt (`src/lexicon/retrieve.ts`). Five example translations come with them, the train-split rows closest to the input; held-out and recent rows never enter a prompt. The entries are a part of the dictionary, not all of it, so a concept the model reports as untranslatable means no verified equivalent was found, not that Na'vi has no word for it.
+
 ## Evaluation
 
-`npm run eval` runs the eval harness; `docs/EVAL.md` says what it measures and holds the results, and `eval/results/` the complete runs behind them. `npm run eval -- --config reference` puts Frommer's own Na'vi through the validator and needs no key; the model configs read `OPENAI_API_KEY` from the environment and keep their own spend under a daily token budget (`--max-tokens`, 1,000,000 by default).
+`npm run eval` runs the eval harness; `docs/EVAL.md` says what it measures and holds the results, and `eval/results/` the complete runs behind them. `npm run eval -- --config reference` puts Frommer's own Na'vi through the validator, and `--config retrieval` measures how many of his lemmas retrieval finds for his English; neither needs a key. The model config (`--config grounded`) reads `OPENAI_API_KEY` from the environment and keeps its own spend under a daily token budget (`--max-tokens`, 1,000,000 by default).
 
 ## Data
 

@@ -80,6 +80,8 @@ Translations run on OpenAI's complimentary daily tokens for organizations that s
 
 Text you enter is sent to OpenAI and shared with it to improve its models, because the project has data sharing on. Do not enter anything private. The function logs status, lengths and timings, never the text. Na'vi text, what you type or the translation, is also sent to [Reykunyu](https://reykunyu.lu) to be analysed; English and Korean text is not.
 
+On zeikar.dev the page uses Google Analytics for page views and one `translate` event with the direction, the human language and the result status, never the text.
+
 ## Known limitations
 
 - A validated sentence has verified words and forms, not a verified meaning.

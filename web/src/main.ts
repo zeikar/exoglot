@@ -2,6 +2,7 @@ import './style.css';
 import { INPUT_CAP } from '../../src/config.ts';
 import { normalize } from '../../src/core/normalize.ts';
 import { languageNames } from '../../src/lang/names.ts';
+import { trackTranslate } from './analytics.ts';
 import { createClient, type ApiOutcome, type TranslateRequest } from './api.ts';
 import { NAVI_LANG, render, type View } from './render.ts';
 import { createWaveform, hashText } from './waveform.ts';
@@ -172,6 +173,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     show({ kind: 'loading' });
     const outcome = await deps.translate(request);
     if (!outcome.ok && 'aborted' in outcome) return;
+    trackTranslate(request.source === NAVI ? 'from_navi' : 'to_navi', human, outcome);
     setLoading(false);
     show(outcome.ok ? { kind: 'result', result: outcome.result, human, humanName: labelOf(human) } : { kind: 'failure', failure: outcome.failure });
   });

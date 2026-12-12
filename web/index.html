@@ -19,6 +19,60 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Exoglot, Language beyond Earth: a Na'vi sentence over a signal waveform." />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content="Exoglot, Language beyond Earth: a Na'vi sentence over a signal waveform." />
+
+    <!-- Page views on the published site only, in zeikar.dev's own GA4 property. A browser that
+         once opened zeikar.dev/?internal is tagged so the property's internal-traffic filter drops
+         it. page_location leaves out the hash. -->
+    <script>
+      if (location.hostname === 'zeikar.dev') {
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-TL9N5ZKRN2';
+        document.head.appendChild(gaScript);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          dataLayer.push(arguments);
+        };
+        gtag('js', new Date());
+        var gaConfig = { page_location: location.origin + location.pathname + location.search };
+        try {
+          if (localStorage.getItem('ga_internal') === '1') gaConfig.traffic_type = 'internal';
+        } catch (e) {}
+        gtag('config', 'G-TL9N5ZKRN2', gaConfig);
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Exoglot",
+        "description": "Translate between English or Korean and Na'vi. Every Na'vi word is checked against the Reykunyu dictionary and broken down into its parts.",
+        "url": "https://zeikar.dev/exoglot/",
+        "image": "https://zeikar.dev/exoglot/og.png",
+        "applicationCategory": "ReferenceApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "inLanguage": ["en", "ko", "art-x-navi"],
+        "featureList": [
+          "Translate English or Korean to Na'vi, and Na'vi to English or Korean",
+          "Every Na'vi word checked against the Reykunyu dictionary",
+          "Word-by-word breakdown of each Na'vi word into its root, prefixes, infixes and suffixes",
+          "Says \"No verified equivalent found\" instead of coining a word"
+        ],
+        "keywords": "Na'vi translator, English to Na'vi, Korean to Na'vi, Na'vi dictionary, Reykunyu, constructed language",
+        "author": {
+          "@type": "Person",
+          "name": "Zeikar",
+          "url": "https://zeikar.dev/about/",
+          "sameAs": ["https://github.com/zeikar"]
+        },
+        "sameAs": ["https://github.com/zeikar/exoglot"]
+      }
+    </script>
   </head>
   <body>
     <svg class="sky" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
@@ -117,6 +171,11 @@
         </p>
       </header>
       <main id="app" class="console">
+        <!-- What a crawler or a page without scripts reads; the app replaces it on load. -->
+        <div class="empty intro">
+          <p class="empty-lead">Translate English or Korean to Na'vi, or Na'vi to English or Korean.</p>
+          <p>Every Na'vi word is checked against the Reykunyu dictionary and broken down into its parts.</p>
+        </div>
         <noscript><p class="noscript">Exoglot needs JavaScript to translate.</p></noscript>
       </main>
       <footer class="footer">

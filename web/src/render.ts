@@ -368,7 +368,8 @@ function renderFromNavi(result: Extract<TranslateResult, { direction: 'from_navi
     };
   }
   if (result.translation === undefined) {
-    const withheld = result.unverifiedInput.length > 0;
+    // Withheld when a placeholder came back lost, doubled or invented; otherwise there were no Na'vi words.
+    const withheld = result.errors.some((e) => e.code === 'placeholder');
     return {
       panel: [
         h(

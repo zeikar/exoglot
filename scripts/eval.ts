@@ -12,7 +12,11 @@
 //   --split heldout|recent     an ad hoc subset; the result goes under .cache/eval/
 //   --limit <n>                the first n rows; the result goes under .cache/eval/
 //   --max-tokens <n>           the day's budget for this script's own spend (default 1,000,000)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+//   --trial <n>                a repeat of a grounded run (2 on), with its own cache entries and
+//                              its own result file, `-trial<n>`
+//   --rescore <result file>    judge a saved human to Na'vi run's candidates again with the current
+//                              judge, making no generation, and rewrite its verdicts and metrics
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { MAX_OUTPUT_TOKENS, MODEL, RETRIEVAL_CAP } from '../src/config';
 import { EXAMPLE_COUNT, examplePool } from '../src/core/examples';
@@ -24,9 +28,9 @@ import { createBudget, DEFAULT_MAX_TOKENS, REQUEST_OVERHEAD, runRows, Uncached, 
 import { coverage } from '../src/eval/coverage';
 import { loadNaviteri, loadProbes } from '../src/eval/dataset';
 import { JUDGE_MODEL, KOREAN_PREFIX, NAVI_PREFIX } from '../src/eval/judge';
-import { latency } from '../src/eval/metrics';
+import { latency, type ToNaviRecord } from '../src/eval/metrics';
 import { referenceReport, retrievalReport, runReport, type ReferenceRecord, type RetrievalRecord } from '../src/eval/report';
-import { workRow, type Row, type RunSpec } from '../src/eval/run';
+import { hasUsableResult, rejudge, workRow, type Row, type RunSpec } from '../src/eval/run';
 import { englishKeywords } from '../src/lang/en';
 import { KEYWORD_SCHEMA_NAME } from '../src/lang/ko';
 import { promptLine, type LexiconEntry } from '../src/lexicon/format';
@@ -66,6 +70,8 @@ const { values } = parseArgs({
     split: { type: 'string' },
     limit: { type: 'string' },
     'max-tokens': { type: 'string', default: String(DEFAULT_MAX_TOKENS) },
+    trial: { type: 'string', default: '1' },
+    rescore: { type: 'string' },
   },
 });
 const oneOf = <T extends string>(name: string, value: string | undefined, allowed: readonly T[]): T =>
@@ -74,15 +80,18 @@ const positive = (name: string, value: string): number =>
   /^[1-9]\d*$/.test(value) ? Number(value) : fail(`--${name} must be a positive integer (got ${value})`);
 
 const set = oneOf('set', values.set, ['scored', 'probes'] as const);
-const config = oneOf('config', values.config, ['reference', 'retrieval', 'grounded'] as const);
+const rescoreFile = values.rescore ?? null;
+const config = rescoreFile ? ('rescore' as const) : oneOf('config', values.config, ['reference', 'retrieval', 'grounded'] as const);
 const keyless = config === 'reference' || config === 'retrieval';
 const model = values.model;
 const target = oneOf('target', values.target, ['en', 'ko'] as const);
 const split = values.split === undefined ? null : oneOf('split', values.split, ['heldout', 'recent'] as const);
 const limit = values.limit === undefined ? null : positive('limit', values.limit);
 const maxTokens = positive('max-tokens', values['max-tokens']);
+const trial = positive('trial', values.trial);
+if (trial > 1 && config !== 'grounded') fail('--trial repeats a grounded run');
 const direction =
-  keyless || set === 'probes'
+  keyless || set === 'probes' || config === 'rescore'
     ? ('to_navi' as const)
     : oneOf('direction', values.direction, ['to_navi', 'from_navi'] as const);
 if (keyless && set === 'probes') fail(`the ${config} config runs on the scored set only: probes have no Na'vi`);
@@ -125,7 +134,9 @@ function writeResult(name: string, finished: boolean, body: object): void {
   const dir = path(published ? 'eval/results/' : '.cache/eval/');
   mkdirSync(dir, { recursive: true });
   const file = `${dir}${name}.json`;
-  writeFileSync(file, `${JSON.stringify(body, null, 2)}\n`);
+  // Beside the destination, then renamed over it, so an interruption never leaves partial JSON.
+  writeFileSync(`${file}.${process.pid}.tmp`, `${JSON.stringify(body, null, 2)}\n`);
+  renameSync(`${file}.${process.pid}.tmp`, file);
   console.log(
     published
       ? `\nWrote ${file}`
@@ -271,10 +282,66 @@ function cost(usage: Record<string, RunUsage>): number | null {
   return dollars;
 }
 
-async function runModel(): Promise<void> {
+function requireKey(): void {
   if (existsSync(path('.env.local'))) process.loadEnvFile(path('.env.local'));
   if (!process.env.OPENAI_API_KEY) fail('OPENAI_API_KEY is not set (the reference and retrieval configs need none)');
+}
+
+function printUsage(usage: Record<string, RunUsage>, budget: Budget): number | null {
+  const dollars = cost(usage);
+  console.log('\nTokens this run (input = uncached + cached + cache writes):');
+  for (const [id, u] of Object.entries(usage)) {
+    console.log(
+      `  ${id}: ${u.sent} sent, ${u.fromCache} from the cache; uncached input ${u.uncachedInput}, cached input ${u.cachedInput}, cache writes ${u.cacheWrite}, output ${u.output}, total ${u.total}`,
+    );
+  }
+  console.log(`  at list price: ${dollars === null ? 'no price listed for a model' : `$${dollars.toFixed(4)}`} (free within the shared-data daily pool)`);
+  console.log(`  left of today's budget: ${budget.left().toLocaleString('en-US')}`);
+  return dollars;
+}
+
+// --- Rescore: a saved human to Na'vi run judged again; its candidates and generation usage stay.
+
+async function runRescore(file: string): Promise<void> {
+  requireKey();
+  const saved = JSON.parse(readFileSync(file, 'utf8')) as { direction: string; target: string; records: ToNaviRecord[] } & Record<string, unknown>;
+  if (saved.direction !== 'to_navi') fail(`${file}: only a human to Na'vi run has Na'vi verdicts to rescore`);
   const budget = createBudget({ dir: path('.cache/llm/'), maxTokens, seam: callOpenAI });
+  const { records, stop } = await (async () => {
+    try {
+      return await runRows(saved.records, async (record) => {
+        const again = await rejudge(record, retrying(budget.generate), morphology);
+        reykunyuCache.flush();
+        if (again.judged) console.log(`  ${record.id}: ${record.judged?.verdict ?? '-'} -> ${again.judged.verdict}`);
+        return again;
+      });
+    } finally {
+      reykunyuCache.flush();
+    }
+  })();
+  if (stop) console.log(`\nStopped after ${records.length} of ${saved.records.length} rows: ${stop.message}`);
+  const { metrics, lines } = runReport(records, 'to_navi', 'en');
+  console.log(`\n${lines.join('\n')}`);
+  const usage = budget.usage();
+  printUsage(usage, budget);
+  // A stopped or unusable rescore writes nothing: its input is the saved run.
+  if (stop !== null || !hasUsableResult(records)) {
+    console.log('\nNo usable rescore: the saved run is untouched.');
+    budget.release();
+    process.exitCode = 2;
+    return;
+  }
+  // The run's own usage stays as it was; the judge calls of the rescore are recorded beside it.
+  const body = { ...saved, judgeModel: JUDGE_MODEL, metrics, latency: latency(records), records, rescored: { date: new Date().toISOString(), usage } };
+  writeFileSync(`${file}.${process.pid}.tmp`, `${JSON.stringify(body, null, 2)}\n`);
+  renameSync(`${file}.${process.pid}.tmp`, file);
+  console.log(`\nWrote ${file}`);
+  budget.release();
+}
+
+async function runModel(): Promise<void> {
+  requireKey();
+  const budget = createBudget({ dir: path('.cache/llm/'), maxTokens, seam: callOpenAI, trial });
 
   await planningEstimate(budget);
 
@@ -304,26 +371,21 @@ async function runModel(): Promise<void> {
     if (l.n > 0) console.log(`  ${call}: n=${l.n}, mean ${secs(l.meanMs)}, max ${secs(l.maxMs)}`);
   }
   const usage = budget.usage();
-  const dollars = cost(usage);
-  console.log('\nTokens this run (input = uncached + cached + cache writes):');
-  for (const [id, u] of Object.entries(usage)) {
-    console.log(
-      `  ${id}: ${u.sent} sent, ${u.fromCache} from the cache; uncached input ${u.uncachedInput}, cached input ${u.cachedInput}, cache writes ${u.cacheWrite}, output ${u.output}, total ${u.total}`,
-    );
-  }
-  console.log(`  at list price: ${dollars === null ? 'no price listed for a model' : `$${dollars.toFixed(4)}`} (free within the shared-data daily pool)`);
-  console.log(`  left of today's budget: ${budget.left().toLocaleString('en-US')}`);
+  const dollars = printUsage(usage, budget);
 
-  const name = `${set}-${config}-${model}-${direction}-${set === 'probes' ? 'mixed' : target}`;
-  writeResult(name, stop === null, {
+  const name = `${set}-${config}-${model}-${direction}-${set === 'probes' ? 'mixed' : target}${trial > 1 ? `-trial${trial}` : ''}`;
+  const finished = stop === null && hasUsableResult(records);
+  if (stop === null && !finished) console.log('\nEvery call failed: nothing is published (eval/results/ untouched).');
+  writeResult(name, finished, {
     set,
     config,
     model,
     judgeModel: JUDGE_MODEL,
     direction,
     target: set === 'probes' ? 'mixed' : target,
+    ...(trial > 1 ? { trial } : {}),
     planned: rows.length,
-    finished: stop === null,
+    finished,
     stop: stop?.message ?? null,
     usage,
     costAtListPrice: dollars,
@@ -332,9 +394,10 @@ async function runModel(): Promise<void> {
     records,
   });
   budget.release();
-  if (stop) process.exitCode = 2;
+  if (stop || !finished) process.exitCode = 2;
 }
 
-if (config === 'reference') await runReference();
+if (rescoreFile) await runRescore(rescoreFile);
+else if (config === 'reference') await runReference();
 else if (config === 'retrieval') await runRetrieval();
 else await runModel();

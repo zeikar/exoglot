@@ -57,6 +57,32 @@ afterEach(() => {
 });
 
 describe('the response cache', () => {
+  it('keys a repeat trial apart, never sending the trial, and replays it in turn', async () => {
+    const { dir, budget, calls } = setup();
+    await budget.generate(request('row 1'));
+    budget.release();
+    const sentRequests: GenerateRequest<unknown>[] = [];
+    const trial = (n: number) => {
+      const fake = fakeSeam(dir);
+      const b = createBudget({ dir, maxTokens: 1_000_000, seam: (r) => (sentRequests.push(r), fake.seam(r)), now: () => clock, trial: n });
+      open.push(b);
+      return { b, fake };
+    };
+    const one = trial(1);
+    await one.b.generate(request('row 1'));
+    expect(one.fake.calls).toEqual([]);
+    one.b.release();
+    const two = trial(2);
+    await two.b.generate(request('row 1'));
+    expect(two.fake.calls).toEqual(['row 1']);
+    expect(JSON.stringify(sentRequests[0])).not.toContain('trial');
+    two.b.release();
+    const again = trial(2);
+    await again.b.generate(request('row 1'));
+    expect(again.fake.calls).toEqual([]);
+    expect(calls).toEqual(['row 1']);
+  });
+
   it('serves a second identical call from the cache and adds nothing to the ledger', async () => {
     const { dir, budget, calls } = setup();
     const first = await budget.generate(request('row 1'));

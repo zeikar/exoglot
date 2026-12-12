@@ -7,7 +7,8 @@ import { ReykunyuMorphology } from '../morphology/reykunyu';
 import type { Answer, TimedSeam } from './budget';
 import type { NaviteriRow } from './dataset';
 import type { FromNaviRecord, ToNaviRecord } from './metrics';
-import { workRow, type Row, type RunSpec } from './run';
+import type { Morphology } from '../morphology/types';
+import { hasUsableResult, rejudge, workRow, type Row, type RunSpec } from './run';
 
 const casesFile = new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url);
 const morphology = new ReykunyuMorphology(diskCache(casesFile, null).source);
@@ -64,6 +65,84 @@ function fakeSeam(translation: Translation | LlmError, verdict = 'same') {
 
 const spec = (direction: RunSpec['direction'], target: RunSpec['target'] = 'en'): RunSpec => ({ direction, target, model: MODEL, morphology, references: morphology });
 const timeout = () => new LlmError('timeout', 'no response within 45000 ms');
+
+describe('a run that measured nothing', () => {
+  const down: Morphology = { analyze: async () => ({ ok: false, failure: { reason: 'timeout', detail: 'stubbed' } }) };
+  const run = (row: Row, s: RunSpec, translation: Translation | LlmError = seeYou) => workRow(row, fakeSeam(translation).seam, s);
+  const navi = () => naviteri('oel ngati kameie', 'I see you.');
+
+  it('is not publishable when every call failed', async () => {
+    expect(hasUsableResult([await run(navi(), spec('to_navi'), timeout())])).toBe(false);
+    expect(hasUsableResult([])).toBe(false);
+  });
+
+  it('is not publishable in a Reykunyu outage, where every row is validation_unavailable and withheld', async () => {
+    const records = [await run(navi(), { ...spec('to_navi'), morphology: down })];
+    expect(records[0]!.result).toMatchObject({ status: 'validation_unavailable' });
+    expect(hasUsableResult(records)).toBe(false);
+    expect(hasUsableResult([await run(probe, { ...spec('to_navi'), morphology: down })])).toBe(false);
+  });
+
+  it('is not publishable in a judge outage, where every verdict is withheld', async () => {
+    const judgeDown: TimedSeam = async (r) => {
+      if (r.schemaName === 'navi_verdict') throw timeout();
+      return fakeSeam(seeYou).seam(r);
+    };
+    const record = (await workRow(navi(), judgeDown, spec('to_navi'))) as ToNaviRecord;
+    expect(record.judged).toMatchObject({ verdict: 'withheld' });
+    expect(hasUsableResult([record])).toBe(false);
+    // Pre-check verdicts alone do not carry the outage; they stand when no judge call was needed.
+    const preCheck = { ...record, judged: { verdict: 'unresolved' as const, reason: '"x" has no exact parse', model: null } };
+    expect(hasUsableResult([preCheck, record])).toBe(false);
+    expect(hasUsableResult([preCheck])).toBe(true);
+    expect(hasUsableResult([preCheck, await run(navi(), spec('to_navi'))])).toBe(true);
+  });
+
+  it('applies the same rule to the Korean judge', async () => {
+    const judgeDown: TimedSeam = async (r) => {
+      if (r.schemaName === 'korean_verdict') throw timeout();
+      return fakeSeam({ ...seeYou, sentence: '나는 너를 본다' }).seam(r);
+    };
+    const record = await workRow(naviteri('oel ngati kameie', 'I see you.'), judgeDown, spec('from_navi', 'ko'));
+    expect(record.judged).toMatchObject({ verdict: 'withheld' });
+    expect(hasUsableResult([record])).toBe(false);
+  });
+
+  it('is publishable with a validated row and a verdict, and from Na\'vi with a translation', async () => {
+    expect(hasUsableResult([await run(navi(), spec('to_navi'))])).toBe(true);
+    const en = await run(naviteri('oel ngati kameie', 'I see you.'), spec('from_navi'), { ...seeYou, sentence: 'I see you.' });
+    expect(hasUsableResult([en])).toBe(true);
+  });
+});
+
+describe('rejudging a saved run', () => {
+  const down: Morphology = { analyze: async () => ({ ok: false, failure: { reason: 'timeout', detail: 'stubbed' } }) };
+
+  it('stops instead of withholding when the dictionary cannot analyze a saved candidate', async () => {
+    const saved = (await workRow(naviteri('oel ngati kameie', 'I see you.'), fakeSeam(seeYou).seam, spec('to_navi'))) as ToNaviRecord;
+    await expect(rejudge(saved, fakeSeam(seeYou).seam, down)).rejects.toThrow(/rescore stopped/);
+  });
+
+  it('stops instead of withholding when a judge call fails', async () => {
+    const saved = (await workRow(naviteri('oel ngati kameie', 'I see you.'), fakeSeam(seeYou).seam, spec('to_navi'))) as ToNaviRecord;
+    const judgeDown: TimedSeam = async () => {
+      throw timeout();
+    };
+    await expect(rejudge(saved, judgeDown, morphology)).rejects.toThrow(/rescore stopped/);
+  });
+
+  it('judges the saved candidate again with a working dictionary', async () => {
+    const saved = (await workRow(naviteri('oel ngati kameie', 'I see you.'), fakeSeam(seeYou).seam, spec('to_navi'))) as ToNaviRecord;
+    expect((await rejudge(saved, fakeSeam(seeYou, 'partial').seam, morphology)).judged).toMatchObject({ verdict: 'partial' });
+  });
+});
+
+describe('a run-wide provider failure', () => {
+  it('ends the run instead of becoming a failure record', async () => {
+    const { seam } = fakeSeam(new LlmError('auth', 'Incorrect API key'));
+    await expect(workRow(naviteri('oel ngati kameie', 'I see you.'), seam, spec('to_navi'))).rejects.toMatchObject({ kind: 'auth' });
+  });
+});
 
 describe("human to Na'vi rows", () => {
   it('pairs the candidate with the generation call and the verdict with the judge call', async () => {
@@ -184,5 +263,27 @@ describe("Na'vi to human rows", () => {
 
   it('refuses a probe', async () => {
     await expect(workRow(probe, fakeSeam(seeYou).seam, spec('from_navi'))).rejects.toThrow("probes run human to Na'vi only");
+  });
+});
+
+describe('rescoring a saved run', () => {
+  it('judges the saved candidate again with no generation, replacing only the verdict', async () => {
+    const saved = (await workRow(naviteri('oel ngati kameie', 'I see you.'), fakeSeam(seeYou, 'partial').seam, spec('to_navi'))) as ToNaviRecord;
+    expect(saved.judged).toMatchObject({ verdict: 'partial' });
+    const { seam, calls } = fakeSeam(new LlmError('schema', 'no generation may be made'), 'same');
+    const again = await rejudge(saved, seam, morphology);
+    expect(calls).toEqual(['navi_verdict']);
+    expect(again.judged).toEqual({ verdict: 'same', reason: 'stubbed', model: { requested: MODEL, reported: `${MODEL}-judge`, ms: JUDGE_MS } });
+    expect({ ...again, judged: null }).toEqual({ ...saved, judged: null });
+  });
+
+  it('leaves a probe as it was and withholds a failed candidate without asking the judge', async () => {
+    const { seam, calls } = fakeSeam(seeYou);
+    const p = (await workRow(probe, seam, spec('to_navi'))) as ToNaviRecord;
+    expect(await rejudge(p, seam, morphology)).toBe(p);
+    const failed = (await workRow(naviteri('oel ngati kameie', 'I see you.'), fakeSeam(timeout()).seam, spec('to_navi'))) as ToNaviRecord;
+    calls.length = 0;
+    expect((await rejudge(failed, seam, morphology)).judged).toMatchObject({ verdict: 'withheld', model: null });
+    expect(calls).toEqual([]);
   });
 });

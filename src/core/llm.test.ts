@@ -152,6 +152,12 @@ describe('generate', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
+  it('types a refused key as an auth error, with no retry', async () => {
+    fetchMock.mockResolvedValue(json({ error: { message: 'Incorrect API key' } }, 401));
+    expect(await kindOf(generate(request))).toBe('auth');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it('types any other API failure as a provider error, with no retry', async () => {
     fetchMock.mockResolvedValue(json({ error: { message: 'Server error' } }, 500));
     expect(await kindOf(generate(request))).toBe('provider');

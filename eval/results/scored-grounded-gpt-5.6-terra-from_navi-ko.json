@@ -10,16 +10,16 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 15325,
-      "cachedInput": 67760,
+      "uncachedInput": 14027,
+      "cachedInput": 68572,
       "cacheWrite": 0,
-      "output": 4450,
-      "total": 87535,
-      "sent": 54,
-      "fromCache": 2
+      "output": 3938,
+      "total": 86537,
+      "sent": 48,
+      "fromCache": 8
     }
   },
-  "costAtListPrice": 0.097602,
+  "costAtListPrice": 0.08902439999999999,
   "metrics": {
     "heldout": {
       "n": 28,
@@ -28,8 +28,8 @@
       "meanChrf": null,
       "verdicts": {
         "same": 23,
-        "partial": 5,
-        "different": 0,
+        "partial": 3,
+        "different": 2,
         "withheld": 0
       }
     },
@@ -40,30 +40,30 @@
       "meanChrf": null,
       "verdicts": {
         "same": 23,
-        "partial": 5,
-        "different": 0,
+        "partial": 3,
+        "different": 2,
         "withheld": 0
       }
     },
     "tokens": {
       "n": 28,
-      "meanPrompt": 2764,
-      "maxPrompt": 2839,
-      "meanPerTranslation": 2883,
-      "cachedInput": 67760,
+      "meanPrompt": 2793,
+      "maxPrompt": 2868,
+      "meanPerTranslation": 2901,
+      "cachedInput": 68572,
       "outputLimit": 0
     }
   },
   "latency": {
     "candidate": {
       "n": 28,
-      "meanMs": 2886,
-      "maxMs": 4634
+      "meanMs": 2581,
+      "maxMs": 4645
     },
     "judge": {
-      "n": 26,
-      "meanMs": 1903,
-      "maxMs": 3331
+      "n": 25,
+      "meanMs": 1826,
+      "maxMs": 2038
     }
   },
   "records": [
@@ -75,13 +75,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3607
+        "ms": 4433
       },
       "failure": null,
       "tokens": {
-        "prompt": 2747,
-        "cachedInput": 2420,
-        "total": 2944,
+        "prompt": 2776,
+        "cachedInput": 2449,
+        "total": 3012,
         "calls": 1
       },
       "direction": "from_navi",
@@ -92,18 +92,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "매일 나비어 실력이 늘고 있네요.",
+        "translation": "나비어 실력이 날마다 늘고 있네요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "partial",
-        "reason": "나비어 실력이 매일 늘고 있다는 뜻은 같지만, 화자가 기쁘거나 감격한다는 내용이 빠졌습니다.",
+        "reason": "나비어 실력이 날마다 늘고 있다는 뜻은 같지만, 화자가 기뻐한다는 내용이 빠졌습니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2103
+          "ms": 1800
         }
       }
     },
@@ -115,13 +115,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2379
+        "ms": 1926
       },
       "failure": null,
       "tokens": {
-        "prompt": 2743,
-        "cachedInput": 2420,
-        "total": 2810,
+        "prompt": 2772,
+        "cachedInput": 2449,
+        "total": 2831,
         "calls": 1
       },
       "direction": "from_navi",
@@ -155,13 +155,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3779
+        "ms": 2119
       },
       "failure": null,
       "tokens": {
-        "prompt": 2732,
-        "cachedInput": 2420,
-        "total": 2815,
+        "prompt": 2761,
+        "cachedInput": 2449,
+        "total": 2788,
         "calls": 1
       },
       "direction": "from_navi",
@@ -172,18 +172,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "훈련 없이는 발전이 없어요.",
+        "translation": "훈련 없이는 개선이 없어요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "훈련 없이는 발전이 없어요는 연습 없이는 향상이 없다는 뜻을 정확히 담고 있습니다.",
+        "reason": "훈련 없이는 개선이 없어요는 연습 없이는 향상이 없다는 뜻으로 영어와 동일합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1929
+          "ms": 2030
         }
       }
     },
@@ -195,13 +195,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1978
+        "ms": 3480
       },
       "failure": null,
       "tokens": {
-        "prompt": 2733,
-        "cachedInput": 2420,
-        "total": 2812,
+        "prompt": 2762,
+        "cachedInput": 2449,
+        "total": 2884,
         "calls": 1
       },
       "direction": "from_navi",
@@ -212,18 +212,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "개선에 대해 제안이 있으세요?",
+        "translation": "제안들이 당신에게는 개선인가요?",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
-        "verdict": "same",
-        "reason": "개선을 위한 제안이 있는지 묻는 의미가 영어 원문과 같습니다.",
+        "verdict": "different",
+        "reason": "영문은 개선을 위한 제안이 있는지 묻지만, 한국어는 제안들이 당신에게 개선인지 묻습니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1766
+          "ms": 1990
         }
       }
     },
@@ -235,13 +235,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2176
+        "ms": 2563
       },
       "failure": null,
       "tokens": {
-        "prompt": 2787,
-        "cachedInput": 2420,
-        "total": 2824,
+        "prompt": 2816,
+        "cachedInput": 2449,
+        "total": 2941,
         "calls": 1
       },
       "direction": "from_navi",
@@ -252,18 +252,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "그녀의 우울증 증세는 매우 실망스러운 악화예요.",
+        "translation": "그의 우울 증세가 악화된 건 정말 실망스러워요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
-        "verdict": "partial",
-        "reason": "우울증의 악화가 매우 실망스럽다는 뜻은 같지만, 영어의 'his'가 한국어에서는 '그녀의'로 바뀌었습니다.",
+        "verdict": "same",
+        "reason": "그의 우울 증세 악화가 매우 실망스럽다는 의미가 영어 원문과 일치합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2071
+          "ms": 1780
         }
       }
     },
@@ -275,13 +275,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2507
+        "ms": 2094
       },
       "failure": null,
       "tokens": {
-        "prompt": 2735,
-        "cachedInput": 2420,
-        "total": 2765,
+        "prompt": 2764,
+        "cachedInput": 2449,
+        "total": 2843,
         "calls": 1
       },
       "direction": "from_navi",
@@ -315,13 +315,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3352
+        "ms": 4368
       },
       "failure": null,
       "tokens": {
-        "prompt": 2786,
-        "cachedInput": 2420,
-        "total": 2957,
+        "prompt": 2815,
+        "cachedInput": 2449,
+        "total": 3066,
         "calls": 1
       },
       "direction": "from_navi",
@@ -332,18 +332,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "저는 이 소식을 당신에게 전해야 할 의무가 있어요.",
+        "translation": "저는 당신이 이 소식을 전해야 한다는 의무가 싫어요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
-        "verdict": "partial",
-        "reason": "의무적으로 이 소식을 전해야 한다는 뜻은 같지만, 영어의 사과 표현이 한국어에 빠졌습니다.",
+        "verdict": "different",
+        "reason": "영어는 화자가 이 소식을 전해야 해서 미안하다는 뜻이지만, 한국어는 청자가 소식을 전해야 하는 의무를 화자가 싫어한다는 뜻입니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2181
+          "ms": 1886
         }
       }
     },
@@ -355,13 +355,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1672
+        "ms": 1813
       },
       "failure": null,
       "tokens": {
-        "prompt": 2739,
-        "cachedInput": 2420,
-        "total": 2770,
+        "prompt": 2768,
+        "cachedInput": 2449,
+        "total": 2799,
         "calls": 1
       },
       "direction": "from_navi",
@@ -395,13 +395,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2700
+        "ms": 1657
       },
       "failure": null,
       "tokens": {
-        "prompt": 2754,
-        "cachedInput": 2420,
-        "total": 2854,
+        "prompt": 2783,
+        "cachedInput": 2449,
+        "total": 2817,
         "calls": 1
       },
       "direction": "from_navi",
@@ -435,13 +435,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2076
+        "ms": 2406
       },
       "failure": null,
       "tokens": {
-        "prompt": 2701,
-        "cachedInput": 2420,
-        "total": 2735,
+        "prompt": 2730,
+        "cachedInput": 2449,
+        "total": 2849,
         "calls": 1
       },
       "direction": "from_navi",
@@ -475,13 +475,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1977
+        "ms": 1836
       },
       "failure": null,
       "tokens": {
-        "prompt": 2731,
-        "cachedInput": 2420,
-        "total": 2816,
+        "prompt": 2760,
+        "cachedInput": 2449,
+        "total": 2796,
         "calls": 1
       },
       "direction": "from_navi",
@@ -492,18 +492,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "당신의 여동생은 아름다울 뿐만 아니라 똑똑해요.",
+        "translation": "네 여동생은 아름다울 뿐만 아니라 똑똑해요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "여동생이 아름다울 뿐 아니라 똑똑하다는 뜻이 영어와 동일합니다.",
+        "reason": "한국어는 여동생이 아름다울 뿐 아니라 똑똑하다는 동일한 의미를 담고 있습니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1729
+          "ms": 1716
         }
       }
     },
@@ -515,13 +515,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2230
+        "ms": 1731
       },
       "failure": null,
       "tokens": {
-        "prompt": 2752,
-        "cachedInput": 2420,
-        "total": 2839,
+        "prompt": 2781,
+        "cachedInput": 2449,
+        "total": 2814,
         "calls": 1
       },
       "direction": "from_navi",
@@ -532,18 +532,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "질문은 항상 어렵지만 또한 중요해요.",
+        "translation": "당신의 질문은 언제나 어렵지만 중요하기도 해요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
-        "verdict": "partial",
-        "reason": "영어의 'your'가 번역에서 빠져 질문의 소유자가 명시되지 않았습니다.",
+        "verdict": "same",
+        "reason": "질문이 항상 어렵지만 또한 중요하다는 뜻이 모두 일치합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2030
+          "ms": 1552
         }
       }
     },
@@ -555,13 +555,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 4239
+        "ms": 2968
       },
       "failure": null,
       "tokens": {
-        "prompt": 2793,
-        "cachedInput": 2420,
-        "total": 2911,
+        "prompt": 2822,
+        "cachedInput": 2449,
+        "total": 2982,
         "calls": 1
       },
       "direction": "from_navi",
@@ -572,18 +572,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "인간의 도착은 나비족에게 큰 위협이에요.",
+        "translation": "많은 인간들의 도착은 나비족에게 큰 위협이에요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "인간의 도착이 나비족에게 큰 위협이었다는 의미가 영어 원문과 동일합니다.",
+        "reason": "‘많은 인간들’은 여기서 Sky People을 가리키며, 그들의 도착이 나비족에게 큰 위협이었다는 뜻이 일치합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 1952
         }
       }
     },
@@ -595,13 +595,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2773
+        "ms": 4645
       },
       "failure": null,
       "tokens": {
-        "prompt": 2791,
-        "cachedInput": 2420,
-        "total": 2924,
+        "prompt": 2820,
+        "cachedInput": 2449,
+        "total": 3118,
         "calls": 1
       },
       "direction": "from_navi",
@@ -612,18 +612,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "당신의 위협적인 말들은 저를 전혀 두렵게 하지 않아요.",
+        "translation": "당신의 위협적인 말은 저를 전혀 무섭게 하지 않아요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "협박하는 말이 자신을 전혀 무섭게 하지 않는다는 뜻이 동일합니다.",
+        "reason": "위협적인 말이 화자를 전혀 무섭게 하지 않는다는 의미가 동일합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1736
+          "ms": 1637
         }
       }
     },
@@ -635,13 +635,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1773
+        "ms": 1932
       },
       "failure": null,
       "tokens": {
-        "prompt": 2752,
-        "cachedInput": 2420,
-        "total": 2785,
+        "prompt": 2781,
+        "cachedInput": 2449,
+        "total": 2814,
         "calls": 1
       },
       "direction": "from_navi",
@@ -652,18 +652,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "페이랄의 새 귀걸이를 알아차렸어요?",
+        "translation": "페이랄의 새 귀걸이를 알아챘어요?",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "페이랄의 새 귀걸이를 알아차렸는지 묻는 의미가 영어와 동일합니다.",
+        "reason": "페이랄의 새 귀걸이를 알아챘는지 묻는 의미가 영어와 동일합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1735
+          "ms": 1763
         }
       }
     },
@@ -675,13 +675,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2368
+        "ms": 1830
       },
       "failure": null,
       "tokens": {
-        "prompt": 2789,
-        "cachedInput": 2420,
-        "total": 2890,
+        "prompt": 2818,
+        "cachedInput": 2449,
+        "total": 2858,
         "calls": 1
       },
       "direction": "from_navi",
@@ -692,18 +692,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "당신의 이크란은 착륙할 수 있도록 충분한 빈 공간이 필요해요.",
+        "translation": "당신의 이크란은 착륙할 수 있을 만큼 충분한 공간이 필요해요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "이크란이 착륙할 수 있을 만큼 충분한 빈 공간이 필요하다는 뜻이 동일합니다.",
+        "reason": "이크란이 착륙할 수 있을 만큼 충분한 공간이 필요하다는 뜻이 동일합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1758
+          "ms": null
         }
       }
     },
@@ -715,13 +715,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2867
+        "ms": 2759
       },
       "failure": null,
       "tokens": {
-        "prompt": 2812,
-        "cachedInput": 2420,
-        "total": 2971,
+        "prompt": 2841,
+        "cachedInput": 2449,
+        "total": 2970,
         "calls": 1
       },
       "direction": "from_navi",
@@ -732,18 +732,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "화산이 폭발할 때, 많은 용암이 분출해요.",
+        "translation": "화산이 폭발할 때 많은 용암이 나와요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "화산이 폭발할 때 많은 용암이 분출한다는 동일한 의미를 담고 있습니다.",
+        "reason": "화산이 폭발할 때 많은 용암이 나온다는 동일한 의미입니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1775
+          "ms": 1745
         }
       }
     },
@@ -755,13 +755,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2697
+        "ms": 2917
       },
       "failure": null,
       "tokens": {
-        "prompt": 2765,
-        "cachedInput": 2420,
-        "total": 2870,
+        "prompt": 2794,
+        "cachedInput": 2449,
+        "total": 2976,
         "calls": 1
       },
       "direction": "from_navi",
@@ -772,18 +772,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "어젯밤 네이티리와 함께 날아가는 꿈을 꿨어요.",
+        "translation": "어젯밤 네이티리와 함께 나는 꿈을 꿨어요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
-        "verdict": "same",
-        "reason": "화자가 어젯밤 네이티리와 함께 날아가는 꿈을 꿨다는 뜻이 동일합니다.",
+        "verdict": "partial",
+        "reason": "네이티리와 함께 꿈을 꿨다는 뜻은 같지만, 화자가 날고 있었다는 내용이 빠졌습니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1762
+          "ms": 1917
         }
       }
     },
@@ -795,13 +795,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3612
+        "ms": 2782
       },
       "failure": null,
       "tokens": {
-        "prompt": 2836,
-        "cachedInput": 2420,
-        "total": 3049,
+        "prompt": 2865,
+        "cachedInput": 2449,
+        "total": 3008,
         "calls": 1
       },
       "direction": "from_navi",
@@ -812,18 +812,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "아들아, 에이와께 기도하세요. 위대한 어머니께서 네게 힘을 주시도록요.",
+        "translation": "에이와께 기도하세요, 아들아. 위대한 어머니께서 당신에게 힘을 주시도록요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "에이와께 기도하여 위대한 어머니가 아들에게 힘을 주시기를 바란다는 의미가 모두 일치합니다.",
+        "reason": "에이와에게 기도하여 위대한 어머니가 아들에게 힘을 주기를 바란다는 뜻이 모두 일치합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1795
+          "ms": 1858
         }
       }
     },
@@ -835,13 +835,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3249
+        "ms": 1817
       },
       "failure": null,
       "tokens": {
-        "prompt": 2720,
-        "cachedInput": 2420,
-        "total": 2894,
+        "prompt": 2749,
+        "cachedInput": 2449,
+        "total": 2787,
         "calls": 1
       },
       "direction": "from_navi",
@@ -852,18 +852,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "에이와께서 네게 축복을 내려주시길 바라요, 딸아.",
+        "translation": "에이와께서 너에게 축복을 주시길 바라요, 딸아.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "에이와가 딸에게 축복을 내리기를 바란다는 뜻이 영어와 동일합니다.",
+        "reason": "에이와가 화자의 딸인 ‘너’에게 축복을 내리기를 바란다는 뜻이 동일합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1880
+          "ms": 2038
         }
       }
     },
@@ -875,13 +875,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 4015
+        "ms": 3526
       },
       "failure": null,
       "tokens": {
-        "prompt": 2824,
-        "cachedInput": 2420,
-        "total": 3027,
+        "prompt": 2853,
+        "cachedInput": 2449,
+        "total": 3021,
         "calls": 1
       },
       "direction": "from_navi",
@@ -892,18 +892,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "제 친구는 바람처럼 엄청나게 나비어를 해요.",
+        "translation": "제 친구는 바람처럼 엄청나게 나비어로 말해요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "친구가 나비어를 매우 유창하게 한다는 뜻을 바람처럼이라는 비유로 강조해 동일한 의미입니다.",
+        "reason": "친구가 나비어를 엄청나게 유창하게 말한다는 뜻이며, ‘바람처럼’은 유창함을 강조하는 비유입니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2005
+          "ms": 2025
         }
       }
     },
@@ -915,13 +915,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2545
+        "ms": 1568
       },
       "failure": null,
       "tokens": {
-        "prompt": 2750,
-        "cachedInput": 2420,
-        "total": 2856,
+        "prompt": 2779,
+        "cachedInput": 2449,
+        "total": 2811,
         "calls": 1
       },
       "direction": "from_navi",
@@ -932,18 +932,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "화덕에서 작은 불이 타고 있었어요.",
+        "translation": "작은 불이 불타는 곳에서 타고 있어요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "화덕에서 작은 불이 타고 있었다는 내용이 영어와 동일합니다.",
+        "reason": "작은 불이 불타는 곳(벽난로)에서 타고 있다는 뜻으로 영어와 같은 상황을 나타냅니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3331
+          "ms": 1954
         }
       }
     },
@@ -955,13 +955,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3417
+        "ms": 2217
       },
       "failure": null,
       "tokens": {
-        "prompt": 2753,
-        "cachedInput": 2420,
-        "total": 2939,
+        "prompt": 2782,
+        "cachedInput": 2449,
+        "total": 2904,
         "calls": 1
       },
       "direction": "from_navi",
@@ -972,18 +972,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "나비족에게는 이 나무의 목재가 중요한 연료예요.",
+        "translation": "나비족에게 이 나무의 목재는 중요한 연료예요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "이 나무의 목재가 나비족에게 중요한 연료라는 의미가 모두 일치합니다.",
+        "reason": "이 나무의 목재가 나비족에게 중요한 연료라는 뜻이 동일합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1687
+          "ms": 1758
         }
       }
     },
@@ -995,13 +995,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3045
+        "ms": 3501
       },
       "failure": null,
       "tokens": {
-        "prompt": 2782,
-        "cachedInput": 2420,
-        "total": 2938,
+        "prompt": 2811,
+        "cachedInput": 2449,
+        "total": 2964,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1035,13 +1035,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 4634
+        "ms": 2973
       },
       "failure": null,
       "tokens": {
-        "prompt": 2823,
-        "cachedInput": 2420,
-        "total": 3056,
+        "prompt": 2852,
+        "cachedInput": 2449,
+        "total": 3024,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1052,18 +1052,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "그의 이런 행동들은 사람들이 그에게 요구하는 충성심을 보여 주지 않아요.",
+        "translation": "그의 이런 행동은 사람들이 그에게 요구하는 충성심을 보여 주지 않아요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "그의 행동이 그에게 요구되는 충성심을 나타내지 않는다는 뜻이 일치합니다.",
+        "reason": "그의 행동이 그에게 요구되는 충성심을 보여 주지 않는다는 뜻이 영어와 일치합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1769
+          "ms": 1839
         }
       }
     },
@@ -1075,13 +1075,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3497
+        "ms": 1766
       },
       "failure": null,
       "tokens": {
-        "prompt": 2709,
-        "cachedInput": 2420,
-        "total": 2893,
+        "prompt": 2738,
+        "cachedInput": 2449,
+        "total": 2764,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1092,18 +1092,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "이 지점에서 활을 잡으세요.",
+        "translation": "활을 이곳에서 잡아요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "이 지점에서 활을 잡으세요는 지정된 지점에서 활을 잡으라는 뜻으로 영어와 동일합니다.",
+        "reason": "활을 이곳에서 잡으라는 의미로, 영어와 같은 행동과 위치를 나타냅니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1828
+          "ms": 1718
         }
       }
     },
@@ -1115,13 +1115,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3802
+        "ms": 2992
       },
       "failure": null,
       "tokens": {
-        "prompt": 2839,
-        "cachedInput": 2420,
-        "total": 3035,
+        "prompt": 2868,
+        "cachedInput": 2449,
+        "total": 3022,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1132,18 +1132,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "그의 끝없는 연설의 한 대목에서 떠났어요.",
+        "translation": "그의 끝없는 연설의 그 지점에서 저는 떠났어요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "그의 끝없는 연설 중 한 지점에서 내가 떠났다는 의미가 영어와 일치합니다.",
+        "reason": "그의 끝없는 연설의 그 시점에서 화자가 떠났다는 의미가 영어와 동일합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1711
+          "ms": 1580
         }
       }
     },
@@ -1155,13 +1155,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1852
+        "ms": 1642
       },
       "failure": null,
       "tokens": {
-        "prompt": 2721,
-        "cachedInput": 2420,
-        "total": 2748,
+        "prompt": 2750,
+        "cachedInput": 2449,
+        "total": 2778,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1172,18 +1172,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "시간은 다섯 시예요.",
+        "translation": "지금은 다섯 시예요.",
         "errors": [],
         "unverifiedInput": []
       },
       "chrf": null,
       "judged": {
         "verdict": "same",
-        "reason": "한국어 문장은 시간이 다섯 시라는 동일한 의미를 표현합니다.",
+        "reason": "한국어 문장은 지금 시간이 다섯 시라는 같은 의미를 전달합니다.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1780
+          "ms": null
         }
       }
     }

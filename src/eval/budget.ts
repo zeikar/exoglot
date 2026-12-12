@@ -125,6 +125,9 @@ export interface BudgetOptions {
   maxTokens: number;
   seam: Seam;
   now?: () => Date;
+  // A repeat of a run whose answers are already cached: from 2 on, part of the cache key (never
+  // sent), so the trial gets fresh answers and can be replayed in turn.
+  trial?: number;
 }
 
 export interface Budget {
@@ -138,7 +141,7 @@ export interface Budget {
   release(): void;
 }
 
-export function createBudget({ dir, maxTokens, seam, now = () => new Date() }: BudgetOptions): Budget {
+export function createBudget({ dir, maxTokens, seam, now = () => new Date(), trial = 1 }: BudgetOptions): Budget {
   const responses = join(dir, 'responses');
   mkdirSync(responses, { recursive: true });
 
@@ -182,8 +185,11 @@ export function createBudget({ dir, maxTokens, seam, now = () => new Date() }: B
   const run: Record<string, RunUsage> = {};
   const usageOf = (model: string) => (run[model] ??= emptyUsage());
 
+  // Trial 1 keeps the key it always had, so earlier runs stay cached.
   const keyOf = (request: GenerateRequest<unknown>) =>
-    createHash('sha256').update(JSON.stringify(sent(request))).digest('hex');
+    createHash('sha256')
+      .update(JSON.stringify(trial > 1 ? { ...sent(request), trial } : sent(request)))
+      .digest('hex');
   const cachePath = (key: string) => join(responses, `${key}.json`);
 
   // The cached answer, or the cached failure to replay, or null for a miss: no entry, or a

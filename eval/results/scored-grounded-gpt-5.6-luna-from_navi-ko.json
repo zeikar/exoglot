@@ -1,0 +1,1200 @@
+{
+  "set": "scored",
+  "config": "grounded",
+  "model": "gpt-5.6-luna",
+  "judgeModel": "gpt-5.6-terra",
+  "direction": "from_navi",
+  "target": "ko",
+  "planned": 28,
+  "finished": true,
+  "stop": null,
+  "usage": {
+    "gpt-5.6-luna": {
+      "uncachedInput": 9639,
+      "cachedInput": 68572,
+      "cacheWrite": 0,
+      "output": 5578,
+      "total": 83789,
+      "sent": 28,
+      "fromCache": 0
+    },
+    "gpt-5.6-terra": {
+      "uncachedInput": 5495,
+      "cachedInput": 0,
+      "cacheWrite": 0,
+      "output": 1166,
+      "total": 6661,
+      "sent": 25,
+      "fromCache": 3
+    }
+  },
+  "costAtListPrice": 0.03497484,
+  "metrics": {
+    "heldout": {
+      "n": 28,
+      "failed": 0,
+      "withheld": 0,
+      "meanChrf": null,
+      "verdicts": {
+        "same": 21,
+        "partial": 6,
+        "different": 1,
+        "withheld": 0
+      }
+    },
+    "all": {
+      "n": 28,
+      "failed": 0,
+      "withheld": 0,
+      "meanChrf": null,
+      "verdicts": {
+        "same": 21,
+        "partial": 6,
+        "different": 1,
+        "withheld": 0
+      }
+    },
+    "tokens": {
+      "n": 28,
+      "meanPrompt": 2793,
+      "maxPrompt": 2868,
+      "meanPerTranslation": 2992,
+      "cachedInput": 68572,
+      "outputLimit": 0
+    }
+  },
+  "latency": {
+    "candidate": {
+      "n": 28,
+      "meanMs": 2747,
+      "maxMs": 4280
+    },
+    "judge": {
+      "n": 27,
+      "meanMs": 1846,
+      "maxMs": 2194
+    }
+  },
+  "records": [
+    {
+      "id": "heldout-021",
+      "group": "heldout",
+      "input": "Lì'fyari leNa'vi nga tsan'ereiul fratrr.",
+      "reference": "I’m delighted that your Na’vi is improving every day.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 4280
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2776,
+        "cachedInput": 2449,
+        "total": 3136,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "당신의 나비어 실력이 매일 더 좋아지고 있어요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "나비어 실력이 매일 향상되고 있다는 내용이 영어와 동일하게 전달됩니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1726
+        }
+      }
+    },
+    {
+      "id": "heldout-022",
+      "group": "heldout",
+      "input": "Sawtuteri tìfkeytok ke tsan'olul kaw'it.",
+      "reference": "The situation with the Skypeople hasn’t improved one bit.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2930
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2772,
+        "cachedInput": 2449,
+        "total": 2993,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "인간들의 상황은 전혀 나아지지 않았어요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "‘Skypeople’는 인간들을 가리키며, 상황이 전혀 나아지지 않았다는 의미가 동일합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2000
+        }
+      }
+    },
+    {
+      "id": "heldout-023",
+      "group": "heldout",
+      "input": "Tskxekengluke ke lu kea tìtsan'ul.",
+      "reference": "Without practice there is no improvement.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2116
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2761,
+        "cachedInput": 2449,
+        "total": 2878,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "훈련 없이는 발전이 없어요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "훈련 없이는 발전이 없어요는 연습 없이는 향상이 없다는 뜻을 정확히 담고 있습니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1929
+        }
+      }
+    },
+    {
+      "id": "heldout-024",
+      "group": "heldout",
+      "input": "Tìtsan'ulìri lu ngaru aysämok srak?",
+      "reference": "Do you have any suggestions for improvement?",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2231
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2762,
+        "cachedInput": 2449,
+        "total": 2903,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "개선과 관련해 제안이 있나요?",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "개선과 관련한 제안이 있는지 묻는 의미가 영어 원문과 동일합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1741
+        }
+      }
+    },
+    {
+      "id": "heldout-025",
+      "group": "heldout",
+      "input": "Peyä sängä'änìri lu säfe'ul leyewla nìtxan.",
+      "reference": "The worsening of his depression is very disappointing.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2513
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2816,
+        "cachedInput": 2449,
+        "total": 3000,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "그의 우울증 에피소드로 말하면, 악화되는 상황이 매우 실망스러워요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "그의 우울증이 악화되는 것이 매우 실망스럽다는 의미를 자연스럽게 옮겼습니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1800
+        }
+      }
+    },
+    {
+      "id": "heldout-026",
+      "group": "heldout",
+      "input": "Za'u tsatson ta Eywa.",
+      "reference": "That obligation comes from Eywa.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2157
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2764,
+        "cachedInput": 2449,
+        "total": 2894,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "의무는 에이와에게서 와요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "의무가 에이와에게서 온다는 뜻으로 영어 원문과 일치합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1627
+        }
+      }
+    },
+    {
+      "id": "heldout-027",
+      "group": "heldout",
+      "input": "Längu oeru tson a fìfmawnit piveng ngar.",
+      "reference": "I’m sorry that I’m obliged to tell you this news.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 4016
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2815,
+        "cachedInput": 2449,
+        "total": 3131,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "저는 당신에게 이 소식을 말해야 할 의무가 있어요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "partial",
+        "reason": "말해야 할 의무가 있다는 내용은 같지만, 영어의 사과 표현이 빠졌습니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1699
+        }
+      }
+    },
+    {
+      "id": "heldout-028",
+      "group": "heldout",
+      "input": "Pol vewng fratrr ayevengit nìtson.",
+      "reference": "He observes his duty to care for the kids every day.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 1449
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2768,
+        "cachedInput": 2449,
+        "total": 2800,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "그는 매일 아이들을 의무감 있게 돌봐요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "그가 매일 아이들을 돌보는 의무를 지킨다는 의미가 동일합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1696
+        }
+      }
+    },
+    {
+      "id": "heldout-029",
+      "group": "heldout",
+      "input": "Sìltsana eyktan zene fnivan tìkxìmti.",
+      "reference": "A good leader must be skilled at assigning tasks.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2739
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2783,
+        "cachedInput": 2449,
+        "total": 2964,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "좋은 지도자는 명령을 잘 내려야 해요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "partial",
+        "reason": "좋은 지도자가 능숙해야 한다는 뜻은 맞지만, 과업을 배정하는 것 대신 명령을 내리는 것으로 바뀌었습니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1834
+        }
+      }
+    },
+    {
+      "id": "heldout-030",
+      "group": "heldout",
+      "input": "Pori fpomtokx sì fpomron yo'.",
+      "reference": "His physical and mental health are perfect.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2861
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2730,
+        "cachedInput": 2449,
+        "total": 2940,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "그는 신체 건강과 정신 건강이 완벽해요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "그의 신체적·정신적 건강이 완벽하다는 뜻이 영어와 동일합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1796
+        }
+      }
+    },
+    {
+      "id": "heldout-031",
+      "group": "heldout",
+      "input": "Ngeyä tsmuke lu ken'aw lor släkop kanu.",
+      "reference": "Your sister is not only beautiful but also intelligent.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3952
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2760,
+        "cachedInput": 2449,
+        "total": 3073,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "네 자매는 예쁠 뿐만 아니라 똑똑해요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "한국어 번역은 네 자매가 아름답고 또한 똑똑하다는 뜻을 정확히 담고 있습니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1874
+        }
+      }
+    },
+    {
+      "id": "heldout-032",
+      "group": "heldout",
+      "input": "Frakrr lu ngeyä sìpawm ngäzìk släkop letsranten.",
+      "reference": "Your questions are always difficult but also important.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2192
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2781,
+        "cachedInput": 2449,
+        "total": 2912,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "당신의 질문은 항상 어렵지만 중요해요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "질문이 항상 어렵지만 중요하다는 뜻이 영어와 동일합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1767
+        }
+      }
+    },
+    {
+      "id": "heldout-033",
+      "group": "heldout",
+      "input": "Tìpähem Sawtuteyä kxap atxan larmu Na'viru.",
+      "reference": "The arrival of the Sky People was a great threat to the Na’vi.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2117
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2822,
+        "cachedInput": 2449,
+        "total": 2969,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "인간들의 도착은 나비족에게 큰 위협이에요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "인간들의 도착이 나비족에게 큰 위협이었다는 의미가 영어와 동일합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1928
+        }
+      }
+    },
+    {
+      "id": "heldout-034",
+      "group": "heldout",
+      "input": "Ngeyä aylì'ul akxapnga' txopu ke sleyku oet kaw'it.",
+      "reference": "Your threatening words don’t scare me one bit.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3188
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2820,
+        "cachedInput": 2449,
+        "total": 3105,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "네 위협적인 말은 제게 전혀 두려움을 일으키지 않아요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "한국어는 ‘네 위협적인 말이 나를 전혀 무섭게 하지 않는다’는 동일한 의미를 전달합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1857
+        }
+      }
+    },
+    {
+      "id": "heldout-035",
+      "group": "heldout",
+      "input": "Peyralä miktsangit amip ngal tsoleri srak?",
+      "reference": "Did you notice Peyral’s new earring?",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3723
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2781,
+        "cachedInput": 2449,
+        "total": 3061,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "페이럴의 새 귀걸이를 알아차렸어요?",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "페이럴의 새 귀걸이를 알아차렸는지 묻는 것으로 영어와 의미가 같습니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1830
+        }
+      }
+    },
+    {
+      "id": "heldout-036",
+      "group": "heldout",
+      "input": "Ngeyä ikranìl ngipit letam kin fte tsivun kllpivä.",
+      "reference": "Your ikran needs enough open space to be able to land.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2094
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2818,
+        "cachedInput": 2449,
+        "total": 2944,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "당신의 이크란은 착륙할 수 있도록 충분한 공간이 필요해요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "이크란이 착륙할 수 있을 만큼 충분한 열린 공간이 필요하다는 뜻이 동일합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1699
+        }
+      }
+    },
+    {
+      "id": "heldout-037",
+      "group": "heldout",
+      "input": "Txepram pxor a krr, txana txekxumpay wrrza'u.",
+      "reference": "When a volcano erupts, a lot of lava comes out.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2044
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2841,
+        "cachedInput": 2449,
+        "total": 2966,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "화산이 폭발하면 많은 용암이 분출해요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "화산이 폭발할 때 많은 용암이 나온다는 동일한 의미를 전달합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1557
+        }
+      }
+    },
+    {
+      "id": "heldout-038",
+      "group": "heldout",
+      "input": "Uniltsola oel txonam futa tswayon Neytirihu.",
+      "reference": "Last night I dreamed I was flying with Neytiri.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2014
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2794,
+        "cachedInput": 2449,
+        "total": 2905,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "어젯밤 네이티리가 날아다니는 꿈을 꿨어요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "partial",
+        "reason": "영어는 화자가 네이티리와 함께 날았다고 하지만, 한국어는 네이티리가 날아다니는 꿈을 꾸었다고만 합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1936
+        }
+      }
+    },
+    {
+      "id": "heldout-039",
+      "group": "heldout",
+      "input": "Eywaru aho, ma 'itan, fte Nawma Sa'nokìl tìyevìng ngar tìtxurit.",
+      "reference": "Pray to Eywa, my son, that Great Mother will give you strength.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2482
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2865,
+        "cachedInput": 2449,
+        "total": 3050,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "에이와께 기도해요, 아들아. 위대한 어머니께서 당신에게 힘을 주시도록요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "에이와께 기도하여 위대한 어머니가 아들에게 힘을 주시기를 바란다는 뜻이 그대로 전달됩니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1785
+        }
+      }
+    },
+    {
+      "id": "heldout-040",
+      "group": "heldout",
+      "input": "Eywa tivìng syawn ngar, ma 'ite.",
+      "reference": "May Eywa bless you, my daughter.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2292
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2749,
+        "cachedInput": 2449,
+        "total": 2894,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "에이와가 너에게 축복을 내려줘요, 딸아.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "에이와가 화자의 딸인 너에게 축복을 내리기를 바란다는 뜻이 동일합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1845
+        }
+      }
+    },
+    {
+      "id": "heldout-041",
+      "group": "heldout",
+      "input": "Oey 'eylan plltxe nìNa'vi na hufwe nìtxankeltrrtrr.",
+      "reference": "My friend speaks Na’vi extraordinarily fluently.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3172
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2853,
+        "cachedInput": 2449,
+        "total": 3118,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "제 친구는 나비어를 아주 거센 바람처럼 말해요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "partial",
+        "reason": "친구가 나비어를 말한다는 내용은 같지만, '거센 바람처럼'은 '매우 유창하게'라는 뜻을 정확히 전달하지 못합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2020
+        }
+      }
+    },
+    {
+      "id": "heldout-042",
+      "group": "heldout",
+      "input": "Txep ahì'i mì teptseng parmalon.",
+      "reference": "A little fire was burning in the fireplace.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2753
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2779,
+        "cachedInput": 2449,
+        "total": 2995,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "작은 불이 화덕에서 타고 있었어요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "작은 불이 화덕에서 타고 있었다는 뜻으로 영어 원문과 의미가 같습니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": null
+        }
+      }
+    },
+    {
+      "id": "heldout-043",
+      "group": "heldout",
+      "input": "Na'viri lu fìutralä rìn rem letsranten.",
+      "reference": "The wood of this tree is an important fuel for the Na’vi.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3080
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2782,
+        "cachedInput": 2449,
+        "total": 3034,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "나비족에게는 이 나무의 목재 연료가 중요해요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "이 나무의 목재가 나비족에게 중요한 연료라는 의미가 영어와 일치합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1892
+        }
+      }
+    },
+    {
+      "id": "heldout-044",
+      "group": "heldout",
+      "input": "Pori mesyokx rìkxi, ha ke tsayun yerikit tivakuk.",
+      "reference": "His hands tremble, so he will not be able to hit the hexapede.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2769
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2811,
+        "cachedInput": 2449,
+        "total": 3021,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "그는 손이 떨려서 예리크를 때릴 수 없어요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "손이 떨리는 이유로 예리크(헥사페드)를 때릴 수 없다는 의미가 영어와 일치합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2018
+        }
+      }
+    },
+    {
+      "id": "heldout-045",
+      "group": "heldout",
+      "input": "Fayhemìl peyä ke kenong tìsayt a fkol fngo' pota.",
+      "reference": "These actions of his do not represent the loyalty that is required of him.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2789
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2852,
+        "cachedInput": 2449,
+        "total": 3052,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "그의 이런 행동들은 누군가가 그에게 요구하는 충성심을 나타내지 않아요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "partial",
+        "reason": "영문은 그에게 요구되는 충성심 자체를 말하지만, 한국어는 누군가가 그에게 요구하는 충성심이라고 요구 주체를 추가합니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1696
+        }
+      }
+    },
+    {
+      "id": "heldout-046",
+      "group": "heldout",
+      "input": "Tskoti fyep fìlikro.",
+      "reference": "Grasp the bow at this spot.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2364
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2738,
+        "cachedInput": 2449,
+        "total": 2896,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "여기서 활을 잡아요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "same",
+        "reason": "‘여기서 활을 잡아요’는 이 지점에서 활을 잡으라는 뜻으로 영어와 의미가 같습니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1934
+        }
+      }
+    },
+    {
+      "id": "heldout-047",
+      "group": "heldout",
+      "input": "Ro salik a mì säftxulì'u atì'iluke peyä, oe holum.",
+      "reference": "At that point in his endless speech, I left.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 4000
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2868,
+        "cachedInput": 2449,
+        "total": 3198,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "저는 그녀의 끝없는 연설 속 한 지점에서 떠나요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "partial",
+        "reason": "연설의 주체가 영어에서는 남성인데 한국어에서는 여성으로 바뀌었고, 떠난 시제도 과거가 아닌 현재입니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2175
+        }
+      }
+    },
+    {
+      "id": "heldout-048",
+      "group": "heldout",
+      "input": "Krrlik lu trrpxì amrrve.",
+      "reference": "The time is five o’clock",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2590
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2750,
+        "cachedInput": 2449,
+        "total": 2957,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "ko",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "그 시점은 다섯 번째 시간대예요.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": null,
+      "judged": {
+        "verdict": "different",
+        "reason": "영어는 시간이 5시라는 뜻이지만, 한국어는 그 시점이 다섯 번째 시간대라는 뜻입니다.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2194
+        }
+      }
+    }
+  ]
+}

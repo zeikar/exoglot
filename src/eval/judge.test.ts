@@ -60,6 +60,11 @@ describe('the Na\'vi judge', () => {
     expect(calls[0]!.content).toMatch(/2\. 2 readings:\n {3}a\) kur \(v:in\) "hang"\n {3}b\) kxu \(n\) "harm"; role: dative/);
   });
 
+  it('limits unresolved to readings that fit the sentence', () => {
+    expect(NAVI_PREFIX).toMatch(/fits? the sentence's grammar/);
+    expect(NAVI_PREFIX).toMatch(/rules out/);
+  });
+
   it('calls a candidate with an unparsed word unresolved without asking the judge', async () => {
     const { seam, calls } = fakeJudge('same');
     const verdict = await judgeNavi('Something.', await parsed('zorkanit'), seam);

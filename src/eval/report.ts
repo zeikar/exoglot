@@ -118,7 +118,12 @@ function groundingLines(records: ToNaviRecord[]): string[] {
   return lines;
 }
 
+// Records saved before token counts were kept (the ungrounded baseline, read back by a rescore)
+// have none to report.
+const counted = (records: RunRecord[]) => records.every((r) => r.tokens !== undefined);
+
 function tokenLines(records: RunRecord[]): string[] {
+  if (!counted(records)) return [];
   const t = tokenStats(records);
   return [
     '',
@@ -146,6 +151,8 @@ function toNaviReport(records: ToNaviRecord[]) {
       const of = m.n;
       lines.push(`| ${g} | ${of} | ${pct({ k: v.same, of })} | ${pct({ k: v.partial, of })} | ${pct({ k: v.different, of })} | ${pct({ k: v.unresolved, of })} | ${pct({ k: v.withheld, of })} |`);
     }
+    lines.push('', 'unresolved by source (pre-check: no exact parse / judge: its own ambiguity answer):');
+    for (const [g, m] of groups) if (m.verdicts) lines.push(`  ${g}: ${m.unresolvedBy.preCheck} / ${m.unresolvedBy.judge}`);
   }
   if (groups.some(([, m]) => m.gaps.expected > 0)) {
     lines.push('', '| group | gap rows | correctly flagged | flagged something else | not flagged | invented word | no output |', '| --- | --- | --- | --- | --- | --- | --- |');
@@ -159,9 +166,8 @@ function toNaviReport(records: ToNaviRecord[]) {
   return {
     metrics: {
       ...Object.fromEntries(groups),
-      recall: recall(grounded),
-      byCoverage: byCoverage(records),
-      tokens: tokenStats(records),
+      ...(grounded.length > 0 ? { recall: recall(grounded), byCoverage: byCoverage(records) } : {}),
+      ...(counted(records) ? { tokens: tokenStats(records) } : {}),
     },
     lines,
   };
@@ -183,7 +189,7 @@ function fromNaviReport(records: FromNaviRecord[], target: 'en' | 'ko') {
     }
   }
   lines.push(...tokenLines(records));
-  return { metrics: { ...Object.fromEntries(groups), tokens: tokenStats(records) }, lines };
+  return { metrics: { ...Object.fromEntries(groups), ...(counted(records) ? { tokens: tokenStats(records) } : {}) }, lines };
 }
 
 // A run's records all share its direction (and, Na'vi to human, its target).

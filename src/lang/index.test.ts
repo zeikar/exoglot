@@ -70,3 +70,17 @@ describe('keyword mapping', () => {
     expect(error).toMatchObject({ kind: 'timeout' });
   });
 });
+
+describe('english forms', () => {
+  it("does not read inherited object properties as contractions", async () => {
+    const { englishWords } = await import('./en');
+    expect(englishWords("constructorn't")).toEqual(['constructor']);
+    expect(englishWords("don't")).toEqual(['do']);
+  });
+
+  it('does not read inherited object properties as irregular forms', async () => {
+    const { englishForms } = await import('./en');
+    expect(englishForms('constructor')).toEqual(['constructor']);
+    expect(englishForms('paid')).toContain('pay');
+  });
+});

@@ -30,7 +30,7 @@ const hasVowel = (s: string) => /[aeiouy]/.test(s);
 // English word just matches nothing.
 export function englishForms(word: string): string[] {
   const forms = [word];
-  const irregular = IRREGULAR[word];
+  const irregular = Object.hasOwn(IRREGULAR, word) ? IRREGULAR[word] : undefined;
   if (irregular) forms.push(irregular);
   const stem = (base: string, restore: string[]) => {
     if (base.length < 2 || !hasVowel(base)) return;
@@ -60,7 +60,7 @@ export function englishWords(text: string): string[] {
     .map((w) => w.replace(/^'+|'+$/g, ''))
     .map((w) => {
       const base = w.replace(/(n't|'s|'re|'m|'ll|'ve|'d)$/, '');
-      return CONTRACTED[base] && w.endsWith("n't") ? CONTRACTED[base] : base;
+      return w.endsWith("n't") && Object.hasOwn(CONTRACTED, base) ? CONTRACTED[base]! : base;
     })
     .filter(Boolean);
 }

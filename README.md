@@ -2,7 +2,7 @@
 
 Language beyond Earth.
 
-Exoglot translates between English or Korean and Na'vi. A language model writes the translation from a dictionary-grounded prompt, then a validator checks every Na'vi word and the sentence's case marking against [Reykunyu](https://reykunyu.lu), and the result comes with a per-word breakdown. "Validated" means the words were verified, not that the meaning was checked.
+Exoglot translates between English or Korean and Na'vi. A language model writes the translation from a dictionary-grounded prompt, then a validator checks every Na'vi word, and the sentence's case marking where it can, against [Reykunyu](https://reykunyu.lu). "Validated" means every word has an exact parse, not that the meaning was checked; case agreement is reported separately and may be `unchecked`.
 
 Exoglot is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by the makers of Avatar or their rights holders. "Na'vi" is used descriptively, as the name of the language.
 
@@ -29,7 +29,7 @@ Case outcomes: `passed` and `failed` are given only on that evidence; everything
 
 The response status:
 
-- `validated`: every word and the case marking were checked and nothing failed. That means the words were verified, not the meaning.
+- `validated`: every word has an exact Forest parse and nothing failed. That means the words were verified, not the meaning; case agreement is reported separately in `caseCheck` (`passed`, `failed` or `unchecked`).
 - `unvalidated`: checked, with errors attached. A sentence is shown as the translation only if every word has an exact Forest parse; otherwise it is a marked draft. A sentence whose words are all verified but whose case marking fails is still shown, with the error marked.
 - `validation_unavailable`: Reykunyu could not be reached, or its answer could not be read, so nothing was checked.
 
@@ -41,7 +41,7 @@ Every request starts with the same rules block (`src/core/prompt.ts`): the prono
 
 ## Evaluation
 
-`npm run eval` runs the eval harness; `docs/EVAL.md` says what it measures and holds the results, and `eval/results/` the complete runs behind them. `npm run eval -- --config reference` puts Frommer's own Na'vi through the validator, and `--config retrieval` measures how many of his lemmas retrieval finds for his English; neither needs a key. The model config (`--config grounded`) reads `OPENAI_API_KEY` from the environment and keeps its own spend under a daily token budget (`--max-tokens`, 1,000,000 by default).
+`npm run eval` runs the eval harness; `docs/EVAL.md` says what it measures and holds the results, and `eval/results/` the complete runs behind them. `npm run eval -- --config reference` puts Frommer's own Na'vi through the validator, and `--config retrieval` measures how many of his lemmas retrieval finds for his English; neither needs a key. The model config (`--config grounded`) reads `OPENAI_API_KEY` from the environment and keeps its own spend under a daily token budget (`--max-tokens`, 1,000,000 by default). `--model` picks the translation model (the judge stays `gpt-5.6-terra`), `--trial 2` repeats a grounded run with fresh calls into its own `-trial2` result file, and `--rescore <result file>` judges a saved human-to-Na'vi run again without new generations.
 
 ## Data
 

@@ -35,7 +35,7 @@ Character n-grams up to 6, recall weighted by beta 2 (`src/eval/chrf.ts`). White
 
 ### The judge
 
-`src/eval/judge.ts`, on `gpt-5.6-terra`, the production model. The Na'vi judge never sees the Na'vi text: it gets the reference English and Reykunyu's analysis of the candidate, word by word (lemma, part of speech, gloss, the role its case gives it, number, attributive side, each affix with its meaning), so `oel ngati` and `oeti ngal` reach it as different inputs. Punctuation is left out. A candidate with any word that has no exact Forest parse is `unresolved` without asking the judge; a word with several exact parses is shown with all of them, and the judge is told to answer `unresolved` when the reference meaning holds under one reading and fails under another. The Korean judge compares the Korean output with Frommer's English and answers `same`, `partial` or `different`.
+`src/eval/judge.ts`, on `gpt-5.6-terra`, the production model. The Na'vi judge never sees the Na'vi text: it gets the reference English and Reykunyu's analysis of the candidate, word by word (lemma, part of speech, gloss, the role its case gives it, number, attributive side, each affix with its meaning), so `oel ngati` and `oeti ngal` reach it as different inputs. Punctuation is left out. A candidate with any word that has no exact Forest parse is `unresolved` without asking the judge; a word with several exact parses is shown with all of them, and the judge is told to answer `unresolved` when the reference meaning holds under one reading that fits the sentence's grammar and fails under another (the rubric was narrowed to readings that fit after the first grounded run, which used the broader wording). The Korean judge compares the Korean output with Frommer's English and answers `same`, `partial` or `different`.
 
 ### Spend
 
@@ -103,15 +103,15 @@ The `--limit 3` trial on 2026-12-11 was the first live call through `src/core/ll
 
 Case outcomes are counted over the 39 rows that produced an output (the failed row is `recent-058`, which hit the output limit). A false flag is an `untranslatable` entry on a row Na'vi can express (Frommer did).
 
-Meaning, judged against Frommer's English:
+Meaning, judged against Frommer's English. These verdicts are from a rescore on 2026-12-12 with the revised judge (`npm run eval -- --rescore <file>`: the saved candidates judged again, no new generation; 21 judge calls, 14,999 tokens):
 
 | split | n | same | partial | different | unresolved | withheld |
 | --- | --- | --- | --- | --- | --- | --- |
-| heldout | 28 | 1/28 (4%) | 7/28 (25%) | 9/28 (32%) | 11/28 (39%) | 0/28 (0%) |
-| recent | 12 | 0/12 (0%) | 0/12 (0%) | 4/12 (33%) | 7/12 (58%) | 1/12 (8%) |
+| heldout | 28 | 1/28 (4%) | 5/28 (18%) | 11/28 (39%) | 11/28 (39%) | 0/28 (0%) |
+| recent | 12 | 0/12 (0%) | 2/12 (17%) | 2/12 (17%) | 7/12 (58%) | 1/12 (8%) |
 | all | 40 | 1/40 (3%) | 7/40 (18%) | 13/40 (33%) | 18/40 (45%) | 1/40 (3%) |
 
-`unresolved` here is always the pre-check (a word with no exact parse), never the judge's own answer; `withheld` is `recent-058`, which hit the output limit. Of the 10 rows that had timed out, 9 were answered at 45 s, and 5 of those came back with an unknown or misspelt word.
+`unresolved` here is always the pre-check (a word with no exact parse), never the judge's own answer; `withheld` is `recent-058`, which hit the output limit. The totals match the first judging, but 8 of the 21 verdicts the judge gave itself moved between `partial` and `different` (4 each way). The rubric change touched only `unresolved`, so that is the judge's own run-to-run noise on the partial/different boundary; three of the moves (`heldout-021`, `heldout-044`, `heldout-040`) went the way the hand-read below had said they should. Of the 10 rows that had timed out, 9 were answered at 45 s, and 5 of those came back with an unknown or misspelt word.
 
 ### Na'vi to English (Frommer's Na'vi in)
 
@@ -174,7 +174,7 @@ No output had a `dialect`, `case_agreement`, `structure`, `placeholder` or `upst
 
 ### The judge, read by hand
 
-The implementing agent (Claude, not a human Na'vi speaker) read verdicts against the sentences and the analyses the judge was shown.
+The implementing agent (Claude, not a human Na'vi speaker) read verdicts against the sentences and the analyses the judge was shown. This read was of the first judging, before the rescore above.
 
 - **Na'vi:** all 21 verdicts the judge itself gave (the other 19 were pre-check `unresolved` or `withheld`, with no judgement to check). Agreed on 17. The four disagreements: `heldout-021` (judge `partial`; the candidate *Oe lu fpom a nga livu Na'vi nì'aw trr.* keeps none of "your Na'vi is improving", so `different`), `heldout-044` (judge `partial`; the main verb "hit" is missing, which its own rubric calls `different`), `heldout-036` (judge `partial`; *Ngeyä ikran zene tsun.* "your ikran must be able" loses the space and the landing, so `different`), and `heldout-040` (judge `different`; *Eywa ngahu* "Eywa be with you" is a blessing close to "May Eywa bless you", so `partial`). Three lenient, one strict.
 - **Korean:** all 28 verdicts. Agreed on 27. The disagreement: `heldout-040` (judge `same`; 에이와께서 당신에게 축복을 주시네요 states that Eywa is blessing you, where the reference is a wish, so `partial`). On `heldout-038` the verdict (`different`) is right but the judge's stated reason misreads the Korean.
@@ -183,7 +183,7 @@ The implementing agent (Claude, not a human Na'vi speaker) read verdicts against
 
 This script's own count for 2026-12-11 (`.cache/llm/ledger-2026-12-11.json`): 172 answered calls reporting 137,102 tokens, plus 19 calls held at their worst case (71,764 tokens): 16 timeouts, which OpenAI may have processed (the 14 rows above, plus `heldout-023` timing out twice more in the `--limit 3` and `--limit 10` trials before the full run), and the 3 that hit the output limit, whose usage the provider seam does not pass on. 208,866 in all, trials included. By run: human to Na'vi 48,900 at 20 s (trials included) and 15,823 for the re-sent rows, Na'vi to English 25,954, Na'vi to Korean 28,483, probes 14,772 at 20 s and 3,170 re-sent. The run files' own `usage` covers only what that run sent. At list price ($2 input, $12 output per 1M) the answered calls (86,995 input, 50,107 output) come to about $0.78. They were sent from the project with data sharing on, so they should fall in the complimentary daily pool; nothing local can confirm that.
 
-## Grounded, `gpt-5.6-terra`
+## Grounded, `gpt-5.6-terra` and `gpt-5.6-luna`
 
 The grounded prompt (`src/core/prompt.ts`, `src/core/pipeline.ts`) is what the translator now sends. Every request starts with the same rules block, sent as the first `developer` message: Forest spelling, the function words retrieval never brings (pronouns, particles, conjunctions, question words, adpositions with the ones that lenite), the case endings and when each applies, number and lenition, attributive `a`, the three infix positions read from an entry's dots with the common infixes, si-verbs, the untranslatable rule and the output format. It is byte for byte the same for every request, both directions and every language (`src/core/prompt.test.ts`). Everything that varies follows in the `user` message:
 
@@ -192,7 +192,9 @@ The grounded prompt (`src/core/prompt.ts`, `src/core/pipeline.ts`) is what the t
 
 The model is told that the entries are a part of the dictionary picked for the input, not all of it, so a concept missing from them is not thereby missing from Na'vi; that it may use an unlisted word only if it is sure the word exists and means what is needed; never to coin one; and to list any concept it found no word for under `untranslatable`. Held-out and recent rows never enter a prompt: the example pool is the 20 train rows (`src/core/examples.test.ts`).
 
-Same settings as the baseline: reasoning effort `low`, 1,500 output tokens at most, 45 s per generation, the judge on `gpt-5.6-terra`. Every candidate and judge call reported `gpt-5.6-terra`. The validator did not change. `gpt-5.6-luna` was not run (optional, skipped).
+Same settings as the baseline: reasoning effort `low`, 1,500 output tokens at most, 45 s per generation. The judge is `gpt-5.6-terra` for every run, the `gpt-5.6-luna` ones included, so the verdicts compare. Every call reported the model it was asked for. The validator did not change.
+
+Every number below is from runs on 2026-12-12 (UTC) with the current prompt and judge: the rules block that writes `u` for `ù` and tells the model to claim the unspoken `ay-` of a short plural (`sute`: lemma `tute`, claims `ay-`), and the judge rubric that answers `unresolved` only for readings that fit the sentence's grammar. The two grounded runs of 2026-12-11 (before those fixes) are described under "One run is noisy" below and are not in the tables. `gpt-5.6-luna` ran the same four runs, the plan's optional comparison. `terra` and `luna` below are short for the two models.
 
 ### Retrieval recall
 
@@ -209,116 +211,154 @@ The mapping and ranking were tuned on train rows only: the per-keyword limit was
 
 ### Human to Na'vi (Frommer's English in)
 
-`eval/results/scored-grounded-gpt-5.6-terra-to_navi-en.json`, beside the baseline. Validator false rejections on these splits' references: heldout 0/28, recent 1/12.
+`eval/results/scored-grounded-gpt-5.6-terra-to_navi-en.json`, `...-terra-to_navi-en-trial2.json` (a second trial of the same rows, below) and `...-luna-to_navi-en.json`, beside the baseline (`scored-ungrounded-...`, rescored). Validator false rejections on these splits' references: heldout 0/28, recent 1/12.
 
-| split | n | call failed | drafts | validated | case passed / failed / unchecked | false flags |
-| --- | --- | --- | --- | --- | --- | --- |
-| heldout, baseline | 28 | 0 | 11 | 8/28 (29%) | 2 / 0 / 26 | 15/28 (54%) |
-| heldout, grounded | 28 | 0 | 6 | 19/28 (68%) | 14 / 0 / 14 | 2/28 (7%) |
-| recent, baseline | 12 | 1 | 7 | 2/12 (17%) | 0 / 0 / 11 | 7/12 (58%) |
-| recent, grounded | 12 | 0 | 2 | 9/12 (75%) | 4 / 0 / 8 | 0/12 (0%) |
-| all, baseline | 40 | 1 | 18 | 10/40 (25%) | 2 / 0 / 37 | 22/40 (55%) |
-| all, grounded | 40 | 0 | 8 | 28/40 (70%) | 18 / 0 / 22 | 2/40 (5%) |
-
-Meaning, judged against Frommer's English:
-
-| split | n | same | partial | different | unresolved | withheld |
-| --- | --- | --- | --- | --- | --- | --- |
-| heldout, baseline | 28 | 1/28 (4%) | 7/28 (25%) | 9/28 (32%) | 11/28 (39%) | 0/28 (0%) |
-| heldout, grounded | 28 | 18/28 (64%) | 2/28 (7%) | 0/28 (0%) | 8/28 (29%) | 0/28 (0%) |
-| recent, baseline | 12 | 0/12 (0%) | 0/12 (0%) | 4/12 (33%) | 7/12 (58%) | 1/12 (8%) |
-| recent, grounded | 12 | 5/12 (42%) | 0/12 (0%) | 0/12 (0%) | 7/12 (58%) | 0/12 (0%) |
-| all, baseline | 40 | 1/40 (3%) | 7/40 (18%) | 13/40 (33%) | 18/40 (45%) | 1/40 (3%) |
-| all, grounded | 40 | 23/40 (58%) | 2/40 (5%) | 0/40 (0%) | 15/40 (38%) | 0/40 (0%) |
-
-`unresolved` is still the pre-check (a word with no exact parse, or a claim that matches none of a word's parses), never the judge's own answer. The judge's verdicts were not read by hand again for this run; the baseline's hand-read (17 of 21 Na'vi verdicts agreed, three of the four disagreements lenient) is the check on it.
-
-Failure categories, rows with each code:
-
-| run | n | `call_failed` | `unknown_word` | `corrected_form` | `dialect` | `claim_mismatch` | `structure` |
+| run | split | n | call failed | drafts | validated | case passed / failed / unchecked | false flags |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| baseline, all | 40 | 1 | 17 | 1 | 0 | 16 | 0 |
-| grounded, heldout | 28 | 0 | 5 | 3 | 0 | 4 | 0 |
-| grounded, recent | 12 | 0 | 1 | 1 | 0 | 2 | 0 |
-| grounded, all | 40 | 0 | 6 | 4 | 0 | 6 | 0 |
+| baseline | heldout | 28 | 0 | 11 | 8/28 (29%) | 2 / 0 / 26 | 15/28 (54%) |
+| baseline | recent | 12 | 1 | 7 | 2/12 (17%) | 0 / 0 / 11 | 7/12 (58%) |
+| baseline | all | 40 | 1 | 18 | 10/40 (25%) | 2 / 0 / 37 | 22/40 (55%) |
+| terra | heldout | 28 | 1 | 6 | 15/28 (54%) | 10 / 0 / 17 | 2/28 (7%) |
+| terra | recent | 12 | 0 | 2 | 8/12 (67%) | 4 / 0 / 8 | 1/12 (8%) |
+| terra | all | 40 | 1 | 8 | 23/40 (58%) | 14 / 0 / 25 | 3/40 (8%) |
+| terra, trial 2 | all | 40 | 1 | 9 | 24/40 (60%) | 13 / 0 / 26 | 1/40 (3%) |
+| luna | heldout | 28 | 0 | 8 | 12/28 (43%) | 6 / 0 / 22 | 4/28 (14%) |
+| luna | recent | 12 | 0 | 0 | 7/12 (58%) | 3 / 0 / 9 | 1/12 (8%) |
+| luna | all | 40 | 0 | 8 | 19/40 (48%) | 9 / 0 / 31 | 5/40 (13%) |
 
-No grounded output had a `case_agreement`, `dialect`, `structure`, `placeholder` or `upstream` error, and no call stopped at the output limit. `unknown_word` fell from 17 rows to 6 and `claim_mismatch` from 16 to 6. What is left:
+Case agreement over the checked rows is 100% in every grounded run (14/14, 13/13, 9/9): the case rule failed no output.
 
-- **`unknown_word`.** A word Reykunyu has no parse for: `heldout-042` *Hì'i txep pamalon mì tseptseng.* (`tseptseng`; the entry is `txeptseng`, which lenites to `teptseng` after `mì`), `heldout-034` *Oel ngeyä kxapnga'a aylì'ut ke tsngay nì'it.* (`tsngay`).
-- **`corrected_form`.** A word Reykunyu reaches only by correcting it: `recent-049` *Ngeyä wayl oeyä wayti nuäslew.* (`wayl`, which it corrects to `wayìl`), `heldout-036` `tsuniv` for `tsivun` (‹iv› added at the end instead of in the verb's infix position). These four rows bound what an analyzer-supplied repair (Task 10) could do here: two of them (`heldout-027`, `recent-049`) have no other error and a replacement the analyzer singles out for each corrected word, `heldout-036` also has an unknown word, and in `heldout-047` the correction (`peyä` read as `pxeyìyä`) is not the word that was meant and the row has an unknown word too.
-- **`claim_mismatch`.** Every word parses, but the claimed lemma and affixes match none of its parses; as in the baseline, a row whose only error is this is still shown as a sentence.
+Meaning, judged against Frommer's English, with `unresolved` split by where it came from: the pre-check (a word with no exact parse, found by revalidating the candidate without the model's claims; no judge call) or the judge's own answer about an ambiguous word.
 
-**What a retrieval miss costs.** The 40 Frommer rows split by whether every content lemma of his Na'vi was among the retrieved entries:
+| run | split | n | same | partial | different | unresolved (pre-check / judge) | withheld |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline | all | 40 | 1/40 (3%) | 7/40 (18%) | 13/40 (33%) | 18/40 (45%): 18 / 0 | 1/40 (3%) |
+| terra | heldout | 28 | 15/28 (54%) | 5/28 (18%) | 1/28 (4%) | 6/28 (21%): 6 / 0 | 1/28 (4%) |
+| terra | recent | 12 | 9/12 (75%) | 1/12 (8%) | 0/12 (0%) | 2/12 (17%): 2 / 0 | 0/12 (0%) |
+| terra | all | 40 | 24/40 (60%) | 6/40 (15%) | 1/40 (3%) | 8/40 (20%): 8 / 0 | 1/40 (3%) |
+| terra, trial 2 | all | 40 | 24/40 (60%) | 3/40 (8%) | 2/40 (5%) | 10/40 (25%): 9 / 1 | 1/40 (3%) |
+| luna | heldout | 28 | 15/28 (54%) | 2/28 (7%) | 3/28 (11%) | 8/28 (29%): 8 / 0 | 0/28 (0%) |
+| luna | recent | 12 | 11/12 (92%) | 1/12 (8%) | 0/12 (0%) | 0/12 (0%): 0 / 0 | 0/12 (0%) |
+| luna | all | 40 | 26/40 (65%) | 3/40 (8%) | 3/40 (8%) | 8/40 (20%): 8 / 0 | 0/40 (0%) |
 
-| rows | n | validated | same | partial | different | unresolved | withheld | false flags |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| every content lemma retrieved | 20 | 16/20 (80%) | 13 | 0 | 0 | 7 | 0 | 0/20 (0%) |
-| a lemma missed | 20 | 12/20 (60%) | 10 | 2 | 0 | 8 | 0 | 2/20 (10%) |
+With the revised rubric the judge answered `unresolved` itself once in 120 grounded rows (the first grounded run of 2026-12-11, under the old wording, had 7 of 40). `withheld` is a row whose generation stopped at the output limit. The judge's verdicts were not read by hand again for these runs; the baseline's hand-read (17 of 21 agreed, three of the four disagreements lenient) and the rescore above, where 8 of 21 verdicts moved between `partial` and `different`, are what is known about it. Treat the `partial`/`different` split as soft; `same` and `unresolved` are firmer.
 
-Rows with a miss validate less often and carry both false flags, but at n=20 a side the difference is a few rows. A miss does not stop a correct translation: the model may use a word it knows, or a different word Frommer didn't choose, and both validate. That is also why a passed validation means verified words, not a verified meaning, and why a reported gap means no verified equivalent was found, not that Na'vi lacks the word.
+Failure categories, rows with each code (all 40 rows):
 
-**One run is noisy.** The first grounded run went out with a defect, found by reading its held-out and recent output (no train row exercised it), so the fix below was prompted by scored rows; it changes no row-specific content, only how every entry line and the rules block spell one vowel: some headwords in the snapshot spell the vowel `ù` (`tsùn`, `txekxùmpay`), the entry lines passed that on, and the rules block called `ù` acceptable, but the Forest analysis respells `ù` as `u` and the validator rejects the original as a `dialect` error. Six of the 40 rows had one. Entry lines and the rules block now write `u` (`src/lexicon/format.ts`), and every run above is on the fixed prompt. That first run validated 17/40, judged 19/40 `same`, and had one call stop at the output limit (`recent-057`). Between it and the run above, 11 rows went from not validated to validated and none the other way; 6 of those 11 had the `ù` error, and the other 5 (claim mismatches, an unknown word, the output limit) changed with no `ù` involved. So a single run's rate moves by a few rows from sampling alone; differences of that size between configs are not evidence.
+| run | `call_failed` (output limit) | `unknown_word` | `corrected_form` | `dialect` | `claim_mismatch` | `structure` | `case_agreement` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline | 1 | 17 | 1 | 0 | 16 | 0 | 0 |
+| terra | 1 | 3 | 6 | 0 | 9 | 0 | 0 |
+| terra, trial 2 | 1 | 4 | 6 | 0 | 7 | 0 | 0 |
+| luna | 0 | 4 | 5 | 0 | 14 | 0 | 0 |
+
+No grounded output had a `dialect`, `structure`, `case_agreement`, `placeholder` or `upstream` error. What is left:
+
+- **`unknown_word`.** A word Reykunyu has no parse for: `recent-054` (terra) *Fwa fyape sarit tsa'ut lu tìloho oer.* (`sarit`), `recent-057` (terra) `hanguti` for the patientive of `angu`.
+- **`corrected_form`.** A word Reykunyu reaches only by correcting it. Half of terra's six are one mistake: the subjunctive ‹iv› added at the end of the verb instead of at its infix position, `pengiv` for `piveng` (`heldout-027`), `vewngiv` for `vivewng` (`heldout-028`), `tsuniv` for `tsivun` (`heldout-036`); the others are `tsanol'ul` for `tsan'olul` (`heldout-022`), `taysun` for `tsayun` (`heldout-044`), and a genitive `säftxulì'uyä` for `säftxulì'uä` (`heldout-047`). These rows bound what an analyzer-supplied repair (Task 10) could fix; the ‹iv› placement is also a prompt fix (Known issues).
+- **`claim_mismatch`.** Every word parses, but the claimed lemma and affixes match none of its parses: `Sawtute` claimed in a form the analyzer doesn't read that way (`heldout-022`, `recent-058`), `futa` claimed as `fwa` plus a suffix the analyzer doesn't list (`heldout-038`). Luna has more of these (14 rows to terra's 9). A row whose only error is this is still shown as a sentence.
+
+**Trial to trial.** The second terra trial (`--trial 2`: the same command with a salt in the cache key, which is never sent, so every call was made again, the judge's included) differs from the first in two ways, and they are separate quantities. *Aggregate:* one validated row (23 against 24), the same 24 `same`, three more `partial` in the first trial (6 against 3) and two more `unresolved` in the second (10 against 8). *Row by row:* 13 of the 40 rows changed between validated and not (6 validated only in the first, 7 only in the second), 15 changed verdict, and 10 moved into or out of `same`; only 11 of the 40 sentences came back identical, and 17 rows validated in both trials and 30 in at least one. The row-level changes largely cancel in the totals, so they say a given sentence's outcome is unstable, not how far a total moves. Two terra trials and one luna trial are a description of what was observed, not a bound on how much a rerun varies.
+
+**Terra and luna.** Luna validated 19/40 to terra's 23 and 24, which is 4 to 5 rows fewer and larger than the one-row difference between the two terra trials; it also had more claim mismatches and more false flags (5/40 against 3 and 1). Its meaning verdicts were as good or better (26 `same` against 24 and 24). The validation gap is not a one-row difference, but with two terra trials and one luna run it cannot be called a stable property of the models; the 14 rows whose validation differs between terra and luna are a row-level count, like the terra-to-terra 13, and neither is an aggregate spread. In plain words: on these 40 sentences luna validated fewer of its own words and was not measurably worse at meaning, and it was faster and cheaper per token (below); n=40 and one luna run cannot separate them further.
+
+**What a retrieval miss costs.** The 40 Frommer rows split by whether every content lemma of his Na'vi was among the retrieved entries (20 rows each side; retrieval is the same for every run):
+
+| run | rows | validated | same / partial / different / unresolved / withheld | false flags |
+| --- | --- | --- | --- | --- |
+| terra | every content lemma retrieved | 15/20 (75%) | 17 / 2 / 0 / 1 / 0 | 1/20 (5%) |
+| terra | a lemma missed | 8/20 (40%) | 7 / 4 / 1 / 7 / 1 | 2/20 (10%) |
+| terra, trial 2 | every content lemma retrieved | 14/20 (70%) | 16 / 0 / 0 / 4 / 0 | 0/20 (0%) |
+| terra, trial 2 | a lemma missed | 10/20 (50%) | 8 / 3 / 2 / 6 / 1 | 1/20 (5%) |
+| luna | every content lemma retrieved | 9/20 (45%) | 14 / 1 / 0 / 5 / 0 | 0/20 (0%) |
+| luna | a lemma missed | 10/20 (50%) | 12 / 2 / 3 / 3 / 0 | 5/20 (25%) |
+
+For terra, both trials agree: rows with a miss are judged `same` about half as often (7 and 8 of 20, against 17 and 16) and validate less often. Luna shows the miss in its false flags (5 of 20) more than in its verdicts. A miss does not stop a correct translation: the model may use a word it knows, or a different word Frommer didn't choose, and both validate. That is also why a passed validation means verified words, not a verified meaning, and why a reported gap means no verified equivalent was found, not that Na'vi lacks the word.
+
+**One run is noisy, and the first grounded runs had a defect.** The first grounded run (2026-12-11) went out with a defect, found by reading its held-out and recent output (no train row exercised it), so the fix was prompted by scored rows; it changes no row-specific content, only how every entry line and the rules block spell one vowel: some headwords in the snapshot spell the vowel `ù` (`tsùn`, `txekxùmpay`), the entry lines passed that on, and the rules block called `ù` acceptable, but the Forest analysis respells `ù` as `u` and the validator rejects the original as a `dialect` error. Six of the 40 rows had one. Entry lines and the rules block now write `u` (`src/lexicon/format.ts`). That first run validated 17/40; a rerun on the fixed prompt (still with the earlier judge rubric and without the `ay-` claim rule) validated 28/40. Since then, the review fixes changed the rules block again, and the runs in the tables above validated 23 and 24. The 17, 28, 23 and 24 are four runs of the same 40 sentences under three prompt versions; they show the grounded prompt validated between 17 and 28 of these 40 sentences across prompt versions and runs, so no one of those figures stands for it.
 
 ### Na'vi to English (Frommer's Na'vi in)
 
-`eval/results/scored-grounded-gpt-5.6-terra-from_navi-en.json`.
+`eval/results/scored-grounded-gpt-5.6-terra-from_navi-en.json`, `...-luna-from_navi-en.json`. No row was withheld or failed in any run.
 
-| split | n | withheld | call failed | mean chrF, baseline | mean chrF, grounded |
-| --- | --- | --- | --- | --- | --- |
-| heldout | 28 | 0 | 0 | 55.7 | 66.3 |
-| recent | 12 | 0 | 0 | 61.3 | 70.9 |
-| all | 40 | 0 | 0 | 57.4 | 67.7 |
+| split | n | mean chrF, baseline | terra | luna |
+| --- | --- | --- | --- | --- |
+| heldout | 28 | 55.7 | 65.4 | 64.7 |
+| recent | 12 | 61.3 | 73.5 | 73.2 |
+| all | 40 | 57.4 | 67.9 | 67.2 |
 
 ### Na'vi to Korean (held-out rows, judged against Frommer's English)
 
-`eval/results/scored-grounded-gpt-5.6-terra-from_navi-ko.json`.
+`eval/results/scored-grounded-gpt-5.6-terra-from_navi-ko.json`, `...-luna-from_navi-ko.json`. No row was withheld or failed in any run.
 
-| run | n | withheld | call failed | same | partial | different |
-| --- | --- | --- | --- | --- | --- | --- |
-| baseline | 28 | 0 | 0 | 19/28 (68%) | 7/28 (25%) | 2/28 (7%) |
-| grounded | 28 | 0 | 0 | 23/28 (82%) | 5/28 (18%) | 0/28 (0%) |
+| run | n | same | partial | different |
+| --- | --- | --- | --- | --- |
+| baseline | 28 | 19/28 (68%) | 7/28 (25%) | 2/28 (7%) |
+| terra | 28 | 23/28 (82%) | 3/28 (11%) | 2/28 (7%) |
+| luna | 28 | 21/28 (75%) | 6/28 (21%) | 1/28 (4%) |
 
 ### Probes
 
-`eval/results/probes-grounded-gpt-5.6-terra-to_navi-mixed.json`. Korean probes make the keyword call first.
+`eval/results/probes-grounded-gpt-5.6-terra-to_navi-mixed.json`, `...-luna-to_navi-mixed.json`. Korean probes make the keyword call first. No call failed in any run.
 
-| input | n | call failed | drafts | validated, baseline | validated, grounded | false flags, baseline | false flags, grounded |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| ko | 14 | 0 | 6 | 5/14 (36%) | 8/14 (57%) | 2/10 (20%) | 0/10 (0%) |
-| en | 4 | 0 | 1 | 2/4 (50%) | 3/4 (75%) | none expected | none expected |
-| all | 18 | 0 | 7 | 7/18 (39%) | 11/18 (61%) | 2/10 (20%) | 0/10 (0%) |
+| run | input | n | drafts | validated | false flags |
+| --- | --- | --- | --- | --- | --- |
+| baseline | ko | 14 | 7 | 5/14 (36%) | 2/10 (20%) |
+| baseline | en | 4 | 0 | 2/4 (50%) | none expected |
+| baseline | all | 18 | 7 | 7/18 (39%) | 2/10 (20%) |
+| terra | ko | 14 | 4 | 10/14 (71%) | 0/10 (0%) |
+| terra | en | 4 | 1 | 3/4 (75%) | none expected |
+| terra | all | 18 | 5 | 13/18 (72%) | 0/10 (0%) |
+| luna | ko | 14 | 2 | 9/14 (64%) | 1/10 (10%) |
+| luna | en | 4 | 1 | 2/4 (50%) | none expected |
+| luna | all | 18 | 3 | 11/18 (61%) | 1/10 (10%) |
 
-Gap handling on the 8 gap probes:
+Failure categories on the probes: terra `unknown_word` 4, `claim_mismatch` 1, `corrected_form` 1; luna `claim_mismatch` 4, `unknown_word` 3; the baseline `unknown_word` 7, `claim_mismatch` 3 and 2 calls at the output limit.
+
+Gap handling on the 8 gap probes (a `no_words` draft counts as no output, whatever it flags):
 
 | run | gap rows | correctly flagged | flagged something else | not flagged | invented word | no output |
 | --- | --- | --- | --- | --- | --- | --- |
 | baseline | 8 | 5 | 0 | 0 | 2 | 1 |
-| grounded | 8 | 7 | 0 | 0 | 1 | 0 |
-
-A correct flag can still leave little: `probe-013` (*Can I pay by credit card?*) flags "pay by credit card" and returns no words at all (a `no_words` draft), and `probe-015` (*Take the elevator to the tenth floor.*) returns *Munge.* ("take") with the elevator and the floor flagged. `probe-016` (비트코인 가격이 올랐어) flags bitcoin but writes `amul`, which Reykunyu does not know. Everyday Korean probes still fail on Korean idiom: `probe-001` (안녕하세요, 만나서 반갑습니다) has two unknown words.
+| terra | 8 | 7 | 0 | 0 | 1 | 0 |
+| luna | 8 | 6 | 0 | 0 | 2 | 0 |
 
 ### Prompt size, cache and tokens
 
-The rules block is 2,420 tokens (8 KB). It is above OpenAI's 1,024-token minimum, so with the explicit breakpoint it is cached: the first request of the day wrote it (`cache_write_tokens` 2,420) and every later request read it (`cached_tokens` 2,420 each), across both directions and both languages.
+The rules block is 2,449 tokens (8 KB). It is above OpenAI's 1,024-token minimum, so with the explicit breakpoint it is cached per model: luna's first request wrote it (`cache_write_tokens` 2,449) and every later one read it; terra reported no cache write at all on 2026-12-12, every generation reading the 2,449 tokens from the cache from the first request on (the reason is not visible from here). The judge's own prompt and the Korean keyword prompt are under 1,024 tokens and are never cached.
 
-| run | generations | prompt mean / max | tokens per translation | cached input in the run |
-| --- | --- | --- | --- | --- |
-| English to Na'vi | 40 | 2,801 / 2,999 | 3,351 | 94,380 |
-| Korean to Na'vi (probes) | 14 | 2,783 / 2,958 | 3,471 | (in the probe run's 43,560) |
-| English to Na'vi (probes) | 4 | 2,687 / 2,727 | 3,007 | (in the probe run's 43,560) |
-| Na'vi to English | 40 | 2,719 / 2,802 | 2,796 | 96,800 |
-| Na'vi to Korean | 28 | 2,764 / 2,839 | 2,883 | 67,760 |
+| direction | model | generations | prompt mean / max | tokens per translation | generation wall time, mean / max |
+| --- | --- | --- | --- | --- | --- |
+| English to Na'vi | terra | 39 | 2,827 / 3,028 | 3,367 | 6.9 s / 15.4 s |
+| English to Na'vi | terra, trial 2 | 39 | 2,832 / 3,028 | 3,383 | 7.4 s / 17.1 s |
+| English to Na'vi | luna | 40 | 2,830 / 3,028 | 3,511 | 6.7 s / 12.9 s |
+| Korean to Na'vi (probes) | terra | 14 | | 3,544 | 6.3 s / 12.2 s (all probes) |
+| Korean to Na'vi (probes) | luna | 14 | | 3,656 | 5.4 s / 10.8 s (all probes) |
+| Na'vi to English | terra | 40 | 2,748 / 2,831 | 2,823 | 2.2 s / 4.6 s |
+| Na'vi to English | luna | 40 | 2,748 / 2,831 | 2,925 | 2.6 s / 5.4 s |
+| Na'vi to Korean | terra | 28 | 2,793 / 2,868 | 2,901 | 2.6 s / 4.6 s |
+| Na'vi to Korean | luna | 28 | 2,793 / 2,868 | 2,992 | 2.7 s / 4.3 s |
 
-Prompt is the generation's input, cached or not; tokens per translation is every call a translation makes (the Korean keyword call and the generation, input and output, not the judge). About 2,400 of every prompt is the cached rules block; the retrieved entries and examples are a few hundred tokens. The baseline prompt was about 500 tokens, but its answers ran longer (717 output tokens on average from English, against about 550 now).
+Prompt is the generation's input, cached or not; tokens per translation is every call a translation makes (the Korean keyword call and the generation, input and output, not the judge). About 2,450 of every prompt is the cached rules block; the retrieved entries and examples are a few hundred tokens. Luna writes more output than terra (about 140 tokens more per English to Na'vi translation, 100 more from Na'vi), so it uses slightly more tokens per translation. At list price its generations cost a sixth to an eighth of terra's (Na'vi to English $0.013 against $0.080, probes $0.016 against $0.121), which does not matter inside the complimentary pool. Latency is about the same: within half a second on the mean in every direction, luna's slowest call faster to Na'vi and slower from it.
 
-Translations a day the 2.5M complimentary pool covers, at these sizes, counting cached input as spent (OpenAI does not say whether it counts): about 750 English to Na'vi, 720 Korean to Na'vi, 890 Na'vi to English and 870 Na'vi to Korean. If cached input did not count, an English to Na'vi translation would cost about 930 tokens and the pool would cover about 2,700. The pool is shared with every other project and model on the account, so the real figure is lower.
+Translations a day the 2.5M complimentary pool covers, at these sizes, counting cached input as spent (OpenAI does not say whether it counts):
 
-Spend: this script's ledger for 2026-12-11 (UTC) holds 747,637 reported tokens from 446 answered calls plus 21 reservations held at their worst case (94,639), 842,276 in all. Of that, the grounded work took 633,410: 610,535 reported (the retrieval check needs no calls; the `--limit 3` trial 12,004, the first grounded English run 133,569, the first Na'vi to English run, stopped partway when the defect was found, 55,919, and the four runs above, 149,058 + 111,831 + 87,535 + 60,619) and two reservations never reconciled, 22,875 (the first run's output-limit call and the call in flight when that run was stopped). The four runs above came to $0.68 at list price.
+| direction | terra | luna |
+| --- | --- | --- |
+| English to Na'vi | about 740 | about 710 |
+| Korean to Na'vi | about 710 | about 680 |
+| Na'vi to English | about 890 | about 850 |
+| Na'vi to Korean | about 860 | about 840 |
+
+If cached input did not count, an English to Na'vi translation on terra would cost about 920 tokens and the pool would cover about 2,700. The pool is shared with every other project and model on the account, so the real figure is lower.
+
+**Spend.** This script's ledger for 2026-12-12 (UTC, `.cache/llm/ledger-2026-12-12.json`) holds 1,006,119 reported tokens plus two reservations never reconciled (23,058: the two generations that stopped at the output limit, `heldout-021` and trial 2's `recent-055`), 1,029,177 in all, under the 2,000,000 budget the runs were given. By run: baseline rescore 14,999; terra English to Na'vi 151,691, Na'vi to English 112,933, Na'vi to Korean 86,537, probes 58,540; luna English to Na'vi 158,235 (luna 140,444 + terra judge 17,791), Na'vi to English 116,985, Na'vi to Korean 90,450 (luna 83,789 + terra judge 6,661), probes 63,417; terra trial 2 152,332. Each run's own `usage` is in its result file. For 2026-12-11 (the first grounded runs and the trials before them) the ledger holds 747,637 reported tokens plus 94,639 in open reservations.
 
 ### Known issues, to fix after the checkpoint
 
 Each changes a prompt or a retrieval result, so each needs a re-measure of the grounded runs; none is fixed in the numbers above.
 
+- **‹iv› put at the end of the verb.** In 3 of terra's 40 rows the model wrote the subjunctive after the verb (`pengiv`, `vewngiv`, `tsuniv`) instead of at the first infix position (`piveng`, `vivewng`, `tsivun`). The rules block explains the dots but shows ‹iv› placed in no example; one example (`kame` → `kivame`) is the likely fix.
 - **English words that are also Na'vi headwords.** The input's own words are matched against Na'vi headwords, so English `way`, `to`, `ha`, `ma` or `na` brings the Na'vi entry of that spelling (`way`, "song"), and it can rank above the entry that was meant (`fya'o` for *way*). A guard: skip the headword match for an input word that already has an English gloss hit.
 - **Words the rules block covers, for recall.** The block's word list holds headwords only (`src/lang/covered.ts`). Derived pronouns the block names (`ayoe`, `ayoeng`, `moe`, `aynga`, `fo`) are not headwords; in the recorded analyses Reykunyu gives them the lemmas `oe`, `nga` and `po`, so recall counts them correctly today, but a pronoun Reykunyu lemmatizes on its own would be counted as a content word. Related, and seen in the misses: the clause marker `fyawa` (2 rows) and the pronoun `pum` (1) are neither in the block nor retrieved.
 - **Genitive of nouns in -ia.** The block gives `-yä` after a vowel and `-ä` after a consonant, o or u; whether it needs the `-ia → -iä` case is unchecked.
@@ -328,8 +368,8 @@ Each changes a prompt or a retrieval result, so each needs a re-measure of the g
 
 - Small n: 28 held-out and 12 recent rows, 18 probes. A difference of one or two rows moves a rate by several points.
 - One reference per sentence: Frommer's English is one good translation, not the only one, and chrF against it penalizes a correct paraphrase.
-- The judge is `gpt-5.6-terra`, the same model that produced the candidates. It judges the Na'vi direction from the analyzer's parse rather than its own reading of Na'vi, which limits how much it can favour its own output, but it is still a model judging its own family's work; the hand-read under the baseline above is the check on it.
+- The judge is `gpt-5.6-terra`, the same model that produced terra's candidates (luna's are judged by terra too). It judges the Na'vi direction from the analyzer's parse rather than its own reading of Na'vi, which limits how much it can favour its own output, but it is still a model judging its own family's work; the hand-read under the baseline above is the check on it.
 - Korean to Na'vi has no meaning score, only validation and gap handling on the probes.
 - The validator checks words and simple-clause case marking. `validated` means the words were verified, not the meaning.
 - A reported gap (`untranslatable`) means retrieval and the model found no verified equivalent, not that Na'vi has no word: retrieval finds 80% of the content lemmas Frommer used for held-out and recent rows, and a miss is invisible to the validator.
-- One run per config. Two grounded runs of the same rows differed by 11 validated rows, 6 of them explained by a prompt defect fixed between them; the rest is sampling.
+- Rows are unstable between runs. Two trials of the same grounded config differed in validation on 13 of 40 rows while their totals differed by one; four grounded runs of these sentences under three prompt versions validated 17, 28, 23 and 24. A difference of a few rows between configs is not evidence, and the judge's `partial`/`different` split moved on 8 of 21 rows when the same candidates were judged twice.

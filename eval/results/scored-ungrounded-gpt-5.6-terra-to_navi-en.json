@@ -44,10 +44,14 @@
       },
       "verdicts": {
         "same": 1,
-        "partial": 7,
-        "different": 9,
+        "partial": 5,
+        "different": 11,
         "unresolved": 11,
         "withheld": 0
+      },
+      "unresolvedBy": {
+        "preCheck": 11,
+        "judge": 0
       },
       "gaps": {
         "expected": 0,
@@ -87,10 +91,14 @@
       },
       "verdicts": {
         "same": 0,
-        "partial": 0,
-        "different": 4,
+        "partial": 2,
+        "different": 2,
         "unresolved": 7,
         "withheld": 1
+      },
+      "unresolvedBy": {
+        "preCheck": 7,
+        "judge": 0
       },
       "gaps": {
         "expected": 0,
@@ -135,6 +143,10 @@
         "unresolved": 18,
         "withheld": 1
       },
+      "unresolvedBy": {
+        "preCheck": 18,
+        "judge": 0
+      },
       "gaps": {
         "expected": 0,
         "correct": 0,
@@ -156,9 +168,9 @@
       "maxMs": 21785
     },
     "judge": {
-      "n": 4,
-      "meanMs": 2951,
-      "maxMs": 3526
+      "n": 21,
+      "meanMs": 3142,
+      "maxMs": 5913
     }
   },
   "records": [
@@ -198,12 +210,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "partial",
-        "reason": "It expresses that I am happy, but the subordinate clause only says that you are Na'vi with “only day,” not that your Na'vi is improving every day.",
+        "verdict": "different",
+        "reason": "The sentence says “I am happy that you may be Na’vi only [for/on] a day,” not that your Na’vi is improving every day.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 5913
         }
       }
     },
@@ -239,11 +251,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "The sentence says that a Skyperson has not come, not that the situation with the Skypeople has not improved.",
+        "reason": "The sentence says that a Skyperson/human has not come, not that the situation with the Skypeople has not improved.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 2686
         }
       }
     },
@@ -281,11 +293,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "The analysis only says “is not” and contains no meanings for practice or improvement.",
+        "reason": "The analysis only says “not be” and contains no meanings for practice or improvement.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 1491
         }
       }
     },
@@ -326,11 +338,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "The sentence means roughly “you should travel,” not a question about having suggestions for improvement.",
+        "reason": "The sentence says that you may/should travel, not whether you have suggestions for improvement.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 2437
         }
       }
     },
@@ -416,12 +428,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "partial",
-        "reason": "It says that idea/thought came from Eywa, but does not specify that it is an obligation.",
+        "verdict": "different",
+        "reason": "The sentence says that idea/thought came from Eywa, not that an obligation did.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 3729
         }
       }
     },
@@ -450,11 +462,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "partial",
-        "reason": "It says “I am sorry, but I must tell you this thing,” matching the apology and obligation to tell you but not specifically identifying it as news.",
+        "reason": "It expresses that I am sorry and must speak this to you, but it does not specifically identify the thing as news.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 3911
         }
       }
     },
@@ -499,11 +511,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "The sentence says he sees/knows children every time (possibly with future or next-time ay), not that he fulfills a duty to care for them.",
+        "reason": "The sentence says that he sees the children every time/day, not that he fulfills a duty to care for them.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 3896
         }
       }
     },
@@ -537,11 +549,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "The sentence involves a leader, flying, necessity, and goodness, not being skilled at assigning tasks.",
+        "reason": "The sentence says a leader must be good at flying, not skilled at assigning tasks.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 2893
         }
       }
     },
@@ -575,11 +587,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "The sentence says that he or she is very happy or peaceful, not that his physical and mental health are perfect.",
+        "reason": "The sentence says that he is very happy/peaceful, not that his physical and mental health are perfect.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 1787
         }
       }
     },
@@ -614,12 +626,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "partial",
-        "reason": "Your sister is described as beautiful, but the second property is “forbidden,” not intelligent.",
+        "verdict": "different",
+        "reason": "The sentence says your sister is not only beautiful but also one forbidden thing, not intelligent.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3526
+          "ms": 1593
         }
       }
     },
@@ -773,12 +785,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "different",
-        "reason": "It says you saw Peyral’s inside, not that you noticed her new earring.",
+        "verdict": "partial",
+        "reason": "It says that you saw Peyral’s inside, but does not express noticing her new earring.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2825
+          "ms": 2080
         }
       }
     },
@@ -816,11 +828,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "partial",
-        "reason": "It says that your ikran must be able to do something, but the landing and enough open space are missing.",
+        "reason": "It says your ikran must be able to do something, but it does not mention open space or landing.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1969
+          "ms": 5257
         }
       }
     },
@@ -867,11 +879,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "It describes much wind flying/coming, not lava coming out when a volcano erupts.",
+        "reason": "The sentence describes wind flying/coming, not lava coming out when a volcano erupts.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 2111
         }
       }
     },
@@ -982,12 +994,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "different",
-        "reason": "The Na’vi phrase means “Eywa be with you,” not “May Eywa bless you,” though it includes “my daughter.”",
+        "verdict": "partial",
+        "reason": "It says “Eywa be with you, my daughter,” but does not express the reference’s blessing action.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 1724
         }
       }
     },
@@ -1029,11 +1041,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "partial",
-        "reason": "It says that more than three of my siblings speak Na’vi very well, rather than that my single friend does.",
+        "reason": "It says that my plural siblings speak Na’vi very well, rather than that my singular friend speaks it extraordinarily fluently.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 3973
         }
       }
     },
@@ -1146,12 +1158,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "partial",
-        "reason": "It says he will not be able to do something to the hexapede, but the verb meaning “hit” and the reason about his trembling hands are absent.",
+        "verdict": "different",
+        "reason": "The sentence only says that he will not be able, with “rather than” the hexapede; it contains no verb meaning “hit” and no statement about his hands trembling.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 4276
         }
       }
     },
@@ -1321,7 +1333,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 1542
         }
       }
     },
@@ -1401,12 +1413,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "different",
-        "reason": "It says that you want to fly with/relative to me, not accompany me to a celebration.",
+        "verdict": "partial",
+        "reason": "It asks whether you want to fly with me, but it does not mention accompanying me to a celebration.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 3080
         }
       }
     },
@@ -1453,11 +1465,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "The analysis describes three arriving first at my home, not three generations living together there.",
+        "reason": "The sentence describes three coming/arriving (with “first” and “my home”), not three generations living together in the speaker’s home.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 4128
         }
       }
     },
@@ -1578,11 +1590,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "The analysis means roughly “Who might travel, this thing,” not that the way something is used surprises the speaker.",
+        "reason": "The sentence asks who might travel with/for this thing, not how using it surprises the speaker.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": null
+          "ms": 2244
         }
       }
     },
@@ -1791,14 +1803,28 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "different",
-        "reason": "It asks who the children who are brothers and sisters to you are, not how many sons and daughters you have.",
+        "verdict": "partial",
+        "reason": "It asks which male and female children are yours, rather than how many sons and daughters you have.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3484
+          "ms": 5223
         }
       }
     }
-  ]
+  ],
+  "rescored": {
+    "date": "2026-12-12T00:14:59.503Z",
+    "usage": {
+      "gpt-5.6-terra": {
+        "uncachedInput": 11706,
+        "cachedInput": 0,
+        "cacheWrite": 0,
+        "output": 3293,
+        "total": 14999,
+        "sent": 21,
+        "fromCache": 0
+      }
+    }
+  }
 }

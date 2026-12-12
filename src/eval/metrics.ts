@@ -106,6 +106,9 @@ export interface ToNaviMetrics {
   // `passed` over the checked rows (`passed` + `failed`).
   caseAgreement: Count;
   verdicts: Record<NaviVerdict | 'withheld', number> | null;
+  // Where the `unresolved` verdicts came from: the pre-check (no exact parse, no judge call, no
+  // judge model) or the judge's own answer about an ambiguous word.
+  unresolvedBy: { preCheck: number; judge: number };
   gaps: {
     expected: number;
     correct: number;
@@ -153,7 +156,7 @@ export function toNaviMetrics(records: ToNaviRecord[]): ToNaviMetrics {
   for (const r of records.filter((x) => x.expectGap)) {
     gaps.expected++;
     const result = r.result;
-    if (!result || result.status === 'validation_unavailable') gaps.noOutput++;
+    if (!result || result.status === 'validation_unavailable' || result.errors.some((e) => e.code === 'no_words')) gaps.noOutput++;
     else if (result.errors.some((e) => OUT_OF_DICTIONARY.has(e.code))) gaps.invented++;
     else if (namesConcept(r)) gaps.correct++;
     else if (result.untranslatable.length > 0) gaps.otherFlag++;
@@ -172,6 +175,10 @@ export function toNaviMetrics(records: ToNaviRecord[]): ToNaviMetrics {
       judged.length > 0
         ? tally(['same', 'partial', 'different', 'unresolved', 'withheld'], judged.map((r) => r.judged!.verdict))
         : null,
+    unresolvedBy: {
+      preCheck: judged.filter((r) => r.judged!.verdict === 'unresolved' && r.judged!.model === null).length,
+      judge: judged.filter((r) => r.judged!.verdict === 'unresolved' && r.judged!.model !== null).length,
+    },
     gaps,
     falseFlags: { k: noGap.filter((r) => (r.result?.untranslatable.length ?? 0) > 0).length, of: noGap.length },
   };

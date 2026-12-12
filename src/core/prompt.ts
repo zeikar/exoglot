@@ -62,7 +62,7 @@ const RULES = `You translate between Na'vi, the language of the Na'vi in Avatar,
 
 # Output
 - \`sentence\`: the translation alone, as plain text; the brackets ‹ › are for \`intended_affixes\` only.
-- \`tokens\`: when the translation is Na'vi, one entry per word of \`sentence\` in order: \`surface\` as written there, \`lemma\` its dictionary form as an entry spells it, with no affix (kame, not kìmame), \`pos\` its part of speech, and \`intended_affixes\` every affix you added to the lemma (prefixes as \`ay-\`, infixes as \`‹ei›\`, suffixes as \`-l\`). When the translation is not Na'vi, an empty list.
+- \`tokens\`: when the translation is Na'vi, one entry per word of \`sentence\` in order: \`surface\` as written there, \`lemma\` its dictionary form as an entry spells it, with no affix (kame, not kìmame), \`pos\` its part of speech, and \`intended_affixes\` every affix the surface form carries, spoken or not: a short plural \`sute\` has lemma \`tute\` and claims \`ay-\`, though the ay is not written (prefixes as \`ay-\`, infixes as \`‹ei›\`, suffixes as \`-l\`). When the translation is not Na'vi, an empty list.
 - \`untranslatable\`: when the translation is Na'vi, the concepts you left out. When it is not Na'vi, or nothing was left out, an empty list.
 
 # Na'vi input

@@ -5,7 +5,7 @@ import { retrieve, type Retrieval } from '../lexicon/retrieve';
 import type { Morphology, UpstreamFailure } from '../morphology/types';
 import { validate, type Claim } from '../validate';
 import { examplesForKeywords, examplesForNavi } from './examples';
-import type { Generate } from './llm';
+import { LlmError, type Generate } from './llm';
 import { normalize } from './normalize';
 import { maskUnknownWords, restoreSpans } from './placeholders';
 import { fromNaviContent, rulesBlock, toNaviContent } from './prompt';
@@ -108,6 +108,9 @@ async function fromNavi(text: string, language: LanguageAdapter, deps: PipelineD
     schema: translationSchema,
     schemaName: SCHEMA_NAME,
   });
+  // A blank translation is no translation. To Na'vi a blank sentence is a no_words draft that keeps
+  // its gap flags, so only this direction treats it as a schema error.
+  if (output.sentence.trim() === '') throw new LlmError('schema', 'output does not match the schema: sentence is blank');
   const common = { ...base, untranslatable: output.untranslatable };
   const restored = restoreSpans(output.sentence, masked);
   if (!restored.ok) {

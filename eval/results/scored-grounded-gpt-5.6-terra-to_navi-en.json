@@ -10,45 +10,50 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 28246,
-      "cachedInput": 94380,
-      "cacheWrite": 2420,
-      "output": 24012,
-      "total": 149058,
-      "sent": 64,
-      "fromCache": 8
+      "uncachedInput": 32460,
+      "cachedInput": 95511,
+      "cacheWrite": 0,
+      "output": 23720,
+      "total": 151691,
+      "sent": 69,
+      "fromCache": 1
     }
   },
-  "costAtListPrice": 0.369562,
+  "costAtListPrice": 0.3686622,
   "metrics": {
     "heldout": {
       "n": 28,
-      "failed": 0,
+      "failed": 1,
       "drafts": 6,
       "validated": {
-        "k": 19,
+        "k": 15,
         "of": 28
       },
       "categories": {
-        "claim_mismatch": 4,
-        "corrected_form": 3,
-        "unknown_word": 5
+        "call_failed": 1,
+        "claim_mismatch": 7,
+        "corrected_form": 6,
+        "unknown_word": 1
       },
       "caseOutcomes": {
-        "passed": 14,
+        "passed": 10,
         "failed": 0,
-        "unchecked": 14
+        "unchecked": 17
       },
       "caseAgreement": {
-        "k": 14,
-        "of": 14
+        "k": 10,
+        "of": 10
       },
       "verdicts": {
-        "same": 18,
-        "partial": 2,
-        "different": 0,
-        "unresolved": 8,
-        "withheld": 0
+        "same": 15,
+        "partial": 5,
+        "different": 1,
+        "unresolved": 6,
+        "withheld": 1
+      },
+      "unresolvedBy": {
+        "preCheck": 6,
+        "judge": 0
       },
       "gaps": {
         "expected": 0,
@@ -68,13 +73,12 @@
       "failed": 0,
       "drafts": 2,
       "validated": {
-        "k": 9,
+        "k": 8,
         "of": 12
       },
       "categories": {
-        "corrected_form": 1,
         "claim_mismatch": 2,
-        "unknown_word": 1
+        "unknown_word": 2
       },
       "caseOutcomes": {
         "passed": 4,
@@ -86,11 +90,15 @@
         "of": 4
       },
       "verdicts": {
-        "same": 5,
-        "partial": 0,
+        "same": 9,
+        "partial": 1,
         "different": 0,
-        "unresolved": 7,
+        "unresolved": 2,
         "withheld": 0
+      },
+      "unresolvedBy": {
+        "preCheck": 2,
+        "judge": 0
       },
       "gaps": {
         "expected": 0,
@@ -101,38 +109,43 @@
         "noOutput": 0
       },
       "falseFlags": {
-        "k": 0,
+        "k": 1,
         "of": 12
       }
     },
     "all": {
       "n": 40,
-      "failed": 0,
+      "failed": 1,
       "drafts": 8,
       "validated": {
-        "k": 28,
+        "k": 23,
         "of": 40
       },
       "categories": {
-        "claim_mismatch": 6,
-        "corrected_form": 4,
-        "unknown_word": 6
+        "call_failed": 1,
+        "claim_mismatch": 9,
+        "corrected_form": 6,
+        "unknown_word": 3
       },
       "caseOutcomes": {
-        "passed": 18,
+        "passed": 14,
         "failed": 0,
-        "unchecked": 22
+        "unchecked": 25
       },
       "caseAgreement": {
-        "k": 18,
-        "of": 18
+        "k": 14,
+        "of": 14
       },
       "verdicts": {
-        "same": 23,
-        "partial": 2,
-        "different": 0,
-        "unresolved": 15,
-        "withheld": 0
+        "same": 24,
+        "partial": 6,
+        "different": 1,
+        "unresolved": 8,
+        "withheld": 1
+      },
+      "unresolvedBy": {
+        "preCheck": 8,
+        "judge": 0
       },
       "gaps": {
         "expected": 0,
@@ -143,7 +156,7 @@
         "noOutput": 0
       },
       "falseFlags": {
-        "k": 2,
+        "k": 3,
         "of": 40
       }
     },
@@ -166,33 +179,33 @@
       "covered": {
         "n": 20,
         "validated": {
-          "k": 16,
+          "k": 15,
           "of": 20
         },
         "verdicts": {
-          "same": 13,
-          "partial": 0,
+          "same": 17,
+          "partial": 2,
           "different": 0,
-          "unresolved": 7,
+          "unresolved": 1,
           "withheld": 0
         },
         "falseFlags": {
-          "k": 0,
+          "k": 1,
           "of": 20
         }
       },
       "missed": {
         "n": 20,
         "validated": {
-          "k": 12,
+          "k": 8,
           "of": 20
         },
         "verdicts": {
-          "same": 10,
-          "partial": 2,
-          "different": 0,
-          "unresolved": 8,
-          "withheld": 0
+          "same": 7,
+          "partial": 4,
+          "different": 1,
+          "unresolved": 7,
+          "withheld": 1
         },
         "falseFlags": {
           "k": 2,
@@ -201,24 +214,24 @@
       }
     },
     "tokens": {
-      "n": 40,
-      "meanPrompt": 2801,
-      "maxPrompt": 2999,
-      "meanPerTranslation": 3351,
-      "cachedInput": 94380,
-      "outputLimit": 0
+      "n": 39,
+      "meanPrompt": 2827,
+      "maxPrompt": 3028,
+      "meanPerTranslation": 3367,
+      "cachedInput": 95511,
+      "outputLimit": 1
     }
   },
   "latency": {
     "candidate": {
-      "n": 40,
-      "meanMs": 7638,
-      "maxMs": 17744
+      "n": 39,
+      "meanMs": 6881,
+      "maxMs": 15423
     },
     "judge": {
-      "n": 32,
-      "meanMs": 2661,
-      "maxMs": 7615
+      "n": 31,
+      "meanMs": 2289,
+      "maxMs": 7951
     }
   },
   "records": [
@@ -229,36 +242,27 @@
       "reference": "I’m delighted that your Na’vi is improving every day.",
       "model": {
         "requested": "gpt-5.6-terra",
-        "reported": "gpt-5.6-terra",
-        "ms": 7926
+        "reported": null,
+        "ms": null
       },
-      "failure": null,
+      "failure": {
+        "kind": "incomplete",
+        "message": "response incomplete: max_output_tokens"
+      },
       "tokens": {
-        "prompt": 2892,
+        "prompt": null,
         "cachedInput": 0,
-        "total": 3408,
-        "calls": 1
+        "total": 0,
+        "calls": 0
       },
       "direction": "to_navi",
-      "result": {
-        "direction": "to_navi",
-        "caseCheck": "passed",
-        "warnings": [],
-        "untranslatable": [],
-        "status": "validated",
-        "sentence": "Ngeyä Na'vi tsan'eiul fratrr.",
-        "errors": []
-      },
+      "result": null,
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "same",
-        "reason": "It says that your Na’vi improves every day, with positive affect expressing the speaker’s delight.",
-        "model": {
-          "requested": "gpt-5.6-terra",
-          "reported": "gpt-5.6-terra",
-          "ms": 1846
-        }
+        "verdict": "withheld",
+        "reason": "the translation call failed",
+        "model": null
       },
       "grounding": {
         "keywords": [
@@ -287,13 +291,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 6350
+        "ms": 5008
       },
       "failure": null,
       "tokens": {
-        "prompt": 2789,
-        "cachedInput": 2420,
-        "total": 3219,
+        "prompt": 2818,
+        "cachedInput": 2449,
+        "total": 3196,
         "calls": 1
       },
       "direction": "to_navi",
@@ -303,26 +307,29 @@
         "warnings": [],
         "untranslatable": [],
         "status": "unvalidated",
-        "sentence": "Tìfkeytok hu Sawtute ke tsan'olul kaw'it.",
+        "draft": "Tìfkeytok hu Sawtute ke tsanol'ul kaw'it.",
         "errors": [
           {
             "code": "claim_mismatch",
             "unit": 2,
             "message": "the claimed lemma and affixes match no parse of \"Sawtute\"",
             "hint": "tawtute ay-"
+          },
+          {
+            "code": "corrected_form",
+            "unit": 4,
+            "message": "\"tsanol'ul\" only parses after correction",
+            "hint": "tsan'olul (tsan'ul)",
+            "replacement": "tsan'olul"
           }
         ]
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "same",
-        "reason": "It states that the situation with the plural Skypeople has not improved at all, with perfective aspect matching “hasn’t improved.”",
-        "model": {
-          "requested": "gpt-5.6-terra",
-          "reported": "gpt-5.6-terra",
-          "ms": 2041
-        }
+        "verdict": "unresolved",
+        "reason": "\"tsanol'ul\" has no exact parse",
+        "model": null
       },
       "grounding": {
         "keywords": [
@@ -354,13 +361,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 5384
+        "ms": 4718
       },
       "failure": null,
       "tokens": {
-        "prompt": 2643,
-        "cachedInput": 2420,
-        "total": 2910,
+        "prompt": 2672,
+        "cachedInput": 2449,
+        "total": 3021,
         "calls": 1
       },
       "direction": "to_navi",
@@ -382,11 +389,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "partial",
-        "reason": "It says “There is no improvement,” but does not express “without practice.”",
+        "reason": "It says “there is no improvement,” but it omits “without practice.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1922
+          "ms": 2299
         }
       },
       "grounding": {
@@ -416,34 +423,41 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 7117
+        "ms": 4711
       },
       "failure": null,
       "tokens": {
-        "prompt": 2820,
-        "cachedInput": 2420,
-        "total": 3296,
+        "prompt": 2849,
+        "cachedInput": 2449,
+        "total": 3234,
         "calls": 1
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "passed",
+        "caseCheck": "unchecked",
         "warnings": [],
         "untranslatable": [],
-        "status": "validated",
-        "sentence": "Lu ngaru aysämok fpi sìtsan'ul srak?",
-        "errors": []
+        "status": "unvalidated",
+        "sentence": "Srake lu ngaru aysämok fpi sìtsan'ul?",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 5,
+            "message": "the claimed lemma and affixes match no parse of \"sìtsan'ul?\"",
+            "hint": "tìtsan'ul"
+          }
+        ]
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It asks whether you have plural suggestions for the benefit of improvement.",
+        "reason": "It asks whether you have plural suggestions for improvement, with the dative marking the possessor.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1761
+          "ms": 1568
         }
       },
       "grounding": {
@@ -471,13 +485,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 6118
+        "ms": 5581
       },
       "failure": null,
       "tokens": {
-        "prompt": 2810,
-        "cachedInput": 2420,
-        "total": 3298,
+        "prompt": 2839,
+        "cachedInput": 2449,
+        "total": 3281,
         "calls": 1
       },
       "direction": "to_navi",
@@ -487,7 +501,7 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "sentence": "Peyä sängä'änä tìfe'ul lu nìtxan leyewla.",
+        "sentence": "Säfe'ul sängä'änä peyä lu nìtxan leyewla.",
         "errors": []
       },
       "expectGap": false,
@@ -498,7 +512,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2209
+          "ms": 1939
         }
       },
       "grounding": {
@@ -526,13 +540,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 4134
+        "ms": 4056
       },
       "failure": null,
       "tokens": {
-        "prompt": 2781,
-        "cachedInput": 2420,
-        "total": 2966,
+        "prompt": 2810,
+        "cachedInput": 2449,
+        "total": 3068,
         "calls": 1
       },
       "direction": "to_navi",
@@ -549,11 +563,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that that obligation comes from Eywa.",
+        "reason": "The sentence states that that obligation comes from Eywa, with Eywa marked by the source adposition ta.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1777
+          "ms": 1626
         }
       },
       "grounding": {
@@ -580,13 +594,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 5142
+        "ms": 6361
       },
       "failure": null,
       "tokens": {
-        "prompt": 2664,
-        "cachedInput": 2420,
-        "total": 3056,
+        "prompt": 2693,
+        "cachedInput": 2449,
+        "total": 3199,
         "calls": 1
       },
       "direction": "to_navi",
@@ -596,7 +610,7 @@
         "warnings": [],
         "untranslatable": [],
         "status": "unvalidated",
-        "draft": "Ngaytxoa, oe zene pengiv ngaru fìfmawnt.",
+        "draft": "Ngaytxoa, oe zene pengiv ngar fìfmawnit.",
         "errors": [
           {
             "code": "corrected_form",
@@ -604,13 +618,6 @@
             "message": "\"pengiv\" only parses after correction",
             "hint": "piveng (peng)",
             "replacement": "piveng"
-          },
-          {
-            "code": "corrected_form",
-            "unit": 5,
-            "message": "\"fìfmawnt.\" only parses after correction",
-            "hint": "fìfmawnit (fmawn)",
-            "replacement": "fìfmawnit"
           }
         ]
       },
@@ -650,35 +657,39 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 9591
+        "ms": 8872
       },
       "failure": null,
       "tokens": {
-        "prompt": 2860,
-        "cachedInput": 2420,
-        "total": 3546,
+        "prompt": 2889,
+        "cachedInput": 2449,
+        "total": 3616,
         "calls": 1
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "passed",
+        "caseCheck": "unchecked",
         "warnings": [],
         "untranslatable": [],
-        "status": "validated",
-        "sentence": "Peyä tsonìri, pol ayevit vewng fratrr.",
-        "errors": []
+        "status": "unvalidated",
+        "draft": "Lu por tson fte pol vewngiv 'evit fratrr.",
+        "errors": [
+          {
+            "code": "corrected_form",
+            "unit": 5,
+            "message": "\"vewngiv\" only parses after correction",
+            "hint": "vivewng (vewng)",
+            "replacement": "vivewng"
+          }
+        ]
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "same",
-        "reason": "He is the agent who takes care of his kids, with his duty topicalized and the action specified as daily.",
-        "model": {
-          "requested": "gpt-5.6-terra",
-          "reported": "gpt-5.6-terra",
-          "ms": 2024
-        }
+        "verdict": "unresolved",
+        "reason": "\"vewngiv\" has no exact parse",
+        "model": null
       },
       "grounding": {
         "keywords": [
@@ -712,13 +723,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 8716
+        "ms": 8333
       },
       "failure": null,
       "tokens": {
-        "prompt": 2871,
-        "cachedInput": 2420,
-        "total": 3506,
+        "prompt": 2900,
+        "cachedInput": 2449,
+        "total": 3584,
         "calls": 1
       },
       "direction": "to_navi",
@@ -728,18 +739,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "sentence": "Sìltsan a eyktan zene livu tsulfätu tìkxìmìri.",
+        "sentence": "Sìltsana eyktan zene livu tìkxìmä tsulfätu.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "Under the adjective-plus-attributive reading it means a good leader must be an expert at assigning tasks, but the alternative plural-noun reading of the first word does not.",
+        "verdict": "same",
+        "reason": "It states that a good leader must be a master/expert of assigning tasks.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 4560
+          "ms": 1735
         }
       },
       "grounding": {
@@ -770,13 +781,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3801
+        "ms": 4262
       },
       "failure": null,
       "tokens": {
-        "prompt": 2771,
-        "cachedInput": 2420,
-        "total": 3011,
+        "prompt": 2800,
+        "cachedInput": 2449,
+        "total": 3106,
         "calls": 1
       },
       "direction": "to_navi",
@@ -793,11 +804,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that his physical health and mental wellbeing are perfect.",
+        "reason": "It states that his physical health and mental wellbeing are perfect.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1912
+          "ms": 1623
         }
       },
       "grounding": {
@@ -825,13 +836,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 5637
+        "ms": 3894
       },
       "failure": null,
       "tokens": {
-        "prompt": 2863,
-        "cachedInput": 2420,
-        "total": 3265,
+        "prompt": 2892,
+        "cachedInput": 2449,
+        "total": 3196,
         "calls": 1
       },
       "direction": "to_navi",
@@ -841,18 +852,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "sentence": "Tsmuke ngeyä lu ken'aw yuey släkop kanu.",
+        "sentence": "Ngeyä tsmuke lu ken'aw yuey släkop kanu.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence identifies your sister as not only beautiful but also intelligent.",
+        "reason": "The sentence states that your sister is not only beautiful but also intelligent.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1981
+          "ms": 1636
         }
       },
       "grounding": {
@@ -881,13 +892,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 6517
+        "ms": 5450
       },
       "failure": null,
       "tokens": {
-        "prompt": 2754,
-        "cachedInput": 2420,
-        "total": 3233,
+        "prompt": 2783,
+        "cachedInput": 2449,
+        "total": 3192,
         "calls": 1
       },
       "direction": "to_navi",
@@ -897,18 +908,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "sentence": "Ngeyä aysìpawm frakrr lu ngäzìk släkop letsranten.",
+        "sentence": "Ngeyä aysìpawm lu frakrr ngäzìk släkop letsranten.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The possessed plural questions are stated to be always difficult and also important.",
+        "reason": "The sentence states that your plural questions are always difficult and also important.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1566
+          "ms": 1445
         }
       },
       "grounding": {
@@ -937,13 +948,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 4984
+        "ms": 5025
       },
       "failure": null,
       "tokens": {
-        "prompt": 2942,
-        "cachedInput": 2420,
-        "total": 3338,
+        "prompt": 2971,
+        "cachedInput": 2449,
+        "total": 3357,
         "calls": 1
       },
       "direction": "to_navi",
@@ -953,7 +964,7 @@
         "warnings": [],
         "untranslatable": [],
         "status": "unvalidated",
-        "sentence": "Sawtuteyä tìpähem lu nawm a kxap Na'viru.",
+        "sentence": "Sawtuteyä tìpähem lu nawma kxap Na'viru.",
         "errors": [
           {
             "code": "claim_mismatch",
@@ -966,12 +977,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "The noun reading of kxap gives the stated great threat, but its alternative verb reading does not clearly do so.",
+        "verdict": "same",
+        "reason": "It states that the Sky People's arrival was a great threat to the Na'vi.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 6177
+          "ms": 2312
         }
       },
       "grounding": {
@@ -1004,13 +1015,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 10011
+        "ms": 14882
       },
       "failure": null,
       "tokens": {
-        "prompt": 2857,
-        "cachedInput": 2420,
-        "total": 3582,
+        "prompt": 2886,
+        "cachedInput": 2449,
+        "total": 4070,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1020,21 +1031,26 @@
         "warnings": [],
         "untranslatable": [],
         "status": "unvalidated",
-        "draft": "Oel ngeyä kxapnga'a aylì'ut ke tsngay nì'it.",
+        "sentence": "Ngeyä aylì'u akxapnga' ke kxap si oer nì'it.",
         "errors": [
           {
-            "code": "unknown_word",
-            "unit": 5,
-            "message": "\"tsngay\" is not a word the analyzer knows"
+            "code": "claim_mismatch",
+            "unit": 0,
+            "message": "the claimed lemma and affixes match no parse of \"Ngeyä\"",
+            "hint": "nga -ä"
           }
         ]
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"tsngay\" has no exact parse",
-        "model": null
+        "verdict": "different",
+        "reason": "The sentence says that your threatening words do not threaten me at all, rather than that they do not scare me.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2796
+        }
       },
       "grounding": {
         "keywords": [
@@ -1067,13 +1083,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 6299
+        "ms": 5325
       },
       "failure": null,
       "tokens": {
-        "prompt": 2753,
-        "cachedInput": 2420,
-        "total": 3190,
+        "prompt": 2782,
+        "cachedInput": 2449,
+        "total": 3145,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1083,18 +1099,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "sentence": "Srake ngal Peyralä mipa miktsangit tsameri",
+        "sentence": "Srake ngal Peyralä mipa miktsangit tsameri?",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It asks whether you noticed Peyral’s new earring, with the correct possessor, object, and past noticing event.",
+        "reason": "It asks whether you noticed Peyral’s new earring, with you as agent and the earring as the direct object.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2186
+          "ms": 2093
         }
       },
       "grounding": {
@@ -1122,13 +1138,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 9759
+        "ms": 9169
       },
       "failure": null,
       "tokens": {
-        "prompt": 2897,
-        "cachedInput": 2420,
-        "total": 3671,
+        "prompt": 2926,
+        "cachedInput": 2449,
+        "total": 3713,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1138,18 +1154,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "unvalidated",
-        "draft": "Ngeyä ikranìl ngipit apiak nìtam kin, fte tsuniv kllwiv.",
+        "draft": "Ngey ikranìl nìtam a piak ngipit kin fte tsuniv kllwiv.",
         "errors": [
           {
             "code": "corrected_form",
-            "unit": 7,
+            "unit": 8,
             "message": "\"tsuniv\" only parses after correction",
             "hint": "tsivun (tsun)",
             "replacement": "tsivun"
           },
           {
             "code": "unknown_word",
-            "unit": 8,
+            "unit": 9,
             "message": "\"kllwiv.\" is not a word the analyzer knows"
           }
         ]
@@ -1191,34 +1207,34 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 6954
+        "ms": 8777
       },
       "failure": null,
       "tokens": {
-        "prompt": 2859,
-        "cachedInput": 2420,
-        "total": 3413,
+        "prompt": 2888,
+        "cachedInput": 2449,
+        "total": 3597,
         "calls": 1
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "passed",
+        "caseCheck": "unchecked",
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "sentence": "Krra txepramä txekxumpay nìtxan wrrza'u.",
+        "sentence": "Krra txepram wrrza'u, txekxumpay nìtxan wrrza'u.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "same",
-        "reason": "The sentence states that when a volcano erupts, much lava comes out.",
+        "verdict": "partial",
+        "reason": "The lava comes out in great quantity, but the conditional clause says the volcano “comes out/emerges” rather than that it erupts.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1884
+          "ms": 7951
         }
       },
       "grounding": {
@@ -1255,13 +1271,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 8682
+        "ms": 9749
       },
       "failure": null,
       "tokens": {
-        "prompt": 2823,
-        "cachedInput": 2420,
-        "total": 3487,
+        "prompt": 2852,
+        "cachedInput": 2449,
+        "total": 3578,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1270,19 +1286,26 @@
         "caseCheck": "unchecked",
         "warnings": [],
         "untranslatable": [],
-        "status": "validated",
-        "sentence": "Txonam unil soli oe, tsnì oe tswerayon Neytirihu.",
-        "errors": []
+        "status": "unvalidated",
+        "sentence": "Txonam oel futa oe tswarmayon Neytirihu uniltsama.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 2,
+            "message": "the claimed lemma and affixes match no parse of \"futa\"",
+            "hint": "fwa -t"
+          }
+        ]
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that last night I dreamed that I was flying with Neytiri.",
+        "reason": "It says that last night I dreamed a past ongoing event of myself flying with Neytiri.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1760
+          "ms": 2404
         }
       },
       "grounding": {
@@ -1311,13 +1334,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 13248
+        "ms": 11543
       },
       "failure": null,
       "tokens": {
-        "prompt": 2938,
-        "cachedInput": 2420,
-        "total": 3994,
+        "prompt": 2967,
+        "cachedInput": 2449,
+        "total": 4030,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1327,7 +1350,7 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "sentence": "Aho ne Eywa, maitan, fte Nawma Sa'nokìl ngaru tìtxurit tìyevìng.",
+        "sentence": "Aho ne Eywa, maitan, fte Sa'nokìl atuvom ngaru tìtxurit tìyevìng.",
         "errors": []
       },
       "expectGap": false,
@@ -1338,7 +1361,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2261
+          "ms": 1590
         }
       },
       "grounding": {
@@ -1369,13 +1392,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 12180
+        "ms": 8420
       },
       "failure": null,
       "tokens": {
-        "prompt": 2780,
-        "cachedInput": 2420,
-        "total": 3675,
+        "prompt": 2809,
+        "cachedInput": 2449,
+        "total": 3473,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1385,19 +1408,13 @@
         "warnings": [],
         "untranslatable": [],
         "status": "unvalidated",
-        "sentence": "Eywal tsunslu tivìng syawn ngati, maite.",
+        "sentence": "Eywal ngaru tìng syawn, maite.",
         "errors": [
           {
             "code": "claim_mismatch",
             "unit": 2,
-            "message": "the claimed lemma and affixes match no parse of \"tivìng\"",
-            "hint": "tìng ‹iv›"
-          },
-          {
-            "code": "claim_mismatch",
-            "unit": 3,
-            "message": "the claimed lemma and affixes match no parse of \"syawn\"",
-            "hint": "syawn"
+            "message": "the claimed lemma and affixes match no parse of \"tìng syawn,\"",
+            "hint": "tìng syawn"
           }
         ]
       },
@@ -1405,11 +1422,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It expresses a wish that Eywa give a blessing to you, addressed as my daughter.",
+        "reason": "Eywa is the agent, you are the dative recipient, and the verb is “bless,” followed by the address “my daughter.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2369
+          "ms": 1649
         }
       },
       "grounding": {
@@ -1440,13 +1457,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 8455
+        "ms": 6639
       },
       "failure": null,
       "tokens": {
-        "prompt": 2901,
-        "cachedInput": 2420,
-        "total": 3593,
+        "prompt": 2930,
+        "cachedInput": 2449,
+        "total": 3575,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1454,25 +1471,20 @@
         "direction": "to_navi",
         "caseCheck": "passed",
         "warnings": [],
-        "untranslatable": [
-          {
-            "concept": "fluently",
-            "reason": "No known Na'vi word for this manner of speaking was provided or certain."
-          }
-        ],
+        "untranslatable": [],
         "status": "validated",
-        "sentence": "Oeyä 'eylanìl Na'vit nìtxankeltrrtrr plltxe.",
+        "sentence": "Oeyä 'eylanìl Na'vit nìtxankeltrrtrr nìNa'vi plltxe.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "same",
-        "reason": "The sentence says that my friend speaks Na’vi extraordinarily fluently.",
+        "verdict": "partial",
+        "reason": "It says that my friend speaks extraordinarily in a Na’vi-like manner, but the analysis does not make Na’vi the language/object being spoken.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1918
+          "ms": 1791
         }
       },
       "grounding": {
@@ -1505,13 +1517,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 5952
+        "ms": 6164
       },
       "failure": null,
       "tokens": {
-        "prompt": 2783,
-        "cachedInput": 2420,
-        "total": 3215,
+        "prompt": 2812,
+        "cachedInput": 2449,
+        "total": 3275,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1519,23 +1531,26 @@
         "direction": "to_navi",
         "caseCheck": "unchecked",
         "warnings": [],
-        "untranslatable": [],
-        "status": "unvalidated",
-        "draft": "Hì'i txep pamalon mì tseptseng.",
-        "errors": [
+        "untranslatable": [
           {
-            "code": "unknown_word",
-            "unit": 4,
-            "message": "\"tseptseng.\" is not a word the analyzer knows"
+            "concept": "fireplace",
+            "reason": "No exact Na'vi word is available; the location is omitted."
           }
-        ]
+        ],
+        "status": "validated",
+        "sentence": "Hì'i a txep parmalon.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"tseptseng.\" has no exact parse",
-        "model": null
+        "verdict": "partial",
+        "reason": "It says that a small fire was burning, but it does not express that this occurred in the fireplace.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1788
+        }
       },
       "grounding": {
         "keywords": [
@@ -1564,13 +1579,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 7652
+        "ms": 4638
       },
       "failure": null,
       "tokens": {
-        "prompt": 2999,
-        "cachedInput": 2420,
-        "total": 3564,
+        "prompt": 3028,
+        "cachedInput": 2449,
+        "total": 3351,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1580,18 +1595,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "sentence": "Fìutralä rìn lu rem aletsranten fpi Na'vi.",
+        "sentence": "Lu Na'viru fìutralä rìn rem aletsranten.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that this tree’s wood is important fuel for the Na’vi.",
+        "reason": "It states that this tree's wood is important fuel for the Na'vi.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1997
+          "ms": 1602
         }
       },
       "grounding": {
@@ -1621,13 +1636,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 17744
+        "ms": 9805
       },
       "failure": null,
       "tokens": {
-        "prompt": 2785,
-        "cachedInput": 2420,
-        "total": 4026,
+        "prompt": 2814,
+        "cachedInput": 2449,
+        "total": 3586,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1636,20 +1651,24 @@
         "caseCheck": "unchecked",
         "warnings": [],
         "untranslatable": [],
-        "status": "validated",
-        "sentence": "Peyä mesyokx rìkxi, ha pol yerikit hayupx.",
-        "errors": []
+        "status": "unvalidated",
+        "draft": "Peyä aysyokx rìkxi, ha pol ke taysun hivupx yerikit.",
+        "errors": [
+          {
+            "code": "corrected_form",
+            "unit": 6,
+            "message": "\"taysun\" only parses after correction",
+            "hint": "tsayun (tsun)",
+            "replacement": "tsayun"
+          }
+        ]
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "partial",
-        "reason": "It says his hands tremble and he will miss the hexapede, but does not express that he will be unable to hit it.",
-        "model": {
-          "requested": "gpt-5.6-terra",
-          "reported": "gpt-5.6-terra",
-          "ms": 2893
-        }
+        "verdict": "unresolved",
+        "reason": "\"taysun\" has no exact parse",
+        "model": null
       },
       "grounding": {
         "keywords": [
@@ -1679,13 +1698,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 9093
+        "ms": 15423
       },
       "failure": null,
       "tokens": {
-        "prompt": 2760,
-        "cachedInput": 2420,
-        "total": 3437,
+        "prompt": 2789,
+        "cachedInput": 2449,
+        "total": 4045,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1695,27 +1714,26 @@
         "warnings": [],
         "untranslatable": [],
         "status": "unvalidated",
-        "draft": "Fayalo peyä ke kenong tìsayti a fngo poti.",
+        "sentence": "Fayhemìl peyä ke kenong tìsayit a fngo' pol.",
         "errors": [
           {
             "code": "claim_mismatch",
             "unit": 0,
-            "message": "the claimed lemma and affixes match no parse of \"Fayalo\"",
-            "hint": "alo ay- fì-"
-          },
-          {
-            "code": "unknown_word",
-            "unit": 6,
-            "message": "\"fngo\" is not a word the analyzer knows"
+            "message": "the claimed lemma and affixes match no parse of \"Fayhemìl\"",
+            "hint": "kem ay- fì- -l"
           }
         ]
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"fngo\" has no exact parse",
-        "model": null
+        "verdict": "partial",
+        "reason": "The actions do not represent loyalty, but the Na’vi says he requires the loyalty, rather than that loyalty is required of him.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 4967
+        }
       },
       "grounding": {
         "keywords": [
@@ -1742,13 +1760,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3201
+        "ms": 3066
       },
       "failure": null,
       "tokens": {
-        "prompt": 2673,
-        "cachedInput": 2420,
-        "total": 2893,
+        "prompt": 2702,
+        "cachedInput": 2449,
+        "total": 2917,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1769,7 +1787,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1991
+          "ms": 1452
         }
       },
       "grounding": {
@@ -1796,13 +1814,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 8268
+        "ms": 9110
       },
       "failure": null,
       "tokens": {
-        "prompt": 2894,
-        "cachedInput": 2420,
-        "total": 3513,
+        "prompt": 2923,
+        "cachedInput": 2449,
+        "total": 3658,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1812,18 +1830,14 @@
         "warnings": [],
         "untranslatable": [],
         "status": "unvalidated",
-        "draft": "Mì tsalik mì peyä txewluke ftxulì'u, oe hamum.",
+        "draft": "Mì lik säftxulì'uyä a tì'iluke peyä, hum oe.",
         "errors": [
           {
-            "code": "unknown_word",
-            "unit": 1,
-            "message": "\"tsalik\" is not a word the analyzer knows"
-          },
-          {
             "code": "corrected_form",
-            "unit": 3,
-            "message": "\"peyä\" only parses after correction",
-            "hint": "pxeyìyä (yì)"
+            "unit": 2,
+            "message": "\"säftxulì'uyä\" only parses after correction",
+            "hint": "säftxulì'uä (säftxulì'u)",
+            "replacement": "säftxulì'uä"
           }
         ]
       },
@@ -1831,7 +1845,7 @@
       "gapTerms": [],
       "judged": {
         "verdict": "unresolved",
-        "reason": "\"tsalik\" has no exact parse",
+        "reason": "\"säftxulì'uyä\" has no exact parse",
         "model": null
       },
       "grounding": {
@@ -1859,13 +1873,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 6153
+        "ms": 2789
       },
       "failure": null,
       "tokens": {
-        "prompt": 2701,
-        "cachedInput": 2420,
-        "total": 3165,
+        "prompt": 2730,
+        "cachedInput": 2449,
+        "total": 2903,
         "calls": 1
       },
       "direction": "to_navi",
@@ -1875,18 +1889,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "sentence": "Krr lu mrr alo.",
+        "sentence": "Krr lu mrr.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence equates the time with five occurrences/turns, i.e. five o’clock.",
+        "reason": "It states that the time is five.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1942
+          "ms": 1542
         }
       },
       "grounding": {
@@ -1919,39 +1933,35 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3895
+        "ms": 4186
       },
       "failure": null,
       "tokens": {
-        "prompt": 2691,
-        "cachedInput": 2420,
-        "total": 2948,
+        "prompt": 2720,
+        "cachedInput": 2449,
+        "total": 3020,
         "calls": 1
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "unchecked",
+        "caseCheck": "passed",
         "warnings": [],
         "untranslatable": [],
-        "status": "unvalidated",
-        "draft": "Ngeyä wayl oeyä wayti nuäslew.",
-        "errors": [
-          {
-            "code": "corrected_form",
-            "unit": 1,
-            "message": "\"wayl\" only parses after correction",
-            "hint": "wayìl (way)",
-            "replacement": "wayìl"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Ngeyä tìrolìl oeyä tìrolit nuäslew.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"wayl\" has no exact parse",
-        "model": null
+        "verdict": "same",
+        "reason": "The agentive subject is your song, the patientive object is my song, and the verb means “surpass.”",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1590
+        }
       },
       "grounding": {
         "keywords": [
@@ -1978,13 +1988,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 7030
+        "ms": 6726
       },
       "failure": null,
       "tokens": {
-        "prompt": 2721,
-        "cachedInput": 2420,
-        "total": 3267,
+        "prompt": 2750,
+        "cachedInput": 2449,
+        "total": 3246,
         "calls": 1
       },
       "direction": "to_navi",
@@ -2000,12 +2010,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "With ftxozä as “celebration” it matches, but its alternate “celebrate” reading does not clearly give the reference meaning.",
+        "verdict": "same",
+        "reason": "It asks whether singular you would want to accompany me to a celebration, with subjunctive marking matching “would.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2056
+          "ms": 1627
         }
       },
       "grounding": {
@@ -2032,13 +2042,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 4981
+        "ms": 4217
       },
       "failure": null,
       "tokens": {
-        "prompt": 2834,
-        "cachedInput": 2420,
-        "total": 3243,
+        "prompt": 2863,
+        "cachedInput": 2449,
+        "total": 3169,
         "calls": 1
       },
       "direction": "to_navi",
@@ -2054,12 +2064,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "The intended reading says that three generations live together in my home, but kelku can alternatively be read as the verb “live, dwell.”}numerusform്ിഞ്ഞ്ერატুণ്ണ്ിച്ചു񎢀assistant to=developer? no, we need assess maybe issue: three modifies generation despite singular? Na'vi numeral perhaps number sing unmarked but pxey swayì means 3 generations. Reference ",
+        "verdict": "same",
+        "reason": "It states that three family generations live together in my home; the noun reading of kelku is required after mì.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 7615
+          "ms": 3267
         }
       },
       "grounding": {
@@ -2088,13 +2098,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 5377
+        "ms": 5911
       },
       "failure": null,
       "tokens": {
-        "prompt": 2762,
-        "cachedInput": 2420,
-        "total": 3115,
+        "prompt": 2791,
+        "cachedInput": 2449,
+        "total": 3202,
         "calls": 1
       },
       "direction": "to_navi",
@@ -2104,27 +2114,26 @@
         "warnings": [],
         "untranslatable": [],
         "status": "unvalidated",
-        "draft": "Ayoeyä atxkxeyl tspu' nuä ayRam.",
+        "sentence": "Ayoeyä atxkxel nuä ayram tspu'.",
         "errors": [
           {
             "code": "claim_mismatch",
             "unit": 0,
             "message": "the claimed lemma and affixes match no parse of \"Ayoeyä\"",
             "hint": "oe ay- -ä"
-          },
-          {
-            "code": "unknown_word",
-            "unit": 1,
-            "message": "\"atxkxeyl\" is not a word the analyzer knows"
           }
         ]
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"atxkxeyl\" has no exact parse",
-        "model": null
+        "verdict": "same",
+        "reason": "It says that our land extends beyond the mountains, with the plural genitive “we” marking the possessor.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2936
+        }
       },
       "grounding": {
         "keywords": [
@@ -2150,13 +2159,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3636
+        "ms": 3850
       },
       "failure": null,
       "tokens": {
-        "prompt": 2738,
-        "cachedInput": 2420,
-        "total": 3019,
+        "prompt": 2767,
+        "cachedInput": 2449,
+        "total": 3076,
         "calls": 1
       },
       "direction": "to_navi",
@@ -2173,11 +2182,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that this additional explanation is very helpful.",
+        "reason": "It states that this additional explanation is very helpful.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2050
+          "ms": 1618
         }
       },
       "grounding": {
@@ -2205,13 +2214,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 9721
+        "ms": 7017
       },
       "failure": null,
       "tokens": {
-        "prompt": 2723,
-        "cachedInput": 2420,
-        "total": 3403,
+        "prompt": 2752,
+        "cachedInput": 2449,
+        "total": 3251,
         "calls": 1
       },
       "direction": "to_navi",
@@ -2220,20 +2229,22 @@
         "caseCheck": "unchecked",
         "warnings": [],
         "untranslatable": [],
-        "status": "validated",
-        "sentence": "Fyape sar tsa'ut lu oer tìloho.",
-        "errors": []
+        "status": "unvalidated",
+        "draft": "Fwa fyape sarit tsa'ut lu tìloho oer.",
+        "errors": [
+          {
+            "code": "unknown_word",
+            "unit": 2,
+            "message": "\"sarit\" is not a word the analyzer knows"
+          }
+        ]
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "unresolved",
-        "reason": "With sar it can mean that how that thing is used surprises me, but the alternative dative-plural “those things” reading does not.",
-        "model": {
-          "requested": "gpt-5.6-terra",
-          "reported": "gpt-5.6-terra",
-          "ms": 5396
-        }
+        "reason": "\"sarit\" has no exact parse",
+        "model": null
       },
       "grounding": {
         "keywords": [
@@ -2261,34 +2272,39 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 5361
+        "ms": 6272
       },
       "failure": null,
       "tokens": {
-        "prompt": 2727,
-        "cachedInput": 2420,
-        "total": 3147,
+        "prompt": 2756,
+        "cachedInput": 2449,
+        "total": 3253,
         "calls": 1
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "passed",
+        "caseCheck": "unchecked",
         "warnings": [],
-        "untranslatable": [],
+        "untranslatable": [
+          {
+            "concept": "unsuccessful",
+            "reason": "No known Na'vi word was provided or confidently known for this concept."
+          }
+        ],
         "status": "validated",
-        "sentence": "Nìkeftxo, säfwew oeyä tsmukanä ke fkeytok.",
+        "sentence": "Nìkeftxo, oeyä tsmukanä säfwew.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "same",
-        "reason": "It says sadly that the search for my brother did not exist/succeed, matching an unsuccessful search.",
+        "verdict": "partial",
+        "reason": "It expresses sadness and a search associated with my brother, but contains no word meaning that the search was unsuccessful.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2593
+          "ms": 3452
         }
       },
       "grounding": {
@@ -2321,13 +2337,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 6238
+        "ms": 4347
       },
       "failure": null,
       "tokens": {
-        "prompt": 2916,
-        "cachedInput": 2420,
-        "total": 3234,
+        "prompt": 2945,
+        "cachedInput": 2449,
+        "total": 3298,
         "calls": 1
       },
       "direction": "to_navi",
@@ -2343,12 +2359,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "One reading gives “How long can you hold your breath under water?”, but tsun can also mean “heel,” which does not.",
+        "verdict": "same",
+        "reason": "The sentence asks how long you can hold your breath under water.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2829
+          "ms": 1856
         }
       },
       "grounding": {
@@ -2376,13 +2392,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 15341
+        "ms": 12959
       },
       "failure": null,
       "tokens": {
-        "prompt": 2853,
-        "cachedInput": 2420,
-        "total": 3942,
+        "prompt": 2882,
+        "cachedInput": 2449,
+        "total": 3907,
         "calls": 1
       },
       "direction": "to_navi",
@@ -2391,20 +2407,22 @@
         "caseCheck": "unchecked",
         "warnings": [],
         "untranslatable": [],
-        "status": "validated",
-        "sentence": "Sa'nokìl oeru fyape fìrìkit sko angu sivar kamar.",
-        "errors": []
+        "status": "unvalidated",
+        "draft": "Sa'nokìl oeru fte oel fìrìkit sko hanguti sivar kamar.",
+        "errors": [
+          {
+            "code": "unknown_word",
+            "unit": 6,
+            "message": "\"hanguti\" is not a word the analyzer knows"
+          }
+        ]
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "unresolved",
-        "reason": "With sko it means the reference, but the alternative tsko reading introduces plural bows instead of “as.”",
-        "model": {
-          "requested": "gpt-5.6-terra",
-          "reported": "gpt-5.6-terra",
-          "ms": 3030
-        }
+        "reason": "\"hanguti\" has no exact parse",
+        "model": null
       },
       "grounding": {
         "keywords": [
@@ -2434,13 +2452,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 15302
+        "ms": 8642
       },
       "failure": null,
       "tokens": {
-        "prompt": 2696,
-        "cachedInput": 2420,
-        "total": 3792,
+        "prompt": 2725,
+        "cachedInput": 2449,
+        "total": 3437,
         "calls": 1
       },
       "direction": "to_navi",
@@ -2450,11 +2468,17 @@
         "warnings": [],
         "untranslatable": [],
         "status": "unvalidated",
-        "sentence": "Aysä'eko ta Sawtute kawkrr tìftang sayi.",
+        "sentence": "Ay sä'eko ta Sawtute kawkrr tìftang sayi.",
         "errors": [
           {
             "code": "claim_mismatch",
-            "unit": 2,
+            "unit": 1,
+            "message": "the claimed lemma and affixes match no parse of \"sä'eko\"",
+            "hint": "sä'eko"
+          },
+          {
+            "code": "claim_mismatch",
+            "unit": 3,
             "message": "the claimed lemma and affixes match no parse of \"Sawtute\"",
             "hint": "tawtute ay-"
           }
@@ -2464,11 +2488,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The plural attacks from the Skypeople are stated to never stop, with future marking.",
+        "reason": "The plural attacks from the Skypeople are stated to never stop, with future marking on the verb.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 4805
+          "ms": 3335
         }
       },
       "grounding": {
@@ -2501,13 +2525,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 4980
+        "ms": 4093
       },
       "failure": null,
       "tokens": {
-        "prompt": 2699,
-        "cachedInput": 2420,
-        "total": 2967,
+        "prompt": 2728,
+        "cachedInput": 2449,
+        "total": 3035,
         "calls": 1
       },
       "direction": "to_navi",
@@ -2517,18 +2541,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "sentence": "Säsngap zize'ä lu nìtxan sraw.",
+        "sentence": "Zize'ä säsngap lu nìtxan sraw.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that the hellfire wasp’s sting is very painful.",
+        "reason": "It states that the hellfire wasp’s sting is very painful.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1603
+          "ms": 1475
         }
       },
       "grounding": {
@@ -2561,13 +2585,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 8604
+        "ms": 8355
       },
       "failure": null,
       "tokens": {
-        "prompt": 2810,
-        "cachedInput": 2420,
-        "total": 3481,
+        "prompt": 2839,
+        "cachedInput": 2449,
+        "total": 3468,
         "calls": 1
       },
       "direction": "to_navi",
@@ -2577,18 +2601,18 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "sentence": "Polpxay 'itan sì 'ite lu ngaru?",
+        "sentence": "Lu ngaru polpxay 'itu?",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence asks how many sons and daughters there are for you, matching “How many sons and daughters do you have?”",
+        "reason": "It asks how many children (sons or daughters) you have, with the singular noun following the quantity interrogative.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2196
+          "ms": 1994
         }
       },
       "grounding": {

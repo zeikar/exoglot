@@ -127,6 +127,14 @@ describe('human to Na\'vi', () => {
     expect(result.errors.map((e) => e.code)).toEqual(['no_words']);
   });
 
+  it('keeps the gap flags of a blank sentence as a no_words draft', async () => {
+    const flag = { concept: 'Bitcoin', reason: 'no word' };
+    const { generate } = fake('', [], [flag]);
+    const result = await toNavi(generate);
+    expect(result).toMatchObject({ status: 'unvalidated', draft: '', untranslatable: [flag] });
+    expect(result.errors.map((e) => e.code)).toEqual(['no_words']);
+  });
+
   it('returns a draft with validation_unavailable when Reykunyu fails', async () => {
     const { generate } = fake('oel ngati kameie', seeYou);
     const result = await toNavi(generate, down);
@@ -235,5 +243,12 @@ describe('Na\'vi to human', () => {
     const result = await fromNavi('zorkanit', generate);
     expect(result).not.toHaveProperty('translation');
     expect(result.errors).toContainEqual({ code: 'placeholder', unit: null, message: expect.stringContaining('⟦2⟧') });
+  });
+});
+
+describe('a blank translation from Na\'vi', () => {
+  it.each(['', '  '])('is a schema error, not a validated translation (%j)', async (blank) => {
+    const { generate } = fake(blank);
+    await expect(fromNavi('oel ngati kameie', generate)).rejects.toMatchObject({ kind: 'schema' });
   });
 });

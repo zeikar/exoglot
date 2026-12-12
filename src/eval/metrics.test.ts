@@ -86,6 +86,16 @@ describe('human to Na\'vi', () => {
     expect(m.verdicts).toBeNull();
   });
 
+  it('counts a no_words draft under noOutput even when its flag names the gap', () => {
+    const empty = toNavi('p7', 'en', draft([issue('no_words')], [flag('Wi-Fi')]), gap(['wi-fi']));
+    expect(toNaviMetrics([empty]).gaps).toMatchObject({ expected: 1, correct: 0, noOutput: 1 });
+  });
+
+  it('separates the judge\'s own unresolved from the pre-check\'s', () => {
+    const byJudge = toNavi('r3', 'recent', sentence('passed'), { judged: { verdict: 'unresolved', reason: 'r', model: ids } });
+    expect(toNaviMetrics([...scored, byJudge]).unresolvedBy).toEqual({ preCheck: 1, judge: 1 });
+  });
+
   it('reports each group and then all rows', () => {
     const groups = byGroup(scored, toNaviMetrics);
     expect(groups.map(([g, m]) => [g, m.n])).toEqual([

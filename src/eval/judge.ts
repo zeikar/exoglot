@@ -33,7 +33,7 @@ Verdicts:
 - same: the analysis says what the reference says: the same event, the same participants in the same roles, the same negation, and every content element of the reference. Na'vi often leaves tense unmarked; an unmarked verb fits any tense.
 - partial: the main event and its participants match, but an element of the reference is missing, added or changed.
 - different: the main meaning differs: another event or thing, roles reversed, or a negation lost or added.
-- unresolved: a word has more than one reading, and the reference meaning holds under one reading but fails under another.
+- unresolved: a word has more than one reading that fits the sentence's grammar (its role, the case endings and the verbs around it), and the reference meaning holds under one of them but fails under another. A reading that the rest of the sentence rules out does not count: only readings that could stand in that place are candidates, so do not answer unresolved because a word has some other meaning elsewhere.
 
 \`reason\`: one short sentence saying what decided the verdict.`;
 

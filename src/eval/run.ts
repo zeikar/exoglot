@@ -2,7 +2,7 @@
 // writes for it. Everything a row needs comes in as a parameter, so a fake seam can drive it.
 import { LlmError, type Usage } from '../core/llm';
 import { SCHEMA_NAME as TRANSLATION_SCHEMA, translate, type Grounding, type PipelineDeps } from '../core/pipeline';
-import type { Direction } from '../core/types';
+import type { Direction, ToNaviResult } from '../core/types';
 import { getLanguage, type LanguageAdapter } from '../lang';
 import type { Morphology } from '../morphology/types';
 import { validate } from '../validate';
@@ -10,7 +10,7 @@ import type { TimedSeam } from './budget';
 import { chrf } from './chrf';
 import { coverage } from './coverage';
 import type { NaviteriRow, ProbeRow } from './dataset';
-import { judgeKorean, judgeNavi, type Judgement } from './judge';
+import { judgeKorean, judgeNavi, type Judgement, type NaviVerdict } from './judge';
 import type { CallFailure, FromNaviRecord, GroundingRecord, Judged, ModelIds, RunRecord, ToNaviRecord, TranslationTokens } from './metrics';
 
 export type Row =
@@ -46,16 +46,18 @@ export function tapModels(seam: TimedSeam, seen: SeenCall[]): TimedSeam {
 }
 
 // A call that still fails is the row's failure; anything else (a budget stop, a planning miss,
-// a model mismatch) leaves the row.
+// a model mismatch) leaves the row. So does an `auth` failure, which every row would repeat: the
+// run ends without a result rather than publishing a file of failures.
 export async function attempt<T>(work: () => Promise<T>): Promise<{ value: T; failure: null } | { value: null; failure: CallFailure }> {
   try {
     return { value: await work(), failure: null };
   } catch (error) {
-    if (error instanceof LlmError) return { value: null, failure: { kind: error.kind, message: error.message } };
+    if (error instanceof LlmError && error.kind !== 'auth') return { value: null, failure: { kind: error.kind, message: error.message } };
     throw error;
   }
 }
 
+const JUDGE_FAILED = 'the judge call failed';
 const withheld = (reason: string) => ({ verdict: 'withheld' as const, reason, model: null });
 const idsOf = ({ requested, reported, ms }: SeenCall): ModelIds => ({ requested, reported, ms });
 
@@ -67,7 +69,7 @@ export async function judged<V extends string>(
 ): Promise<Judged<V>> {
   const seen: SeenCall[] = [];
   const judgement = await attempt(() => ask(tapModels(seam, seen)));
-  if (judgement.failure) return withheld(`the judge call failed: ${judgement.failure.kind}: ${judgement.failure.message}`);
+  if (judgement.failure) return withheld(`${JUDGE_FAILED}: ${judgement.failure.kind}: ${judgement.failure.message}`);
   const call = seen.at(-1);
   return { ...judgement.value, model: judgement.value.model && call ? idsOf(call) : null };
 }
@@ -101,6 +103,30 @@ async function groundingRecord(row: Row, grounding: Grounding, spec: RunSpec): P
   return { keywords, unmatched: retrieval.unmatched, entries: retrieval.entries.length, coverage: covered };
 }
 
+// The Na'vi judge's verdict on a human to Na'vi candidate, or why it was withheld.
+async function judgeCandidate(reference: string, result: ToNaviResult | null, seam: TimedSeam, morphology: Morphology, strict = false): Promise<Judged<NaviVerdict>> {
+  if (!result) return withheld('the translation call failed');
+  if (result.status === 'validation_unavailable') return withheld('the dictionary could not check the output');
+  // Without claims, so the judge sees every exact parse of each word.
+  const v = await validate(morphology, result.sentence ?? result.draft);
+  // A rescore must not turn saved verdicts into withheld ones because the dictionary is down.
+  if (!v.ok && strict) throw new Error(`the dictionary could not analyze a saved candidate (${v.failure.detail}); rescore stopped`);
+  if (v.ok) {
+    const verdict = await judged(seam, (judgeSeam) => judgeNavi(reference, v, judgeSeam));
+    // The same rule for a failed judge call: a rescore keeps its saved verdicts rather than withhold them.
+    if (strict && verdict.verdict === 'withheld') throw new Error(`${verdict.reason}; rescore stopped`);
+    return verdict;
+  }
+  return withheld('the dictionary could not analyze the output for the judge');
+}
+
+// A saved Na'viteri record judged again with the current judge, its candidate unchanged: no
+// generation is made. A probe has no reference and is returned as it was.
+export async function rejudge(record: ToNaviRecord, seam: TimedSeam, morphology: Morphology): Promise<ToNaviRecord> {
+  if (record.reference === null) return record;
+  return { ...record, judged: await judgeCandidate(record.reference, record.result, seam, morphology, true) };
+}
+
 async function toNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: PipelineDeps, candidate: () => ModelIds, tokens: () => TranslationTokens): Promise<ToNaviRecord> {
   const input = row.kind === 'naviteri' ? row.data.en : row.data.text;
   const lang = row.kind === 'naviteri' ? 'en' : row.data.lang;
@@ -113,15 +139,7 @@ async function toNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: Pipelin
   let judgement: ToNaviRecord['judged'] = null;
   if (row.kind === 'naviteri') {
     const reference = row.data.en;
-    if (!result) judgement = withheld('the translation call failed');
-    else if (result.status === 'validation_unavailable') judgement = withheld('the dictionary could not check the output');
-    else {
-      // Without claims, so the judge sees every exact parse of each word.
-      const v = await validate(spec.morphology, result.sentence ?? result.draft);
-      judgement = v.ok
-        ? await judged(seam, (judgeSeam) => judgeNavi(reference, v, judgeSeam))
-        : withheld('the dictionary could not analyze the output for the judge');
-    }
+    judgement = await judgeCandidate(reference, result, seam, spec.morphology);
   }
   return {
     id: row.id,
@@ -182,4 +200,21 @@ export async function workRow(row: Row, seam: TimedSeam, spec: RunSpec): Promise
   return spec.direction === 'to_navi'
     ? toNaviRow(row, seam, spec, deps, candidate, tokens)
     : fromNaviRow(row, seam, spec, deps, candidate, tokens);
+}
+
+// A finished run replaces the published result only if the outcome it reports was measured: a
+// Reykunyu or judge outage, or a model that failed every call, would otherwise publish a file of
+// failures over a good one. To Na'vi that is a row whose validation ran; from Na'vi a row with a
+// translation. Where any candidate needed the judge (a reply or a failed call), at least one
+// real reply is required too, so pre-check verdicts alone cannot carry a judge outage; a run
+// that needed no judge call (probes, or only pre-check verdicts) stays publishable.
+export function hasUsableResult(records: readonly RunRecord[]): boolean {
+  const toNavi = records.filter((r): r is ToNaviRecord => r.direction === 'to_navi');
+  const measured =
+    toNavi.length > 0
+      ? toNavi.some((r) => r.result !== null && r.result.status !== 'validation_unavailable')
+      : records.some((r) => r.direction === 'from_navi' && r.result?.translation !== undefined);
+  const replied = (r: RunRecord) => r.judged !== null && r.judged.model !== null;
+  const needed = (r: RunRecord) => replied(r) || (r.judged !== null && r.judged.reason.startsWith(JUDGE_FAILED));
+  return measured && (!records.some(needed) || records.some(replied));
 }

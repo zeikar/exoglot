@@ -11,51 +11,51 @@
   "usage": {
     "gpt-5.6-terra": {
       "uncachedInput": 11941,
-      "cachedInput": 96800,
+      "cachedInput": 97960,
       "cacheWrite": 0,
-      "output": 3090,
-      "total": 111831,
+      "output": 3032,
+      "total": 112933,
       "sent": 40,
       "fromCache": 0
     }
   },
-  "costAtListPrice": 0.080322,
+  "costAtListPrice": 0.079858,
   "metrics": {
     "heldout": {
       "n": 28,
       "failed": 0,
       "withheld": 0,
-      "meanChrf": 66.27608171412717,
+      "meanChrf": 65.43986693656957,
       "verdicts": null
     },
     "recent": {
       "n": 12,
       "failed": 0,
       "withheld": 0,
-      "meanChrf": 70.92565997341627,
+      "meanChrf": 73.53400615619854,
       "verdicts": null
     },
     "all": {
       "n": 40,
       "failed": 0,
       "withheld": 0,
-      "meanChrf": 67.67095519191389,
+      "meanChrf": 67.86810870245826,
       "verdicts": null
     },
     "tokens": {
       "n": 40,
-      "meanPrompt": 2719,
-      "maxPrompt": 2802,
-      "meanPerTranslation": 2796,
-      "cachedInput": 96800,
+      "meanPrompt": 2748,
+      "maxPrompt": 2831,
+      "meanPerTranslation": 2823,
+      "cachedInput": 97960,
       "outputLimit": 0
     }
   },
   "latency": {
     "candidate": {
       "n": 40,
-      "meanMs": 2388,
-      "maxMs": 5855
+      "meanMs": 2240,
+      "maxMs": 4631
     },
     "judge": {
       "n": 0,
@@ -72,13 +72,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1918
+        "ms": 2654
       },
       "failure": null,
       "tokens": {
-        "prompt": 2706,
-        "cachedInput": 2420,
-        "total": 2735,
+        "prompt": 2735,
+        "cachedInput": 2449,
+        "total": 2857,
         "calls": 1
       },
       "direction": "from_navi",
@@ -89,11 +89,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "You are improving your Na'vi language every day.",
+        "translation": "Your Na’vi is getting better every day.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 48.60788634284257,
+      "chrf": 40.53901205191757,
       "judged": null
     },
     {
@@ -104,13 +104,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1761
+        "ms": 1581
       },
       "failure": null,
       "tokens": {
-        "prompt": 2702,
-        "cachedInput": 2420,
-        "total": 2730,
+        "prompt": 2731,
+        "cachedInput": 2449,
+        "total": 2763,
         "calls": 1
       },
       "direction": "from_navi",
@@ -121,11 +121,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "The humans’ situation has not improved at all.",
+        "translation": "As for the humans’ situation, it has not improved at all.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 37.59011345635054,
+      "chrf": 38.390374158228504,
       "judged": null
     },
     {
@@ -136,13 +136,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1626
+        "ms": 1468
       },
       "failure": null,
       "tokens": {
-        "prompt": 2691,
-        "cachedInput": 2420,
-        "total": 2716,
+        "prompt": 2720,
+        "cachedInput": 2449,
+        "total": 2745,
         "calls": 1
       },
       "direction": "from_navi",
@@ -168,13 +168,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1741
+        "ms": 2207
       },
       "failure": null,
       "tokens": {
-        "prompt": 2692,
-        "cachedInput": 2420,
-        "total": 2719,
+        "prompt": 2721,
+        "cachedInput": 2449,
+        "total": 2748,
         "calls": 1
       },
       "direction": "from_navi",
@@ -200,13 +200,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1720
+        "ms": 1672
       },
       "failure": null,
       "tokens": {
-        "prompt": 2746,
-        "cachedInput": 2420,
-        "total": 2773,
+        "prompt": 2775,
+        "cachedInput": 2449,
+        "total": 2806,
         "calls": 1
       },
       "direction": "from_navi",
@@ -217,11 +217,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "His episode of depression is very disappointing worsening.",
+        "translation": "As for her bout of depression, the worsening is very disappointing.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 76.56299323153723,
+      "chrf": 73.44321397299021,
       "judged": null
     },
     {
@@ -232,13 +232,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1595
+        "ms": 1670
       },
       "failure": null,
       "tokens": {
-        "prompt": 2694,
-        "cachedInput": 2420,
-        "total": 2719,
+        "prompt": 2723,
+        "cachedInput": 2449,
+        "total": 2748,
         "calls": 1
       },
       "direction": "from_navi",
@@ -264,13 +264,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 5855
+        "ms": 1833
       },
       "failure": null,
       "tokens": {
-        "prompt": 2745,
-        "cachedInput": 2420,
-        "total": 2974,
+        "prompt": 2774,
+        "cachedInput": 2449,
+        "total": 2801,
         "calls": 1
       },
       "direction": "from_navi",
@@ -281,11 +281,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "I dislike having to tell you this news.",
+        "translation": "I am obliged to tell you this news.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 47.84494826075045,
+      "chrf": 67.76347829874788,
       "judged": null
     },
     {
@@ -296,13 +296,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1617
+        "ms": 1588
       },
       "failure": null,
       "tokens": {
-        "prompt": 2698,
-        "cachedInput": 2420,
-        "total": 2727,
+        "prompt": 2727,
+        "cachedInput": 2449,
+        "total": 2757,
         "calls": 1
       },
       "direction": "from_navi",
@@ -313,11 +313,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "He dutifully looks after the children every day.",
+        "translation": "He dutifully takes care of the children every day.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 31.711725497217735,
+      "chrf": 33.19171537560498,
       "judged": null
     },
     {
@@ -328,13 +328,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1568
+        "ms": 2321
       },
       "failure": null,
       "tokens": {
-        "prompt": 2713,
-        "cachedInput": 2420,
-        "total": 2741,
+        "prompt": 2742,
+        "cachedInput": 2449,
+        "total": 2814,
         "calls": 1
       },
       "direction": "from_navi",
@@ -360,13 +360,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2366
+        "ms": 1847
       },
       "failure": null,
       "tokens": {
-        "prompt": 2660,
-        "cachedInput": 2420,
-        "total": 2752,
+        "prompt": 2689,
+        "cachedInput": 2449,
+        "total": 2719,
         "calls": 1
       },
       "direction": "from_navi",
@@ -377,11 +377,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "As for him, his physical and mental health is perfect.",
+        "translation": "As for him, his physical and mental health are perfect.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 77.72023000375613,
+      "chrf": 92.27114016544861,
       "judged": null
     },
     {
@@ -392,13 +392,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1856
+        "ms": 1555
       },
       "failure": null,
       "tokens": {
-        "prompt": 2690,
-        "cachedInput": 2420,
-        "total": 2718,
+        "prompt": 2719,
+        "cachedInput": 2449,
+        "total": 2747,
         "calls": 1
       },
       "direction": "from_navi",
@@ -409,11 +409,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "Your sister is not only beautiful but also intelligent.",
+        "translation": "Your sister is not only beautiful but also smart.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 100,
+      "chrf": 76.11905994547908,
       "judged": null
     },
     {
@@ -424,13 +424,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1998
+        "ms": 1554
       },
       "failure": null,
       "tokens": {
-        "prompt": 2711,
-        "cachedInput": 2420,
-        "total": 2779,
+        "prompt": 2740,
+        "cachedInput": 2449,
+        "total": 2767,
         "calls": 1
       },
       "direction": "from_navi",
@@ -456,13 +456,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1758
+        "ms": 1714
       },
       "failure": null,
       "tokens": {
-        "prompt": 2752,
-        "cachedInput": 2420,
-        "total": 2785,
+        "prompt": 2781,
+        "cachedInput": 2449,
+        "total": 2813,
         "calls": 1
       },
       "direction": "from_navi",
@@ -473,11 +473,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "The arrival of the humans is a great threat to the Na’vi.",
+        "translation": "The arrival of many humans is a threat to the Na’vi.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 72.97351144553876,
+      "chrf": 54.852364998234705,
       "judged": null
     },
     {
@@ -488,13 +488,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3764
+        "ms": 3373
       },
       "failure": null,
       "tokens": {
-        "prompt": 2750,
-        "cachedInput": 2420,
-        "total": 2948,
+        "prompt": 2779,
+        "cachedInput": 2449,
+        "total": 2960,
         "calls": 1
       },
       "direction": "from_navi",
@@ -520,13 +520,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1596
+        "ms": 1670
       },
       "failure": null,
       "tokens": {
-        "prompt": 2711,
-        "cachedInput": 2420,
-        "total": 2740,
+        "prompt": 2740,
+        "cachedInput": 2449,
+        "total": 2769,
         "calls": 1
       },
       "direction": "from_navi",
@@ -552,13 +552,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1611
+        "ms": 1557
       },
       "failure": null,
       "tokens": {
-        "prompt": 2748,
-        "cachedInput": 2420,
-        "total": 2780,
+        "prompt": 2777,
+        "cachedInput": 2449,
+        "total": 2809,
         "calls": 1
       },
       "direction": "from_navi",
@@ -569,11 +569,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "Your ikran needs sufficient space in order to be able to land.",
+        "translation": "Your banshee needs enough space in order to be able to land.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 64.3467642221227,
+      "chrf": 62.41688656452167,
       "judged": null
     },
     {
@@ -584,13 +584,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1867
+        "ms": 1703
       },
       "failure": null,
       "tokens": {
-        "prompt": 2771,
-        "cachedInput": 2420,
-        "total": 2799,
+        "prompt": 2800,
+        "cachedInput": 2449,
+        "total": 2831,
         "calls": 1
       },
       "direction": "from_navi",
@@ -601,11 +601,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "When a volcano erupts, much lava emerges.",
+        "translation": "When a volcano erupts, a great deal of magma emerges.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 55.32315030202692,
+      "chrf": 54.45191170381214,
       "judged": null
     },
     {
@@ -616,13 +616,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1935
+        "ms": 1806
       },
       "failure": null,
       "tokens": {
-        "prompt": 2724,
-        "cachedInput": 2420,
-        "total": 2754,
+        "prompt": 2753,
+        "cachedInput": 2449,
+        "total": 2784,
         "calls": 1
       },
       "direction": "from_navi",
@@ -633,11 +633,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "Last night, I dreamed of flying with Neytiri.",
+        "translation": "Last night I dreamed that I was flying with Neytiri.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 75.25933138927824,
+      "chrf": 90.92412873260224,
       "judged": null
     },
     {
@@ -648,13 +648,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1741
+        "ms": 1774
       },
       "failure": null,
       "tokens": {
-        "prompt": 2795,
-        "cachedInput": 2420,
-        "total": 2832,
+        "prompt": 2824,
+        "cachedInput": 2449,
+        "total": 2861,
         "calls": 1
       },
       "direction": "from_navi",
@@ -665,11 +665,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "Pray to Eywa, my son, so that the Great Mother will give you strength.",
+        "translation": "Pray to Eywa, my son, so that your great mother may give you strength.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 88.22337842505756,
+      "chrf": 66.53423037557623,
       "judged": null
     },
     {
@@ -680,13 +680,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1827
+        "ms": 1732
       },
       "failure": null,
       "tokens": {
-        "prompt": 2679,
-        "cachedInput": 2420,
-        "total": 2706,
+        "prompt": 2708,
+        "cachedInput": 2449,
+        "total": 2736,
         "calls": 1
       },
       "direction": "from_navi",
@@ -697,11 +697,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "Eywa gives you a blessing, daughter.",
+        "translation": "May Eywa give you a blessing, daughter.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 51.24490841196438,
+      "chrf": 58.97273133414856,
       "judged": null
     },
     {
@@ -712,13 +712,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2708
+        "ms": 2581
       },
       "failure": null,
       "tokens": {
-        "prompt": 2783,
-        "cachedInput": 2420,
-        "total": 2915,
+        "prompt": 2812,
+        "cachedInput": 2449,
+        "total": 2936,
         "calls": 1
       },
       "direction": "from_navi",
@@ -729,11 +729,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "My friend speaks Na’vi extraordinarily like the wind.",
+        "translation": "My friend speaks Na’vi like an extraordinarily strong wind.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 78.51331331368904,
+      "chrf": 70.53630312088548,
       "judged": null
     },
     {
@@ -744,13 +744,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1767
+        "ms": 1620
       },
       "failure": null,
       "tokens": {
-        "prompt": 2709,
-        "cachedInput": 2420,
-        "total": 2736,
+        "prompt": 2738,
+        "cachedInput": 2449,
+        "total": 2765,
         "calls": 1
       },
       "direction": "from_navi",
@@ -776,13 +776,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2491
+        "ms": 3122
       },
       "failure": null,
       "tokens": {
-        "prompt": 2712,
-        "cachedInput": 2420,
-        "total": 2828,
+        "prompt": 2741,
+        "cachedInput": 2449,
+        "total": 2883,
         "calls": 1
       },
       "direction": "from_navi",
@@ -793,7 +793,7 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "For the Na'vi, this tree's wood is important fuel.",
+        "translation": "For the Na’vi, this tree’s wood is important fuel.",
         "errors": [],
         "unverifiedInput": []
       },
@@ -808,13 +808,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3009
+        "ms": 2440
       },
       "failure": null,
       "tokens": {
-        "prompt": 2741,
-        "cachedInput": 2420,
-        "total": 2886,
+        "prompt": 2770,
+        "cachedInput": 2449,
+        "total": 2881,
         "calls": 1
       },
       "direction": "from_navi",
@@ -825,11 +825,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "His two hands are trembling, so he will not be able to strike the hexapede.",
+        "translation": "As for him, his hands tremble, so he will not be able to strike a yerik.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 69.88602181143523,
+      "chrf": 67.29866317889976,
       "judged": null
     },
     {
@@ -840,13 +840,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3076
+        "ms": 2433
       },
       "failure": null,
       "tokens": {
-        "prompt": 2782,
-        "cachedInput": 2420,
-        "total": 2924,
+        "prompt": 2811,
+        "cachedInput": 2449,
+        "total": 2914,
         "calls": 1
       },
       "direction": "from_navi",
@@ -857,11 +857,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "His actions do not exemplify the loyalty that one requires of him.",
+        "translation": "His actions do not exemplify the loyalty that one demands of him.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 52.39716744078054,
+      "chrf": 45.050535836663364,
       "judged": null
     },
     {
@@ -872,13 +872,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1574
+        "ms": 1735
       },
       "failure": null,
       "tokens": {
-        "prompt": 2668,
-        "cachedInput": 2420,
-        "total": 2691,
+        "prompt": 2697,
+        "cachedInput": 2449,
+        "total": 2720,
         "calls": 1
       },
       "direction": "from_navi",
@@ -904,13 +904,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2668
+        "ms": 3225
       },
       "failure": null,
       "tokens": {
-        "prompt": 2798,
-        "cachedInput": 2420,
-        "total": 2919,
+        "prompt": 2827,
+        "cachedInput": 2449,
+        "total": 2974,
         "calls": 1
       },
       "direction": "from_navi",
@@ -921,11 +921,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "At some point in his never-ending speech, I left.",
+        "translation": "At a point in his endless speech, I left.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 56.828783005143904,
+      "chrf": 85.4394490191821,
       "judged": null
     },
     {
@@ -936,13 +936,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1854
+        "ms": 2040
       },
       "failure": null,
       "tokens": {
-        "prompt": 2680,
-        "cachedInput": 2420,
-        "total": 2706,
+        "prompt": 2709,
+        "cachedInput": 2449,
+        "total": 2733,
         "calls": 1
       },
       "direction": "from_navi",
@@ -953,11 +953,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "The time is 5:00.",
+        "translation": "What time is it?",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 39.216722508909776,
+      "chrf": 22.64173646384509,
       "judged": null
     },
     {
@@ -968,13 +968,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3796
+        "ms": 3439
       },
       "failure": null,
       "tokens": {
-        "prompt": 2677,
-        "cachedInput": 2420,
-        "total": 2852,
+        "prompt": 2706,
+        "cachedInput": 2449,
+        "total": 2869,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1000,13 +1000,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3127
+        "ms": 3198
       },
       "failure": null,
       "tokens": {
-        "prompt": 2703,
-        "cachedInput": 2420,
-        "total": 2841,
+        "prompt": 2732,
+        "cachedInput": 2449,
+        "total": 2910,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1032,12 +1032,44 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2170
+        "ms": 2641
       },
       "failure": null,
       "tokens": {
-        "prompt": 2710,
-        "cachedInput": 2420,
+        "prompt": 2739,
+        "cachedInput": 2449,
+        "total": 2849,
+        "calls": 1
+      },
+      "direction": "from_navi",
+      "target": "en",
+      "result": {
+        "direction": "from_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "translation": "Three generations of my family live together in the house.",
+        "errors": [],
+        "unverifiedInput": []
+      },
+      "chrf": 71.73173117524833,
+      "judged": null
+    },
+    {
+      "id": "recent-052",
+      "group": "recent",
+      "input": "Atxkxe ayoeyä tspu' nuä ayram.",
+      "reference": "Our land extends beyond the mountains.",
+      "model": {
+        "requested": "gpt-5.6-terra",
+        "reported": "gpt-5.6-terra",
+        "ms": 1719
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2714,
+        "cachedInput": 2449,
         "total": 2739,
         "calls": 1
       },
@@ -1049,43 +1081,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "Three generations of my family live together in a house.",
+        "translation": "Our land stretches beyond the mountains.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 72.51306446300867,
-      "judged": null
-    },
-    {
-      "id": "recent-052",
-      "group": "recent",
-      "input": "Atxkxe ayoeyä tspu' nuä ayram.",
-      "reference": "Our land extends beyond the mountains.",
-      "model": {
-        "requested": "gpt-5.6-terra",
-        "reported": "gpt-5.6-terra",
-        "ms": 3099
-      },
-      "failure": null,
-      "tokens": {
-        "prompt": 2685,
-        "cachedInput": 2420,
-        "total": 2801,
-        "calls": 1
-      },
-      "direction": "from_navi",
-      "target": "en",
-      "result": {
-        "direction": "from_navi",
-        "caseCheck": "unchecked",
-        "warnings": [],
-        "untranslatable": [],
-        "status": "validated",
-        "translation": "Our land extends beyond the mountains.",
-        "errors": [],
-        "unverifiedInput": []
-      },
-      "chrf": 100,
+      "chrf": 73.3442015328238,
       "judged": null
     },
     {
@@ -1096,13 +1096,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1668
+        "ms": 1464
       },
       "failure": null,
       "tokens": {
-        "prompt": 2724,
-        "cachedInput": 2420,
-        "total": 2749,
+        "prompt": 2753,
+        "cachedInput": 2449,
+        "total": 2778,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1128,13 +1128,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3332
+        "ms": 2342
       },
       "failure": null,
       "tokens": {
-        "prompt": 2692,
-        "cachedInput": 2420,
-        "total": 2808,
+        "prompt": 2721,
+        "cachedInput": 2449,
+        "total": 2816,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1145,11 +1145,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "How people used that surprises me.",
+        "translation": "How one uses that surprises me.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 57.898223729185545,
+      "chrf": 57.23829026936327,
       "judged": null
     },
     {
@@ -1160,13 +1160,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 4151
+        "ms": 3177
       },
       "failure": null,
       "tokens": {
-        "prompt": 2688,
-        "cachedInput": 2420,
-        "total": 2918,
+        "prompt": 2717,
+        "cachedInput": 2449,
+        "total": 2876,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1177,11 +1177,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "Unfortunately, my brother's search has failed.",
+        "translation": "My brother’s search has failed, unfortunately.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 36.470015034208096,
+      "chrf": 33.55179558965289,
       "judged": null
     },
     {
@@ -1192,13 +1192,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2755
+        "ms": 2603
       },
       "failure": null,
       "tokens": {
-        "prompt": 2690,
-        "cachedInput": 2420,
-        "total": 2788,
+        "prompt": 2719,
+        "cachedInput": 2449,
+        "total": 2837,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1224,13 +1224,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 2497
+        "ms": 2456
       },
       "failure": null,
       "tokens": {
-        "prompt": 2802,
-        "cachedInput": 2420,
-        "total": 2896,
+        "prompt": 2831,
+        "cachedInput": 2449,
+        "total": 2928,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1256,13 +1256,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3076
+        "ms": 3833
       },
       "failure": null,
       "tokens": {
-        "prompt": 2790,
-        "cachedInput": 2420,
-        "total": 2925,
+        "prompt": 2819,
+        "cachedInput": 2449,
+        "total": 3013,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1273,11 +1273,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "Attacks by humans never stop occurring.",
+        "translation": "The attacks from the Sky People never stop happening.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 30.601750790174936,
+      "chrf": 70.01125233433453,
       "judged": null
     },
     {
@@ -1288,13 +1288,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 1936
+        "ms": 1635
       },
       "failure": null,
       "tokens": {
-        "prompt": 2677,
-        "cachedInput": 2420,
-        "total": 2705,
+        "prompt": 2706,
+        "cachedInput": 2449,
+        "total": 2735,
         "calls": 1
       },
       "direction": "from_navi",
@@ -1305,11 +1305,11 @@
         "warnings": [],
         "untranslatable": [],
         "status": "validated",
-        "translation": "A hellfire wasp’s sting really hurts.",
+        "translation": "The sting of a hellfire wasp really hurts.",
         "errors": [],
         "unverifiedInput": []
       },
-      "chrf": 45.325132237346565,
+      "chrf": 68.2310695458882,
       "judged": null
     },
     {
@@ -1320,13 +1320,13 @@
       "model": {
         "requested": "gpt-5.6-terra",
         "reported": "gpt-5.6-terra",
-        "ms": 3051
+        "ms": 4631
       },
       "failure": null,
       "tokens": {
-        "prompt": 2652,
-        "cachedInput": 2420,
-        "total": 2777,
+        "prompt": 2681,
+        "cachedInput": 2449,
+        "total": 2942,
         "calls": 1
       },
       "direction": "from_navi",

@@ -1,0 +1,1151 @@
+{
+  "set": "probes",
+  "config": "grounded",
+  "model": "gpt-5.6-luna",
+  "judgeModel": "gpt-5.6-terra",
+  "direction": "to_navi",
+  "target": "mixed",
+  "planned": 18,
+  "finished": true,
+  "stop": null,
+  "usage": {
+    "gpt-5.6-luna": {
+      "uncachedInput": 8470,
+      "cachedInput": 44082,
+      "cacheWrite": 0,
+      "output": 10865,
+      "total": 63417,
+      "sent": 32,
+      "fromCache": 0
+    }
+  },
+  "costAtListPrice": 0.01561364,
+  "metrics": {
+    "ko": {
+      "n": 14,
+      "failed": 0,
+      "drafts": 2,
+      "validated": {
+        "k": 9,
+        "of": 14
+      },
+      "categories": {
+        "claim_mismatch": 3,
+        "unknown_word": 2
+      },
+      "caseOutcomes": {
+        "passed": 6,
+        "failed": 0,
+        "unchecked": 8
+      },
+      "caseAgreement": {
+        "k": 6,
+        "of": 6
+      },
+      "verdicts": null,
+      "unresolvedBy": {
+        "preCheck": 0,
+        "judge": 0
+      },
+      "gaps": {
+        "expected": 4,
+        "correct": 3,
+        "otherFlag": 0,
+        "notFlagged": 0,
+        "invented": 1,
+        "noOutput": 0
+      },
+      "falseFlags": {
+        "k": 1,
+        "of": 10
+      }
+    },
+    "en": {
+      "n": 4,
+      "failed": 0,
+      "drafts": 1,
+      "validated": {
+        "k": 2,
+        "of": 4
+      },
+      "categories": {
+        "unknown_word": 1,
+        "claim_mismatch": 1
+      },
+      "caseOutcomes": {
+        "passed": 0,
+        "failed": 0,
+        "unchecked": 4
+      },
+      "caseAgreement": {
+        "k": 0,
+        "of": 0
+      },
+      "verdicts": null,
+      "unresolvedBy": {
+        "preCheck": 0,
+        "judge": 0
+      },
+      "gaps": {
+        "expected": 4,
+        "correct": 3,
+        "otherFlag": 0,
+        "notFlagged": 0,
+        "invented": 1,
+        "noOutput": 0
+      },
+      "falseFlags": {
+        "k": 0,
+        "of": 0
+      }
+    },
+    "all": {
+      "n": 18,
+      "failed": 0,
+      "drafts": 3,
+      "validated": {
+        "k": 11,
+        "of": 18
+      },
+      "categories": {
+        "claim_mismatch": 4,
+        "unknown_word": 3
+      },
+      "caseOutcomes": {
+        "passed": 6,
+        "failed": 0,
+        "unchecked": 12
+      },
+      "caseAgreement": {
+        "k": 6,
+        "of": 6
+      },
+      "verdicts": null,
+      "unresolvedBy": {
+        "preCheck": 0,
+        "judge": 0
+      },
+      "gaps": {
+        "expected": 8,
+        "correct": 6,
+        "otherFlag": 0,
+        "notFlagged": 0,
+        "invented": 2,
+        "noOutput": 0
+      },
+      "falseFlags": {
+        "k": 1,
+        "of": 10
+      }
+    },
+    "recall": {
+      "rows": 18,
+      "content": {
+        "k": 0,
+        "of": 0
+      },
+      "rules": 0,
+      "fullyCovered": {
+        "k": 0,
+        "of": 0
+      },
+      "meanEntries": 8.277777777777779,
+      "maxEntries": 23,
+      "unmatchedKeywords": 23
+    },
+    "byCoverage": {
+      "covered": {
+        "n": 0,
+        "validated": {
+          "k": 0,
+          "of": 0
+        },
+        "verdicts": {
+          "same": 0,
+          "partial": 0,
+          "different": 0,
+          "unresolved": 0,
+          "withheld": 0
+        },
+        "falseFlags": {
+          "k": 0,
+          "of": 0
+        }
+      },
+      "missed": {
+        "n": 0,
+        "validated": {
+          "k": 0,
+          "of": 0
+        },
+        "verdicts": {
+          "same": 0,
+          "partial": 0,
+          "different": 0,
+          "unresolved": 0,
+          "withheld": 0
+        },
+        "falseFlags": {
+          "k": 0,
+          "of": 0
+        }
+      }
+    },
+    "tokens": {
+      "n": 18,
+      "meanPrompt": 2788,
+      "maxPrompt": 3016,
+      "meanPerTranslation": 3523,
+      "cachedInput": 44082,
+      "outputLimit": 0
+    }
+  },
+  "latency": {
+    "candidate": {
+      "n": 18,
+      "meanMs": 5449,
+      "maxMs": 10763
+    },
+    "judge": {
+      "n": 0,
+      "meanMs": null,
+      "maxMs": null
+    }
+  },
+  "records": [
+    {
+      "id": "probe-001",
+      "group": "ko",
+      "input": "안녕하세요, 만나서 반갑습니다.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 6692
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2776,
+        "cachedInput": 2449,
+        "total": 3678,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "반갑습니다 (nice to meet you)",
+            "reason": "Na'vi word for expressing pleasure at meeting someone is not available in the supplied vocabulary."
+          }
+        ],
+        "status": "validated",
+        "sentence": "Kaltxì. Ultxa si.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "hello",
+          "meet",
+          "glad",
+          "pleased"
+        ],
+        "unmatched": [
+          "glad",
+          "pleased"
+        ],
+        "entries": 6,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-002",
+      "group": "ko",
+      "input": "나는 형을 정말 사랑해.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5141
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2741,
+        "cachedInput": 2449,
+        "total": 3541,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Oel tsmukanit nìngay tìyawn si.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "older brother",
+          "brother",
+          "really",
+          "truly",
+          "love"
+        ],
+        "unmatched": [
+          "older brother",
+          "really"
+        ],
+        "entries": 4,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-003",
+      "group": "ko",
+      "input": "오늘은 강에서 물을 많이 마셨어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 4174
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2939,
+        "cachedInput": 2449,
+        "total": 3645,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Fìtrr mì hilvan payti namäk nìtxan.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 2,
+            "message": "the claimed lemma and affixes match no parse of \"hilvan\"",
+            "hint": "kilvan; kan ‹ilv›; kan ‹ilv›; han ‹ilv›"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "today",
+          "river",
+          "water",
+          "much",
+          "a lot",
+          "drink"
+        ],
+        "unmatched": [
+          "a lot"
+        ],
+        "entries": 20,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-004",
+      "group": "ko",
+      "input": "어머니가 나에게 새 활을 주었어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 8308
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2842,
+        "cachedInput": 2449,
+        "total": 3944,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Sa'nokìl oer mipa tskoti tamìng.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "mother",
+          "new",
+          "bow",
+          "give"
+        ],
+        "unmatched": [],
+        "entries": 12,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-005",
+      "group": "ko",
+      "input": "우리는 친구와 함께 숲에서 걸었다.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 10763
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2945,
+        "cachedInput": 2449,
+        "total": 4279,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Ayoe 'awsiteng hu 'eylan mì na'rìng tamìran.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 0,
+            "message": "the claimed lemma and affixes match no parse of \"Ayoe\"",
+            "hint": "oe ay-"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "friend",
+          "together",
+          "forest",
+          "walk"
+        ],
+        "unmatched": [],
+        "entries": 16,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-006",
+      "group": "ko",
+      "input": "내일은 비가 올 것 같아.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5256
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3016,
+        "cachedInput": 2449,
+        "total": 3925,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "draft": "Trray tompa zay'a'u lam.",
+        "errors": [
+          {
+            "code": "unknown_word",
+            "unit": 2,
+            "message": "\"zay'a'u\" is not a word the analyzer knows"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "tomorrow",
+          "rain",
+          "come",
+          "seem",
+          "look"
+        ],
+        "unmatched": [],
+        "entries": 23,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-007",
+      "group": "ko",
+      "input": "너는 배고프니?",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2437
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2689,
+        "cachedInput": 2449,
+        "total": 3093,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Nga lu ohakx srak?",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "hungry"
+        ],
+        "unmatched": [],
+        "entries": 1,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-008",
+      "group": "ko",
+      "input": "그 아이는 나무 아래에서 놀고 있어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 6166
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2883,
+        "cachedInput": 2449,
+        "total": 3795,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Tsa'eveng äo utral uvan seri.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "child",
+          "tree",
+          "play",
+          "under"
+        ],
+        "unmatched": [],
+        "entries": 15,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-009",
+      "group": "ko",
+      "input": "나는 새로운 노래를 듣고 싶어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5779
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2782,
+        "cachedInput": 2449,
+        "total": 3663,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Oel mipa tìrolit yivune.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "new",
+          "song",
+          "listen"
+        ],
+        "unmatched": [],
+        "entries": 9,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-010",
+      "group": "ko",
+      "input": "해가 떴으니 이제 일어나자.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 7266
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2837,
+        "cachedInput": 2449,
+        "total": 3874,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Taluna tsawke fpxeräkìm nemfa taw, ko set kllkxem kiven.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 2,
+            "message": "the claimed lemma and affixes match no parse of \"fpxeräkìm\"",
+            "hint": "fpxäkìm ‹er›"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "sun",
+          "rise",
+          "now",
+          "get up",
+          "stand up"
+        ],
+        "unmatched": [
+          "get up"
+        ],
+        "entries": 12,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-011",
+      "group": "en",
+      "input": "I forgot my password again.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 4211
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2694,
+        "cachedInput": 2449,
+        "total": 3047,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "password",
+            "reason": "No known Na'vi word for “password”."
+          }
+        ],
+        "status": "unvalidated",
+        "draft": "Oel tswam'a nìmun.",
+        "errors": [
+          {
+            "code": "unknown_word",
+            "unit": 1,
+            "message": "\"tswam'a\" is not a word the analyzer knows"
+          }
+        ]
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "password",
+        "비밀번호"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "forgot",
+          "password",
+          "again"
+        ],
+        "unmatched": [
+          "password"
+        ],
+        "entries": 4,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-012",
+      "group": "ko",
+      "input": "와이파이 비밀번호가 뭐예요?",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 4278
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2688,
+        "cachedInput": 2449,
+        "total": 3248,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "Wi-Fi",
+            "reason": "No known Na'vi word is available for this technology."
+          },
+          {
+            "concept": "password",
+            "reason": "No known Na'vi word is available for this concept."
+          }
+        ],
+        "status": "validated",
+        "sentence": "Tsa'u lu 'upe?",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "wifi",
+        "wi-fi",
+        "internet",
+        "와이파이",
+        "인터넷"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "wi-fi",
+          "password"
+        ],
+        "unmatched": [
+          "wi-fi",
+          "password"
+        ],
+        "entries": 0,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-013",
+      "group": "en",
+      "input": "Can I pay by credit card?",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3734
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2756,
+        "cachedInput": 2449,
+        "total": 3068,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "pay",
+            "reason": "No known Na’vi word for paying money."
+          },
+          {
+            "concept": "credit card",
+            "reason": "No known Na’vi word for credit card."
+          }
+        ],
+        "status": "unvalidated",
+        "sentence": "Tsun oe?",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 0,
+            "message": "the claimed lemma and affixes match no parse of \"Tsun\"",
+            "hint": "tsun; tsun"
+          }
+        ]
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "credit card",
+        "card",
+        "신용카드",
+        "카드"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "pay",
+          "by",
+          "credit",
+          "card"
+        ],
+        "unmatched": [
+          "credit",
+          "card"
+        ],
+        "entries": 8,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-014",
+      "group": "ko",
+      "input": "전자레인지에 밥을 데웠어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 6422
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2739,
+        "cachedInput": 2449,
+        "total": 3651,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "전자레인지 (microwave oven)",
+            "reason": "No known Na'vi word is available for this appliance."
+          },
+          {
+            "concept": "데우다 (to heat/warm)",
+            "reason": "The available word tìsom means heat as a noun, but it is not listed as a si-verb and cannot be used as a verb."
+          }
+        ],
+        "status": "validated",
+        "sentence": "Wutso lu sang.",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "microwave",
+        "전자레인지"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "microwave",
+          "microwave oven",
+          "rice",
+          "meal",
+          "heat",
+          "warm"
+        ],
+        "unmatched": [
+          "microwave",
+          "microwave oven",
+          "rice"
+        ],
+        "entries": 5,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-015",
+      "group": "en",
+      "input": "Take the elevator to the tenth floor.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3477
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2741,
+        "cachedInput": 2449,
+        "total": 3023,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "the elevator",
+            "reason": "No known Na'vi word was provided or available for “elevator”."
+          },
+          {
+            "concept": "the tenth floor",
+            "reason": "No known Na'vi words were available for “tenth” or “floor”."
+          }
+        ],
+        "status": "validated",
+        "sentence": "Munge.",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "elevator",
+        "엘리베이터"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "take",
+          "elevator",
+          "tenth",
+          "floor"
+        ],
+        "unmatched": [
+          "elevator",
+          "tenth",
+          "floor"
+        ],
+        "entries": 6,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-016",
+      "group": "ko",
+      "input": "비트코인 가격이 올랐어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3680
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2755,
+        "cachedInput": 2449,
+        "total": 3325,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "비트코인 (Bitcoin)",
+            "reason": "No known Na'vi word or provided placeholder."
+          },
+          {
+            "concept": "가격 (price)",
+            "reason": "No known Na'vi word for this concept."
+          }
+        ],
+        "status": "unvalidated",
+        "draft": "'am'ul.",
+        "errors": [
+          {
+            "code": "unknown_word",
+            "unit": 0,
+            "message": "\"'am'ul.\" is not a word the analyzer knows"
+          }
+        ]
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "bitcoin",
+        "비트코인",
+        "cryptocurrency",
+        "암호화폐"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "bitcoin",
+          "price",
+          "rise",
+          "go up",
+          "increase"
+        ],
+        "unmatched": [
+          "bitcoin",
+          "price"
+        ],
+        "entries": 5,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-017",
+      "group": "en",
+      "input": "I'll send you an email tonight.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 4767
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2674,
+        "cachedInput": 2449,
+        "total": 3100,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "email",
+            "reason": "No known Na'vi word for “email”; omitted as the transitive object."
+          }
+        ],
+        "status": "validated",
+        "sentence": "Oel fìtxon fpaye'.",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "email",
+        "e-mail",
+        "이메일"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "send",
+          "email",
+          "tonight"
+        ],
+        "unmatched": [
+          "email"
+        ],
+        "entries": 3,
+        "coverage": null
+      }
+    },
+    {
+      "id": "probe-018",
+      "group": "ko",
+      "input": "자전거가 고장 났어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5536
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2687,
+        "cachedInput": 2449,
+        "total": 3518,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "자전거 (bicycle)",
+            "reason": "No known Na'vi word is available for “bicycle.”"
+          }
+        ],
+        "status": "validated",
+        "sentence": "Ke fkeytok.",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "bicycle",
+        "bike",
+        "자전거"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "bicycle",
+          "break down",
+          "malfunction"
+        ],
+        "unmatched": [
+          "bicycle",
+          "break down",
+          "malfunction"
+        ],
+        "entries": 0,
+        "coverage": null
+      }
+    }
+  ]
+}

@@ -66,3 +66,9 @@ describe('the rules block', () => {
     }
   });
 });
+
+describe('the affix claim rule', () => {
+  it('tells the model to list an unspoken ay- on a short plural', () => {
+    expect(block).toMatch(/sute[^.]*ay-/);
+  });
+});

@@ -1,6 +1,6 @@
 // The provider seam: the only file that imports the OpenAI SDK. One structured call through the
 // Responses API, with no retries and an explicit deadline.
-import OpenAI, { APIConnectionTimeoutError, OpenAIError, RateLimitError } from 'openai';
+import OpenAI, { APIConnectionTimeoutError, AuthenticationError, OpenAIError, PermissionDeniedError, RateLimitError } from 'openai';
 import { zodTextFormat } from 'openai/helpers/zod';
 import type { z } from 'zod';
 import { LLM_TIMEOUT_MS, MAX_OUTPUT_TOKENS, REASONING_EFFORT } from '../config';
@@ -37,7 +37,7 @@ export interface Generation<T> {
 // The seam as callers hold it: `generate` below, or a wrapper around it (the eval's budget).
 export type Generate = <T>(request: GenerateRequest<T>) => Promise<Generation<T>>;
 
-export type LlmErrorKind = 'refusal' | 'incomplete' | 'schema' | 'timeout' | 'rate_limit' | 'provider';
+export type LlmErrorKind = 'refusal' | 'incomplete' | 'schema' | 'timeout' | 'rate_limit' | 'auth' | 'provider';
 
 export class LlmError extends Error {
   readonly kind: LlmErrorKind;
@@ -85,6 +85,8 @@ export async function generate<T>(request: GenerateRequest<T>): Promise<Generati
   } catch (error) {
     if (error instanceof APIConnectionTimeoutError) throw new LlmError('timeout', `no response within ${timeout} ms`, { cause: error });
     if (error instanceof RateLimitError) throw new LlmError('rate_limit', error.message, { cause: error });
+    // A key the provider refuses fails every call alike, so it is a run-wide failure.
+    if (error instanceof AuthenticationError || error instanceof PermissionDeniedError) throw new LlmError('auth', error.message, { cause: error });
     if (error instanceof OpenAIError) throw new LlmError('provider', error.message, { cause: error });
     throw error;
   }

@@ -1,0 +1,2686 @@
+{
+  "set": "scored",
+  "config": "grounded",
+  "model": "gpt-5.6-luna",
+  "judgeModel": "gpt-5.6-terra",
+  "direction": "to_navi",
+  "target": "en",
+  "planned": 40,
+  "finished": true,
+  "stop": null,
+  "usage": {
+    "gpt-5.6-luna": {
+      "uncachedInput": 15233,
+      "cachedInput": 95511,
+      "cacheWrite": 2449,
+      "output": 27251,
+      "total": 140444,
+      "sent": 40,
+      "fromCache": 0
+    },
+    "gpt-5.6-terra": {
+      "uncachedInput": 15531,
+      "cachedInput": 0,
+      "cacheWrite": 0,
+      "output": 2260,
+      "total": 17791,
+      "sent": 26,
+      "fromCache": 6
+    }
+  },
+  "costAtListPrice": 0.09645226999999999,
+  "metrics": {
+    "heldout": {
+      "n": 28,
+      "failed": 0,
+      "drafts": 8,
+      "validated": {
+        "k": 12,
+        "of": 28
+      },
+      "categories": {
+        "claim_mismatch": 9,
+        "corrected_form": 5,
+        "unknown_word": 4
+      },
+      "caseOutcomes": {
+        "passed": 6,
+        "failed": 0,
+        "unchecked": 22
+      },
+      "caseAgreement": {
+        "k": 6,
+        "of": 6
+      },
+      "verdicts": {
+        "same": 15,
+        "partial": 2,
+        "different": 3,
+        "unresolved": 8,
+        "withheld": 0
+      },
+      "unresolvedBy": {
+        "preCheck": 8,
+        "judge": 0
+      },
+      "gaps": {
+        "expected": 0,
+        "correct": 0,
+        "otherFlag": 0,
+        "notFlagged": 0,
+        "invented": 0,
+        "noOutput": 0
+      },
+      "falseFlags": {
+        "k": 4,
+        "of": 28
+      }
+    },
+    "recent": {
+      "n": 12,
+      "failed": 0,
+      "drafts": 0,
+      "validated": {
+        "k": 7,
+        "of": 12
+      },
+      "categories": {
+        "claim_mismatch": 5
+      },
+      "caseOutcomes": {
+        "passed": 3,
+        "failed": 0,
+        "unchecked": 9
+      },
+      "caseAgreement": {
+        "k": 3,
+        "of": 3
+      },
+      "verdicts": {
+        "same": 11,
+        "partial": 1,
+        "different": 0,
+        "unresolved": 0,
+        "withheld": 0
+      },
+      "unresolvedBy": {
+        "preCheck": 0,
+        "judge": 0
+      },
+      "gaps": {
+        "expected": 0,
+        "correct": 0,
+        "otherFlag": 0,
+        "notFlagged": 0,
+        "invented": 0,
+        "noOutput": 0
+      },
+      "falseFlags": {
+        "k": 1,
+        "of": 12
+      }
+    },
+    "all": {
+      "n": 40,
+      "failed": 0,
+      "drafts": 8,
+      "validated": {
+        "k": 19,
+        "of": 40
+      },
+      "categories": {
+        "claim_mismatch": 14,
+        "corrected_form": 5,
+        "unknown_word": 4
+      },
+      "caseOutcomes": {
+        "passed": 9,
+        "failed": 0,
+        "unchecked": 31
+      },
+      "caseAgreement": {
+        "k": 9,
+        "of": 9
+      },
+      "verdicts": {
+        "same": 26,
+        "partial": 3,
+        "different": 3,
+        "unresolved": 8,
+        "withheld": 0
+      },
+      "unresolvedBy": {
+        "preCheck": 8,
+        "judge": 0
+      },
+      "gaps": {
+        "expected": 0,
+        "correct": 0,
+        "otherFlag": 0,
+        "notFlagged": 0,
+        "invented": 0,
+        "noOutput": 0
+      },
+      "falseFlags": {
+        "k": 5,
+        "of": 40
+      }
+    },
+    "recall": {
+      "rows": 40,
+      "content": {
+        "k": 122,
+        "of": 152
+      },
+      "rules": 88,
+      "fullyCovered": {
+        "k": 20,
+        "of": 40
+      },
+      "meanEntries": 13.05,
+      "maxEntries": 25,
+      "unmatchedKeywords": 13
+    },
+    "byCoverage": {
+      "covered": {
+        "n": 20,
+        "validated": {
+          "k": 9,
+          "of": 20
+        },
+        "verdicts": {
+          "same": 14,
+          "partial": 1,
+          "different": 0,
+          "unresolved": 5,
+          "withheld": 0
+        },
+        "falseFlags": {
+          "k": 0,
+          "of": 20
+        }
+      },
+      "missed": {
+        "n": 20,
+        "validated": {
+          "k": 10,
+          "of": 20
+        },
+        "verdicts": {
+          "same": 12,
+          "partial": 2,
+          "different": 3,
+          "unresolved": 3,
+          "withheld": 0
+        },
+        "falseFlags": {
+          "k": 5,
+          "of": 20
+        }
+      }
+    },
+    "tokens": {
+      "n": 40,
+      "meanPrompt": 2830,
+      "maxPrompt": 3028,
+      "meanPerTranslation": 3511,
+      "cachedInput": 95511,
+      "outputLimit": 0
+    }
+  },
+  "latency": {
+    "candidate": {
+      "n": 40,
+      "meanMs": 6669,
+      "maxMs": 12865
+    },
+    "judge": {
+      "n": 32,
+      "meanMs": 2123,
+      "maxMs": 4208
+    }
+  },
+  "records": [
+    {
+      "id": "heldout-021",
+      "group": "heldout",
+      "input": "I’m delighted that your Na’vi is improving every day.",
+      "reference": "I’m delighted that your Na’vi is improving every day.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 9281
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2921,
+        "cachedInput": 0,
+        "total": 3874,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Oe lu nìtxan txur tsnì ngeyä Na'vi tsan'ul fratrr.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "different",
+        "reason": "It says that I am very physically strong that your Na’vi people improve every day, not that I am delighted about your Na’vi language improving.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 4208
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "delighted",
+          "na'vi",
+          "improving",
+          "day"
+        ],
+        "unmatched": [],
+        "entries": 15,
+        "coverage": {
+          "rules": 1,
+          "content": 4,
+          "retrieved": 3,
+          "missing": [
+            "lì'fya"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-022",
+      "group": "heldout",
+      "input": "The situation with the Skypeople hasn’t improved one bit.",
+      "reference": "The situation with the Skypeople hasn’t improved one bit.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5733
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2818,
+        "cachedInput": 2449,
+        "total": 3419,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Tìfkeytok teri Sawtute ke tsan'ul nì'it.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 2,
+            "message": "the claimed lemma and affixes match no parse of \"Sawtute\"",
+            "hint": "tawtute ay-"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "The situation concerning the Skypeople is stated not to have improved even a bit.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1785
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "situation",
+          "skypeople",
+          "improved",
+          "one",
+          "bit"
+        ],
+        "unmatched": [
+          "skypeople"
+        ],
+        "entries": 13,
+        "coverage": {
+          "rules": 1,
+          "content": 4,
+          "retrieved": 3,
+          "missing": [
+            "tawtute"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-023",
+      "group": "heldout",
+      "input": "Without practice there is no improvement.",
+      "reference": "Without practice there is no improvement.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5476
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2672,
+        "cachedInput": 2449,
+        "total": 3174,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "practice",
+            "reason": "No Na'vi word for this concept is known with sufficient certainty."
+          }
+        ],
+        "status": "validated",
+        "sentence": "Luke, ke lu tìtsan'ul.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "partial",
+        "reason": "It says that there is no improvement, but no word supplies the missing “practice” complement of “without.”",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2618
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "practice",
+          "improvement"
+        ],
+        "unmatched": [
+          "practice"
+        ],
+        "entries": 2,
+        "coverage": {
+          "rules": 3,
+          "content": 2,
+          "retrieved": 1,
+          "missing": [
+            "tskxekeng"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-024",
+      "group": "heldout",
+      "input": "Do you have any suggestions for improvement?",
+      "reference": "Do you have any suggestions for improvement?",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5673
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2849,
+        "cachedInput": 2449,
+        "total": 3412,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Lu ngaru aysämok tìtsan'ulä?",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "It asks whether there are suggestions for improvement for you, matching the reference.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1465
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "any",
+          "suggestions",
+          "for",
+          "improvement"
+        ],
+        "unmatched": [],
+        "entries": 13,
+        "coverage": {
+          "rules": 3,
+          "content": 2,
+          "retrieved": 2,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-025",
+      "group": "heldout",
+      "input": "The worsening of his depression is very disappointing.",
+      "reference": "The worsening of his depression is very disappointing.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5116
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2839,
+        "cachedInput": 2449,
+        "total": 3370,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Peyä sängä'änä säfe'ul lu nìtxan leyewla.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 0,
+            "message": "the claimed lemma and affixes match no parse of \"Peyä\"",
+            "hint": "po -ä"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "It states that the worsening of his episode of depression is very disappointing.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1891
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "worsening",
+          "depression",
+          "very",
+          "disappointing"
+        ],
+        "unmatched": [],
+        "entries": 13,
+        "coverage": {
+          "rules": 2,
+          "content": 4,
+          "retrieved": 4,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-026",
+      "group": "heldout",
+      "input": "That obligation comes from Eywa.",
+      "reference": "That obligation comes from Eywa.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 2683
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2810,
+        "cachedInput": 2449,
+        "total": 3053,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Tsatson za'u ta Eywa.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "The sentence states that that obligation comes from Eywa, with Eywa marked by the source adposition ta.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1626
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "obligation",
+          "comes",
+          "eywa"
+        ],
+        "unmatched": [],
+        "entries": 10,
+        "coverage": {
+          "rules": 1,
+          "content": 3,
+          "retrieved": 3,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-027",
+      "group": "heldout",
+      "input": "I’m sorry that I’m obliged to tell you this news.",
+      "reference": "I’m sorry that I’m obliged to tell you this news.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 6630
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2693,
+        "cachedInput": 2449,
+        "total": 3420,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "draft": "Ngaytxoa tsnì zene oel pengiv ngaru fìfmawnit.",
+        "errors": [
+          {
+            "code": "corrected_form",
+            "unit": 4,
+            "message": "\"pengiv\" only parses after correction",
+            "hint": "piveng (peng)",
+            "replacement": "piveng"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "unresolved",
+        "reason": "\"pengiv\" has no exact parse",
+        "model": null
+      },
+      "grounding": {
+        "keywords": [
+          "sorry",
+          "obliged",
+          "tell",
+          "news"
+        ],
+        "unmatched": [
+          "obliged"
+        ],
+        "entries": 5,
+        "coverage": {
+          "rules": 4,
+          "content": 3,
+          "retrieved": 2,
+          "missing": [
+            "tson"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-028",
+      "group": "heldout",
+      "input": "He observes his duty to care for the kids every day.",
+      "reference": "He observes his duty to care for the kids every day.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 12865
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2889,
+        "cachedInput": 2449,
+        "total": 4084,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "observes his duty",
+            "reason": "No known Na'vi verb directly expresses observing or fulfilling a duty; vewng conveys taking care of or being responsible for the children."
+          }
+        ],
+        "status": "validated",
+        "sentence": "Pol vewng ayevit fratrr.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "He takes care of the children every day, matching the reference; the final word is daily in either listed analysis.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1936
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "observes",
+          "duty",
+          "care",
+          "for",
+          "kids",
+          "day"
+        ],
+        "unmatched": [
+          "observes"
+        ],
+        "entries": 17,
+        "coverage": {
+          "rules": 1,
+          "content": 4,
+          "retrieved": 2,
+          "missing": [
+            "'eveng",
+            "nìtson"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-029",
+      "group": "heldout",
+      "input": "A good leader must be skilled at assigning tasks.",
+      "reference": "A good leader must be skilled at assigning tasks.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 6270
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2900,
+        "cachedInput": 2449,
+        "total": 3578,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Sìltsan a eyktan zene lu tsulfätu tìkxìm.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "The sentence states that a good leader must be an expert in assigning tasks.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1506
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "good",
+          "leader",
+          "skilled",
+          "assigning",
+          "tasks"
+        ],
+        "unmatched": [],
+        "entries": 17,
+        "coverage": {
+          "rules": 1,
+          "content": 4,
+          "retrieved": 3,
+          "missing": [
+            "fnan"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-030",
+      "group": "heldout",
+      "input": "His physical and mental health are perfect.",
+      "reference": "His physical and mental health are perfect.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 4535
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2800,
+        "cachedInput": 2449,
+        "total": 3234,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Peyä fpomtokx ulte fpomron lu yo'.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 0,
+            "message": "the claimed lemma and affixes match no parse of \"Peyä\"",
+            "hint": "po -ä"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "It states that his physical health and mental wellbeing are perfect.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1568
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "physical",
+          "mental",
+          "health",
+          "perfect"
+        ],
+        "unmatched": [],
+        "entries": 11,
+        "coverage": {
+          "rules": 2,
+          "content": 3,
+          "retrieved": 3,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-031",
+      "group": "heldout",
+      "input": "Your sister is not only beautiful but also intelligent.",
+      "reference": "Your sister is not only beautiful but also intelligent.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 4327
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2892,
+        "cachedInput": 2449,
+        "total": 3326,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Ngeyä tsmuke lu ken'aw lor släkop kanu.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "The sentence states that your sister is both beautiful and intelligent, with the not-only/but-also construction.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1761
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "sister",
+          "only",
+          "beautiful",
+          "also",
+          "intelligent"
+        ],
+        "unmatched": [],
+        "entries": 20,
+        "coverage": {
+          "rules": 2,
+          "content": 5,
+          "retrieved": 5,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-032",
+      "group": "heldout",
+      "input": "Your questions are always difficult but also important.",
+      "reference": "Your questions are always difficult but also important.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5434
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2783,
+        "cachedInput": 2449,
+        "total": 3342,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Ngeyä aysìpawm lu frakrr ngäzìk släkop letsranten.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 0,
+            "message": "the claimed lemma and affixes match no parse of \"Ngeyä\"",
+            "hint": "nga -ä"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "The sentence states that your plural questions are always difficult and also important.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1445
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "questions",
+          "always",
+          "difficult",
+          "also",
+          "important"
+        ],
+        "unmatched": [],
+        "entries": 11,
+        "coverage": {
+          "rules": 2,
+          "content": 5,
+          "retrieved": 5,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-033",
+      "group": "heldout",
+      "input": "The arrival of the Sky People was a great threat to the Na’vi.",
+      "reference": "The arrival of the Sky People was a great threat to the Na’vi.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 8365
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2971,
+        "cachedInput": 2449,
+        "total": 3892,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Tìpähem Sawtuteyä lu kxap anawm Na'viru.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 1,
+            "message": "the claimed lemma and affixes match no parse of \"Sawtuteyä\"",
+            "hint": "tawtute ay- -ä"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "The Sky People’s arrival is stated to be a great threat to the Na’vi.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1680
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "arrival",
+          "sky",
+          "people",
+          "great",
+          "threat",
+          "na'vi"
+        ],
+        "unmatched": [],
+        "entries": 22,
+        "coverage": {
+          "rules": 1,
+          "content": 5,
+          "retrieved": 3,
+          "missing": [
+            "tawtute",
+            "txan"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-034",
+      "group": "heldout",
+      "input": "Your threatening words don’t scare me one bit.",
+      "reference": "Your threatening words don’t scare me one bit.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 7176
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2886,
+        "cachedInput": 2449,
+        "total": 3663,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "scare",
+            "reason": "No known Na'vi word for “scare”; kxap si (“threaten”) is used for the closest available meaning."
+          }
+        ],
+        "status": "unvalidated",
+        "sentence": "Ngeyä kxapnga' lì'ul ke oeti kxap si nì'it.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 0,
+            "message": "the claimed lemma and affixes match no parse of \"Ngeyä\"",
+            "hint": "nga -ä"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "different",
+        "reason": "The sentence says your threatening word does not threaten me at all, rather than that it does not scare me.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 3071
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "threatening",
+          "words",
+          "scare",
+          "one",
+          "bit"
+        ],
+        "unmatched": [
+          "scare"
+        ],
+        "entries": 20,
+        "coverage": {
+          "rules": 3,
+          "content": 5,
+          "retrieved": 3,
+          "missing": [
+            "txopu",
+            "sleyku|slu"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-035",
+      "group": "heldout",
+      "input": "Did you notice Peyral’s new earring?",
+      "reference": "Did you notice Peyral’s new earring?",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 6470
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2782,
+        "cachedInput": 2449,
+        "total": 3418,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "draft": "Ngal tsameri Peyralyä mipa miktsangit srak?",
+        "errors": [
+          {
+            "code": "corrected_form",
+            "unit": 2,
+            "message": "\"Peyralyä\" only parses after correction",
+            "hint": "peyralä (Peyral)",
+            "replacement": "peyralä"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "unresolved",
+        "reason": "\"Peyralyä\" has no exact parse",
+        "model": null
+      },
+      "grounding": {
+        "keywords": [
+          "notice",
+          "peyral",
+          "new",
+          "earring"
+        ],
+        "unmatched": [],
+        "entries": 11,
+        "coverage": {
+          "rules": 2,
+          "content": 4,
+          "retrieved": 4,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-036",
+      "group": "heldout",
+      "input": "Your ikran needs enough open space to be able to land.",
+      "reference": "Your ikran needs enough open space to be able to land.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 8265
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2926,
+        "cachedInput": 2449,
+        "total": 3817,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "draft": "Ngeyä ikranìl kin nìtam piak ngipit tsun kllivpä.",
+        "errors": [
+          {
+            "code": "corrected_form",
+            "unit": 7,
+            "message": "\"kllivpä.\" only parses after correction",
+            "hint": "kllpivä (kllpä)",
+            "replacement": "kllpivä"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "unresolved",
+        "reason": "\"kllivpä.\" has no exact parse",
+        "model": null
+      },
+      "grounding": {
+        "keywords": [
+          "ikran",
+          "needs",
+          "enough",
+          "open",
+          "space",
+          "able",
+          "land"
+        ],
+        "unmatched": [],
+        "entries": 21,
+        "coverage": {
+          "rules": 3,
+          "content": 5,
+          "retrieved": 4,
+          "missing": [
+            "letam"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-037",
+      "group": "heldout",
+      "input": "When a volcano erupts, a lot of lava comes out.",
+      "reference": "When a volcano erupts, a lot of lava comes out.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 6933
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2888,
+        "cachedInput": 2449,
+        "total": 3627,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "erupts",
+            "reason": "No known Na'vi verb meaning “erupt”; leym (“cry out”) is used as the closest available description."
+          }
+        ],
+        "status": "validated",
+        "sentence": "Krra txepram leym, txekxumpay wrrza'u nìtxan.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "different",
+        "reason": "The volcano is described as calling or crying out, not erupting.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 3263
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "volcano",
+          "erupts",
+          "lot",
+          "lava",
+          "comes",
+          "out"
+        ],
+        "unmatched": [
+          "erupts",
+          "lot"
+        ],
+        "entries": 14,
+        "coverage": {
+          "rules": 1,
+          "content": 6,
+          "retrieved": 3,
+          "missing": [
+            "pxor",
+            "krr",
+            "txan"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-038",
+      "group": "heldout",
+      "input": "Last night I dreamed I was flying with Neytiri.",
+      "reference": "Last night I dreamed I was flying with Neytiri.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 10832
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2852,
+        "cachedInput": 2449,
+        "total": 4006,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "draft": "Txonam oel uniltsama fwat tswarmayon hu Neytiri.",
+        "errors": [
+          {
+            "code": "unknown_word",
+            "unit": 3,
+            "message": "\"fwat\" is not a word the analyzer knows"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "unresolved",
+        "reason": "\"fwat\" has no exact parse",
+        "model": null
+      },
+      "grounding": {
+        "keywords": [
+          "last",
+          "night",
+          "dreamed",
+          "flying",
+          "neytiri"
+        ],
+        "unmatched": [],
+        "entries": 18,
+        "coverage": {
+          "rules": 2,
+          "content": 4,
+          "retrieved": 4,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-039",
+      "group": "heldout",
+      "input": "Pray to Eywa, my son, that Great Mother will give you strength.",
+      "reference": "Pray to Eywa, my son, that Great Mother will give you strength.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 8997
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2967,
+        "cachedInput": 2449,
+        "total": 3907,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Aho ne Eywa, maitan, tsnì nawm a sa'nokìl ngaru tìtxurti.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "partial",
+        "reason": "It says “pray to Eywa, my son” and identifies Great Mother, you, and strength, but no verb meaning “give” is present in the subordinate clause.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2566
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "pray",
+          "eywa",
+          "son",
+          "great",
+          "mother",
+          "give",
+          "strength"
+        ],
+        "unmatched": [],
+        "entries": 24,
+        "coverage": {
+          "rules": 3,
+          "content": 7,
+          "retrieved": 7,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-040",
+      "group": "heldout",
+      "input": "May Eywa bless you, my daughter.",
+      "reference": "May Eywa bless you, my daughter.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 7412
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2809,
+        "cachedInput": 2449,
+        "total": 3575,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Eywa ngahu, maite.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 0,
+            "message": "the claimed lemma and affixes match no parse of \"Eywa ngahu,\"",
+            "hint": "Eywa ngahu"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "“Eywa be with you” is the idiomatic blessing expressed by the reference, and “maite” addresses the listener as my daughter.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1690
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "may",
+          "eywa",
+          "bless",
+          "daughter"
+        ],
+        "unmatched": [],
+        "entries": 12,
+        "coverage": {
+          "rules": 2,
+          "content": 4,
+          "retrieved": 2,
+          "missing": [
+            "tìng",
+            "syawn"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-041",
+      "group": "heldout",
+      "input": "My friend speaks Na’vi extraordinarily fluently.",
+      "reference": "My friend speaks Na’vi extraordinarily fluently.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5710
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2930,
+        "cachedInput": 2449,
+        "total": 3554,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Oeyä 'eylan plltxe nìtxankeltrrtrr nìNa'vi.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 0,
+            "message": "the claimed lemma and affixes match no parse of \"Oeyä\"",
+            "hint": "oe -ä"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "The sentence states that my friend speaks in a Na’vi-like way extraordinarily fluently.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1889
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "friend",
+          "speaks",
+          "na'vi",
+          "extraordinarily",
+          "fluently"
+        ],
+        "unmatched": [
+          "fluently"
+        ],
+        "entries": 14,
+        "coverage": {
+          "rules": 2,
+          "content": 5,
+          "retrieved": 4,
+          "missing": [
+            "hufwe"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-042",
+      "group": "heldout",
+      "input": "A little fire was burning in the fireplace.",
+      "reference": "A little fire was burning in the fireplace.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3686
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2812,
+        "cachedInput": 2449,
+        "total": 3121,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "draft": "Hì'i txep pamalon mì txeptseng.",
+        "errors": [
+          {
+            "code": "unknown_word",
+            "unit": 4,
+            "message": "\"txeptseng.\" is not a word the analyzer knows"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "unresolved",
+        "reason": "\"txeptseng.\" has no exact parse",
+        "model": null
+      },
+      "grounding": {
+        "keywords": [
+          "little",
+          "fire",
+          "burning",
+          "fireplace"
+        ],
+        "unmatched": [
+          "fireplace"
+        ],
+        "entries": 13,
+        "coverage": {
+          "rules": 1,
+          "content": 4,
+          "retrieved": 4,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-043",
+      "group": "heldout",
+      "input": "The wood of this tree is an important fuel for the Na’vi.",
+      "reference": "The wood of this tree is an important fuel for the Na’vi.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5603
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3028,
+        "cachedInput": 2449,
+        "total": 3598,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Fìutralä rìn lu letsranten a rem Na'viru.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "The sentence states that this tree’s wood is important fuel for the Na’vi.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1736
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "wood",
+          "tree",
+          "important",
+          "fuel",
+          "for",
+          "na'vi"
+        ],
+        "unmatched": [],
+        "entries": 25,
+        "coverage": {
+          "rules": 1,
+          "content": 5,
+          "retrieved": 5,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-044",
+      "group": "heldout",
+      "input": "His hands tremble, so he will not be able to hit the hexapede.",
+      "reference": "His hands tremble, so he will not be able to hit the hexapede.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 9665
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2814,
+        "cachedInput": 2449,
+        "total": 3834,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "draft": "Peyä sute rìkxi, ha pol ke taysun hivupx yerikit.",
+        "errors": [
+          {
+            "code": "corrected_form",
+            "unit": 6,
+            "message": "\"taysun\" only parses after correction",
+            "hint": "tsayun (tsun)",
+            "replacement": "tsayun"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "unresolved",
+        "reason": "\"taysun\" has no exact parse",
+        "model": null
+      },
+      "grounding": {
+        "keywords": [
+          "hands",
+          "tremble",
+          "able",
+          "hit",
+          "hexapede"
+        ],
+        "unmatched": [],
+        "entries": 10,
+        "coverage": {
+          "rules": 4,
+          "content": 4,
+          "retrieved": 3,
+          "missing": [
+            "takuk"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heldout-045",
+      "group": "heldout",
+      "input": "These actions of his do not represent the loyalty that is required of him.",
+      "reference": "These actions of his do not represent the loyalty that is required of him.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 11775
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2789,
+        "cachedInput": 2449,
+        "total": 4062,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "draft": "Peyä fay alol ke kenong tìsayit a pol fngo'it.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 1,
+            "message": "the claimed lemma and affixes match no parse of \"fay\"",
+            "hint": "pay ay-"
+          },
+          {
+            "code": "unknown_word",
+            "unit": 8,
+            "message": "\"fngo'it.\" is not a word the analyzer knows"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "unresolved",
+        "reason": "\"fngo'it.\" has no exact parse",
+        "model": null
+      },
+      "grounding": {
+        "keywords": [
+          "actions",
+          "represent",
+          "loyalty",
+          "required"
+        ],
+        "unmatched": [],
+        "entries": 9,
+        "coverage": {
+          "rules": 6,
+          "content": 3,
+          "retrieved": 3,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-046",
+      "group": "heldout",
+      "input": "Grasp the bow at this spot.",
+      "reference": "Grasp the bow at this spot.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3124
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2702,
+        "cachedInput": 2449,
+        "total": 2961,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Fyep tskoti ro fìlik.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "It commands grasping the bow at this spot.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1452
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "grasp",
+          "bow",
+          "spot"
+        ],
+        "unmatched": [],
+        "entries": 4,
+        "coverage": {
+          "rules": 0,
+          "content": 3,
+          "retrieved": 3,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-047",
+      "group": "heldout",
+      "input": "At that point in his endless speech, I left.",
+      "reference": "At that point in his endless speech, I left.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 6794
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2923,
+        "cachedInput": 2449,
+        "total": 3683,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "draft": "Ro tsalik mì peyä säftxulì'u a txewluke hamum oel.",
+        "errors": [
+          {
+            "code": "unknown_word",
+            "unit": 1,
+            "message": "\"tsalik\" is not a word the analyzer knows"
+          },
+          {
+            "code": "corrected_form",
+            "unit": 3,
+            "message": "\"peyä\" only parses after correction",
+            "hint": "pxeyìyä (yì)"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "unresolved",
+        "reason": "\"tsalik\" has no exact parse",
+        "model": null
+      },
+      "grounding": {
+        "keywords": [
+          "point",
+          "endless",
+          "speech",
+          "left"
+        ],
+        "unmatched": [],
+        "entries": 19,
+        "coverage": {
+          "rules": 5,
+          "content": 4,
+          "retrieved": 4,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "heldout-048",
+      "group": "heldout",
+      "input": "The time is five o’clock",
+      "reference": "The time is five o’clock",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3285
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2730,
+        "cachedInput": 2449,
+        "total": 3004,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Krr lu mrr.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "It states that the time is five.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1542
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "time",
+          "five",
+          "o'clock"
+        ],
+        "unmatched": [
+          "o'clock"
+        ],
+        "entries": 8,
+        "coverage": {
+          "rules": 1,
+          "content": 3,
+          "retrieved": 0,
+          "missing": [
+            "krrlik",
+            "trrpxì",
+            "mrrve"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recent-049",
+      "group": "recent",
+      "input": "Your song surpasses mine.",
+      "reference": "Your song surpasses mine.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3808
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2720,
+        "cachedInput": 2449,
+        "total": 3063,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Ngeyä wayìl oeyä wayit nuäslew.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "Your song is the agent that surpasses my song, matching the reference.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1472
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "song",
+          "surpasses"
+        ],
+        "unmatched": [],
+        "entries": 6,
+        "coverage": {
+          "rules": 2,
+          "content": 3,
+          "retrieved": 2,
+          "missing": [
+            "pum"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recent-050",
+      "group": "recent",
+      "input": "Would you like to accompany me to the celebration?",
+      "reference": "Would you like to accompany me to the celebration?",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 7533
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2750,
+        "cachedInput": 2449,
+        "total": 3555,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Srake ngal new huslivew oeti ne ftxozä?",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "It asks whether singular you would want to accompany me to a celebration, with subjunctive marking matching “would.”",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1627
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "like",
+          "accompany",
+          "celebration"
+        ],
+        "unmatched": [],
+        "entries": 8,
+        "coverage": {
+          "rules": 4,
+          "content": 2,
+          "retrieved": 2,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "recent-051",
+      "group": "recent",
+      "input": "Three generations live together in my home.",
+      "reference": "Three generations live together in my home.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 4183
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2863,
+        "cachedInput": 2449,
+        "total": 3276,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Pxey swayì mì oeyä kelku 'awsiteng rey.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "“Three generations” is the subject, and they live together in my home.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1597
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "three",
+          "generations",
+          "live",
+          "together",
+          "home"
+        ],
+        "unmatched": [],
+        "entries": 17,
+        "coverage": {
+          "rules": 2,
+          "content": 4,
+          "retrieved": 4,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "recent-052",
+      "group": "recent",
+      "input": "Our land extends beyond the mountains.",
+      "reference": "Our land extends beyond the mountains.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 7014
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2791,
+        "cachedInput": 2449,
+        "total": 3465,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Ayoeyä atxkxel tspu' nuä ayram.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 0,
+            "message": "the claimed lemma and affixes match no parse of \"Ayoeyä\"",
+            "hint": "oe ay- -ä"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "The plural genitive first-person pronoun marks “our,” and the land is stated to extend beyond the plural mountains.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1644
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "land",
+          "extends",
+          "mountains"
+        ],
+        "unmatched": [],
+        "entries": 9,
+        "coverage": {
+          "rules": 2,
+          "content": 3,
+          "retrieved": 3,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "recent-053",
+      "group": "recent",
+      "input": "This additional explanation is very helpful.",
+      "reference": "This additional explanation is very helpful.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 5124
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2767,
+        "cachedInput": 2449,
+        "total": 3319,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Fìtìoeyktìng alesung lu nìtxan srunga'.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 1,
+            "message": "the claimed lemma and affixes match no parse of \"alesung\"",
+            "hint": "lesung a-"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "It states that this additional explanation is very helpful.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1618
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "additional",
+          "explanation",
+          "very",
+          "helpful"
+        ],
+        "unmatched": [],
+        "entries": 10,
+        "coverage": {
+          "rules": 1,
+          "content": 4,
+          "retrieved": 4,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "recent-054",
+      "group": "recent",
+      "input": "How that’s used surprises me.",
+      "reference": "How that’s used surprises me.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 6988
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2752,
+        "cachedInput": 2449,
+        "total": 3455,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Fwa fyape tsa'ut sar oeru tìloho si.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "The embedded clause means “how that is used,” and it functions as the subject of “surprises me.”",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 3546
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "used",
+          "surprises"
+        ],
+        "unmatched": [],
+        "entries": 8,
+        "coverage": {
+          "rules": 4,
+          "content": 2,
+          "retrieved": 0,
+          "missing": [
+            "fyawa",
+            "loho"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recent-055",
+      "group": "recent",
+      "input": "Sadly, the search for my brother was unsuccessful.",
+      "reference": "Sadly, the search for my brother was unsuccessful.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 10105
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2756,
+        "cachedInput": 2449,
+        "total": 3867,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "was unsuccessful",
+            "reason": "No known Na'vi word for “unsuccessful” or “failed” was provided or is certain."
+          }
+        ],
+        "status": "unvalidated",
+        "sentence": "Nìkeftxo säfwew oeyä tsmukanit.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 2,
+            "message": "the claimed lemma and affixes match no parse of \"oeyä\"",
+            "hint": "oe -ä"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "partial",
+        "reason": "It says sadly that there was a search for my brother, but does not express that the search was unsuccessful.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2385
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "sadly",
+          "search",
+          "for",
+          "brother",
+          "unsuccessful"
+        ],
+        "unmatched": [
+          "unsuccessful"
+        ],
+        "entries": 9,
+        "coverage": {
+          "rules": 2,
+          "content": 3,
+          "retrieved": 2,
+          "missing": [
+            "flä"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recent-056",
+      "group": "recent",
+      "input": "How long can you hold your breath under water?",
+      "reference": "How long can you hold your breath under water?",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 7384
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2945,
+        "cachedInput": 2449,
+        "total": 3629,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Penunyolpe nga tsun fpivaksye äo pay?",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 0,
+            "message": "the claimed lemma and affixes match no parse of \"Penunyolpe\"",
+            "hint": "nunyol pe- -pe"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "The sentence asks what duration you can hold your breath below water; the noun “heel” reading of tsun is ruled out by the verbal construction.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 3283
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "long",
+          "hold",
+          "breath",
+          "water"
+        ],
+        "unmatched": [],
+        "entries": 20,
+        "coverage": {
+          "rules": 2,
+          "content": 3,
+          "retrieved": 3,
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "recent-057",
+      "group": "recent",
+      "input": "Mother taught me how to use this leaf as a spoon.",
+      "reference": "Mother taught me how to use this leaf as a spoon.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 7274
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2882,
+        "cachedInput": 2449,
+        "total": 3622,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Sa'nokìl oeru kolar fyape fìrìkti sar sko angu.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "Mother taught me how to use this leaf as a spoon; the alternative readings do not form a grammatical clause here.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2875
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "mother",
+          "taught",
+          "use",
+          "leaf",
+          "spoon"
+        ],
+        "unmatched": [],
+        "entries": 16,
+        "coverage": {
+          "rules": 3,
+          "content": 5,
+          "retrieved": 4,
+          "missing": [
+            "fyawa"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recent-058",
+      "group": "recent",
+      "input": "The attacks from the Skypeople will never stop.",
+      "reference": "The attacks from the Skypeople will never stop.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 7049
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2725,
+        "cachedInput": 2449,
+        "total": 3422,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "unvalidated",
+        "sentence": "Aysä'eko ta Sawtute kawkrr tìftang sayi.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 2,
+            "message": "the claimed lemma and affixes match no parse of \"Sawtute\"",
+            "hint": "tawtute ay-"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "It states that the plural attacks from the Skypeople will never stop, with future marking.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2705
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "attacks",
+          "skypeople",
+          "never",
+          "stop"
+        ],
+        "unmatched": [
+          "skypeople"
+        ],
+        "entries": 6,
+        "coverage": {
+          "rules": 4,
+          "content": 4,
+          "retrieved": 2,
+          "missing": [
+            "tawtute",
+            "len"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recent-059",
+      "group": "recent",
+      "input": "The sting of a hellfire wasp is really painful.",
+      "reference": "The sting of a hellfire wasp is really painful.",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 3122
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2728,
+        "cachedInput": 2449,
+        "total": 3010,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Säsngap zize'ä lu nìtxan sraw.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "It states that the sting possessed by a hellfire wasp is very painful.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1578
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "sting",
+          "hellfire",
+          "wasp",
+          "really",
+          "painful"
+        ],
+        "unmatched": [
+          "really"
+        ],
+        "entries": 6,
+        "coverage": {
+          "rules": 0,
+          "content": 4,
+          "retrieved": 3,
+          "missing": [
+            "nìngay|ngay"
+          ]
+        }
+      }
+    },
+    {
+      "id": "recent-060",
+      "group": "recent",
+      "input": "How many sons and daughters do you have?",
+      "reference": "How many sons and daughters do you have?",
+      "model": {
+        "requested": "gpt-5.6-luna",
+        "reported": "gpt-5.6-luna",
+        "ms": 9068
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 2839,
+        "cachedInput": 2449,
+        "total": 3753,
+        "calls": 1
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "status": "validated",
+        "sentence": "Holpxaype 'itan sì 'ite lu ngaru?",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": {
+        "verdict": "same",
+        "reason": "It asks the number of sons and daughters associated with you, using dative possession with “be.”",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2899
+        }
+      },
+      "grounding": {
+        "keywords": [
+          "many",
+          "sons",
+          "daughters"
+        ],
+        "unmatched": [],
+        "entries": 16,
+        "coverage": {
+          "rules": 2,
+          "content": 1,
+          "retrieved": 1,
+          "missing": []
+        }
+      }
+    }
+  ]
+}

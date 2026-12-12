@@ -2,11 +2,13 @@
 
 Language beyond Earth.
 
+**Try it: [zeikar.dev/exoglot](https://zeikar.dev/exoglot/)**
+
 Exoglot translates between English or Korean and Na'vi. A language model writes the translation from a dictionary-grounded prompt, then a validator checks every Na'vi word, and the sentence's case marking where it can, against [Reykunyu](https://reykunyu.lu). "Validated" means every word has an exact parse, not that the meaning was checked; case agreement is reported separately and may be `unchecked`.
 
 Exoglot is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by the makers of Avatar or their rights holders. "Na'vi" is used descriptively, as the name of the language.
 
-Text you enter is sent to OpenAI and shared with it to improve its models. Do not enter anything private.
+Don't enter anything private: text you enter is sent to OpenAI and shared with it (see [Privacy](#privacy)).
 
 ## Validation
 
@@ -43,6 +45,8 @@ Every request starts with the same rules block (`src/core/prompt.ts`): the prono
 
 ## Evaluation
 
+On Paul Frommer's 40 held-out and recent sentences, `gpt-5.6-terra` with retrieval grounding wrote English to Na'vi that passed validation 23 times (24 on a second run), against 10 without grounding; a judge reading the validator's parse rated 24 of 40 the same meaning as Frommer's. Na'vi to English scores a chrF of 67.9. Single rows change between identical runs, so read these as a level, not a precise rate. `docs/EVAL.md` has the full tables.
+
 `npm run eval` runs the eval harness; `docs/EVAL.md` says what it measures and holds the results, and `eval/results/` the complete runs behind them. `npm run eval -- --config reference` puts Frommer's own Na'vi through the validator, and `--config retrieval` measures how many of his lemmas retrieval finds for his English; neither needs a key. The model config (`--config grounded`) reads `OPENAI_API_KEY` from the environment and keeps its own spend under a daily token budget (`--max-tokens`, 1,000,000 by default). `--model` picks the translation model (the judge stays `gpt-5.6-terra`), `--trial 2` repeats a grounded run with fresh calls into its own `-trial2` result file, and `--rescore <result file>` judges a saved human-to-Na'vi run again without new generations.
 
 ## Running locally
@@ -54,9 +58,36 @@ curl -X POST localhost:3001 -H 'Origin: http://localhost:5173' -H 'Content-Type:
   -d '{"text":"I see you","source":"en","target":"navi"}'
 ```
 
-The body is `text` (at most 300 characters), `source` and `target`: `navi` on one side and `en` or `ko` on the other. Only `https://zeikar.dev` and the local dev ports may call it from a browser (`403` otherwise). Errors are `{ "error": { "code", "message" } }`: `bad_request` 400, `busy` 503 (the model timed out, was rate limited or overloaded), `not_configured` 503 (no key, or a key OpenAI rejects), `upstream_error` 502. The log carries status, lengths and timings, never the text. `vercel.json` sets the function's max duration (110 s, within Hobby's 300 s under fluid compute) and includes `data/lexicon.json` and `eval/naviteri.jsonl`, which the function reads at cold start; `vercel.json` also sets `framework: null` and a `public` output holding only a `robots.txt` that disallows crawling (Vercel refuses an empty output), so the repo root is not served as static files, and it redirects `/` to the UI at `https://zeikar.dev/exoglot/`; on the first deploy check that `/README.md` answers 404. Imports carry `.ts` extensions because Vercel compiles each file with `tsc` and runs it as plain Node ESM. A test fails unless the time budgets in `src/config.ts` nest inside it.
+The body is `text` (at most 300 characters), `source` and `target`: `navi` on one side and `en` or `ko` on the other. Only `https://zeikar.dev` and the local dev ports may call it from a browser (`403` otherwise). Errors are `{ "error": { "code", "message" } }`: `bad_request` 400, `busy` 503 (the model timed out, was rate limited or overloaded), `not_configured` 503 (no key, or a key OpenAI rejects), `upstream_error` 502. The log carries status, lengths and timings, never the text. `vercel.json` sets the function's max duration (110 s, within Hobby's 300 s under fluid compute) and includes `data/lexicon.json` and `eval/naviteri.jsonl`, which the function reads at cold start; `vercel.json` also sets `framework: null` and a `public` output holding only a `robots.txt` that disallows crawling (Vercel refuses an empty output), so the repo root is not served as static files, and it redirects `/` to the UI at `https://zeikar.dev/exoglot/`. Imports carry `.ts` extensions because Vercel compiles each file with `tsc` and runs it as plain Node ESM. A test fails unless the time budgets in `src/config.ts` nest inside it.
 
 `npm run dev` serves the UI (`web/`, vanilla TypeScript and Vite) on `http://localhost:5173/exoglot/`, and it calls the API at `VITE_API_URL`, which the committed `.env.development` points at `npm run dev:api`. Vite reads env files from the repo root (`envDir` in `vite.config.ts`), not from `web/`. `npm run build` type checks everything and builds the UI into `dist/` at the repo root, `npm run preview` serves that build, and `npm run check:base` confirms its assets load from `/exoglot/`. The UI imports only types, `src/config.ts`, `src/core/normalize.ts` and the language names in `src/lang/names.ts` from `src/`, so no adapter code, zod or provider SDK lands in the bundle. The UI's tests (`web/src/*.test.ts`) run in happy-dom; everything else runs in Node. The signal waveform and the header's `freq` and `coord` readouts are decoration, derived from the input text: they measure nothing.
+
+## Deployment
+
+The UI is a static Vite build on GitHub Pages at `https://zeikar.dev/exoglot/` (`.github/workflows/deploy.yml`, Pages source "GitHub Actions"). The API is one Vercel function, `https://exoglot.vercel.app/api/translate`, deployed from `main` by Vercel's Git integration; `.env.production` points the UI build at it. The manual steps, in the order that keeps a billable key unreachable until the limits exist:
+
+1. Create the Vercel project from this repo with no `OPENAI_API_KEY` and deploy; a valid POST (the curl under Running locally, sent to the deployed URL) answers `503 not_configured`, and `/README.md` answers 404.
+2. Add a Vercel WAF rate-limit rule on `POST /api/translate`, per IP (the live rule allows 10 requests per 60 s), and check that a burst from one IP gets `429`.
+3. In OpenAI, use a project of Exoglot's own, with data sharing enabled (so its traffic draws on the complimentary daily tokens) and a monthly spend limit with "Enforce a hard limit" on. The limit is an enforcement threshold, not a guarantee: OpenAI says enforcement is not instant and recorded spend can slightly exceed it.
+4. Only then create a key in that project and add it as `OPENAI_API_KEY` for Vercel's Production environment, and redeploy.
+5. Set GitHub Pages to the "GitHub Actions" source and push.
+
+## Cost
+
+Translations run on OpenAI's complimentary daily tokens for organizations that share data with it: 2.5M tokens a day on the owner's tier, shared with every other use of that pool and reset at 00:00 UTC. An English to Na'vi translation uses about 3,400 tokens, so the pool covers roughly 740 a day (about 2,700 if cached input does not count against it); Korean to Na'vi, with its keyword call, about 710. Past the pool, requests are billed at normal rates, and a request that crosses it is billed in full; the project's enforced spend limit is what stops that.
+
+## Privacy
+
+Text you enter is sent to OpenAI and shared with it to improve its models, because the project has data sharing on. Do not enter anything private. The function logs status, lengths and timings, never the text. Na'vi text, what you type or the translation, is also sent to [Reykunyu](https://reykunyu.lu) to be analysed; English and Korean text is not.
+
+## Known limitations
+
+- A validated sentence has verified words and forms, not a verified meaning.
+- "No verified equivalent found" means retrieval and the model found no word for the concept, not that Na'vi has none.
+- Validation depends on Reykunyu being up; when it is not, the result says so: a translation into Na'vi is shown as an unverified draft, and Na'vi input is not translated.
+- Forest dialect only. Case agreement is checked only for simple clause shapes; other sentences say `unchecked`.
+- Glosses on the word cards are English, also for Korean.
+- The eval set is small (40 scored sentences, 18 probes), and single rows vary between identical runs.
 
 ## Data
 

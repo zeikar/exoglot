@@ -14,8 +14,8 @@
         "k": 16,
         "of": 20
       },
-      "meanEntries": 11.25,
-      "maxEntries": 29,
+      "meanEntries": 11.15,
+      "maxEntries": 27,
       "unmatchedKeywords": 3
     },
     "heldout": {
@@ -650,11 +650,9 @@
         "bow"
       ],
       "unmatched": [],
-      "entries": 29,
+      "entries": 27,
       "retrieved": [
         "Neytiri",
-        "way",
-        "way",
         "kar",
         "Tseyk",
         "skien",
@@ -905,9 +903,9 @@
       "unmatched": [],
       "entries": 10,
       "retrieved": [
-        "Eywa",
         "tson",
         "za'u",
+        "Eywa",
         "nìtson",
         "kllza'u",
         "Eywa ngahu",
@@ -1378,11 +1376,11 @@
       "unmatched": [],
       "entries": 18,
       "retrieved": [
-        "Neytiri",
         "tor",
         "txon",
         "unil",
         "tswayon",
+        "Neytiri",
         "syen",
         "fratxon",
         "unil",
@@ -1420,8 +1418,8 @@
       "unmatched": [],
       "entries": 24,
       "retrieved": [
-        "Eywa",
         "aho",
+        "Eywa",
         "'itan",
         "nawm",
         "sa'nok",
@@ -1465,8 +1463,8 @@
       "unmatched": [],
       "entries": 12,
       "retrieved": [
-        "Eywa",
         "vospxìmrr",
+        "Eywa",
         "tìng syawn",
         "'ite",
         "tsùnslu",

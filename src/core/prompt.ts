@@ -45,7 +45,7 @@ const RULES = `You translate between Na'vi, the language of the Na'vi in Avatar,
 - Word order is free; the endings carry the roles.
 
 # Number and lenition
-- Plural ay+, dual me+, trial pxe+; all lenite (tute, aysute). When the first sound lenites, the plural may drop ay (sute).
+- Plural ay+, dual me+, trial pxe+; all lenite (tute, aysute). When the first sound lenites, the plural may drop ay (sute people, eylan friends); a singular keeps its first sound unless a word before it lenites it ('eylan friend, ma 'eylan).
 - Lenition: px, tx, kx become p, t, k; p, t, k become f, s, h; ts becomes s; a leading ' drops. It follows ay+, me+, pxe+, pe+, fay+, tsay+ and the adpositions marked +.
 
 # Adjectives and adverbs
@@ -62,7 +62,7 @@ const RULES = `You translate between Na'vi, the language of the Na'vi in Avatar,
 
 # Output
 - \`sentence\`: the translation alone, as plain text; the brackets ‹ › are for \`intended_affixes\` only.
-- \`tokens\`: when the translation is Na'vi, one entry per word of \`sentence\` in order: \`surface\` as written there, \`lemma\` its dictionary form as an entry spells it, with no affix (kame, not kìmame), \`pos\` its part of speech, and \`intended_affixes\` every affix the surface form carries, spoken or not: a short plural \`sute\` has lemma \`tute\` and claims \`ay-\`, though the ay is not written (prefixes as \`ay-\`, infixes as \`‹ei›\`, suffixes as \`-l\`). When the translation is not Na'vi, an empty list.
+- \`tokens\`: when the translation is Na'vi, one entry per word of \`sentence\` in order, none left out: \`surface\` the word copied letter for letter from \`sentence\`, lenited and short as it stands there (\`sute\`, \`eylan\`, not \`tute\`, \`'eylan\`), \`lemma\` its dictionary form as an entry spells it, with no affix (kame, not kìmame), \`pos\` its part of speech, and \`intended_affixes\` every affix the surface form carries, spoken or not: a short plural \`sute\` has lemma \`tute\` and claims \`ay-\`, and \`eylan\` has lemma \`'eylan\` and claims \`ay-\`, though the ay is not written (prefixes as \`ay-\`, infixes as \`‹ei›\`, suffixes as \`-l\`). When the translation is not Na'vi, an empty list.
 - \`untranslatable\`: when the translation is Na'vi, the concepts you left out. When it is not Na'vi, or nothing was left out, an empty list.
 
 # Na'vi input

@@ -71,4 +71,10 @@ describe('the affix claim rule', () => {
   it('tells the model to list an unspoken ay- on a short plural', () => {
     expect(block).toMatch(/sute[^.]*ay-/);
   });
+
+  it('tells the model to copy each surface as written, not as the lemma spells it', () => {
+    // A live "ma eylan" failed the structure check, its tokens not spelling the sentence; the likely
+    // claim is `'eylan`, the lemma's spelling, since Reykunyu reads `eylan` only as the short plural.
+    expect(block).toMatch(/`surface` the word copied letter for letter[^.]*`eylan`, not `tute`, `'eylan`/);
+  });
 });

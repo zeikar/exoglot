@@ -24,6 +24,20 @@ describe('retrieve', () => {
     expect(words(retrieve([], 'Kame!'))).toContain('kame');
   });
 
+  it('reads an English word that is also a Na\'vi headword as English when a gloss has it as a sense', () => {
+    const input = 'Which way is the river?';
+    const r = words(retrieve(englishKeywords(input), input));
+    expect(r).toContain("fya'o");
+    // The Na'vi `way` ("song") is not matched at all, so it can't rank above fya'o.
+    expect(r).not.toContain('way');
+  });
+
+  it('still matches a Na\'vi word typed into English text', () => {
+    for (const [input, word] of [['I saw an ikran today', 'ikran'], ['Kame!', 'kame'], ['Toruk!', 'torùk']]) {
+      expect(words(retrieve(englishKeywords(input!), input!)), input).toContain(word);
+    }
+  });
+
   it('reaches a dictionary form through the English mapping', () => {
     expect(words(retrieve(englishKeywords('They were hunting.'), 'They were hunting.'))).toContain('taron');
   });

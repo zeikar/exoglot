@@ -9,7 +9,7 @@ import { foldNavi, type LexiconEntry } from './format.ts';
 export const PER_KEYWORD = 6;
 
 export interface Retrieval {
-  // Ranked: the input's own Na'vi words first, then keywords' entries in rounds, best first.
+  // Ranked: the input's own Na'vi words first (unless read as English), then keywords' entries in rounds, best first.
   entries: LexiconEntry[];
   // Keywords (as given) that no gloss matched in any form.
   unmatched: string[];
@@ -84,16 +84,28 @@ function forKeyword(keyword: Keyword): LexiconEntry[] {
   return [...new Set(tiers.map((h) => h.item.entry))];
 }
 
+// The keyword forms that are a sense of some gloss (`way`, a sense of `fya'o`), folded like headwords.
+function englishSenses(keywords: Keyword[]): Set<string> {
+  const senses = new Set<string>();
+  for (const f of keywords.flatMap((k) => k.forms)) if (ranked(f).some((h) => h.key[0] === 0)) senses.add(foldNavi(f));
+  return senses;
+}
+
 // The input's own words are matched against Na'vi headwords, so a Na'vi word typed in it brings
-// its entry. Entries the rules block already names are never returned, but a keyword they match
-// counts as matched.
+// its entry. A word that is also a keyword whose form is a gloss's sense is read as English and
+// skips that match, so English `way` brings `fya'o`, not the Na'vi `way` ("song") ahead of it;
+// `kame` or `torùk`, which no gloss has as a sense, still match, and `ikran`, whose own entry is
+// glossed "ikran", comes in through its keyword. Entries the rules block already names are never
+// returned, but a keyword they match counts as matched.
 export function retrieve(keywords: Keyword[], input: string, cap = RETRIEVAL_CAP): Retrieval {
   const { byHeadword } = load();
   const out = new Set<LexiconEntry>();
   const keep = (e: LexiconEntry) => !RULE_WORDS.has(foldNavi(e.word));
+  const english = englishSenses(keywords);
 
   for (const w of wordsOf(foldNavi(input))) {
-    for (const e of byHeadword.get(foldNavi(w)) ?? []) if (keep(e) && out.size < cap) out.add(e);
+    if (english.has(w)) continue;
+    for (const e of byHeadword.get(w) ?? []) if (keep(e) && out.size < cap) out.add(e);
   }
 
   const unmatched: string[] = [];

@@ -1,12 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "mkdir -p public",
+  "buildCommand": "mkdir -p public && printf 'User-agent: *\\nDisallow: /\\n' > public/robots.txt",
   "outputDirectory": "public",
   "functions": {
     "api/translate.ts": {
       "maxDuration": 110,
       "includeFiles": "{data/lexicon.json,eval/naviteri.jsonl}"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://zeikar.dev/exoglot/",
+      "permanent": false
+    }
+  ]
 }

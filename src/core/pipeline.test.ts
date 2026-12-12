@@ -61,7 +61,12 @@ describe('human to Na\'vi', () => {
       errors: [],
       warnings: [],
       untranslatable: [],
+      breakdown: expect.any(Array),
+      glossLanguage: 'en',
     });
+    // Built from the claimed parses: the surface, the root and the infix's slot.
+    expect(result.breakdown?.map((c) => [c.surface, c.reading?.root])).toEqual([['oel', 'oe'], ['ngati', 'nga'], ['kameie', 'kame']]);
+    expect(result.breakdown?.[2]?.reading?.morphemes).toEqual([expect.objectContaining({ form: 'ei', slot: 2 })]);
     expect(calls).toHaveLength(1);
     expect(calls[0]).toMatchObject({ model: MODEL, prefix: rulesBlock(), schemaName: 'translation' });
     expect(calls[0]!.content).toContain("Translate from English into Na'vi.");
@@ -117,6 +122,7 @@ describe('human to Na\'vi', () => {
     expect(result).toMatchObject({ status: 'unvalidated', draft: sentence });
     expect(result).not.toHaveProperty('sentence');
     expect(result.errors.map((e) => e.code)).toContain(code);
+    expect(result.breakdown?.[0]).toMatchObject({ surface: sentence, reading: null, errors: [expect.objectContaining({ code })] });
   });
 
   it('returns punctuation alone as an unvalidated draft with no_words', async () => {
@@ -125,6 +131,7 @@ describe('human to Na\'vi', () => {
     expect(result).toMatchObject({ status: 'unvalidated', draft: '!' });
     expect(result).not.toHaveProperty('sentence');
     expect(result.errors.map((e) => e.code)).toEqual(['no_words']);
+    expect(result.breakdown).toEqual([]);
   });
 
   it('keeps the gap flags of a blank sentence as a no_words draft', async () => {
@@ -147,6 +154,8 @@ describe('human to Na\'vi', () => {
       warnings: [],
       untranslatable: [],
     });
+    expect(result).not.toHaveProperty('breakdown');
+    expect(result).not.toHaveProperty('glossLanguage');
   });
 
   it('passes the model\'s untranslatable concepts through', async () => {
@@ -169,7 +178,10 @@ describe('Na\'vi to human', () => {
       warnings: [],
       untranslatable: [],
       unverifiedInput: [],
+      breakdown: expect.any(Array),
+      glossLanguage: 'en',
     });
+    expect(result.breakdown?.map((c) => c.surface)).toEqual(['Oel', 'ngati', 'kameie,', 'ma', 'tsmukan.']);
     const content = calls[0]!.content;
     expect(calls[0]!.prefix).toBe(rulesBlock());
     expect(content).toContain("Translate from Na'vi into English.");
@@ -196,6 +208,7 @@ describe('Na\'vi to human', () => {
     expect(result).toMatchObject({ status: 'unvalidated', unverifiedInput: [] });
     expect(result.errors.map((e) => e.code)).toEqual(['no_words']);
     expect(result).not.toHaveProperty('translation');
+    expect(result.breakdown).toEqual([]);
     expect(calls).toHaveLength(0);
   });
 
@@ -205,6 +218,7 @@ describe('Na\'vi to human', () => {
     expect(result).toMatchObject({ status: 'validation_unavailable', unverifiedInput: [] });
     expect(result.errors).toEqual([expect.objectContaining({ code: 'upstream', reason: 'timeout' })]);
     expect(result).not.toHaveProperty('translation');
+    expect(result).not.toHaveProperty('breakdown');
     expect(calls).toHaveLength(0);
   });
 
@@ -221,6 +235,15 @@ describe('Na\'vi to human', () => {
       unverifiedInput: [{ unit: 0, text: 'zorkanit', at: 4 }],
     });
     expect(result.errors.map((e) => e.code)).toEqual(['unknown_word']);
+    expect(result.breakdown).toEqual([
+      expect.objectContaining({ surface: 'zorkanit', reading: null, unverified: true, errors: [expect.objectContaining({ code: 'unknown_word' })] }),
+    ]);
+  });
+
+  it('marks the card of a withheld span unverified too', async () => {
+    const { generate } = fake('The thing is here.');
+    const result = await fromNavi('zorkanit', generate);
+    expect(result.breakdown).toEqual([expect.objectContaining({ surface: 'zorkanit', unverified: true })]);
   });
 
   it.each([
@@ -236,6 +259,7 @@ describe('Na\'vi to human', () => {
     const placeholder = result.errors.filter((e) => e.code === 'placeholder');
     expect(placeholder).toHaveLength(1);
     expect(placeholder[0]).toMatchObject({ unit: 0, message: expect.stringContaining(said) });
+    expect(result.breakdown?.[0]?.errors.map((e) => e.code)).toEqual(['placeholder', 'unknown_word']);
   });
 
   it('withholds the translation when the model invents a placeholder', async () => {

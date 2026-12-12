@@ -9,7 +9,7 @@ const failure = { kind: 'rate_limit', message: 'still limited after 3 retries' }
 const issue = (code: Issue['code']): Issue => ({ code, unit: 0, message: code });
 const flag = (concept: string): Untranslatable => ({ concept, reason: 'no word' });
 
-const common = { direction: 'to_navi' as const, warnings: [] };
+const common = { direction: 'to_navi' as const, warnings: [], breakdown: [], glossLanguage: 'en' };
 const sentence = (caseCheck: CaseOutcome, errors: Issue[] = [], untranslatable: Untranslatable[] = []): ToNaviResult =>
   errors.length === 0
     ? { ...common, status: 'validated', caseCheck, sentence: 's', errors: [], untranslatable }
@@ -106,7 +106,7 @@ describe('human to Na\'vi', () => {
   });
 });
 
-const fromCommon = { direction: 'from_navi' as const, caseCheck: 'passed' as const, warnings: [], untranslatable: [] };
+const fromCommon = { direction: 'from_navi' as const, caseCheck: 'passed' as const, warnings: [], untranslatable: [], breakdown: [], glossLanguage: 'en' };
 const translated: FromNaviResult = { ...fromCommon, status: 'validated', translation: 't', errors: [], unverifiedInput: [] };
 const withheld: FromNaviResult = {
   ...fromCommon,

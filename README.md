@@ -33,6 +33,8 @@ The response status:
 - `unvalidated`: checked, with errors attached. A sentence is shown as the translation only if every word has an exact Forest parse; otherwise it is a marked draft. A sentence whose words are all verified but whose case marking fails is still shown, with the error marked.
 - `validation_unavailable`: Reykunyu could not be reached, or its answer could not be read, so nothing was checked.
 
+Every result that was checked also carries a per-word breakdown (`breakdown`), one card per word from the analysis the validator used, with no second dictionary call: root, part of speech, gloss, case, each affix with its kind, slot and meaning, the dictionary status, a mark where some morphology could not be mapped, the word's other readings, and the errors on that word. When the model's claims were checked, the card shows the parse they matched. A word that has no reading to show (no exact parse, or exact parses but none the model claimed) gets a card with its errors and hints and no gloss, and a Na'vi input word that never reached the model is marked unverified. A word with several readings and no claim shows the first and lists the others. The glosses are English and the response says so in `glossLanguage`, which follows the request's human language and falls back to `en` when that language has no gloss provider. A `validation_unavailable` result has no breakdown.
+
 Calibration: the rules were tuned on the train split of `eval/naviteri.jsonl` only, and are frozen from there; held-out and recent rows are measured, never tuned against. Every train sentence validates with zero errors (`src/validate/frommer.test.ts`), and none needed a narrowing of the rules.
 
 ## Grounding

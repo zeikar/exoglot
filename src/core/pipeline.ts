@@ -1,16 +1,18 @@
 // One translation, checked once, with no repair. Human-language input is grounded by keyword
 // retrieval from the lexicon and train-split examples; Na'vi input by its own analysis and examples.
+import { glossProviderFor } from '../gloss';
 import type { LanguageAdapter } from '../lang';
 import { retrieve, type Retrieval } from '../lexicon/retrieve';
 import type { Morphology, UpstreamFailure } from '../morphology/types';
 import { validate, type Claim } from '../validate';
+import { buildBreakdown } from './breakdown';
 import { examplesForKeywords, examplesForNavi } from './examples';
 import { LlmError, type Generate } from './llm';
 import { normalize } from './normalize';
 import { maskUnknownWords, restoreSpans } from './placeholders';
 import { fromNaviContent, rulesBlock, toNaviContent } from './prompt';
 import { translationSchema } from './schema';
-import type { Direction, FromNaviResult, ToNaviResult, TranslateResult, UpstreamIssue } from './types';
+import type { Direction, FromNaviResult, PlaceholderIssue, ResultIssue, ToNaviResult, TranslateResult, UpstreamIssue } from './types';
 
 export interface TranslateInput {
   text: string;
@@ -74,11 +76,20 @@ async function toNavi(text: string, language: LanguageAdapter, deps: PipelineDep
       untranslatable,
     };
   }
-  const common = { direction: 'to_navi' as const, caseCheck: validation.caseCheck, warnings: validation.warnings, untranslatable };
+  const gloss = glossProviderFor(language.code);
+  const common = {
+    direction: 'to_navi' as const,
+    caseCheck: validation.caseCheck,
+    warnings: validation.warnings,
+    untranslatable,
+    glossLanguage: gloss.code,
+  };
+
   // The validator's one flag decides the slot, and the status follows it.
-  if (!validation.allExact) return { ...common, status: 'unvalidated', draft: sentence, errors: validation.errors };
-  if (validation.errors.length > 0) return { ...common, status: 'unvalidated', sentence, errors: validation.errors };
-  return { ...common, status: 'validated', sentence, errors: [] };
+  const breakdown = buildBreakdown(validation, validation.errors, gloss);
+  if (!validation.allExact) return { ...common, breakdown, status: 'unvalidated', draft: sentence, errors: validation.errors };
+  if (validation.errors.length > 0) return { ...common, breakdown, status: 'unvalidated', sentence, errors: validation.errors };
+  return { ...common, breakdown, status: 'validated', sentence, errors: [] };
 }
 
 async function fromNavi(text: string, language: LanguageAdapter, deps: PipelineDeps): Promise<FromNaviResult> {
@@ -95,12 +106,20 @@ async function fromNavi(text: string, language: LanguageAdapter, deps: PipelineD
       unverifiedInput: [],
     };
   }
-  const base = { direction: 'from_navi' as const, caseCheck: validation.caseCheck, warnings: validation.warnings };
+  const gloss = glossProviderFor(language.code);
+  const masked = maskUnknownWords(validation);
+  const base = {
+    direction: 'from_navi' as const,
+    caseCheck: validation.caseCheck,
+    warnings: validation.warnings,
+    glossLanguage: gloss.code,
+  };
+  // The cards carry the final error list, a lost placeholder included.
+  const cards = (errors: ResultIssue[]) => buildBreakdown(validation, errors, gloss, masked.spans.map((s) => s.unit));
   if (!validation.units.some((u) => u.kind === 'word')) {
-    return { ...base, status: 'unvalidated', errors: validation.errors, untranslatable: [], unverifiedInput: [] };
+    return { ...base, breakdown: cards(validation.errors), status: 'unvalidated', errors: validation.errors, untranslatable: [], unverifiedInput: [] };
   }
 
-  const masked = maskUnknownWords(validation);
   const { output } = await deps.generate({
     model: deps.model,
     prefix: rulesBlock(),
@@ -114,16 +133,18 @@ async function fromNavi(text: string, language: LanguageAdapter, deps: PipelineD
   const common = { ...base, untranslatable: output.untranslatable };
   const restored = restoreSpans(output.sentence, masked);
   if (!restored.ok) {
+    const errors: [PlaceholderIssue, ...ResultIssue[]] = [...restored.errors, ...validation.errors];
     return {
       ...common,
+      breakdown: cards(errors),
       status: 'unvalidated',
-      errors: [...restored.errors, ...validation.errors],
+      errors,
       unverifiedInput: masked.spans.map((s) => ({ unit: s.unit, text: s.text, at: null })),
     };
   }
   const unverifiedInput = masked.spans.map((s, i) => ({ unit: s.unit, text: s.text, at: restored.at[i]! }));
   if (validation.allExact && validation.errors.length === 0) {
-    return { ...common, status: 'validated', translation: restored.translation, errors: [], unverifiedInput: [] };
+    return { ...common, breakdown: cards([]), status: 'validated', translation: restored.translation, errors: [], unverifiedInput: [] };
   }
-  return { ...common, status: 'unvalidated', translation: restored.translation, errors: validation.errors, unverifiedInput };
+  return { ...common, breakdown: cards(validation.errors), status: 'unvalidated', translation: restored.translation, errors: validation.errors, unverifiedInput };
 }

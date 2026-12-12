@@ -45,7 +45,7 @@ Every request starts with the same rules block (`src/core/prompt.ts`): the prono
 
 ## Evaluation
 
-On Paul Frommer's 40 held-out and recent sentences, `gpt-5.6-terra` with retrieval grounding wrote English to Na'vi that passed validation 25 times on the current prompt (23 and 24 on two runs of the previous one), against 10 without grounding; a judge reading the validator's parse rated 26 of 40 the same meaning as Frommer's (24 and 24 before). Na'vi to English scores a chrF of 67.9. Single rows change between identical runs, so read these as a level, not a precise rate. `docs/EVAL.md` has the full tables.
+On Paul Frommer's 40 held-out and recent sentences, `gpt-5.6-terra` with retrieval grounding wrote English to Na'vi that passed validation 24 times on the current prompt (25, 23 and 24 on runs of earlier ones), against 10 without grounding; a judge reading the validator's parse rated 30 of 40 the same meaning as Frommer's (26, 24 and 24 before). Na'vi to English scores a chrF of 67.9. Single rows change between identical runs, so read these as a level, not a precise rate. `docs/EVAL.md` has the full tables.
 
 `npm run eval` runs the eval harness; `docs/EVAL.md` says what it measures and holds the results, and `eval/results/` the complete runs behind them. `npm run eval -- --config reference` puts Frommer's own Na'vi through the validator, and `--config retrieval` measures how many of his lemmas retrieval finds for his English; neither needs a key. The model config (`--config grounded`) reads `OPENAI_API_KEY` from the environment and keeps its own spend under a daily token budget (`--max-tokens`, 1,000,000 by default). `--model` picks the translation model (the judge stays `gpt-5.6-terra`), `--trial 2` repeats a grounded run with fresh calls into its own `-trial2` result file, and `--rescore <result file>` judges a saved human-to-Na'vi run again without new generations.
 
@@ -74,7 +74,7 @@ The UI is a static Vite build on GitHub Pages at `https://zeikar.dev/exoglot/` (
 
 ## Cost
 
-Translations run on OpenAI's complimentary daily tokens for organizations that share data with it: 2.5M tokens a day on the owner's tier, shared with every other use of that pool and reset at 00:00 UTC. An English to Na'vi translation uses about 3,500 tokens, so the pool covers roughly 720 a day (about 2,600 if cached input does not count against it); Korean to Na'vi, with its keyword call, about 700. Past the pool, requests are billed at normal rates, and a request that crosses it is billed in full; the project's enforced spend limit is what stops that.
+Translations run on OpenAI's complimentary daily tokens for organizations that share data with it: 2.5M tokens a day on the owner's tier, shared with every other use of that pool and reset at 00:00 UTC. An English to Na'vi translation uses about 3,500 tokens, so the pool covers roughly 710 a day (about 2,700 if cached input does not count against it); Korean to Na'vi, with its keyword call, about 690. Past the pool, requests are billed at normal rates, and a request that crosses it is billed in full; the project's enforced spend limit is what stops that.
 
 ## Privacy
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { diskCache, readResponses } from './cache';
-import { fetchFwew, guardResponse, mapResponse, ReykunyuMorphology } from './reykunyu';
-import type { Parse, Unit } from './types';
+import { diskCache, readResponses } from './cache.ts';
+import { fetchFwew, guardResponse, mapResponse, ReykunyuMorphology } from './reykunyu.ts';
+import type { Parse, Unit } from './types.ts';
 
 const casesFile = new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url);
 const replay = new ReykunyuMorphology(diskCache(casesFile, null).source);

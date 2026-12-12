@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { diskCache } from '../morphology/cache';
-import { ReykunyuMorphology } from '../morphology/reykunyu';
-import type { Morpheme } from '../morphology/types';
-import { checkCase } from './case';
-import { checkTokens } from './tokens';
-import type { Claim } from './types';
+import { diskCache } from '../morphology/cache.ts';
+import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
+import type { Morpheme } from '../morphology/types.ts';
+import { checkCase } from './case.ts';
+import { checkTokens } from './tokens.ts';
+import type { Claim } from './types.ts';
 
 const casesFile = new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url);
 const replay = new ReykunyuMorphology(diskCache(casesFile, null).source);

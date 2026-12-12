@@ -1,10 +1,10 @@
 // Per group (a split, or a probe's input language) and per direction, with n beside every rate.
 // Every attempted row stays in its denominator: a draft, a withheld translation and a call that
 // still failed after the script's retries count as failures, never as missing data.
-import type { FromNaviResult, ToNaviResult } from '../core/types';
-import type { CaseOutcome, IssueCode } from '../validate/types';
-import type { Coverage } from './coverage';
-import type { KoreanVerdict, NaviVerdict } from './judge';
+import type { FromNaviResult, ToNaviResult } from '../core/types.ts';
+import type { CaseOutcome, IssueCode } from '../validate/types.ts';
+import type { Coverage } from './coverage.ts';
+import type { KoreanVerdict, NaviVerdict } from './judge.ts';
 
 export interface ModelIds {
   requested: string;

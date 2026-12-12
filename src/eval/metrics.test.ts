@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { FromNaviResult, ToNaviResult, Untranslatable } from '../core/types';
-import type { CaseOutcome, Issue } from '../validate/types';
-import { byCoverage, byGroup, fromNaviMetrics, latency, recall, tokenStats, toNaviMetrics, type FromNaviRecord, type ToNaviRecord } from './metrics';
+import type { FromNaviResult, ToNaviResult, Untranslatable } from '../core/types.ts';
+import type { CaseOutcome, Issue } from '../validate/types.ts';
+import { byCoverage, byGroup, fromNaviMetrics, latency, recall, tokenStats, toNaviMetrics, type FromNaviRecord, type ToNaviRecord } from './metrics.ts';
 
 const ids = { requested: 'gpt-5.6-terra', reported: 'gpt-5.6-terra-2026-11-01', ms: 1000 };
 const tokens = (prompt: number | null, total = 0, cachedInput = 0) => ({ prompt, cachedInput, total, calls: prompt === null ? 0 : 1 });

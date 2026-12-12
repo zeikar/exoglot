@@ -1,18 +1,18 @@
 // One translation, checked once, with no repair. Human-language input is grounded by keyword
 // retrieval from the lexicon and train-split examples; Na'vi input by its own analysis and examples.
-import { glossProviderFor } from '../gloss';
-import type { LanguageAdapter } from '../lang';
-import { retrieve, type Retrieval } from '../lexicon/retrieve';
-import type { Morphology, UpstreamFailure } from '../morphology/types';
-import { validate, type Claim } from '../validate';
-import { buildBreakdown } from './breakdown';
-import { examplesForKeywords, examplesForNavi } from './examples';
-import { LlmError, type Generate } from './llm';
-import { normalize } from './normalize';
-import { maskUnknownWords, restoreSpans } from './placeholders';
-import { fromNaviContent, rulesBlock, toNaviContent } from './prompt';
-import { translationSchema } from './schema';
-import type { Direction, FromNaviResult, PlaceholderIssue, ResultIssue, ToNaviResult, TranslateResult, UpstreamIssue } from './types';
+import { glossProviderFor } from '../gloss/index.ts';
+import type { LanguageAdapter } from '../lang/index.ts';
+import { retrieve, type Retrieval } from '../lexicon/retrieve.ts';
+import type { Morphology, UpstreamFailure } from '../morphology/types.ts';
+import { validate, type Claim } from '../validate/index.ts';
+import { buildBreakdown } from './breakdown.ts';
+import { examplesForKeywords, examplesForNavi } from './examples.ts';
+import { LlmError, type Generate } from './llm.ts';
+import { normalize } from './normalize.ts';
+import { maskUnknownWords, restoreSpans } from './placeholders.ts';
+import { fromNaviContent, rulesBlock, toNaviContent } from './prompt.ts';
+import { translationSchema } from './schema.ts';
+import type { Direction, FromNaviResult, PlaceholderIssue, ResultIssue, ToNaviResult, TranslateResult, UpstreamIssue } from './types.ts';
 
 export interface TranslateInput {
   text: string;

@@ -1,10 +1,10 @@
-import { normalize } from '../core/normalize';
-import type { Morphology } from '../morphology/types';
-import { checkCase } from './case';
-import { checkTokens } from './tokens';
-import type { Claim, ValidationResult } from './types';
+import { normalize } from '../core/normalize.ts';
+import type { Morphology } from '../morphology/types.ts';
+import { checkCase } from './case.ts';
+import { checkTokens } from './tokens.ts';
+import type { Claim, ValidationResult } from './types.ts';
 
-export type { Claim, ValidationResult } from './types';
+export type { Claim, ValidationResult } from './types.ts';
 
 // An upstream failure is returned as is, never as an unknown word.
 export async function validate(morphology: Morphology, text: string, claims?: Claim[]): Promise<ValidationResult> {

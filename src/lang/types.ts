@@ -1,4 +1,4 @@
-import type { Generate } from '../core/llm';
+import type { Generate } from '../core/llm.ts';
 
 // One input word as English dictionary forms, the word as given first: `hunting` as
 // ['hunting', 'hunt'], so retrieval can try each and report the word once if none matches.

@@ -1,10 +1,10 @@
 // Calibration: Frommer's own train sentences must validate with zero errors. Held-out and
 // recent rows are never run here; their false rejections are measured by the eval, not tuned on.
 import { describe, expect, it } from 'vitest';
-import { loadNaviteri } from '../eval/dataset';
-import { diskCache } from '../morphology/cache';
-import { ReykunyuMorphology } from '../morphology/reykunyu';
-import { validate } from './index';
+import { loadNaviteri } from '../eval/dataset.ts';
+import { diskCache } from '../morphology/cache.ts';
+import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
+import { validate } from './index.ts';
 
 const evalFile = new URL('../../test/fixtures/reykunyu/eval.json', import.meta.url);
 const replay = new ReykunyuMorphology(diskCache(evalFile, null).source);

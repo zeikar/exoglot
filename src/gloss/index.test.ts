@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { glossProviderFor } from '.';
-import type { Parse } from '../morphology/types';
+import { glossProviderFor } from './index.ts';
+import type { Parse } from '../morphology/types.ts';
 
 describe('the gloss provider registry', () => {
   it('gives English glosses, labelled en, for en', () => {

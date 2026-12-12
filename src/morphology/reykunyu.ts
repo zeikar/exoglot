@@ -1,8 +1,8 @@
 // Morphology backed by Reykunyu's public `GET /api/fwew`, asked for the Forest dialect.
 // The response shape follows Reykunyu's src/reykunyu.ts and src/affixList.ts (read 2026-12-11).
 import { z } from 'zod';
-import { REYKUNYU_TIMEOUT_MS, REYKUNYU_URL, USER_AGENT } from '../config';
-import { normalize } from '../core/normalize';
+import { REYKUNYU_TIMEOUT_MS, REYKUNYU_URL, USER_AGENT } from '../config.ts';
+import { normalize } from '../core/normalize.ts';
 import type {
   Analysis,
   Case,
@@ -12,7 +12,7 @@ import type {
   Parse,
   Unit,
   UpstreamFailure,
-} from './types';
+} from './types.ts';
 
 // --- Trim and guard: only the fields the mapper reads survive the parse.
 

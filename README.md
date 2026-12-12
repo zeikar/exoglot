@@ -45,6 +45,17 @@ Every request starts with the same rules block (`src/core/prompt.ts`): the prono
 
 `npm run eval` runs the eval harness; `docs/EVAL.md` says what it measures and holds the results, and `eval/results/` the complete runs behind them. `npm run eval -- --config reference` puts Frommer's own Na'vi through the validator, and `--config retrieval` measures how many of his lemmas retrieval finds for his English; neither needs a key. The model config (`--config grounded`) reads `OPENAI_API_KEY` from the environment and keeps its own spend under a daily token budget (`--max-tokens`, 1,000,000 by default). `--model` picks the translation model (the judge stays `gpt-5.6-terra`), `--trial 2` repeats a grounded run with fresh calls into its own `-trial2` result file, and `--rescore <result file>` judges a saved human-to-Na'vi run again without new generations.
 
+## Running locally
+
+`npm run dev:api` serves the translate function on `http://localhost:3001` through the same handler the Vercel entry (`api/translate.ts`) uses. It reads `OPENAI_API_KEY` from the environment (and an optional `.env.local`, which the script never creates); without a key, or with one OpenAI rejects, the API answers `503` with the code `not_configured`.
+
+```sh
+curl -X POST localhost:3001 -H 'Origin: http://localhost:5173' -H 'Content-Type: application/json' \
+  -d '{"text":"I see you","source":"en","target":"navi"}'
+```
+
+The body is `text` (at most 300 characters), `source` and `target`: `navi` on one side and `en` or `ko` on the other. Only `https://zeikar.dev` and the local dev ports may call it from a browser (`403` otherwise). Errors are `{ "error": { "code", "message" } }`: `bad_request` 400, `busy` 503 (the model timed out, was rate limited or overloaded), `not_configured` 503 (no key, or a key OpenAI rejects), `upstream_error` 502. The log carries status, lengths and timings, never the text. `vercel.json` sets the function's max duration (110 s, within Hobby's 300 s under fluid compute) and includes `data/lexicon.json` and `eval/naviteri.jsonl`, which the function reads at cold start; `vercel.json` also sets `framework: null` and an empty `public` output so the repo root is not served as static files; on the first deploy check that `/README.md` answers 404. Imports carry `.ts` extensions because Vercel compiles each file with `tsc` and runs it as plain Node ESM. A test fails unless the time budgets in `src/config.ts` nest inside it.
+
 ## Data
 
 The lexicon in `data/` is a snapshot of Reykunyu's `words.json` (CC BY-NC-SA 3.0), with a trimmed copy for lookup; `data/SNAPSHOT.json` records the download date, entry count and SHA-256. Refresh it with `npm run build:lexicon`, which replaces the files and leaves older snapshots to git history. The non-commercial term means no ads and no paid tier while this data is used.

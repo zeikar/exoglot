@@ -1,7 +1,7 @@
 // Rule d, over the admissible parses only: case agreement in a simple clause. `passed` and
 // `failed` are given only on evidence; every shape the rule can't read is `unchecked`.
-import type { Parse, Unit } from '../morphology/types';
-import type { CaseOutcome, Issue } from './types';
+import type { Parse, Unit } from '../morphology/types.ts';
+import type { CaseOutcome, Issue } from './types.ts';
 
 export interface CaseCheck {
   outcome: CaseOutcome;

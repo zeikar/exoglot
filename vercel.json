@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "mkdir -p public",
+  "outputDirectory": "public",
+  "functions": {
+    "api/translate.ts": {
+      "maxDuration": 110,
+      "includeFiles": "{data/lexicon.json,eval/naviteri.jsonl}"
+    }
+  }
+}

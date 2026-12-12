@@ -1,17 +1,17 @@
 // One eval row through the pipeline and, where the row is judged, the judge: the record a run
 // writes for it. Everything a row needs comes in as a parameter, so a fake seam can drive it.
-import { LlmError, type Usage } from '../core/llm';
-import { SCHEMA_NAME as TRANSLATION_SCHEMA, translate, type Grounding, type PipelineDeps } from '../core/pipeline';
-import type { Direction, ToNaviResult } from '../core/types';
-import { getLanguage, type LanguageAdapter } from '../lang';
-import type { Morphology } from '../morphology/types';
-import { validate } from '../validate';
-import type { TimedSeam } from './budget';
-import { chrf } from './chrf';
-import { coverage } from './coverage';
-import type { NaviteriRow, ProbeRow } from './dataset';
-import { judgeKorean, judgeNavi, type Judgement, type NaviVerdict } from './judge';
-import type { CallFailure, FromNaviRecord, GroundingRecord, Judged, ModelIds, RunRecord, ToNaviRecord, TranslationTokens } from './metrics';
+import { LlmError, type Usage } from '../core/llm.ts';
+import { SCHEMA_NAME as TRANSLATION_SCHEMA, translate, type Grounding, type PipelineDeps } from '../core/pipeline.ts';
+import type { Direction, ToNaviResult } from '../core/types.ts';
+import { getLanguage, type LanguageAdapter } from '../lang/index.ts';
+import type { Morphology } from '../morphology/types.ts';
+import { validate } from '../validate/index.ts';
+import type { TimedSeam } from './budget.ts';
+import { chrf } from './chrf.ts';
+import { coverage } from './coverage.ts';
+import type { NaviteriRow, ProbeRow } from './dataset.ts';
+import { judgeKorean, judgeNavi, type Judgement, type NaviVerdict } from './judge.ts';
+import type { CallFailure, FromNaviRecord, GroundingRecord, Judged, ModelIds, RunRecord, ToNaviRecord, TranslationTokens } from './metrics.ts';
 
 export type Row =
   | { kind: 'naviteri'; id: string; group: string; data: NaviteriRow }

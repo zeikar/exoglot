@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { loadNaviteri } from '../eval/dataset';
-import { englishKeywords } from '../lang/en';
-import { EXAMPLE_COUNT, examplePool, examplesForKeywords, examplesForNavi } from './examples';
+import { loadNaviteri } from '../eval/dataset.ts';
+import { englishKeywords } from '../lang/en.ts';
+import { EXAMPLE_COUNT, examplePool, examplesForKeywords, examplesForNavi } from './examples.ts';
 
 const rows = loadNaviteri();
 const forms = (en: string) => englishKeywords(en).flatMap((k) => k.forms);

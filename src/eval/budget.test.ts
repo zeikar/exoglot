@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { LlmError, type GenerateRequest, type Generation } from '../core/llm';
-import { BudgetStop, createBudget, runRows, Uncached, worstCase, type Budget, type Seam } from './budget';
+import { LlmError, type GenerateRequest, type Generation } from '../core/llm.ts';
+import { BudgetStop, createBudget, runRows, Uncached, worstCase, type Budget, type Seam } from './budget.ts';
 
 const schema = z.object({ text: z.string() });
 const request = (content: string, model = 'gpt-5.6-terra'): GenerateRequest<{ text: string }> => ({

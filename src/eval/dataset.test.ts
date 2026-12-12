@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { KNOWLEDGE_CUTOFF } from '../config';
-import { loadNaviteri, loadProbes } from './dataset';
+import { KNOWLEDGE_CUTOFF } from '../config.ts';
+import { loadNaviteri, loadProbes } from './dataset.ts';
 
 const rows = loadNaviteri();
 const probes = loadProbes();

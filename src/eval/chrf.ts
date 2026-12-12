@@ -1,7 +1,7 @@
 // chrF (Popović 2015): character n-grams up to 6, recall weighted by beta 2. Whitespace is
 // removed before counting, and both texts are normalized first so a typographic apostrophe in
 // Frommer's English is not a miss against a typed one.
-import { normalize } from '../core/normalize';
+import { normalize } from '../core/normalize.ts';
 
 const ORDER = 6;
 const BETA = 2;

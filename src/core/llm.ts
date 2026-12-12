@@ -3,7 +3,7 @@
 import OpenAI, { APIConnectionTimeoutError, AuthenticationError, OpenAIError, PermissionDeniedError, RateLimitError } from 'openai';
 import { zodTextFormat } from 'openai/helpers/zod';
 import type { z } from 'zod';
-import { LLM_TIMEOUT_MS, MAX_OUTPUT_TOKENS, REASONING_EFFORT } from '../config';
+import { LLM_TIMEOUT_MS, MAX_OUTPUT_TOKENS, REASONING_EFFORT } from '../config.ts';
 
 export interface GenerateRequest<T> {
   model: string;

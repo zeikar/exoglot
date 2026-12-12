@@ -1,11 +1,11 @@
 // Analyses replay from recorded fixtures and the model is a fake: nothing reaches the network.
 import { describe, expect, it } from 'vitest';
-import type { GenerateRequest, Generation } from '../core/llm';
-import { diskCache } from '../morphology/cache';
-import { ReykunyuMorphology } from '../morphology/reykunyu';
-import { validate } from '../validate';
-import type { Seam } from './budget';
-import { JUDGE_MODEL, judgeKorean, judgeNavi, NAVI_PREFIX } from './judge';
+import type { GenerateRequest, Generation } from '../core/llm.ts';
+import { diskCache } from '../morphology/cache.ts';
+import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
+import { validate } from '../validate/index.ts';
+import type { Seam } from './budget.ts';
+import { JUDGE_MODEL, judgeKorean, judgeNavi, NAVI_PREFIX } from './judge.ts';
 
 const casesFile = new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url);
 const replay = new ReykunyuMorphology(diskCache(casesFile, null).source);

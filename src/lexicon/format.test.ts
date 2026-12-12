@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { promptLine, trimEntry, type RawEntry } from './format';
+import { promptLine, trimEntry, type RawEntry } from './format.ts';
 
 const raw = (over: Partial<RawEntry>): RawEntry => ({
   "na'vi": 'x',

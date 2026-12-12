@@ -1,8 +1,8 @@
 // No request leaves the process: the SDK's fetch is stubbed for every test.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { MAX_OUTPUT_TOKENS, REASONING_EFFORT } from '../config';
-import { generate, LlmError } from './llm';
-import { translationSchema } from './schema';
+import { MAX_OUTPUT_TOKENS, REASONING_EFFORT } from '../config.ts';
+import { generate, LlmError } from './llm.ts';
+import { translationSchema } from './schema.ts';
 
 const request = {
   model: 'gpt-5.6-terra',

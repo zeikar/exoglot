@@ -1,4 +1,4 @@
-import type { GlossProvider } from './types';
+import type { GlossProvider } from './types.ts';
 
 // The analyzer's own English gloss.
 export const en: GlossProvider = {

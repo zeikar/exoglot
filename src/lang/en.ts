@@ -1,6 +1,6 @@
 // English keywords are local: no model call.
-import { RULE_ENGLISH } from './covered';
-import type { Keyword, LanguageAdapter } from './types';
+import { RULE_ENGLISH } from './covered.ts';
+import type { Keyword, LanguageAdapter } from './types.ts';
 
 // The rules block carries these, so they are not looked up.
 const COVERED = new Set(RULE_ENGLISH);

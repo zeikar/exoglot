@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { diskCache } from '../morphology/cache';
-import { ReykunyuMorphology } from '../morphology/reykunyu';
-import { validate } from '../validate';
-import { coverage } from './coverage';
+import { diskCache } from '../morphology/cache.ts';
+import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
+import { validate } from '../validate/index.ts';
+import { coverage } from './coverage.ts';
 
 const replay = new ReykunyuMorphology(diskCache(new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url), null).source);
 const analyze = async (navi: string) => {

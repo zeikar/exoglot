@@ -1,8 +1,8 @@
 // Na'vi input words without an exact Forest parse never reach the model: each is swapped for a
 // numbered placeholder before generation and put back afterwards.
-import type { Morpheme, Parse } from '../morphology/types';
-import type { Validation } from '../validate/types';
-import type { PlaceholderIssue } from './types';
+import type { Morpheme, Parse } from '../morphology/types.ts';
+import type { Validation } from '../validate/types.ts';
+import type { PlaceholderIssue } from './types.ts';
 
 export interface MaskedSpan {
   unit: number;

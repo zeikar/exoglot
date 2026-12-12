@@ -1,4 +1,4 @@
-import type { Parse, Unit, UpstreamFailure } from '../morphology/types';
+import type { Parse, Unit, UpstreamFailure } from '../morphology/types.ts';
 
 export type IssueCode =
   | 'unknown_word'

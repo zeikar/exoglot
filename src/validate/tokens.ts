@@ -1,9 +1,9 @@
 // Rules b, c, e and f: every word unit needs an exact Forest parse, and the model's claims must
 // name one. Units are Reykunyu's, so a si-verb or a phrase entry is checked as one unit.
-import { normalize } from '../core/normalize';
-import { fold, PUNCTUATION_ONLY } from '../morphology/reykunyu';
-import type { Morpheme, Parse, Unit } from '../morphology/types';
-import type { Claim, Issue } from './types';
+import { normalize } from '../core/normalize.ts';
+import { fold, PUNCTUATION_ONLY } from '../morphology/reykunyu.ts';
+import type { Morpheme, Parse, Unit } from '../morphology/types.ts';
+import type { Claim, Issue } from './types.ts';
 
 export interface TokenCheck {
   errors: Issue[];

@@ -1,14 +1,14 @@
 // A fake seam and recorded Reykunyu analyses: nothing reaches the network.
 import { describe, expect, it } from 'vitest';
-import { LlmError, type GenerateRequest } from '../core/llm';
-import type { Translation } from '../core/schema';
-import { diskCache } from '../morphology/cache';
-import { ReykunyuMorphology } from '../morphology/reykunyu';
-import type { Answer, TimedSeam } from './budget';
-import type { NaviteriRow } from './dataset';
-import type { FromNaviRecord, ToNaviRecord } from './metrics';
-import type { Morphology } from '../morphology/types';
-import { hasUsableResult, rejudge, workRow, type Row, type RunSpec } from './run';
+import { LlmError, type GenerateRequest } from '../core/llm.ts';
+import type { Translation } from '../core/schema.ts';
+import { diskCache } from '../morphology/cache.ts';
+import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
+import type { Answer, TimedSeam } from './budget.ts';
+import type { NaviteriRow } from './dataset.ts';
+import type { FromNaviRecord, ToNaviRecord } from './metrics.ts';
+import type { Morphology } from '../morphology/types.ts';
+import { hasUsableResult, rejudge, workRow, type Row, type RunSpec } from './run.ts';
 
 const casesFile = new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url);
 const morphology = new ReykunyuMorphology(diskCache(casesFile, null).source);

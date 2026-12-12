@@ -1,7 +1,7 @@
 // The tables an eval run prints, as Markdown lines, beside the numbers they show.
-import type { Direction } from '../core/types';
-import type { Validation } from '../validate/types';
-import type { Coverage } from './coverage';
+import type { Direction } from '../core/types.ts';
+import type { Validation } from '../validate/types.ts';
+import type { Coverage } from './coverage.ts';
 import {
   byCoverage,
   byGroup,
@@ -15,7 +15,7 @@ import {
   type GroundingRecord,
   type RunRecord,
   type ToNaviRecord,
-} from './metrics';
+} from './metrics.ts';
 
 export const pct = ({ k, of }: Count) => (of === 0 ? `${k}/0` : `${k}/${of} (${((100 * k) / of).toFixed(0)}%)`);
 

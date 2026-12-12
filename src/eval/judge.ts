@@ -2,9 +2,9 @@
 // parse of the candidate, unit by unit, so `oel ngati` and `oeti ngal` reach it as different
 // inputs. A candidate with a word the analyzer can't parse exactly is `unresolved` without asking.
 import { z } from 'zod';
-import type { Case, Morpheme, Parse } from '../morphology/types';
-import type { Validation } from '../validate/types';
-import type { Seam } from './budget';
+import type { Case, Morpheme, Parse } from '../morphology/types.ts';
+import type { Validation } from '../validate/types.ts';
+import type { Seam } from './budget.ts';
 
 // The production model judges too (the plan's call): it keeps the eval in the free pool, and a
 // model judging its own family's output is a limit stated in docs/EVAL.md.

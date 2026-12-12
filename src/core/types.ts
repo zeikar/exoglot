@@ -1,8 +1,8 @@
 // The pipeline's result, the shape the API returns. The unions make the rules below hold by type.
-import type { UpstreamFailure } from '../morphology/types';
-import type { CaseOutcome, Issue } from '../validate/types';
-import type { WordCard } from './breakdown';
-import type { Translation } from './schema';
+import type { UpstreamFailure } from '../morphology/types.ts';
+import type { CaseOutcome, Issue } from '../validate/types.ts';
+import type { WordCard } from './breakdown.ts';
+import type { Translation } from './schema.ts';
 
 export type Direction = 'to_navi' | 'from_navi';
 

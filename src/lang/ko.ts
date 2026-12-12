@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { KEYWORD_TIMEOUT_MS } from '../config';
-import type { Keyword, LanguageAdapter } from './types';
+import { KEYWORD_TIMEOUT_MS } from '../config.ts';
+import type { Keyword, LanguageAdapter } from './types.ts';
 
 export const KEYWORD_SCHEMA_NAME = 'keywords';
 const keywordSchema = z.object({ keywords: z.array(z.string()) });

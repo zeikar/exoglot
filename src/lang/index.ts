@@ -1,9 +1,9 @@
 // Adding a language is one file and one line here.
-import { en } from './en';
-import { ko } from './ko';
-import type { LanguageAdapter } from './types';
+import { en } from './en.ts';
+import { ko } from './ko.ts';
+import type { LanguageAdapter } from './types.ts';
 
-export type { Keyword, KeywordModel, LanguageAdapter } from './types';
+export type { Keyword, KeywordModel, LanguageAdapter } from './types.ts';
 
 export const languages: readonly LanguageAdapter[] = [en, ko];
 

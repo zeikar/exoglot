@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { en } from '../gloss/en';
-import { diskCache } from '../morphology/cache';
-import { ReykunyuMorphology } from '../morphology/reykunyu';
-import { validate, type Claim } from '../validate';
-import { buildBreakdown } from './breakdown';
+import { en } from '../gloss/en.ts';
+import { diskCache } from '../morphology/cache.ts';
+import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
+import { validate, type Claim } from '../validate/index.ts';
+import { buildBreakdown } from './breakdown.ts';
 
 const replay = new ReykunyuMorphology(diskCache(new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url), null).source);
 

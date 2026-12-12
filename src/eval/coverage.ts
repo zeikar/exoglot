@@ -1,9 +1,9 @@
 // Retrieval recall: how many of the lemmas in Frommer's own Na'vi for a row were among the
 // entries retrieved for his English. A word the rules block names needs no entry and is counted
 // apart; a word with no exact parse has no lemma to look for and is left out.
-import { RULE_NAVI } from '../lang/covered';
-import { foldNavi } from '../lexicon/format';
-import type { Validation } from '../validate/types';
+import { RULE_NAVI } from '../lang/covered.ts';
+import { foldNavi } from '../lexicon/format.ts';
+import type { Validation } from '../validate/types.ts';
 
 export interface Coverage {
   // Word units whose lemma the rules block names.

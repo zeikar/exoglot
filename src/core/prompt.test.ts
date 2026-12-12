@@ -1,16 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { getLanguage } from '../lang';
-import type { LexiconEntry } from '../lexicon/format';
-import { foldNavi } from '../lexicon/format';
-import { diskCache } from '../morphology/cache';
-import { ReykunyuMorphology } from '../morphology/reykunyu';
-import type { Generate, GenerateRequest } from './llm';
-import { translate } from './pipeline';
-import { englishKeywords } from '../lang/en';
-import { retrieve } from '../lexicon/retrieve';
-import { RULE_ENGLISH, RULE_NAVI } from '../lang/covered';
-import { rulesBlock, toNaviContent } from './prompt';
+import { getLanguage } from '../lang/index.ts';
+import type { LexiconEntry } from '../lexicon/format.ts';
+import { foldNavi } from '../lexicon/format.ts';
+import { diskCache } from '../morphology/cache.ts';
+import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
+import type { Generate, GenerateRequest } from './llm.ts';
+import { translate } from './pipeline.ts';
+import { englishKeywords } from '../lang/en.ts';
+import { retrieve } from '../lexicon/retrieve.ts';
+import { RULE_ENGLISH, RULE_NAVI } from '../lang/covered.ts';
+import { rulesBlock, toNaviContent } from './prompt.ts';
 
 const lexicon = JSON.parse(readFileSync(new URL('../../data/lexicon.json', import.meta.url), 'utf8')) as LexiconEntry[];
 const replay = new ReykunyuMorphology(diskCache(new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url), null).source);

@@ -2,9 +2,9 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { diskCache, LruMorphology } from './cache';
-import type { Fetched, FwewResponse } from './reykunyu';
-import type { Analysis, Morphology } from './types';
+import { diskCache, LruMorphology } from './cache.ts';
+import type { Fetched, FwewResponse } from './reykunyu.ts';
+import type { Analysis, Morphology } from './types.ts';
 
 const response = (word: string): FwewResponse => [{ tìpawm: word, "sì'eyng": [], aysämok: [] }];
 const failure: Fetched & Analysis = { ok: false, failure: { reason: 'network', detail: 'down' } };

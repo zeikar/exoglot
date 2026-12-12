@@ -1,8 +1,8 @@
 // Snapshots Reykunyu's words.json into data/. Run with `npm run build:lexicon`.
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { USER_AGENT, REYKUNYU_URL } from '../src/config';
-import { trimEntry, type LexiconEntry, type RawEntry } from '../src/lexicon/format';
+import { USER_AGENT, REYKUNYU_URL } from '../src/config.ts';
+import { trimEntry, type LexiconEntry, type RawEntry } from '../src/lexicon/format.ts';
 
 const source = `${REYKUNYU_URL}/words.json`;
 const dataDir = new URL('../data/', import.meta.url);

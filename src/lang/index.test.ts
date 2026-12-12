@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { KEYWORD_TIMEOUT_MS } from '../config';
-import { LlmError, type Generate, type GenerateRequest } from '../core/llm';
-import { getLanguage, languages, type KeywordModel } from './index';
+import { KEYWORD_TIMEOUT_MS } from '../config.ts';
+import { LlmError, type Generate, type GenerateRequest } from '../core/llm.ts';
+import { getLanguage, languages, type KeywordModel } from './index.ts';
 
 describe('language registry', () => {
   it('looks up each registered language by code', () => {
@@ -73,13 +73,13 @@ describe('keyword mapping', () => {
 
 describe('english forms', () => {
   it("does not read inherited object properties as contractions", async () => {
-    const { englishWords } = await import('./en');
+    const { englishWords } = await import('./en.ts');
     expect(englishWords("constructorn't")).toEqual(['constructor']);
     expect(englishWords("don't")).toEqual(['do']);
   });
 
   it('does not read inherited object properties as irregular forms', async () => {
-    const { englishForms } = await import('./en');
+    const { englishForms } = await import('./en.ts');
     expect(englishForms('constructor')).toEqual(['constructor']);
     expect(englishForms('paid')).toContain('pay');
   });

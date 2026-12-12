@@ -1,9 +1,9 @@
 // Keyword retrieval over the lexicon snapshot: the entries a prompt carries for one input.
 import { readFileSync } from 'node:fs';
-import { RETRIEVAL_CAP } from '../config';
-import { RULE_NAVI } from '../lang/covered';
-import type { Keyword } from '../lang';
-import { foldNavi, type LexiconEntry } from './format';
+import { RETRIEVAL_CAP } from '../config.ts';
+import { RULE_NAVI } from '../lang/covered.ts';
+import type { Keyword } from '../lang/index.ts';
+import { foldNavi, type LexiconEntry } from './format.ts';
 
 // The most entries one keyword brings, so a word with many glosses can't crowd out the rest.
 export const PER_KEYWORD = 6;

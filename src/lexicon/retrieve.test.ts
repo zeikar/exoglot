@@ -1,9 +1,9 @@
 // On the real snapshot, data/lexicon.json.
 import { describe, expect, it } from 'vitest';
-import { RETRIEVAL_CAP } from '../config';
-import type { Keyword } from '../lang';
-import { englishKeywords } from '../lang/en';
-import { retrieve } from './retrieve';
+import { RETRIEVAL_CAP } from '../config.ts';
+import type { Keyword } from '../lang/index.ts';
+import { englishKeywords } from '../lang/en.ts';
+import { retrieve } from './retrieve.ts';
 
 const kw = (...words: string[]): Keyword[] => words.map((word) => ({ word, forms: [word] }));
 const words = (r: ReturnType<typeof retrieve>) => r.entries.map((e) => e.word);

@@ -1,9 +1,9 @@
 // The grounded prompt. The rules block is one static text for both directions and every language,
 // so it is one prompt-cache prefix; everything that varies goes in the per-request content.
 // Retrieval brings content words only, so the block carries the rest of the grammar.
-import type { LanguageAdapter } from '../lang';
-import { promptLine, type LexiconEntry } from '../lexicon/format';
-import type { Example } from './examples';
+import type { LanguageAdapter } from '../lang/index.ts';
+import { promptLine, type LexiconEntry } from '../lexicon/format.ts';
+import type { Example } from './examples.ts';
 
 const RULES = `You translate between Na'vi, the language of the Na'vi in Avatar, and human languages. These rules hold for every request; the request follows them.
 

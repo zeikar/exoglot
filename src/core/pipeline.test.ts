@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { getLanguage } from '../lang';
-import { diskCache } from '../morphology/cache';
-import { ReykunyuMorphology } from '../morphology/reykunyu';
-import type { Morphology } from '../morphology/types';
-import { KEYWORD_TIMEOUT_MS } from '../config';
-import type { Generate, GenerateRequest } from './llm';
-import { translate, type Grounding } from './pipeline';
-import { rulesBlock } from './prompt';
-import type { Translation } from './schema';
+import { getLanguage } from '../lang/index.ts';
+import { diskCache } from '../morphology/cache.ts';
+import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
+import type { Morphology } from '../morphology/types.ts';
+import { KEYWORD_TIMEOUT_MS } from '../config.ts';
+import type { Generate, GenerateRequest } from './llm.ts';
+import { translate, type Grounding } from './pipeline.ts';
+import { rulesBlock } from './prompt.ts';
+import type { Translation } from './schema.ts';
 
 const casesFile = new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url);
 const replay = new ReykunyuMorphology(diskCache(casesFile, null).source);

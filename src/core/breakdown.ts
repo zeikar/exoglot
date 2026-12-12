@@ -1,10 +1,10 @@
 // One card per word unit, read from the data the case rule and the judge read: the validator's
 // admissible parses (the claimed parse when claims were given, every exact parse otherwise).
-import type { GlossProvider } from '../gloss/types';
-import type { Case, Morpheme } from '../morphology/types';
-import type { Parse } from '../morphology/types';
-import type { Validation } from '../validate/types';
-import type { ResultIssue } from './types';
+import type { GlossProvider } from '../gloss/types.ts';
+import type { Case, Morpheme } from '../morphology/types.ts';
+import type { Parse } from '../morphology/types.ts';
+import type { Validation } from '../validate/types.ts';
+import type { ResultIssue } from './types.ts';
 
 export interface CardMorpheme {
   kind: Morpheme['kind'];

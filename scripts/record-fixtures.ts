@@ -1,11 +1,11 @@
 // Records Reykunyu's analyses of the test cases and the eval sentences into test/fixtures/reykunyu/.
 // Run with `npm run fixtures:record`; it replaces both files.
 import { readFileSync } from 'node:fs';
-import { normalize } from '../src/core/normalize';
-import { loadNaviteri } from '../src/eval/dataset';
-import { writeResponses } from '../src/morphology/cache';
-import { fetchFwew, mapResponse, type FwewResponse } from '../src/morphology/reykunyu';
-import type { Unit } from '../src/morphology/types';
+import { normalize } from '../src/core/normalize.ts';
+import { loadNaviteri } from '../src/eval/dataset.ts';
+import { writeResponses } from '../src/morphology/cache.ts';
+import { fetchFwew, mapResponse, type FwewResponse } from '../src/morphology/reykunyu.ts';
+import type { Unit } from '../src/morphology/types.ts';
 
 const dir = new URL('../test/fixtures/reykunyu/', import.meta.url);
 const PAUSE_MS = 2000;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chrf } from './chrf';
+import { chrf } from './chrf.ts';
 
 describe('chrF', () => {
   it('scores identical strings 100', () => {

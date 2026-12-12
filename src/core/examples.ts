@@ -1,8 +1,8 @@
 // Example translations for the prompt, from the eval's train split only: held-out and recent rows
 // are scored, so they never enter a prompt.
-import { loadNaviteri } from '../eval/dataset';
-import { englishKeywords } from '../lang/en';
-import { foldNavi } from '../lexicon/format';
+import { loadNaviteri } from '../eval/dataset.ts';
+import { englishKeywords } from '../lang/en.ts';
+import { foldNavi } from '../lexicon/format.ts';
 
 export interface Example {
   id: string;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalize } from './normalize';
+import { normalize } from './normalize.ts';
 
 describe('normalize', () => {
   it('turns curly and look-alike apostrophes into the ASCII one', () => {

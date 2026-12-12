@@ -8,8 +8,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { MAX_OUTPUT_TOKENS, REASONING_EFFORT } from '../config';
-import { deadlineOf, LlmError, type GenerateRequest, type Generation, type LlmErrorKind, type Usage } from '../core/llm';
+import { MAX_OUTPUT_TOKENS, REASONING_EFFORT } from '../config.ts';
+import { deadlineOf, LlmError, type GenerateRequest, type Generation, type LlmErrorKind, type Usage } from '../core/llm.ts';
 
 export type Seam = <T>(request: GenerateRequest<T>) => Promise<Generation<T>>;
 

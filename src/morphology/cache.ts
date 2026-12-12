@@ -1,9 +1,9 @@
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
-import { normalize } from '../core/normalize';
-import { fwewResponse, mapResponse, type FwewResponse, type ResponseSource } from './reykunyu';
-import type { Analysis, Morphology } from './types';
+import { normalize } from '../core/normalize.ts';
+import { fwewResponse, mapResponse, type FwewResponse, type ResponseSource } from './reykunyu.ts';
+import type { Analysis, Morphology } from './types.ts';
 
 // In-memory and bounded, for the function. A failure is returned but never stored.
 export class LruMorphology implements Morphology {

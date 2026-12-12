@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { KEYWORD_TIMEOUT_MS } from '../config.ts';
+import { KO } from './names.ts';
 import type { Keyword, LanguageAdapter } from './types.ts';
 
 export const KEYWORD_SCHEMA_NAME = 'keywords';
@@ -10,9 +11,7 @@ export const KEYWORD_PREFIX = `You list English keywords for looking up a Korean
 For each content word of the text (nouns, verbs, adjectives, adverbs, numbers and names), give the English word a dictionary would list it under: a verb in its base form without "to", a noun in the singular, an adjective in its plain form. Where a word has more than one common English equivalent, give each, up to three. Write a name as it is spelled in English. Leave out pronouns, particles, endings and helper verbs.`;
 
 export const ko: LanguageAdapter = {
-  code: 'ko',
-  name: 'Korean',
-  endonym: '한국어',
+  ...KO,
   note:
     'Korean often leaves the subject or object unstated; Na\'vi can drop them too, so supply one only where the meaning needs it. ' +
     'When writing Korean, use the polite 해요체 style.',

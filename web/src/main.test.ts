@@ -1,0 +1,180 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ApiOutcome, TranslateRequest } from './api.ts';
+import * as fx from './fixtures.ts';
+import { NOTICE, mountApp, readouts } from './main.ts';
+
+let calls: TranslateRequest[];
+let answer: (outcome: ApiOutcome) => void;
+
+function mount() {
+  document.body.innerHTML = '<main id="root"></main>';
+  calls = [];
+  mountApp(document.getElementById('root')!, {
+    translate: (request) => {
+      calls.push(request);
+      return new Promise<ApiOutcome>((resolve) => (answer = resolve));
+    },
+  });
+}
+
+const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+const textarea = () => $<HTMLTextAreaElement>('#text');
+const source = () => $<HTMLSelectElement>('#source');
+const target = () => $<HTMLSelectElement>('#target');
+const type = (value: string) => {
+  textarea().value = value;
+  textarea().dispatchEvent(new Event('input'));
+};
+const choose = (select: HTMLSelectElement, value: string) => {
+  select.value = value;
+  select.dispatchEvent(new Event('change'));
+};
+const submit = () => $<HTMLFormElement>('#form').requestSubmit();
+const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+beforeEach(mount);
+
+describe('before anything is submitted', () => {
+  it('shows the sharing notice right beside the input', () => {
+    const notice = $('#notice');
+    expect(notice.textContent).toBe(NOTICE);
+    expect(NOTICE).toBe("Text you enter is sent to OpenAI and shared to improve its models — don't enter anything private.");
+    expect(notice.hidden).toBe(false);
+    // The element right after the text field, and read out with it.
+    expect(textarea().closest('.text-field')!.nextElementSibling).toBe(notice);
+    expect(textarea().getAttribute('aria-describedby')).toContain('notice');
+  });
+
+  it('labels every control', () => {
+    for (const control of document.querySelectorAll('select, textarea')) {
+      expect(document.querySelector(`label[for="${control.id}"]`)?.textContent).toBeTruthy();
+    }
+    expect($('#swap').getAttribute('aria-label')).toBe('Swap languages');
+    expect($('#submit').textContent).toBe('Translate');
+  });
+
+  it('counts characters against the 300 cap', () => {
+    expect($('#count').textContent).toBe('0 / 300');
+    type('Oel ngati kameie');
+    expect($('#count').textContent).toBe('16 / 300');
+    type('a'.repeat(301));
+    expect($('#count').classList.contains('over')).toBe(true);
+    submit();
+    expect(calls).toHaveLength(0);
+    expect($('#input-error').textContent).toBe('Shorten the text to 300 characters or fewer.');
+  });
+
+  it('lists the registered languages and Na\'vi on both sides', () => {
+    expect([...source().options].map((o) => [o.value, o.text])).toEqual([
+      ['en', 'English'],
+      ['ko', '한국어'],
+      ['navi', "Na'vi"],
+    ]);
+    expect([source().value, target().value]).toEqual(['en', 'navi']);
+  });
+});
+
+describe('the language pair', () => {
+  it('puts Na\'vi on the other side when a human language is chosen', () => {
+    choose(source(), 'navi');
+    expect([source().value, target().value]).toEqual(['navi', 'en']);
+    choose(target(), 'ko');
+    expect([source().value, target().value]).toEqual(['navi', 'ko']);
+    choose(target(), 'navi');
+    expect([source().value, target().value]).toEqual(['ko', 'navi']);
+    choose(source(), 'en');
+    expect([source().value, target().value]).toEqual(['en', 'navi']);
+  });
+
+  it('swaps direction and keeps the text', () => {
+    type('I see you');
+    $('#swap').click();
+    expect([source().value, target().value]).toEqual(['navi', 'en']);
+    expect(textarea().value).toBe('I see you');
+  });
+});
+
+describe('submitting', () => {
+  it('blocks a second submit while loading and clears the stale result first', async () => {
+    type('I see you');
+    submit();
+    answer({ ok: true, result: fx.draftUnknown });
+    await settle();
+    expect($('#result').querySelector('.diagnostic')).not.toBeNull();
+    expect($('#words').querySelector('.card')).not.toBeNull();
+
+    submit();
+    expect($('#result').querySelector('.diagnostic')).toBeNull();
+    expect($('#words').childElementCount).toBe(0);
+    expect($('#submit').getAttribute('aria-disabled')).toBe('true');
+    submit();
+    expect(calls).toHaveLength(2);
+    answer({ ok: true, result: fx.validatedPassed });
+    await settle();
+    expect($('#submit').getAttribute('aria-disabled')).toBe('false');
+    expect($('[data-slot="result"]').textContent).toBe('Oel ngati kameie.');
+  });
+
+  it('keeps focus on the button while loading', () => {
+    type('I see you');
+    $('#submit').focus();
+    submit();
+    expect($<HTMLButtonElement>('#submit').disabled).toBe(false);
+    expect(document.activeElement).toBe($('#submit'));
+  });
+
+  it('sends the pair and the normalized text', () => {
+    choose(source(), 'navi');
+    type('  Oel  ngati kame’ie ');
+    submit();
+    expect(calls[0]).toEqual({ text: "Oel ngati kame'ie", source: 'navi', target: 'en' });
+  });
+
+  it('keeps the text and the pair after a failed request and after a new result', async () => {
+    choose(source(), 'ko');
+    type('나는 형을 정말 사랑해.');
+    submit();
+    answer({ ok: false, failure: { kind: 'api', status: 502, code: 'upstream_error', message: 'the translation failed' } });
+    await settle();
+    expect($('[data-failure="upstream_error"]')).not.toBeNull();
+    expect(textarea().value).toBe('나는 형을 정말 사랑해.');
+    expect([source().value, target().value]).toEqual(['ko', 'navi']);
+
+    submit();
+    answer({ ok: true, result: fx.koreanValidatedGap });
+    await settle();
+    expect(textarea().value).toBe('나는 형을 정말 사랑해.');
+    expect([source().value, target().value]).toEqual(['ko', 'navi']);
+    expect($('[data-gloss-lang]').textContent).toBe('Glosses in English, not 한국어');
+  });
+
+  it('announces the outcome in a live region', async () => {
+    vi.useFakeTimers();
+    try {
+      type('I see you');
+      submit();
+      answer({ ok: true, result: fx.validatedPassed });
+      await vi.advanceTimersByTimeAsync(200);
+      const live = $('#live');
+      expect(live.getAttribute('role')).toBe('status');
+      expect(live.textContent).toBe('Words verified. Case marking passed.');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('asks for text instead of sending an empty request', () => {
+    type('   ');
+    submit();
+    expect(calls).toHaveLength(0);
+    expect($('#input-error').textContent).toBe('Type something to translate.');
+  });
+});
+
+describe('decorative readouts', () => {
+  it('are derived from the text alone', () => {
+    expect(readouts('Oel ngati kameie')).toEqual(readouts('Oel ngati kameie'));
+    expect(readouts('Oel ngati kameie')).not.toEqual(readouts('Kaltxì'));
+    expect(readouts('a').freq).toMatch(/^\d\.\d{3} GHz$/);
+  });
+});

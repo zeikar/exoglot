@@ -2,12 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { KEYWORD_TIMEOUT_MS } from '../config.ts';
 import { LlmError, type Generate, type GenerateRequest } from '../core/llm.ts';
 import { getLanguage, languages, type KeywordModel } from './index.ts';
+import { languageNames } from './names.ts';
 
 describe('language registry', () => {
   it('looks up each registered language by code', () => {
     expect(getLanguage('en')).toMatchObject({ code: 'en', name: 'English', endonym: 'English' });
     expect(getLanguage('ko')).toMatchObject({ code: 'ko', name: 'Korean', endonym: '한국어' });
     expect(languages.map((l) => l.code)).toEqual(['en', 'ko']);
+  });
+
+  it('lists the same languages, in the same order and with the same names, as the UI does', () => {
+    expect(languages.map(({ code, name, endonym }) => ({ code, name, endonym }))).toEqual(languageNames);
   });
 
   it('rejects an unknown code', () => {

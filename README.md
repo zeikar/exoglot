@@ -56,6 +56,8 @@ curl -X POST localhost:3001 -H 'Origin: http://localhost:5173' -H 'Content-Type:
 
 The body is `text` (at most 300 characters), `source` and `target`: `navi` on one side and `en` or `ko` on the other. Only `https://zeikar.dev` and the local dev ports may call it from a browser (`403` otherwise). Errors are `{ "error": { "code", "message" } }`: `bad_request` 400, `busy` 503 (the model timed out, was rate limited or overloaded), `not_configured` 503 (no key, or a key OpenAI rejects), `upstream_error` 502. The log carries status, lengths and timings, never the text. `vercel.json` sets the function's max duration (110 s, within Hobby's 300 s under fluid compute) and includes `data/lexicon.json` and `eval/naviteri.jsonl`, which the function reads at cold start; `vercel.json` also sets `framework: null` and an empty `public` output so the repo root is not served as static files; on the first deploy check that `/README.md` answers 404. Imports carry `.ts` extensions because Vercel compiles each file with `tsc` and runs it as plain Node ESM. A test fails unless the time budgets in `src/config.ts` nest inside it.
 
+`npm run dev` serves the UI (`web/`, vanilla TypeScript and Vite) on `http://localhost:5173/exoglot/`, and it calls the API at `VITE_API_URL`, which the committed `.env.development` points at `npm run dev:api`. Vite reads env files from the repo root (`envDir` in `vite.config.ts`), not from `web/`. `npm run build` type checks everything and builds the UI into `dist/` at the repo root, `npm run preview` serves that build, and `npm run check:base` confirms its assets load from `/exoglot/`. The UI imports only types, `src/config.ts`, `src/core/normalize.ts` and the language names in `src/lang/names.ts` from `src/`, so no adapter code, zod or provider SDK lands in the bundle. The UI's tests (`web/src/*.test.ts`) run in happy-dom; everything else runs in Node. The signal waveform and the header's `freq` and `coord` readouts are decoration, derived from the input text: they measure nothing.
+
 ## Data
 
 The lexicon in `data/` is a snapshot of Reykunyu's `words.json` (CC BY-NC-SA 3.0), with a trimmed copy for lookup; `data/SNAPSHOT.json` records the download date, entry count and SHA-256. Refresh it with `npm run build:lexicon`, which replaces the files and leaves older snapshots to git history. The non-commercial term means no ads and no paid tier while this data is used.
@@ -71,3 +73,4 @@ The lexicon in `data/` is a snapshot of Reykunyu's `words.json` (CC BY-NC-SA 3.0
 - Code: MIT (see `LICENSE`).
 - `data/` and `test/fixtures/reykunyu/`: Reykunyu data, CC BY-NC-SA 3.0.
 - `eval/`: examples from Na'viteri, CC BY-SA 2.0.
+- Fonts: Geologica and Martian Mono, SIL Open Font License 1.1, bundled from `@fontsource-variable`.

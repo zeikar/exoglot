@@ -1,5 +1,6 @@
 // English keywords are local: no model call.
 import { RULE_ENGLISH } from './covered.ts';
+import { EN } from './names.ts';
 import type { Keyword, LanguageAdapter } from './types.ts';
 
 // The rules block carries these, so they are not looked up.
@@ -75,8 +76,6 @@ export function englishKeywords(text: string): Keyword[] {
 }
 
 export const en: LanguageAdapter = {
-  code: 'en',
-  name: 'English',
-  endonym: 'English',
+  ...EN,
   keywords: async (text) => englishKeywords(text),
 };

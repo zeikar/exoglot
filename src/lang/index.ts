@@ -1,4 +1,4 @@
-// Adding a language is one file and one line here.
+// Adding a language is one file, one line here and its names in names.ts, which the UI reads.
 import { en } from './en.ts';
 import { ko } from './ko.ts';
 import type { LanguageAdapter } from './types.ts';

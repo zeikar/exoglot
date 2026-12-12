@@ -1,4 +1,5 @@
 import type { Generate } from '../core/llm.ts';
+import type { LanguageNames } from './names.ts';
 
 // One input word as English dictionary forms, the word as given first: `hunting` as
 // ['hunting', 'hunt'], so retrieval can try each and report the word once if none matches.
@@ -14,12 +15,7 @@ export interface KeywordModel {
 }
 
 // A human language Exoglot translates to and from. Na'vi is not one of these.
-export interface LanguageAdapter {
-  code: string;
-  // How prompts name it.
-  name: string;
-  // How the UI names it.
-  endonym: string;
+export interface LanguageAdapter extends LanguageNames {
   // Told to the model whenever this language is the input or the output.
   note?: string;
   // Text in, English dictionary-form keywords out, for retrieval from the English glosses.

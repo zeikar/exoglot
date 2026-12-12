@@ -10,7 +10,10 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check:base": "node scripts/check-base.mjs",
     "dev:api": "tsx scripts/dev-api.ts",
     "build:lexicon": "tsx scripts/build-lexicon.ts",
     "eval": "tsx scripts/eval.ts",
@@ -23,7 +26,10 @@
     "zod": "^4.0.0"
   },
   "devDependencies": {
+    "@fontsource-variable/geologica": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^5.3.1",
     "@types/node": "^22.20.5",
+    "happy-dom": "^21.0.4",
     "tsx": "^4.20.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",

@@ -7,6 +7,7 @@ import {
   byGroup,
   fromNaviMetrics,
   recall,
+  repairStats,
   tokenStats,
   toNaviMetrics,
   type Count,
@@ -161,12 +162,18 @@ function toNaviReport(records: ToNaviRecord[]) {
       lines.push(`| ${g} | ${x.expected} | ${x.correct} | ${x.otherFlag} | ${x.notFlagged} | ${x.invented} | ${x.noOutput} |`);
     }
   }
+  const repairs = records.some((r) => r.repair !== undefined) ? repairStats(records) : null;
+  if (repairs) {
+    const x = repairs;
+    lines.push('', `Repair: ${x.asked} first answers sent back, ${x.used} second answers used, ${x.failed} not checked or failed; validated ${x.validatedFirst} before, ${x.validated} after`);
+  }
   lines.push(...groundingLines(records), ...tokenLines(records));
   const grounded = records.filter((r) => r.grounding).map((r) => r.grounding!);
   return {
     metrics: {
       ...Object.fromEntries(groups),
       ...(grounded.length > 0 ? { recall: recall(grounded), byCoverage: byCoverage(records) } : {}),
+      ...(repairs ? { repairs } : {}),
       ...(counted(records) ? { tokens: tokenStats(records) } : {}),
     },
     lines,

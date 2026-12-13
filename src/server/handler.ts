@@ -11,7 +11,7 @@ export interface HandlerDeps {
   translate(input: TranslateInput): Promise<TranslateResult>;
   // False when the provider key is missing, so the function answers instead of crashing.
   keyConfigured(): boolean;
-  // Status, lengths and timings only: never a request's text.
+  // Status, lengths and timings only: never a request's text. (api/translate.ts logs a repair's outcome itself.)
   log(entry: Record<string, unknown>): void;
 }
 

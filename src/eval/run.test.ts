@@ -6,8 +6,9 @@ import { diskCache } from '../morphology/cache.ts';
 import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
 import type { Answer, TimedSeam } from './budget.ts';
 import type { NaviteriRow } from './dataset.ts';
-import type { FromNaviRecord, ToNaviRecord } from './metrics.ts';
+import { repairStats, type FromNaviRecord, type ToNaviRecord } from './metrics.ts';
 import type { Morphology } from '../morphology/types.ts';
+import { runReport } from './report.ts';
 import { hasUsableResult, rejudge, workRow, type Row, type RunSpec } from './run.ts';
 
 const casesFile = new URL('../../test/fixtures/reykunyu/cases.json', import.meta.url);
@@ -189,8 +190,33 @@ describe("human to Na'vi rows", () => {
   it('calls a draft unresolved without asking the judge', async () => {
     const { seam, calls } = fakeSeam({ sentence: 'zorkanit', tokens: [], untranslatable: [] });
     const record = (await workRow(naviteri('oel ngati kameie', 'I see you.'), seam, spec('to_navi'))) as ToNaviRecord;
-    expect(calls).toEqual(['translation']);
+    expect(calls).toEqual(['translation', 'translation']);
     expect(record.judged).toMatchObject({ verdict: 'unresolved', model: null });
+  });
+
+  it('records a repair with the first answer and its own time, and counts its tokens', async () => {
+    const answers: Translation[] = [{ sentence: 'zorkanit', tokens: [], untranslatable: [] }, seeYou];
+    const seam: TimedSeam = async <T,>(r: GenerateRequest<T>): Promise<Answer<T>> => ({
+      output: r.schema.parse(answers.shift()),
+      model: r.model,
+      usage: { uncachedInput: 40, cachedRead: 60, cacheWrite: 0, output: 7 },
+      ms: answers.length === 1 ? GEN_MS : GEN_MS * 2,
+    });
+    const record = (await workRow(probe, seam, spec('to_navi'))) as ToNaviRecord;
+    expect(record.result).toMatchObject({ status: 'validated' });
+    expect(record.repair).toMatchObject({ outcome: 'used', first: { draft: 'zorkanit' }, ms: GEN_MS * 2 });
+    expect(record.model.ms).toBe(GEN_MS);
+    expect(record.tokens).toEqual({ prompt: 100, cachedInput: 120, total: 214, calls: 2 });
+    expect(repairStats([record])).toEqual({ asked: 1, used: 1, failed: 0, validatedFirst: 0, validated: 1 });
+  });
+
+  it('counts a repair that failed, and reads a record saved before repairs existed', async () => {
+    const { seam } = fakeSeam(seeYou);
+    const { repair: _, ...old } = (await workRow(probe, seam, spec('to_navi'))) as ToNaviRecord;
+    const failed: ToNaviRecord = { ...old, repair: { first: old.result!, outcome: 'timeout', ms: null }, result: { ...old.result!, status: 'unvalidated' } as ToNaviRecord['result'] };
+    expect(repairStats([old, failed])).toEqual({ asked: 1, used: 0, failed: 1, validatedFirst: 1, validated: 1 });
+    expect(runReport([old], 'to_navi', 'en').lines.join('\n')).not.toContain('Repair:');
+    expect(runReport([old, failed], 'to_navi', 'en').lines.join('\n')).toContain('Repair: 1 first answers sent back, 0 second answers used, 1 not checked or failed');
   });
 
   it('withholds the verdict when the judge call itself fails', async () => {

@@ -30,9 +30,8 @@ describe('the rules block', () => {
     const deps = { generate, morphology: replay, model: 'test-model' };
     await translate({ text: 'I see you.', direction: 'to_navi', language: getLanguage('en')! }, deps);
     await translate({ text: 'Oel ngati kameie, ma tsmukan.', direction: 'from_navi', language: getLanguage('ko')! }, deps);
-    expect(prefixes).toHaveLength(2);
-    expect(prefixes[0]).toBe(prefixes[1]);
-    expect(prefixes[0]).toBe(block);
+    // Three calls: the empty token list fails the first one's check, so it is sent back once.
+    expect(prefixes).toEqual([block, block, block]);
   });
 
   it('names every English word the keyword mapping drops', () => {

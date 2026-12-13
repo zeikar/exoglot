@@ -3,9 +3,9 @@ import { getLanguage } from '../lang/index.ts';
 import { diskCache } from '../morphology/cache.ts';
 import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
 import type { Morphology } from '../morphology/types.ts';
-import { KEYWORD_TIMEOUT_MS } from '../config.ts';
-import type { Generate, GenerateRequest } from './llm.ts';
-import { translate, type Grounding } from './pipeline.ts';
+import { KEYWORD_TIMEOUT_MS, REPAIR_TIMEOUT_MS } from '../config.ts';
+import { LlmError, type Generate, type GenerateRequest } from './llm.ts';
+import { translate, type Grounding, type Repair } from './pipeline.ts';
 import { rulesBlock } from './prompt.ts';
 import type { Translation } from './schema.ts';
 
@@ -189,6 +189,103 @@ describe('human to Na\'vi', () => {
     const gap = [{ concept: 'smartphone', reason: 'no Na\'vi word' }];
     const { generate } = fake('oel ngati kameie', seeYou, gap);
     expect((await toNavi(generate)).untranslatable).toEqual(gap);
+  });
+});
+
+describe('sending a failed answer back', () => {
+  type Answer = Translation | Error;
+  const answer = (sentence: string, tokens: Token[] = [], untranslatable: Translation['untranslatable'] = []): Translation => ({ sentence, tokens, untranslatable });
+  const caseError = answer('oe ngati kameie', [token('oe', 'oe', [], 'pn'), ...seeYou.slice(1)]);
+  const right = answer('oel ngati kameie', seeYou);
+
+  // Gives the answers in order, and fails on a call past the last.
+  async function run(answers: Answer[], morphology: Morphology = replay) {
+    const calls: GenerateRequest<unknown>[] = [];
+    const repairs: Repair[] = [];
+    const generate: Generate = async (request) => {
+      calls.push(request);
+      const next = answers[calls.length - 1];
+      if (!next) throw new Error('one call too many');
+      if (next instanceof Error) throw next;
+      return { output: request.schema.parse(next), model: request.model, usage };
+    };
+    const result = await translate(
+      { text: 'I see you.', direction: 'to_navi', language: english },
+      { generate, morphology, model: MODEL, onRepair: (r) => repairs.push(r) },
+    );
+    return { result, calls, repairs };
+  }
+
+  it('returns the second answer when it checks out, and reports the first', async () => {
+    const { result, calls, repairs } = await run([caseError, right]);
+    expect(result).toMatchObject({ status: 'validated', sentence: 'oel ngati kameie', errors: [] });
+    expect(repairs).toMatchObject([{ outcome: 'used', first: { status: 'unvalidated', sentence: 'oe ngati kameie' } }]);
+    // The same request, with the answer and the finding after it.
+    expect(calls[1]).toMatchObject({ prefix: calls[0]!.prefix, schemaName: 'translation', timeoutMs: REPAIR_TIMEOUT_MS });
+    expect(calls[1]!.content.startsWith(calls[0]!.content)).toBe(true);
+    expect(calls[1]!.content).toContain(JSON.stringify(caseError));
+    expect(calls[1]!.content).toMatch(/^- In "kameie": with a transitive verb/m);
+  });
+
+  it('tells the model what the readings of a misdescribed or misspelled word mean', async () => {
+    const misdescribed = answer('oel ngati kameie', [...seeYou.slice(0, 2), token('kameie', 'kame', [], 'v:tr')]);
+    expect((await run([misdescribed, right])).calls[1]!.content).toMatch(/Readings: kameie = kame ‹ei› \(v:tr, see,/);
+    const misspelled = answer('kaeiyme', [token('kaeiyme', 'kame', ['‹ei›'], 'v:tr')]);
+    expect((await run([misspelled, right])).calls[1]!.content).toMatch(/Readings: kameie = kame ‹ei› \(v:tr, see,/);
+    expect((await run([answer('bay', [token('bay', 'pxay', [], 'adj')]), right])).calls[1]!.content).toContain('Forest spelling: pxay');
+  });
+
+  it('keeps the first answer when the second is no better, and never asks a third time', async () => {
+    const { result, calls, repairs } = await run([caseError, answer('zorkanit', [token('zorkanit', 'zorkanit')])]);
+    expect(result).toMatchObject({ sentence: 'oe ngati kameie' });
+    expect(calls).toHaveLength(2);
+    expect(repairs).toMatchObject([{ outcome: 'kept' }]);
+  });
+
+  it('takes a second answer that is still wrong when it got further, or is as far with fewer errors', async () => {
+    const draft = answer('zorkanit', [token('zorkanit', 'zorkanit')]);
+    expect((await run([draft, caseError])).result).toMatchObject({ status: 'unvalidated', sentence: 'oe ngati kameie' });
+    const twice = answer('oel ngati kameie', [token('oel', 'nga'), token('ngati', 'oe'), seeYou[2]!]);
+    const once = answer('oel ngati kameie', [token('oel', 'nga'), ...seeYou.slice(1)]);
+    const fewer = await run([twice, once]);
+    expect(fewer.result.errors).toHaveLength(1);
+    expect(fewer.repairs).toMatchObject([{ outcome: 'used' }]);
+    // As many errors as before is no better.
+    expect((await run([once, once])).repairs).toMatchObject([{ outcome: 'kept' }]);
+  });
+
+  it('keeps the checked first answer when Reykunyu cannot check the second', async () => {
+    let asked = 0;
+    const flaky: Morphology = { analyze: (s) => (asked++ === 0 ? replay.analyze(s) : down.analyze(s)) };
+    const { result, repairs } = await run([caseError, right], flaky);
+    expect(result).toMatchObject({ status: 'unvalidated', sentence: 'oe ngati kameie' });
+    expect(repairs).toMatchObject([{ outcome: 'unchecked' }]);
+  });
+
+  it('passes on an error about the whole sentence, and no readings for a case error', async () => {
+    const unspelled = answer('oel ngati kameie', seeYou.slice(1));
+    expect((await run([unspelled, right])).calls[1]!.content).toMatch(/^- the claimed tokens do not spell the sentence/m);
+    expect((await run([caseError, right])).calls[1]!.content).not.toContain('Readings:');
+  });
+
+  it('does not take an empty answer for a better one', async () => {
+    const { result } = await run([answer('zorkanit', [token('zorkanit', 'zorkanit')]), answer('', [], [{ concept: 'all of it', reason: 'no word' }])]);
+    expect(result).toMatchObject({ draft: 'zorkanit' });
+  });
+
+  it('keeps the first answer when the second call fails, but lets any other error through', async () => {
+    const { result, repairs } = await run([caseError, new LlmError('timeout', 'too slow')]);
+    expect(result).toMatchObject({ status: 'unvalidated', sentence: 'oe ngati kameie' });
+    expect(repairs).toMatchObject([{ outcome: 'timeout' }]);
+    await expect(run([caseError, new Error('a bug')])).rejects.toThrow('a bug');
+    // A refused key fails every call alike, so it is not hidden behind the first answer.
+    await expect(run([caseError, new LlmError('auth', 'bad key')])).rejects.toThrow('bad key');
+  });
+
+  it('does not ask again for a validated answer, one with no word, or one the dictionary could not check', async () => {
+    expect((await run([right])).calls).toHaveLength(1);
+    expect((await run([answer('')])).calls).toHaveLength(1);
+    expect((await run([right], down)).calls).toHaveLength(1);
   });
 });
 

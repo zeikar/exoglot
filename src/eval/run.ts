@@ -1,7 +1,7 @@
 // One eval row through the pipeline and, where the row is judged, the judge: the record a run
 // writes for it. Everything a row needs comes in as a parameter, so a fake seam can drive it.
 import { LlmError, type Usage } from '../core/llm.ts';
-import { SCHEMA_NAME as TRANSLATION_SCHEMA, translate, type Grounding, type PipelineDeps } from '../core/pipeline.ts';
+import { SCHEMA_NAME as TRANSLATION_SCHEMA, translate, type Grounding, type PipelineDeps, type Repair } from '../core/pipeline.ts';
 import type { Direction, ToNaviResult } from '../core/types.ts';
 import { getLanguage, type LanguageAdapter } from '../lang/index.ts';
 import type { Morphology } from '../morphology/types.ts';
@@ -127,12 +127,13 @@ export async function rejudge(record: ToNaviRecord, seam: TimedSeam, morphology:
   return { ...record, judged: await judgeCandidate(record.reference, record.result, seam, morphology, true) };
 }
 
-async function toNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: PipelineDeps, candidate: () => ModelIds, tokens: () => TranslationTokens): Promise<ToNaviRecord> {
+async function toNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: PipelineDeps, candidate: () => ModelIds, tokens: () => TranslationTokens, repairMs: () => number | null): Promise<ToNaviRecord> {
   const input = row.kind === 'naviteri' ? row.data.en : row.data.text;
   const lang = row.kind === 'naviteri' ? 'en' : row.data.lang;
   let grounding: Grounding | null = null;
+  let repair: Repair | null = null;
   const run = await attempt(() =>
-    translate({ text: input, direction: 'to_navi', language: language(lang) }, { ...deps, onGrounding: (g) => (grounding = g) }),
+    translate({ text: input, direction: 'to_navi', language: language(lang) }, { ...deps, onGrounding: (g) => (grounding = g), onRepair: (r) => (repair = r) }),
   );
   // translate's result type covers both directions; this call's is always human to Na'vi.
   const result = run.value?.direction === 'to_navi' ? run.value : null;
@@ -155,6 +156,7 @@ async function toNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: Pipelin
     gapTerms: row.kind === 'probe' ? (row.data.gap_terms ?? []) : [],
     judged: judgement,
     grounding: grounding ? await groundingRecord(row, grounding, spec) : null,
+    repair: repair ? { ...(repair as Repair), ms: repairMs() } : null,
   };
 }
 
@@ -197,8 +199,10 @@ export async function workRow(row: Row, seam: TimedSeam, spec: RunSpec): Promise
     return call ? idsOf(call) : { requested: spec.model, reported: null, ms: null };
   };
   const tokens = () => tokensOf(seen);
+  // A translation's second generation is its repair.
+  const repairMs = () => seen.filter((s) => s.schemaName === TRANSLATION_SCHEMA)[1]?.ms ?? null;
   return spec.direction === 'to_navi'
-    ? toNaviRow(row, seam, spec, deps, candidate, tokens)
+    ? toNaviRow(row, seam, spec, deps, candidate, tokens, repairMs)
     : fromNaviRow(row, seam, spec, deps, candidate, tokens);
 }
 

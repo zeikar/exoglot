@@ -48,7 +48,7 @@ function claimMatches(parse: Parse, claims: Claim[]): boolean {
   return claimed === sortedKey(whole) || claimed === sortedKey(parts);
 }
 
-const affixLabel = (m: Morpheme) => (m.kind === 'prefix' ? `${m.form}-` : m.kind === 'suffix' ? `-${m.form}` : `‹${m.form}›`);
+export const affixLabel = (m: Morpheme) => (m.kind === 'prefix' ? `${m.form}-` : m.kind === 'suffix' ? `-${m.form}` : `‹${m.form}›`);
 const parseLabel = (p: Parse) => [p.lemma, ...p.morphemes.map(affixLabel)].join(' ');
 
 const claimWords = (c: Claim) =>

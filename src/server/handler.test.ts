@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { BROWSER_TIMEOUT_MS, FUNCTION_MAX_DURATION_S, KEYWORD_TIMEOUT_MS, LLM_TIMEOUT_MS, PIPELINE_DEADLINE_MS, REYKUNYU_TIMEOUT_MS } from '../config.ts';
+import { BROWSER_TIMEOUT_MS, FUNCTION_MAX_DURATION_S, KEYWORD_TIMEOUT_MS, LLM_TIMEOUT_MS, PIPELINE_DEADLINE_MS, REPAIR_TIMEOUT_MS, REYKUNYU_TIMEOUT_MS } from '../config.ts';
 import { LlmError } from '../core/llm.ts';
 import type { TranslateResult } from '../core/types.ts';
 import { createHandler, type HandlerDeps } from './handler.ts';
@@ -144,8 +144,8 @@ describe('time budgets', () => {
   };
   const fn = vercel.functions['api/translate.ts']!;
 
-  it('nest: keyword call + generation + Reykunyu call < pipeline deadline < function max < browser timeout', () => {
-    expect(KEYWORD_TIMEOUT_MS + LLM_TIMEOUT_MS + REYKUNYU_TIMEOUT_MS).toBeLessThan(PIPELINE_DEADLINE_MS);
+  it('nest: keyword call + generation + repair + both Reykunyu calls < pipeline deadline < function max < browser timeout', () => {
+    expect(KEYWORD_TIMEOUT_MS + LLM_TIMEOUT_MS + REPAIR_TIMEOUT_MS + 2 * REYKUNYU_TIMEOUT_MS).toBeLessThan(PIPELINE_DEADLINE_MS);
     expect(PIPELINE_DEADLINE_MS).toBeLessThan(fn.maxDuration * 1000);
     expect(fn.maxDuration).toBe(FUNCTION_MAX_DURATION_S);
     expect(fn.maxDuration * 1000).toBeLessThan(BROWSER_TIMEOUT_MS);

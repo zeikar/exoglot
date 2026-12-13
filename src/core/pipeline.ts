@@ -1,18 +1,22 @@
-// One translation, checked once, with no repair. Human-language input is grounded by keyword
-// retrieval from the lexicon and train-split examples; Na'vi input by its own analysis and examples.
+// One translation, checked. Human-language input is grounded by keyword retrieval from the lexicon
+// and train-split examples, and a Na'vi output that fails its check is sent back to the model once
+// with what the analyzer found. Na'vi input is grounded by its own analysis and examples.
+import { REPAIR_TIMEOUT_MS } from '../config.ts';
 import { glossProviderFor } from '../gloss/index.ts';
 import type { Keyword, LanguageAdapter } from '../lang/index.ts';
 import { foldNavi } from '../lexicon/format.ts';
 import { retrieve, type Retrieval } from '../lexicon/retrieve.ts';
 import type { Morphology, UpstreamFailure } from '../morphology/types.ts';
 import { validate, type Claim } from '../validate/index.ts';
+import { affixLabel } from '../validate/tokens.ts';
+import type { Validation } from '../validate/types.ts';
 import { buildBreakdown } from './breakdown.ts';
 import { examplesForKeywords, examplesForNavi } from './examples.ts';
-import { LlmError, type Generate } from './llm.ts';
+import { LlmError, type Generate, type LlmErrorKind } from './llm.ts';
 import { normalize } from './normalize.ts';
 import { maskUnknownWords, restoreSpans } from './placeholders.ts';
-import { fromNaviContent, rulesBlock, toNaviContent } from './prompt.ts';
-import { translationSchema } from './schema.ts';
+import { fromNaviContent, repairContent, rulesBlock, toNaviContent } from './prompt.ts';
+import { translationSchema, type Translation } from './schema.ts';
 import type { Direction, FromNaviResult, PlaceholderIssue, ResultIssue, ToNaviResult, TranslateResult, UpstreamIssue } from './types.ts';
 
 export interface TranslateInput {
@@ -29,6 +33,14 @@ export interface Grounding {
   retrieval: Retrieval;
 }
 
+// A second generation was asked for. `used`: its answer checked out better and replaced `first`.
+// `kept`: it did not. `unchecked`: Reykunyu could not check it. An error kind: the call failed.
+// In every case but `used`, `first` stands.
+export interface Repair {
+  first: ToNaviResult;
+  outcome: 'used' | 'kept' | 'unchecked' | LlmErrorKind;
+}
+
 // Every model call of a request goes through `generate`, the keyword call included; the
 // time budgets in src/config.ts count that call inside the pipeline deadline.
 export interface PipelineDeps {
@@ -37,6 +49,7 @@ export interface PipelineDeps {
   model: string;
   // The eval records what retrieval found; the function doesn't need it.
   onGrounding?: (grounding: Grounding) => void;
+  onRepair?: (repair: Repair) => void;
 }
 
 export const SCHEMA_NAME = 'translation';
@@ -65,19 +78,73 @@ async function toNavi(text: string, language: LanguageAdapter, deps: PipelineDep
   const retrieval = retrieve(keywords, language.naviWordsFrom === 'keywords' ? typedKeywords(keywords, input) : input);
   deps.onGrounding?.({ keywords: keywords.map((k) => k.word), retrieval });
   const examples = examplesForKeywords(keywords.flatMap((k) => k.forms));
-  const { output } = await deps.generate({
+  const request = {
     model: deps.model,
     prefix: rulesBlock(),
     content: toNaviContent(input, language, retrieval.entries, examples),
     schema: translationSchema,
     schemaName: SCHEMA_NAME,
+  };
+  const { output } = await deps.generate(request);
+  const { result: first, validation } = await checkNavi(output, language, deps);
+  // With no word in it (every concept flagged as a gap) there is nothing to correct.
+  if (!validation || first.status === 'validated' || rank(first) === 0) return first;
+
+  let second: ToNaviResult;
+  try {
+    const again = await deps.generate({
+      ...request,
+      content: repairContent(request.content, output, findings(validation)),
+      timeoutMs: REPAIR_TIMEOUT_MS,
+    });
+    second = (await checkNavi(again.output, language, deps)).result;
+  } catch (error) {
+    // The first answer is still worth showing, its errors with it. A refused key is everyone's
+    // failure, not this answer's: an eval run must stop on it.
+    if (!(error instanceof LlmError) || error.kind === 'auth') throw error;
+    deps.onRepair?.({ first, outcome: error.kind });
+    return first;
+  }
+  const better = rank(second) > rank(first) || (rank(second) === rank(first) && second.errors.length < first.errors.length);
+  deps.onRepair?.({ first, outcome: better ? 'used' : second.status === 'validation_unavailable' ? 'unchecked' : 'kept' });
+  return better ? second : first;
+}
+
+// How far an answer got: no words at all (or never checked), a draft, a sentence with errors, validated.
+function rank(result: ToNaviResult): number {
+  if (result.status === 'validated') return 3;
+  if (result.status === 'validation_unavailable' || result.errors.some((e) => e.code === 'no_words')) return 0;
+  return result.sentence === undefined ? 1 : 2;
+}
+
+// The errors as the model is told them: each with its word and, where the analyzer has readings of
+// it, what they mean, so a reading can be turned down and not just copied.
+function findings({ units, errors }: Validation): string[] {
+  return errors.map((e) => {
+    if (e.unit === null) return e.message;
+    const { tokens, parses } = units[e.unit]!;
+    const readings = new Set(
+      parses.map((p) => `${p.corrected ?? tokens.join(' ')} = ${[p.lemma, ...p.morphemes.map(affixLabel)].join(' ')} (${p.pos}, ${p.gloss})`),
+    );
+    // A case error is about the word's role, not its reading.
+    const listed = e.code !== 'case_agreement' && readings.size > 0 ? `. Readings: ${[...readings].join('; ')}` : '';
+    const forest = e.code === 'dialect' && e.hint ? `. Forest spelling: ${e.hint}` : '';
+    return `In "${tokens.join(' ')}": ${e.message}${forest}${listed}`;
   });
+}
+
+// `validation` is null when Reykunyu could not check the answer.
+async function checkNavi(
+  output: Translation,
+  language: LanguageAdapter,
+  deps: PipelineDeps,
+): Promise<{ result: ToNaviResult; validation: Validation | null }> {
   const sentence = normalize(output.sentence);
   const claims: Claim[] = output.tokens.map((t) => ({ surface: t.surface, lemma: t.lemma, affixes: t.intended_affixes }));
   const validation = await validate(deps.morphology, sentence, claims);
   const { untranslatable } = output;
   if (!validation.ok) {
-    return {
+    const result: ToNaviResult = {
       direction: 'to_navi',
       status: 'validation_unavailable',
       caseCheck: 'unchecked',
@@ -86,6 +153,7 @@ async function toNavi(text: string, language: LanguageAdapter, deps: PipelineDep
       warnings: [],
       untranslatable,
     };
+    return { result, validation: null };
   }
   const gloss = glossProviderFor(language.code);
   const common = {
@@ -98,9 +166,12 @@ async function toNavi(text: string, language: LanguageAdapter, deps: PipelineDep
 
   // The validator's one flag decides the slot, and the status follows it.
   const breakdown = buildBreakdown(validation, validation.errors, gloss);
-  if (!validation.allExact) return { ...common, breakdown, status: 'unvalidated', draft: sentence, errors: validation.errors };
-  if (validation.errors.length > 0) return { ...common, breakdown, status: 'unvalidated', sentence, errors: validation.errors };
-  return { ...common, breakdown, status: 'validated', sentence, errors: [] };
+  const result: ToNaviResult = !validation.allExact
+    ? { ...common, breakdown, status: 'unvalidated', draft: sentence, errors: validation.errors }
+    : validation.errors.length > 0
+      ? { ...common, breakdown, status: 'unvalidated', sentence, errors: validation.errors }
+      : { ...common, breakdown, status: 'validated', sentence, errors: [] };
+  return { result, validation };
 }
 
 async function fromNavi(text: string, language: LanguageAdapter, deps: PipelineDeps): Promise<FromNaviResult> {

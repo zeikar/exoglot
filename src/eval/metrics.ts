@@ -1,6 +1,7 @@
 // Per group (a split, or a probe's input language) and per direction, with n beside every rate.
 // Every attempted row stays in its denominator: a draft, a withheld translation and a call that
 // still failed after the script's retries count as failures, never as missing data.
+import type { Repair } from '../core/pipeline.ts';
 import type { FromNaviResult, ToNaviResult } from '../core/types.ts';
 import type { CaseOutcome, IssueCode } from '../validate/types.ts';
 import type { Coverage } from './coverage.ts';
@@ -29,8 +30,8 @@ export interface Judged<V> {
   model: ModelIds | null;
 }
 
-// What the translation's own calls reported (the Korean keyword call and the generation, never
-// the judge); replayed answers carry their original usage. A call that failed reports none.
+// What the translation's own calls reported (the Korean keyword call, the generation and its
+// repair, never the judge); replayed answers carry their original usage. A call that failed reports none.
 export interface TranslationTokens {
   // The generation's input, cached or not; null when the generation did not answer.
   prompt: number | null;
@@ -70,6 +71,9 @@ export interface ToNaviRecord extends RecordBase {
   judged: Judged<NaviVerdict> | null;
   // Null when the row failed before retrieval (a failed keyword call).
   grounding: GroundingRecord | null;
+  // Null when the first answer needed no repair; absent from runs saved before repairs existed.
+  // `ms` is the repair call's, null when it failed.
+  repair?: (Repair & { ms: number | null }) | null;
 }
 
 export interface FromNaviRecord extends RecordBase {
@@ -119,6 +123,31 @@ export interface ToNaviMetrics {
     noOutput: number;
   };
   falseFlags: Count;
+}
+
+export interface RepairStats {
+  // Rows whose first answer was sent back, those whose second answer was used, and the rows
+  // validated before and after.
+  asked: number;
+  used: number;
+  // The second call failed, or Reykunyu could not check its answer.
+  failed: number;
+  validatedFirst: number;
+  validated: number;
+}
+
+export function repairStats(records: ToNaviRecord[]): RepairStats {
+  const repairs = records.flatMap((r) => (r.repair ? [r.repair] : []));
+  const used = repairs.filter((r) => r.outcome === 'used').length;
+  const validated = records.filter((r) => r.result?.status === 'validated').length;
+  return {
+    asked: repairs.length,
+    used,
+    failed: repairs.filter((r) => r.outcome !== 'used' && r.outcome !== 'kept').length,
+    // A first answer that validated is never sent back.
+    validatedFirst: validated - records.filter((r) => r.repair && r.result?.status === 'validated').length,
+    validated,
+  };
 }
 
 export interface FromNaviMetrics {
@@ -285,10 +314,11 @@ const latencyOf = (times: number[]): Latency =>
 
 // Over the answered calls that carry a time; a failed call has none, so timeouts are counted
 // by `failed`, not here.
-export function latency(records: RunRecord[]): { candidate: Latency; judge: Latency } {
+export function latency(records: RunRecord[]): { candidate: Latency; repair: Latency; judge: Latency } {
   const timed = (ids: (ModelIds | null | undefined)[]) => ids.flatMap((m) => (m?.ms == null ? [] : [m.ms]));
   return {
     candidate: latencyOf(timed(records.map((r) => r.model))),
+    repair: latencyOf(records.flatMap((r) => (r.direction === 'to_navi' && r.repair?.ms != null ? [r.repair.ms] : []))),
     judge: latencyOf(timed(records.map((r) => r.judged?.model))),
   };
 }

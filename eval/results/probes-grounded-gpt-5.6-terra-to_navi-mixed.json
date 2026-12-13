@@ -10,38 +10,36 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 6147,
-      "cachedInput": 48312,
+      "uncachedInput": 3819,
+      "cachedInput": 13420,
       "cacheWrite": 0,
-      "output": 7313,
-      "total": 61772,
-      "sent": 18,
-      "fromCache": 14
+      "output": 1132,
+      "total": 18371,
+      "sent": 5,
+      "fromCache": 32
     }
   },
-  "costAtListPrice": 0.10971239999999999,
+  "costAtListPrice": 0.023906,
   "metrics": {
     "ko": {
       "n": 14,
       "failed": 0,
-      "drafts": 3,
+      "drafts": 1,
       "validated": {
-        "k": 10,
+        "k": 13,
         "of": 14
       },
       "categories": {
-        "unknown_word": 3,
-        "claim_mismatch": 1,
-        "corrected_form": 1
+        "unknown_word": 1
       },
       "caseOutcomes": {
-        "passed": 4,
+        "passed": 6,
         "failed": 0,
-        "unchecked": 10
+        "unchecked": 8
       },
       "caseAgreement": {
-        "k": 4,
-        "of": 4
+        "k": 6,
+        "of": 6
       },
       "verdicts": null,
       "unresolvedBy": {
@@ -64,14 +62,12 @@
     "en": {
       "n": 4,
       "failed": 0,
-      "drafts": 1,
+      "drafts": 0,
       "validated": {
-        "k": 3,
+        "k": 4,
         "of": 4
       },
-      "categories": {
-        "unknown_word": 1
-      },
+      "categories": {},
       "caseOutcomes": {
         "passed": 0,
         "failed": 0,
@@ -88,10 +84,10 @@
       },
       "gaps": {
         "expected": 4,
-        "correct": 3,
+        "correct": 4,
         "otherFlag": 0,
         "notFlagged": 0,
-        "invented": 1,
+        "invented": 0,
         "noOutput": 0
       },
       "falseFlags": {
@@ -102,24 +98,22 @@
     "all": {
       "n": 18,
       "failed": 0,
-      "drafts": 4,
+      "drafts": 1,
       "validated": {
-        "k": 13,
+        "k": 17,
         "of": 18
       },
       "categories": {
-        "unknown_word": 4,
-        "claim_mismatch": 1,
-        "corrected_form": 1
+        "unknown_word": 1
       },
       "caseOutcomes": {
-        "passed": 4,
+        "passed": 6,
         "failed": 0,
-        "unchecked": 14
+        "unchecked": 12
       },
       "caseAgreement": {
-        "k": 4,
-        "of": 4
+        "k": 6,
+        "of": 6
       },
       "verdicts": null,
       "unresolvedBy": {
@@ -128,10 +122,10 @@
       },
       "gaps": {
         "expected": 8,
-        "correct": 7,
+        "correct": 8,
         "otherFlag": 0,
         "notFlagged": 0,
-        "invented": 1,
+        "invented": 0,
         "noOutput": 0
       },
       "falseFlags": {
@@ -192,12 +186,19 @@
         }
       }
     },
+    "repairs": {
+      "asked": 5,
+      "used": 4,
+      "failed": 0,
+      "validatedFirst": 13,
+      "validated": 17
+    },
     "tokens": {
       "n": 18,
       "meanPrompt": 3026,
       "maxPrompt": 3222,
-      "meanPerTranslation": 3615,
-      "cachedInput": 48312,
+      "meanPerTranslation": 4636,
+      "cachedInput": 61732,
       "outputLimit": 0
     }
   },
@@ -206,6 +207,11 @@
       "n": 18,
       "meanMs": 5510,
       "maxMs": 11941
+    },
+    "repair": {
+      "n": 5,
+      "meanMs": 2984,
+      "maxMs": 4163
     },
     "judge": {
       "n": 0,
@@ -363,7 +369,8 @@
         ],
         "entries": 12,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-002",
@@ -496,7 +503,8 @@
         ],
         "entries": 2,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-003",
@@ -511,9 +519,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3222,
-        "cachedInput": 2684,
-        "total": 3781,
-        "calls": 2
+        "cachedInput": 5368,
+        "total": 7606,
+        "calls": 3
       },
       "direction": "to_navi",
       "result": {
@@ -561,17 +569,21 @@
           },
           {
             "unit": 2,
-            "surface": "kilvan",
-            "reading": null,
+            "surface": "hilvan",
+            "reading": {
+              "root": "kilvan",
+              "pos": "n",
+              "gloss": "river",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "hil.ˈvan",
             "unverified": false,
-            "errors": [
-              {
-                "code": "unknown_word",
-                "message": "\"kilvan\" is not a word the analyzer knows"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 3,
@@ -642,15 +654,9 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
-        "draft": "Fìtrr mì kilvan payti nìpxay namäk.",
-        "errors": [
-          {
-            "code": "unknown_word",
-            "unit": 2,
-            "message": "\"kilvan\" is not a word the analyzer knows"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Fìtrr mì hilvan payti nìpxay namäk.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
@@ -667,6 +673,146 @@
         "unmatched": [],
         "entries": 25,
         "coverage": null
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Fìtrr",
+              "reading": {
+                "root": "fìtrr",
+                "pos": "adv",
+                "gloss": "today",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "fɪ.ˈtr̩ː",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "mì",
+              "reading": {
+                "root": "mì",
+                "pos": "adp:len",
+                "gloss": "in, on",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "mɪ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "kilvan",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "unknown_word",
+                  "message": "\"kilvan\" is not a word the analyzer knows"
+                }
+              ]
+            },
+            {
+              "unit": 3,
+              "surface": "payti",
+              "reading": {
+                "root": "pay",
+                "pos": "n",
+                "gloss": "water, liquid",
+                "case": "patientive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "t",
+                    "slot": 5,
+                    "meaning": "(patientive case: direct object of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈpaj.ti",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "nìpxay",
+              "reading": {
+                "root": "nìpxay",
+                "pos": "adv",
+                "gloss": "many, heavily",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "nɪ.ˈpʼaj",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "namäk.",
+              "reading": {
+                "root": "näk",
+                "pos": "v:tr",
+                "gloss": "drink",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "am",
+                    "slot": 1,
+                    "meaning": "(past tense)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "na.ˈmæk̚",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Fìtrr mì kilvan payti nìpxay namäk.",
+          "errors": [
+            {
+              "code": "unknown_word",
+              "unit": 2,
+              "message": "\"kilvan\" is not a word the analyzer knows"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 3451
       }
     },
     {
@@ -837,7 +983,8 @@
         "unmatched": [],
         "entries": 12,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-005",
@@ -852,14 +999,14 @@
       "failure": null,
       "tokens": {
         "prompt": 3180,
-        "cachedInput": 2684,
-        "total": 4083,
-        "calls": 2
+        "cachedInput": 5368,
+        "total": 7783,
+        "calls": 3
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "unchecked",
+        "caseCheck": "passed",
         "warnings": [],
         "untranslatable": [],
         "glossLanguage": "en",
@@ -867,17 +1014,27 @@
           {
             "unit": 0,
             "surface": "Ayoe",
-            "reading": null,
+            "reading": {
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "prefix",
+                  "form": "ay",
+                  "slot": 1,
+                  "meaning": "(plural, more than 3)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "a.ˈjo.ɛ",
             "unverified": false,
-            "errors": [
-              {
-                "code": "claim_mismatch",
-                "message": "the claimed lemma and affixes match no parse of \"Ayoe\"",
-                "hint": "oe ay-"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 1,
@@ -977,16 +1134,9 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
+        "status": "validated",
         "sentence": "Ayoe hu 'eylan mì na'rìng tamìran.",
-        "errors": [
-          {
-            "code": "claim_mismatch",
-            "unit": 0,
-            "message": "the claimed lemma and affixes match no parse of \"Ayoe\"",
-            "hint": "oe ay-"
-          }
-        ]
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
@@ -1001,6 +1151,141 @@
         "unmatched": [],
         "entries": 16,
         "coverage": null
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Ayoe",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "claim_mismatch",
+                  "message": "the claimed lemma and affixes match no parse of \"Ayoe\"",
+                  "hint": "oe ay-"
+                }
+              ]
+            },
+            {
+              "unit": 1,
+              "surface": "hu",
+              "reading": {
+                "root": "hu",
+                "pos": "adp",
+                "gloss": "with (accompaniment)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "hu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "'eylan",
+              "reading": {
+                "root": "'eylan",
+                "pos": "n",
+                "gloss": "friend",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈʔɛj.lan",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "mì",
+              "reading": {
+                "root": "mì",
+                "pos": "adp:len",
+                "gloss": "in, on",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "mɪ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "na'rìng",
+              "reading": {
+                "root": "na'rìng",
+                "pos": "n",
+                "gloss": "forest",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈnaʔ.ɾɪŋ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "tamìran.",
+              "reading": {
+                "root": "tìran",
+                "pos": "v:in",
+                "gloss": "walk; (of the wind) blow gently",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "am",
+                    "slot": 1,
+                    "meaning": "(past tense)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ta.mɪ.ˈɾan",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "sentence": "Ayoe hu 'eylan mì na'rìng tamìran.",
+          "errors": [
+            {
+              "code": "claim_mismatch",
+              "unit": 0,
+              "message": "the claimed lemma and affixes match no parse of \"Ayoe\"",
+              "hint": "oe ay-"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 2093
       }
     },
     {
@@ -1016,9 +1301,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3174,
-        "cachedInput": 2684,
-        "total": 3739,
-        "calls": 2
+        "cachedInput": 5368,
+        "total": 7316,
+        "calls": 3
       },
       "direction": "to_navi",
       "result": {
@@ -1127,6 +1412,103 @@
         "unmatched": [],
         "entries": 18,
         "coverage": null
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Trrayri",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "unknown_word",
+                  "message": "\"Trrayri\" is not a word the analyzer knows"
+                }
+              ]
+            },
+            {
+              "unit": 1,
+              "surface": "tompa",
+              "reading": {
+                "root": "tompa",
+                "pos": "n",
+                "gloss": "rain",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "tom.pa",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "zaya'u",
+              "reading": {
+                "root": "za'u",
+                "pos": "v:in",
+                "gloss": "come",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "ay",
+                    "slot": 1,
+                    "meaning": "(future tense)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "za.ja.ʔu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "lam.",
+              "reading": {
+                "root": "lam",
+                "pos": "v:in",
+                "gloss": "seem, appear",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "lam",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Trrayri tompa zaya'u lam.",
+          "errors": [
+            {
+              "code": "unknown_word",
+              "unit": 0,
+              "message": "\"Trrayri\" is not a word the analyzer knows"
+            }
+          ]
+        },
+        "outcome": "kept",
+        "ms": 1938
       }
     },
     {
@@ -1241,7 +1623,8 @@
         "unmatched": [],
         "entries": 1,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-008",
@@ -1256,32 +1639,48 @@
       "failure": null,
       "tokens": {
         "prompt": 3118,
-        "cachedInput": 2684,
-        "total": 3794,
-        "calls": 2
+        "cachedInput": 5368,
+        "total": 7581,
+        "calls": 3
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "unchecked",
+        "caseCheck": "passed",
         "warnings": [],
         "untranslatable": [],
         "glossLanguage": "en",
         "breakdown": [
           {
             "unit": 0,
-            "surface": "Tsa'evengri",
-            "reading": null,
+            "surface": "Tsa'evengìri",
+            "reading": {
+              "root": "'eveng",
+              "pos": "n",
+              "gloss": "child",
+              "case": "topical",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "prefix",
+                  "form": "tsa",
+                  "slot": 0,
+                  "meaning": "that"
+                },
+                {
+                  "kind": "suffix",
+                  "form": "ri",
+                  "slot": 5,
+                  "meaning": "(topical case)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "t͡sa.ˈʔɛ.vɛ.ŋɪ.ɾi",
             "unverified": false,
-            "errors": [
-              {
-                "code": "corrected_form",
-                "message": "\"Tsa'evengri\" only parses after correction",
-                "hint": "tsa'evengìri ('eveng)"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 1,
@@ -1321,53 +1720,33 @@
           },
           {
             "unit": 3,
-            "surface": "uvaner",
-            "reading": null,
-            "otherReadings": [],
-            "pronunciation": null,
-            "unverified": false,
-            "errors": [
-              {
-                "code": "unknown_word",
-                "message": "\"uvaner\" is not a word the analyzer knows"
-              }
-            ]
-          },
-          {
-            "unit": 4,
-            "surface": "si.",
+            "surface": "uvan seri.",
             "reading": {
-              "root": "si",
-              "pos": "v:si",
-              "gloss": "(auxiliary verb)",
+              "root": "uvan",
+              "pos": "nv:si",
+              "gloss": "play (a game)",
               "case": null,
               "attributive": null,
-              "morphemes": [],
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "er",
+                  "slot": 1,
+                  "meaning": "(imperfective aspect)"
+                }
+              ],
               "status": null,
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "si",
+            "pronunciation": "u.ˈvan sɛ.ɾi",
             "unverified": false,
             "errors": []
           }
         ],
-        "status": "unvalidated",
-        "draft": "Tsa'evengri äo utral uvaner si.",
-        "errors": [
-          {
-            "code": "corrected_form",
-            "unit": 0,
-            "message": "\"Tsa'evengri\" only parses after correction",
-            "hint": "tsa'evengìri ('eveng)",
-            "replacement": "tsa'evengìri"
-          },
-          {
-            "code": "unknown_word",
-            "unit": 3,
-            "message": "\"uvaner\" is not a word the analyzer knows"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Tsa'evengìri äo utral uvan seri.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
@@ -1382,6 +1761,118 @@
         "unmatched": [],
         "entries": 15,
         "coverage": null
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Tsa'evengri",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "corrected_form",
+                  "message": "\"Tsa'evengri\" only parses after correction",
+                  "hint": "tsa'evengìri ('eveng)"
+                }
+              ]
+            },
+            {
+              "unit": 1,
+              "surface": "äo",
+              "reading": {
+                "root": "äo",
+                "pos": "adp",
+                "gloss": "under, below",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈæ.o",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "utral",
+              "reading": {
+                "root": "utral",
+                "pos": "n",
+                "gloss": "tree",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈut̚.ɾal",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "uvaner",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "unknown_word",
+                  "message": "\"uvaner\" is not a word the analyzer knows"
+                }
+              ]
+            },
+            {
+              "unit": 4,
+              "surface": "si.",
+              "reading": {
+                "root": "si",
+                "pos": "v:si",
+                "gloss": "(auxiliary verb)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "si",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Tsa'evengri äo utral uvaner si.",
+          "errors": [
+            {
+              "code": "corrected_form",
+              "unit": 0,
+              "message": "\"Tsa'evengri\" only parses after correction",
+              "hint": "tsa'evengìri ('eveng)",
+              "replacement": "tsa'evengìri"
+            },
+            {
+              "code": "unknown_word",
+              "unit": 3,
+              "message": "\"uvaner\" is not a word the analyzer knows"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 4163
       }
     },
     {
@@ -1549,7 +2040,8 @@
         "unmatched": [],
         "entries": 10,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-010",
@@ -1711,7 +2203,8 @@
         ],
         "entries": 11,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-011",
@@ -1833,7 +2326,8 @@
         ],
         "entries": 4,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-012",
@@ -1948,7 +2442,8 @@
         ],
         "entries": 0,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-013",
@@ -2071,7 +2566,8 @@
         ],
         "entries": 8,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-014",
@@ -2174,7 +2670,8 @@
         ],
         "entries": 2,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-015",
@@ -2253,7 +2750,8 @@
         ],
         "entries": 6,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-016",
@@ -2340,7 +2838,8 @@
         ],
         "entries": 4,
         "coverage": null
-      }
+      },
+      "repair": null
     },
     {
       "id": "probe-017",
@@ -2355,9 +2854,9 @@
       "failure": null,
       "tokens": {
         "prompt": 2909,
-        "cachedInput": 2684,
-        "total": 3183,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 6665,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
@@ -2393,7 +2892,7 @@
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "o.ɛl",
+            "pronunciation": "wɛl",
             "unverified": false,
             "errors": []
           },
@@ -2418,23 +2917,34 @@
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "ŋa.ɾu",
+            "pronunciation": "ˈŋa.ɾu",
             "unverified": false,
             "errors": []
           },
           {
             "unit": 2,
-            "surface": "fpaype'",
-            "reading": null,
+            "surface": "fpaye'",
+            "reading": {
+              "root": "fpe'",
+              "pos": "v:tr",
+              "gloss": "send",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "ay",
+                  "slot": 1,
+                  "meaning": "(future tense)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "fpa.ˈjɛʔ",
             "unverified": false,
-            "errors": [
-              {
-                "code": "unknown_word",
-                "message": "\"fpaype'\" is not a word the analyzer knows"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 3,
@@ -2461,20 +2971,14 @@
                 "unmapped": false
               }
             ],
-            "pronunciation": "fɪ.tʼon",
+            "pronunciation": "fɪ.ˈtʼon",
             "unverified": false,
             "errors": []
           }
         ],
-        "status": "unvalidated",
-        "draft": "Oel ngaru fpaype' fìtxon.",
-        "errors": [
-          {
-            "code": "unknown_word",
-            "unit": 2,
-            "message": "\"fpaype'\" is not a word the analyzer knows"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Oel ngaru fpaye' fìtxon.",
+        "errors": []
       },
       "expectGap": true,
       "gapTerms": [
@@ -2494,6 +2998,126 @@
         ],
         "entries": 3,
         "coverage": null
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [
+            {
+              "concept": "email",
+              "reason": "No known Na'vi word was provided or is certain for this concept."
+            }
+          ],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Oel",
+              "reading": {
+                "root": "oe",
+                "pos": "pn",
+                "gloss": "I, me",
+                "case": "agentive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "l",
+                    "slot": 5,
+                    "meaning": "(agentive case: subject of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "o.ɛl",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "ngaru",
+              "reading": {
+                "root": "nga",
+                "pos": "pn",
+                "gloss": "you",
+                "case": "dative",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "r",
+                    "slot": 5,
+                    "meaning": "(dative case: indirect object)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ŋa.ɾu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "fpaype'",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "unknown_word",
+                  "message": "\"fpaype'\" is not a word the analyzer knows"
+                }
+              ]
+            },
+            {
+              "unit": 3,
+              "surface": "fìtxon.",
+              "reading": {
+                "root": "fìtxon",
+                "pos": "n",
+                "gloss": "tonight",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [
+                {
+                  "root": "fìtxon",
+                  "pos": "adv",
+                  "gloss": "tonight",
+                  "case": null,
+                  "attributive": null,
+                  "morphemes": [],
+                  "status": null,
+                  "unmapped": false
+                }
+              ],
+              "pronunciation": "fɪ.tʼon",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Oel ngaru fpaype' fìtxon.",
+          "errors": [
+            {
+              "code": "unknown_word",
+              "unit": 2,
+              "message": "\"fpaype'\" is not a word the analyzer knows"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 3274
       }
     },
     {
@@ -2573,7 +3197,8 @@
         ],
         "entries": 3,
         "coverage": null
-      }
+      },
+      "repair": null
     }
   ]
 }

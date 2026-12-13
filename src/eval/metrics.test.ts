@@ -165,6 +165,7 @@ describe('latency', () => {
     ];
     expect(latency(records)).toEqual({
       candidate: { n: 2, meanMs: 2000, maxMs: 3000 },
+      repair: { n: 0, meanMs: null, maxMs: null },
       judge: { n: 1, meanMs: 500, maxMs: 500 },
     });
   });

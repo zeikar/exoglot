@@ -10,50 +10,47 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 25995,
-      "cachedInput": 104676,
+      "uncachedInput": 15085,
+      "cachedInput": 37576,
       "cacheWrite": 0,
-      "output": 23815,
-      "total": 154486,
-      "sent": 57,
-      "fromCache": 14
+      "output": 6464,
+      "total": 59125,
+      "sent": 20,
+      "fromCache": 72
     }
   },
-  "costAtListPrice": 0.3587052,
+  "costAtListPrice": 0.1152532,
   "metrics": {
     "heldout": {
       "n": 28,
       "failed": 1,
-      "drafts": 5,
+      "drafts": 1,
       "validated": {
-        "k": 18,
+        "k": 26,
         "of": 28
       },
       "categories": {
-        "unknown_word": 3,
-        "claim_mismatch": 4,
-        "corrected_form": 3,
-        "case_agreement": 1,
+        "unknown_word": 1,
         "call_failed": 1
       },
       "caseOutcomes": {
-        "passed": 10,
-        "failed": 1,
-        "unchecked": 16
+        "passed": 13,
+        "failed": 0,
+        "unchecked": 14
       },
       "caseAgreement": {
-        "k": 10,
-        "of": 11
+        "k": 13,
+        "of": 13
       },
       "verdicts": {
-        "same": 19,
+        "same": 23,
         "partial": 2,
         "different": 1,
-        "unresolved": 5,
+        "unresolved": 1,
         "withheld": 1
       },
       "unresolvedBy": {
-        "preCheck": 5,
+        "preCheck": 1,
         "judge": 0
       },
       "gaps": {
@@ -72,34 +69,30 @@
     "recent": {
       "n": 12,
       "failed": 0,
-      "drafts": 2,
+      "drafts": 0,
       "validated": {
-        "k": 7,
+        "k": 12,
         "of": 12
       },
-      "categories": {
-        "corrected_form": 1,
-        "claim_mismatch": 4,
-        "unknown_word": 1
-      },
+      "categories": {},
       "caseOutcomes": {
-        "passed": 3,
+        "passed": 6,
         "failed": 0,
-        "unchecked": 9
+        "unchecked": 6
       },
       "caseAgreement": {
-        "k": 3,
-        "of": 3
+        "k": 6,
+        "of": 6
       },
       "verdicts": {
-        "same": 8,
+        "same": 10,
         "partial": 2,
         "different": 0,
-        "unresolved": 2,
+        "unresolved": 0,
         "withheld": 0
       },
       "unresolvedBy": {
-        "preCheck": 2,
+        "preCheck": 0,
         "judge": 0
       },
       "gaps": {
@@ -118,36 +111,33 @@
     "all": {
       "n": 40,
       "failed": 1,
-      "drafts": 7,
+      "drafts": 1,
       "validated": {
-        "k": 25,
+        "k": 38,
         "of": 40
       },
       "categories": {
-        "unknown_word": 4,
-        "claim_mismatch": 8,
-        "corrected_form": 4,
-        "case_agreement": 1,
+        "unknown_word": 1,
         "call_failed": 1
       },
       "caseOutcomes": {
-        "passed": 13,
-        "failed": 1,
-        "unchecked": 25
+        "passed": 19,
+        "failed": 0,
+        "unchecked": 20
       },
       "caseAgreement": {
-        "k": 13,
-        "of": 14
+        "k": 19,
+        "of": 19
       },
       "verdicts": {
-        "same": 27,
+        "same": 33,
         "partial": 4,
         "different": 1,
-        "unresolved": 7,
+        "unresolved": 1,
         "withheld": 1
       },
       "unresolvedBy": {
-        "preCheck": 7,
+        "preCheck": 1,
         "judge": 0
       },
       "gaps": {
@@ -182,14 +172,14 @@
       "covered": {
         "n": 20,
         "validated": {
-          "k": 15,
+          "k": 19,
           "of": 20
         },
         "verdicts": {
-          "same": 16,
+          "same": 18,
           "partial": 1,
           "different": 0,
-          "unresolved": 2,
+          "unresolved": 0,
           "withheld": 1
         },
         "falseFlags": {
@@ -200,14 +190,14 @@
       "missed": {
         "n": 20,
         "validated": {
-          "k": 10,
+          "k": 19,
           "of": 20
         },
         "verdicts": {
-          "same": 11,
+          "same": 15,
           "partial": 3,
           "different": 1,
-          "unresolved": 5,
+          "unresolved": 1,
           "withheld": 0
         },
         "falseFlags": {
@@ -216,12 +206,19 @@
         }
       }
     },
+    "repairs": {
+      "asked": 14,
+      "used": 13,
+      "failed": 0,
+      "validatedFirst": 25,
+      "validated": 38
+    },
     "tokens": {
       "n": 39,
       "meanPrompt": 3066,
       "maxPrompt": 3263,
-      "meanPerTranslation": 3624,
-      "cachedInput": 104676,
+      "meanPerTranslation": 5008,
+      "cachedInput": 142252,
       "outputLimit": 1
     }
   },
@@ -231,9 +228,14 @@
       "meanMs": 6770,
       "maxMs": 15356
     },
+    "repair": {
+      "n": 14,
+      "meanMs": 4604,
+      "maxMs": 15861
+    },
     "judge": {
-      "n": 32,
-      "meanMs": 2590,
+      "n": 38,
+      "meanMs": 2772,
       "maxMs": 21036
     }
   },
@@ -251,9 +253,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3156,
-        "cachedInput": 2684,
-        "total": 4078,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 7811,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
@@ -373,6 +375,103 @@
             "lì'fya"
           ]
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Ngeyä",
+              "reading": {
+                "root": "nga",
+                "pos": "pn",
+                "gloss": "you",
+                "case": "genitive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "ä",
+                    "slot": 5,
+                    "meaning": "(genitive case: possessive)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈŋɛ.jæ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "Na'vi",
+              "reading": {
+                "root": "Na'vi",
+                "pos": "n:pr",
+                "gloss": "the People, indigenous Pandoran sentient race",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈnaʔ.vi",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "tsanerulei",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "unknown_word",
+                  "message": "\"tsanerulei\" is not a word the analyzer knows"
+                }
+              ]
+            },
+            {
+              "unit": 3,
+              "surface": "fratrr.",
+              "reading": {
+                "root": "fratrr",
+                "pos": "adv",
+                "gloss": "daily, every day",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "fɾa.ˈtr̩ː",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Ngeyä Na'vi tsanerulei fratrr.",
+          "errors": [
+            {
+              "code": "unknown_word",
+              "unit": 2,
+              "message": "\"tsanerulei\" is not a word the analyzer knows"
+            }
+          ]
+        },
+        "outcome": "kept",
+        "ms": 4472
       }
     },
     {
@@ -388,14 +487,14 @@
       "failure": null,
       "tokens": {
         "prompt": 3053,
-        "cachedInput": 2684,
-        "total": 3497,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 7069,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "unchecked",
+        "caseCheck": "passed",
         "warnings": [],
         "untranslatable": [],
         "glossLanguage": "en",
@@ -421,17 +520,33 @@
           {
             "unit": 1,
             "surface": "Sawtutehu",
-            "reading": null,
+            "reading": {
+              "root": "tawtute",
+              "pos": "n",
+              "gloss": "Skyperson, human",
+              "case": "adposition",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "prefix",
+                  "form": "ay",
+                  "slot": 1,
+                  "meaning": "(plural, more than 3)"
+                },
+                {
+                  "kind": "suffix",
+                  "form": "hu",
+                  "slot": 5,
+                  "meaning": "with (accompaniment)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "ˈsaw.tu.tɛ.hu",
             "unverified": false,
-            "errors": [
-              {
-                "code": "claim_mismatch",
-                "message": "the claimed lemma and affixes match no parse of \"Sawtutehu\"",
-                "hint": "tawtute ay- -hu"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 2,
@@ -495,16 +610,9 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
+        "status": "validated",
         "sentence": "Tìfkeytok Sawtutehu ke tsan'olul nì'it.",
-        "errors": [
-          {
-            "code": "claim_mismatch",
-            "unit": 1,
-            "message": "the claimed lemma and affixes match no parse of \"Sawtutehu\"",
-            "hint": "tawtute ay- -hu"
-          }
-        ]
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
@@ -537,6 +645,123 @@
             "tawtute"
           ]
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Tìfkeytok",
+              "reading": {
+                "root": "tìfkeytok",
+                "pos": "n",
+                "gloss": "state, condition, situation",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "tɪ.ˈfkɛj.tok̚",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "Sawtutehu",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "claim_mismatch",
+                  "message": "the claimed lemma and affixes match no parse of \"Sawtutehu\"",
+                  "hint": "tawtute ay- -hu"
+                }
+              ]
+            },
+            {
+              "unit": 2,
+              "surface": "ke",
+              "reading": {
+                "root": "ke",
+                "pos": "adv",
+                "gloss": "not",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "kɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "tsan'olul",
+              "reading": {
+                "root": "tsan'ul",
+                "pos": "v:in",
+                "gloss": "improve, get better",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "ol",
+                    "slot": 1,
+                    "meaning": "(perfective aspect)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈt͡san.ʔo.lul",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "nì'it.",
+              "reading": {
+                "root": "nì'it",
+                "pos": "adv",
+                "gloss": "a bit, a small amount (abstract)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "nɪ.ˈʔit̚",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "sentence": "Tìfkeytok Sawtutehu ke tsan'olul nì'it.",
+          "errors": [
+            {
+              "code": "claim_mismatch",
+              "unit": 1,
+              "message": "the claimed lemma and affixes match no parse of \"Sawtutehu\"",
+              "hint": "tawtute ay- -hu"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 2341
       }
     },
     {
@@ -656,7 +881,8 @@
             "tskxekeng"
           ]
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-024",
@@ -836,7 +1062,8 @@
           "retrieved": 2,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-025",
@@ -851,14 +1078,14 @@
       "failure": null,
       "tokens": {
         "prompt": 3074,
-        "cachedInput": 2684,
-        "total": 3577,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 7221,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "unchecked",
+        "caseCheck": "passed",
         "warnings": [],
         "untranslatable": [],
         "glossLanguage": "en",
@@ -866,17 +1093,27 @@
           {
             "unit": 0,
             "surface": "Peyä",
-            "reading": null,
+            "reading": {
+              "root": "po",
+              "pos": "pn",
+              "gloss": "he, she",
+              "case": "genitive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "ä",
+                  "slot": 5,
+                  "meaning": "(genitive case: possessive)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "pɛ.jæ",
             "unverified": false,
-            "errors": [
-              {
-                "code": "claim_mismatch",
-                "message": "the claimed lemma and affixes match no parse of \"Peyä\"",
-                "hint": "po -ä"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 1,
@@ -976,16 +1213,9 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
+        "status": "validated",
         "sentence": "Peyä sängä'änä säfe'ul lu nìtxan leyewla.",
-        "errors": [
-          {
-            "code": "claim_mismatch",
-            "unit": 0,
-            "message": "the claimed lemma and affixes match no parse of \"Peyä\"",
-            "hint": "po -ä"
-          }
-        ]
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
@@ -1013,6 +1243,141 @@
           "retrieved": 4,
           "missing": []
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Peyä",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "claim_mismatch",
+                  "message": "the claimed lemma and affixes match no parse of \"Peyä\"",
+                  "hint": "po -ä"
+                }
+              ]
+            },
+            {
+              "unit": 1,
+              "surface": "sängä'änä",
+              "reading": {
+                "root": "sängä'än",
+                "pos": "n",
+                "gloss": "bout of suffering; episode of depression",
+                "case": "genitive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "ä",
+                    "slot": 5,
+                    "meaning": "(genitive case: possessive)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "sæ.ŋæ.ʔæ.næ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "säfe'ul",
+              "reading": {
+                "root": "säfe'ul",
+                "pos": "n",
+                "gloss": "worsening (specific instance)",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "sæ.fɛ.ʔul",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "lu",
+              "reading": {
+                "root": "lu",
+                "pos": "v:cp",
+                "gloss": "to be",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "lu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "nìtxan",
+              "reading": {
+                "root": "nìtxan",
+                "pos": "adv",
+                "gloss": "much (abstract), very",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "nɪ.tʼan",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "leyewla.",
+              "reading": {
+                "root": "leyewla",
+                "pos": "adj",
+                "gloss": "disappointing",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "lɛ.jɛw.la",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "sentence": "Peyä sängä'änä säfe'ul lu nìtxan leyewla.",
+          "errors": [
+            {
+              "code": "claim_mismatch",
+              "unit": 0,
+              "message": "the claimed lemma and affixes match no parse of \"Peyä\"",
+              "hint": "po -ä"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 2275
       }
     },
     {
@@ -1149,7 +1514,8 @@
           "retrieved": 3,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-027",
@@ -1164,9 +1530,9 @@
       "failure": null,
       "tokens": {
         "prompt": 2928,
-        "cachedInput": 2684,
-        "total": 3508,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 6978,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
@@ -1239,18 +1605,28 @@
           },
           {
             "unit": 3,
-            "surface": "pengiv",
-            "reading": null,
+            "surface": "piveng",
+            "reading": {
+              "root": "peng",
+              "pos": "v:tr",
+              "gloss": "tell",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "iv",
+                  "slot": 1,
+                  "meaning": "(subjunctive)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "pi.ˈvɛŋ",
             "unverified": false,
-            "errors": [
-              {
-                "code": "corrected_form",
-                "message": "\"pengiv\" only parses after correction",
-                "hint": "piveng (peng)"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 4,
@@ -1309,24 +1685,20 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
-        "draft": "Ngaytxoa, zene oel pengiv ngar fìfmawnit.",
-        "errors": [
-          {
-            "code": "corrected_form",
-            "unit": 3,
-            "message": "\"pengiv\" only parses after correction",
-            "hint": "piveng (peng)",
-            "replacement": "piveng"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Ngaytxoa, zene oel piveng ngar fìfmawnit.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"pengiv\" has no exact parse",
-        "model": null
+        "verdict": "same",
+        "reason": "It expresses an apology and says that I must tell you this news.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1568
+        }
       },
       "grounding": {
         "keywords": [
@@ -1347,6 +1719,162 @@
             "tson"
           ]
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Ngaytxoa,",
+              "reading": {
+                "root": "ngaytxoa",
+                "pos": "intj",
+                "gloss": "sorry, my apologies (acknowledgment of guilt and regret)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ŋaj.ˈtʼo.a",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "zene",
+              "reading": {
+                "root": "zene",
+                "pos": "v:m",
+                "gloss": "must",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈzɛ.nɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "oel",
+              "reading": {
+                "root": "oe",
+                "pos": "pn",
+                "gloss": "I, me",
+                "case": "agentive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "l",
+                    "slot": 5,
+                    "meaning": "(agentive case: subject of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "wɛl",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "pengiv",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "corrected_form",
+                  "message": "\"pengiv\" only parses after correction",
+                  "hint": "piveng (peng)"
+                }
+              ]
+            },
+            {
+              "unit": 4,
+              "surface": "ngar",
+              "reading": {
+                "root": "nga",
+                "pos": "pn",
+                "gloss": "you",
+                "case": "dative",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "r",
+                    "slot": 5,
+                    "meaning": "(dative case: indirect object)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ŋaɾ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "fìfmawnit.",
+              "reading": {
+                "root": "fmawn",
+                "pos": "n",
+                "gloss": "news, something to report",
+                "case": "patientive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "prefix",
+                    "form": "fì",
+                    "slot": 0,
+                    "meaning": "this"
+                  },
+                  {
+                    "kind": "suffix",
+                    "form": "t",
+                    "slot": 5,
+                    "meaning": "(patientive case: direct object of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "fɪ.ˈfmaw.nit̚",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Ngaytxoa, zene oel pengiv ngar fìfmawnit.",
+          "errors": [
+            {
+              "code": "corrected_form",
+              "unit": 3,
+              "message": "\"pengiv\" only parses after correction",
+              "hint": "piveng (peng)",
+              "replacement": "piveng"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 3373
       }
     },
     {
@@ -1362,9 +1890,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3124,
-        "cachedInput": 2684,
-        "total": 4313,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 8209,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
@@ -1511,18 +2039,28 @@
           },
           {
             "unit": 6,
-            "surface": "vewngiv.",
-            "reading": null,
+            "surface": "vivewng.",
+            "reading": {
+              "root": "vewng",
+              "pos": "v:tr",
+              "gloss": "look after, take care of, be responsible for",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "iv",
+                  "slot": 1,
+                  "meaning": "(subjunctive)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "vi.ˈvɛwŋ",
             "unverified": false,
-            "errors": [
-              {
-                "code": "corrected_form",
-                "message": "\"vewngiv.\" only parses after correction",
-                "hint": "vivewng (vewng)"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 7,
@@ -1617,24 +2155,20 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
-        "draft": "Peyä tson lu fte pol ayevit vewngiv. Pol ayevit vewng fratrr.",
-        "errors": [
-          {
-            "code": "corrected_form",
-            "unit": 6,
-            "message": "\"vewngiv.\" only parses after correction",
-            "hint": "vivewng (vewng)",
-            "replacement": "vivewng"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Peyä tson lu fte pol ayevit vivewng. Pol ayevit vewng fratrr.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"vewngiv.\" has no exact parse",
-        "model": null
+        "verdict": "same",
+        "reason": "It states that his duty is to care for the children and that he does so every day.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 6114
+        }
       },
       "grounding": {
         "keywords": [
@@ -1658,6 +2192,272 @@
             "nìtson"
           ]
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Peyä",
+              "reading": {
+                "root": "po",
+                "pos": "pn",
+                "gloss": "he, she",
+                "case": "genitive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "ä",
+                    "slot": 5,
+                    "meaning": "(genitive case: possessive)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈpɛ.jæ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "tson",
+              "reading": {
+                "root": "tson",
+                "pos": "n",
+                "gloss": "obligation, duty, imposed requirement",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "t͡son",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "lu",
+              "reading": {
+                "root": "lu",
+                "pos": "v:cp",
+                "gloss": "to be",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "lu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "fte",
+              "reading": {
+                "root": "fte",
+                "pos": "conj",
+                "gloss": "so that, in order to",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ftɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "pol",
+              "reading": {
+                "root": "po",
+                "pos": "pn",
+                "gloss": "he, she",
+                "case": "agentive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "l",
+                    "slot": 5,
+                    "meaning": "(agentive case: subject of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "pol",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "ayevit",
+              "reading": {
+                "root": "'evi",
+                "pos": "n",
+                "gloss": "kid",
+                "case": "patientive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "prefix",
+                    "form": "ay",
+                    "slot": 1,
+                    "meaning": "(plural, more than 3)"
+                  },
+                  {
+                    "kind": "suffix",
+                    "form": "t",
+                    "slot": 5,
+                    "meaning": "(patientive case: direct object of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "a.ˈjɛ.vit̚",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 6,
+              "surface": "vewngiv.",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "corrected_form",
+                  "message": "\"vewngiv.\" only parses after correction",
+                  "hint": "vivewng (vewng)"
+                }
+              ]
+            },
+            {
+              "unit": 7,
+              "surface": "Pol",
+              "reading": {
+                "root": "po",
+                "pos": "pn",
+                "gloss": "he, she",
+                "case": "agentive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "l",
+                    "slot": 5,
+                    "meaning": "(agentive case: subject of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "pol",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 8,
+              "surface": "ayevit",
+              "reading": {
+                "root": "'evi",
+                "pos": "n",
+                "gloss": "kid",
+                "case": "patientive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "prefix",
+                    "form": "ay",
+                    "slot": 1,
+                    "meaning": "(plural, more than 3)"
+                  },
+                  {
+                    "kind": "suffix",
+                    "form": "t",
+                    "slot": 5,
+                    "meaning": "(patientive case: direct object of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "a.ˈjɛ.vit̚",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 9,
+              "surface": "vewng",
+              "reading": {
+                "root": "vewng",
+                "pos": "v:tr",
+                "gloss": "look after, take care of, be responsible for",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "vɛwŋ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 10,
+              "surface": "fratrr.",
+              "reading": {
+                "root": "fratrr",
+                "pos": "adv",
+                "gloss": "daily, every day",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "fɾa.ˈtr̩ː",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Peyä tson lu fte pol ayevit vewngiv. Pol ayevit vewng fratrr.",
+          "errors": [
+            {
+              "code": "corrected_form",
+              "unit": 6,
+              "message": "\"vewngiv.\" only parses after correction",
+              "hint": "vivewng (vewng)",
+              "replacement": "vivewng"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 2878
       }
     },
     {
@@ -1848,7 +2648,8 @@
             "fnan"
           ]
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-030",
@@ -2003,7 +2804,8 @@
           "retrieved": 3,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-031",
@@ -2195,7 +2997,8 @@
           "retrieved": 5,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-032",
@@ -2394,7 +3197,8 @@
           "retrieved": 5,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-033",
@@ -2409,9 +3213,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3206,
-        "cachedInput": 2684,
-        "total": 3794,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 7604,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
@@ -2424,17 +3228,33 @@
           {
             "unit": 0,
             "surface": "Sawtuteyä",
-            "reading": null,
+            "reading": {
+              "root": "tawtute",
+              "pos": "n",
+              "gloss": "Skyperson, human",
+              "case": "genitive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "prefix",
+                  "form": "ay",
+                  "slot": 1,
+                  "meaning": "(plural, more than 3)"
+                },
+                {
+                  "kind": "suffix",
+                  "form": "ä",
+                  "slot": 5,
+                  "meaning": "(genitive case: possessive)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "ˈsaw.tu.tɛ.jæ",
             "unverified": false,
-            "errors": [
-              {
-                "code": "claim_mismatch",
-                "message": "the claimed lemma and affixes match no parse of \"Sawtuteyä\"",
-                "hint": "tawtute ay- -ä"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 1,
@@ -2591,16 +3411,9 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
+        "status": "validated",
         "sentence": "Sawtuteyä tìpähem lamu Na'viru kxap a nawm.",
-        "errors": [
-          {
-            "code": "claim_mismatch",
-            "unit": 0,
-            "message": "the claimed lemma and affixes match no parse of \"Sawtuteyä\"",
-            "hint": "tawtute ay- -ä"
-          }
-        ]
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
@@ -2633,6 +3446,198 @@
             "txan"
           ]
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Sawtuteyä",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "claim_mismatch",
+                  "message": "the claimed lemma and affixes match no parse of \"Sawtuteyä\"",
+                  "hint": "tawtute ay- -ä"
+                }
+              ]
+            },
+            {
+              "unit": 1,
+              "surface": "tìpähem",
+              "reading": {
+                "root": "tìpähem",
+                "pos": "n",
+                "gloss": "arrival",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "tɪ.ˈpæ.hɛm",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "lamu",
+              "reading": {
+                "root": "lu",
+                "pos": "v:cp",
+                "gloss": "to be",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "am",
+                    "slot": 1,
+                    "meaning": "(past tense)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "la.ˈmu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "Na'viru",
+              "reading": {
+                "root": "Na'vi",
+                "pos": "n:pr",
+                "gloss": "the People, indigenous Pandoran sentient race",
+                "case": "dative",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "r",
+                    "slot": 5,
+                    "meaning": "(dative case: indirect object)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈnaʔ.vi.ɾu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "kxap",
+              "reading": {
+                "root": "kxap",
+                "pos": "n",
+                "gloss": "threat",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [
+                {
+                  "root": "kxap",
+                  "pos": "n:si",
+                  "gloss": "threaten",
+                  "case": null,
+                  "attributive": null,
+                  "morphemes": [],
+                  "status": null,
+                  "unmapped": false
+                }
+              ],
+              "pronunciation": "kʼap̚",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "a",
+              "reading": {
+                "root": "a",
+                "pos": "part",
+                "gloss": "that (subclause marker)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [
+                {
+                  "root": "a",
+                  "pos": "aff:pre",
+                  "gloss": "(attributive prefix, connects an adjective to a noun)",
+                  "case": null,
+                  "attributive": null,
+                  "morphemes": [],
+                  "status": null,
+                  "unmapped": false
+                },
+                {
+                  "root": "a",
+                  "pos": "aff:suf",
+                  "gloss": "(attributive suffix, connects an adjective to a noun)",
+                  "case": null,
+                  "attributive": null,
+                  "morphemes": [],
+                  "status": null,
+                  "unmapped": false
+                }
+              ],
+              "pronunciation": "a",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 6,
+              "surface": "nawm.",
+              "reading": {
+                "root": "nawm",
+                "pos": "adj",
+                "gloss": "great, noble",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "nawm",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "sentence": "Sawtuteyä tìpähem lamu Na'viru kxap a nawm.",
+          "errors": [
+            {
+              "code": "claim_mismatch",
+              "unit": 0,
+              "message": "the claimed lemma and affixes match no parse of \"Sawtuteyä\"",
+              "hint": "tawtute ay- -ä"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 2402
       }
     },
     {
@@ -2648,14 +3653,14 @@
       "failure": null,
       "tokens": {
         "prompt": 3121,
-        "cachedInput": 2684,
-        "total": 3863,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 7605,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "failed",
+        "caseCheck": "passed",
         "warnings": [],
         "untranslatable": [],
         "glossLanguage": "en",
@@ -2737,33 +3742,21 @@
           },
           {
             "unit": 3,
-            "surface": "oeti",
+            "surface": "oe",
             "reading": {
               "root": "oe",
               "pos": "pn",
               "gloss": "I, me",
-              "case": "patientive",
+              "case": "subjective",
               "attributive": null,
-              "morphemes": [
-                {
-                  "kind": "suffix",
-                  "form": "t",
-                  "slot": 5,
-                  "meaning": "(patientive case: direct object of transitive verb)"
-                }
-              ],
+              "morphemes": [],
               "status": null,
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "ˈwɛ.ti",
+            "pronunciation": "ˈo.ɛ",
             "unverified": false,
-            "errors": [
-              {
-                "code": "case_agreement",
-                "message": "an intransitive verb, lu or a si-verb takes no -l or -t/-ti, but this word is patientive"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 4,
@@ -2820,25 +3813,19 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
-        "sentence": "Ngeyä akxapnga' aylì'u oeti nì'it ke kxap si.",
-        "errors": [
-          {
-            "code": "case_agreement",
-            "unit": 3,
-            "message": "an intransitive verb, lu or a si-verb takes no -l or -t/-ti, but this word is patientive"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Ngeyä akxapnga' aylì'u oe nì'it ke kxap si.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "The verb means “threaten,” so the sentence says your threatening words do not threaten me a bit, not that they do not scare me.",
+        "reason": "The verb is analyzed as “threaten,” so it says the words do not threaten me rather than that they do not scare me.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1575
+          "ms": 6847
         }
       },
       "grounding": {
@@ -2862,6 +3849,187 @@
             "sleyku|slu"
           ]
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "failed",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Ngeyä",
+              "reading": {
+                "root": "nga",
+                "pos": "pn",
+                "gloss": "you",
+                "case": "genitive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "ä",
+                    "slot": 5,
+                    "meaning": "(genitive case: possessive)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈŋɛ.jæ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "akxapnga'",
+              "reading": {
+                "root": "kxapnga'",
+                "pos": "adj",
+                "gloss": "threatening",
+                "case": null,
+                "attributive": "postnoun",
+                "morphemes": [
+                  {
+                    "kind": "prefix",
+                    "form": "a",
+                    "slot": null,
+                    "meaning": "(attributive prefix, connects an adjective to a noun)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "a.ˈkʼap̚.ŋaʔ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "aylì'u",
+              "reading": {
+                "root": "lì'u",
+                "pos": "n",
+                "gloss": "word",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "prefix",
+                    "form": "ay",
+                    "slot": 1,
+                    "meaning": "(plural, more than 3)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "aj.ˈlɪ.ʔu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "oeti",
+              "reading": {
+                "root": "oe",
+                "pos": "pn",
+                "gloss": "I, me",
+                "case": "patientive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "t",
+                    "slot": 5,
+                    "meaning": "(patientive case: direct object of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈwɛ.ti",
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "case_agreement",
+                  "message": "an intransitive verb, lu or a si-verb takes no -l or -t/-ti, but this word is patientive"
+                }
+              ]
+            },
+            {
+              "unit": 4,
+              "surface": "nì'it",
+              "reading": {
+                "root": "nì'it",
+                "pos": "adv",
+                "gloss": "a bit, a small amount (abstract)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "nɪ.ˈʔit̚",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "ke",
+              "reading": {
+                "root": "ke",
+                "pos": "adv",
+                "gloss": "not",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "kɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 6,
+              "surface": "kxap si.",
+              "reading": {
+                "root": "kxap",
+                "pos": "nv:si",
+                "gloss": "threaten",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "kʼap̚ si",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "sentence": "Ngeyä akxapnga' aylì'u oeti nì'it ke kxap si.",
+          "errors": [
+            {
+              "code": "case_agreement",
+              "unit": 3,
+              "message": "an intransitive verb, lu or a si-verb takes no -l or -t/-ti, but this word is patientive"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 2405
       }
     },
     {
@@ -3063,7 +4231,8 @@
           "retrieved": 4,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-036",
@@ -3078,9 +4247,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3161,
-        "cachedInput": 2684,
-        "total": 3823,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 7778,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
@@ -3093,17 +4262,27 @@
           {
             "unit": 0,
             "surface": "Ngeyä",
-            "reading": null,
+            "reading": {
+              "root": "nga",
+              "pos": "pn",
+              "gloss": "you",
+              "case": "genitive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "ä",
+                  "slot": 5,
+                  "meaning": "(genitive case: possessive)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "ˈŋɛ.jæ",
             "unverified": false,
-            "errors": [
-              {
-                "code": "claim_mismatch",
-                "message": "the claimed lemma and affixes match no parse of \"Ngeyä\"",
-                "hint": "nga -ä"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 1,
@@ -3265,41 +4444,44 @@
           },
           {
             "unit": 8,
-            "surface": "kllwiv.",
-            "reading": null,
+            "surface": "kllwivo.",
+            "reading": {
+              "root": "kllwo",
+              "pos": "v:in",
+              "gloss": "alight, land (process of)",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "iv",
+                  "slot": 1,
+                  "meaning": "(subjunctive)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "kl̩ː.wi.ˈvo",
             "unverified": false,
-            "errors": [
-              {
-                "code": "unknown_word",
-                "message": "\"kllwiv.\" is not a word the analyzer knows"
-              }
-            ]
+            "errors": []
           }
         ],
-        "status": "unvalidated",
-        "draft": "Ngeyä ikranìl ngipit nìtam apiak kin fte tsun kllwiv.",
-        "errors": [
-          {
-            "code": "claim_mismatch",
-            "unit": 0,
-            "message": "the claimed lemma and affixes match no parse of \"Ngeyä\"",
-            "hint": "nga -ä"
-          },
-          {
-            "code": "unknown_word",
-            "unit": 8,
-            "message": "\"kllwiv.\" is not a word the analyzer knows"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Ngeyä ikranìl ngipit nìtam apiak kin fte tsun kllwivo.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"kllwiv.\" has no exact parse",
-        "model": null
+        "verdict": "same",
+        "reason": "Your ikran is the subject of “need” and needs enough open space in order to be able to land.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 2072
+        }
       },
       "grounding": {
         "keywords": [
@@ -3321,6 +4503,221 @@
             "letam"
           ]
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Ngeyä",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "claim_mismatch",
+                  "message": "the claimed lemma and affixes match no parse of \"Ngeyä\"",
+                  "hint": "nga -ä"
+                }
+              ]
+            },
+            {
+              "unit": 1,
+              "surface": "ikranìl",
+              "reading": {
+                "root": "ikran",
+                "pos": "n",
+                "gloss": "ikran, (mountain) banshee",
+                "case": "agentive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "l",
+                    "slot": 5,
+                    "meaning": "(agentive case: subject of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈik̚.ɾa.nɪl",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "ngipit",
+              "reading": {
+                "root": "ngip",
+                "pos": "n",
+                "gloss": "space, open or borderless area",
+                "case": "patientive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "t",
+                    "slot": 5,
+                    "meaning": "(patientive case: direct object of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈŋi.pit̚",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "nìtam",
+              "reading": {
+                "root": "nìtam",
+                "pos": "adv",
+                "gloss": "enough",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "nɪ.ˈtam",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "apiak",
+              "reading": {
+                "root": "piak",
+                "pos": "adj",
+                "gloss": "open; clear (for cloudless skies)",
+                "case": null,
+                "attributive": "postnoun",
+                "morphemes": [
+                  {
+                    "kind": "prefix",
+                    "form": "a",
+                    "slot": null,
+                    "meaning": "(attributive prefix, connects an adjective to a noun)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "a.pi.ˈak̚",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "kin",
+              "reading": {
+                "root": "kin",
+                "pos": "v:tr",
+                "gloss": "need",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "kin",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 6,
+              "surface": "fte",
+              "reading": {
+                "root": "fte",
+                "pos": "conj",
+                "gloss": "so that, in order to",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ftɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 7,
+              "surface": "tsun",
+              "reading": {
+                "root": "tsun",
+                "pos": "n",
+                "gloss": "heel",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [
+                {
+                  "root": "tsun",
+                  "pos": "v:m",
+                  "gloss": "can, be able",
+                  "case": null,
+                  "attributive": null,
+                  "morphemes": [],
+                  "status": null,
+                  "unmapped": false
+                }
+              ],
+              "pronunciation": "t͡sun",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 8,
+              "surface": "kllwiv.",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "unknown_word",
+                  "message": "\"kllwiv.\" is not a word the analyzer knows"
+                }
+              ]
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Ngeyä ikranìl ngipit nìtam apiak kin fte tsun kllwiv.",
+          "errors": [
+            {
+              "code": "claim_mismatch",
+              "unit": 0,
+              "message": "the claimed lemma and affixes match no parse of \"Ngeyä\"",
+              "hint": "nga -ä"
+            },
+            {
+              "code": "unknown_word",
+              "unit": 8,
+              "message": "\"kllwiv.\" is not a word the analyzer knows"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 3675
       }
     },
     {
@@ -3483,7 +4880,8 @@
             "txan"
           ]
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-038",
@@ -3700,7 +5098,8 @@
           "retrieved": 4,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-039",
@@ -3958,7 +5357,8 @@
           "retrieved": 7,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-040",
@@ -4105,7 +5505,8 @@
             "syawn"
           ]
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-041",
@@ -4272,7 +5673,8 @@
             "hufwe"
           ]
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-042",
@@ -4468,7 +5870,8 @@
           "retrieved": 4,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-043",
@@ -4674,7 +6077,8 @@
           "retrieved": 5,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-044",
@@ -4896,7 +6300,8 @@
             "takuk"
           ]
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-045",
@@ -4942,7 +6347,8 @@
           "retrieved": 3,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-046",
@@ -5085,7 +6491,8 @@
           "retrieved": 3,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "heldout-047",
@@ -5100,9 +6507,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3158,
-        "cachedInput": 2684,
-        "total": 3820,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 8884,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
@@ -5132,17 +6539,28 @@
           },
           {
             "unit": 1,
-            "surface": "tsalik",
-            "reading": null,
+            "surface": "salik",
+            "reading": {
+              "root": "lik",
+              "pos": "n",
+              "gloss": "point, spot, particular place or position in some area",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "prefix",
+                  "form": "tsa",
+                  "slot": 0,
+                  "meaning": "that"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "sa.ˈlik̚",
             "unverified": false,
-            "errors": [
-              {
-                "code": "unknown_word",
-                "message": "\"tsalik\" is not a word the analyzer knows"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 2,
@@ -5164,21 +6582,6 @@
           },
           {
             "unit": 3,
-            "surface": "peyä",
-            "reading": null,
-            "otherReadings": [],
-            "pronunciation": null,
-            "unverified": false,
-            "errors": [
-              {
-                "code": "corrected_form",
-                "message": "\"peyä\" only parses after correction",
-                "hint": "pxeyìyä (yì)"
-              }
-            ]
-          },
-          {
-            "unit": 4,
             "surface": "säftxulì'u",
             "reading": {
               "root": "säftxulì'u",
@@ -5196,8 +6599,8 @@
             "errors": []
           },
           {
-            "unit": 5,
-            "surface": "atxewluke,",
+            "unit": 4,
+            "surface": "atxewluke",
             "reading": {
               "root": "txewluke",
               "pos": "adj",
@@ -5221,7 +6624,82 @@
             "errors": []
           },
           {
+            "unit": 5,
+            "surface": "a",
+            "reading": {
+              "root": "a",
+              "pos": "part",
+              "gloss": "that (subclause marker)",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [
+              {
+                "root": "a",
+                "pos": "aff:pre",
+                "gloss": "(attributive prefix, connects an adjective to a noun)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              {
+                "root": "a",
+                "pos": "aff:suf",
+                "gloss": "(attributive suffix, connects an adjective to a noun)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              }
+            ],
+            "pronunciation": "a",
+            "unverified": false,
+            "errors": []
+          },
+          {
             "unit": 6,
+            "surface": "po",
+            "reading": {
+              "root": "po",
+              "pos": "pn",
+              "gloss": "he, she",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "po",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 7,
+            "surface": "ftxulì'u,",
+            "reading": {
+              "root": "ftxulì'u",
+              "pos": "v:in",
+              "gloss": "orate, give speech",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ftʼu.ˈlɪ.ʔu",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 8,
             "surface": "oe",
             "reading": {
               "root": "oe",
@@ -5239,7 +6717,7 @@
             "errors": []
           },
           {
-            "unit": 7,
+            "unit": 9,
             "surface": "hamum.",
             "reading": {
               "root": "hum",
@@ -5264,28 +6742,20 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
-        "draft": "Ro tsalik mì peyä säftxulì'u atxewluke, oe hamum.",
-        "errors": [
-          {
-            "code": "unknown_word",
-            "unit": 1,
-            "message": "\"tsalik\" is not a word the analyzer knows"
-          },
-          {
-            "code": "corrected_form",
-            "unit": 3,
-            "message": "\"peyä\" only parses after correction",
-            "hint": "pxeyìyä (yì)"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Ro salik mì säftxulì'u atxewluke a po ftxulì'u, oe hamum.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"tsalik\" has no exact parse",
-        "model": null
+        "verdict": "same",
+        "reason": "It says that I left at that point in the endless speech that he was giving.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 4176
+        }
       },
       "grounding": {
         "keywords": [
@@ -5302,6 +6772,185 @@
           "retrieved": 4,
           "missing": []
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Ro",
+              "reading": {
+                "root": "ro",
+                "pos": "adp:len",
+                "gloss": "at (locative)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ɾo",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "tsalik",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "unknown_word",
+                  "message": "\"tsalik\" is not a word the analyzer knows"
+                }
+              ]
+            },
+            {
+              "unit": 2,
+              "surface": "mì",
+              "reading": {
+                "root": "mì",
+                "pos": "adp:len",
+                "gloss": "in, on",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "mɪ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "peyä",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "corrected_form",
+                  "message": "\"peyä\" only parses after correction",
+                  "hint": "pxeyìyä (yì)"
+                }
+              ]
+            },
+            {
+              "unit": 4,
+              "surface": "säftxulì'u",
+              "reading": {
+                "root": "säftxulì'u",
+                "pos": "n",
+                "gloss": "speech, oration",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "sæ.ftʼu.ˈlɪ.ʔu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "atxewluke,",
+              "reading": {
+                "root": "txewluke",
+                "pos": "adj",
+                "gloss": "endless, boundless, without limit",
+                "case": null,
+                "attributive": "postnoun",
+                "morphemes": [
+                  {
+                    "kind": "prefix",
+                    "form": "a",
+                    "slot": null,
+                    "meaning": "(attributive prefix, connects an adjective to a noun)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "a.ˈtʼɛw.lu.kɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 6,
+              "surface": "oe",
+              "reading": {
+                "root": "oe",
+                "pos": "pn",
+                "gloss": "I, me",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈo.ɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 7,
+              "surface": "hamum.",
+              "reading": {
+                "root": "hum",
+                "pos": "v:in",
+                "gloss": "leave, depart",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "am",
+                    "slot": 1,
+                    "meaning": "(past tense)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ha.ˈmum",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Ro tsalik mì peyä säftxulì'u atxewluke, oe hamum.",
+          "errors": [
+            {
+              "code": "unknown_word",
+              "unit": 1,
+              "message": "\"tsalik\" is not a word the analyzer knows"
+            },
+            {
+              "code": "corrected_form",
+              "unit": 3,
+              "message": "\"peyä\" only parses after correction",
+              "hint": "pxeyìyä (yì)"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 15861
       }
     },
     {
@@ -5419,7 +7068,8 @@
             "mrrve"
           ]
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "recent-049",
@@ -5434,14 +7084,14 @@
       "failure": null,
       "tokens": {
         "prompt": 2955,
-        "cachedInput": 2684,
-        "total": 3191,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 6621,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "unchecked",
+        "caseCheck": "passed",
         "warnings": [],
         "untranslatable": [],
         "glossLanguage": "en",
@@ -5473,18 +7123,28 @@
           },
           {
             "unit": 1,
-            "surface": "wayl",
-            "reading": null,
+            "surface": "wayìl",
+            "reading": {
+              "root": "way",
+              "pos": "n",
+              "gloss": "song (ancient, ceremonial)",
+              "case": "agentive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "l",
+                  "slot": 5,
+                  "meaning": "(agentive case: subject of transitive verb)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "ˈwa.jɪl",
             "unverified": false,
-            "errors": [
-              {
-                "code": "corrected_form",
-                "message": "\"wayl\" only parses after correction",
-                "hint": "wayìl (way)"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 2,
@@ -5555,24 +7215,20 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
-        "draft": "Ngeyä wayl oeyä wayt nuäslew.",
-        "errors": [
-          {
-            "code": "corrected_form",
-            "unit": 1,
-            "message": "\"wayl\" only parses after correction",
-            "hint": "wayìl (way)",
-            "replacement": "wayìl"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Ngeyä wayìl oeyä wayt nuäslew.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"wayl\" has no exact parse",
-        "model": null
+        "verdict": "same",
+        "reason": "Your song is the agent that surpasses my song, matching the reference.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1472
+        }
       },
       "grounding": {
         "keywords": [
@@ -5589,6 +7245,138 @@
             "pum"
           ]
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Ngeyä",
+              "reading": {
+                "root": "nga",
+                "pos": "pn",
+                "gloss": "you",
+                "case": "genitive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "ä",
+                    "slot": 5,
+                    "meaning": "(genitive case: possessive)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈŋɛ.jæ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "wayl",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "corrected_form",
+                  "message": "\"wayl\" only parses after correction",
+                  "hint": "wayìl (way)"
+                }
+              ]
+            },
+            {
+              "unit": 2,
+              "surface": "oeyä",
+              "reading": {
+                "root": "oe",
+                "pos": "pn",
+                "gloss": "I, me",
+                "case": "genitive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "ä",
+                    "slot": 5,
+                    "meaning": "(genitive case: possessive)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈwɛ.jæ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "wayt",
+              "reading": {
+                "root": "way",
+                "pos": "n",
+                "gloss": "song (ancient, ceremonial)",
+                "case": "patientive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "t",
+                    "slot": 5,
+                    "meaning": "(patientive case: direct object of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "wajt̚",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "nuäslew.",
+              "reading": {
+                "root": "nuäslew",
+                "pos": "v:tr",
+                "gloss": "surpass, transcend",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈnu.æ.slɛw",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Ngeyä wayl oeyä wayt nuäslew.",
+          "errors": [
+            {
+              "code": "corrected_form",
+              "unit": 1,
+              "message": "\"wayl\" only parses after correction",
+              "hint": "wayìl (way)",
+              "replacement": "wayìl"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 1906
       }
     },
     {
@@ -5808,7 +7596,8 @@
           "retrieved": 2,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "recent-051",
@@ -5823,14 +7612,14 @@
       "failure": null,
       "tokens": {
         "prompt": 3098,
-        "cachedInput": 2684,
-        "total": 3624,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 7317,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "unchecked",
+        "caseCheck": "passed",
         "warnings": [],
         "untranslatable": [],
         "glossLanguage": "en",
@@ -5953,29 +7742,32 @@
           {
             "unit": 6,
             "surface": "helku.",
-            "reading": null,
+            "reading": {
+              "root": "kelku",
+              "pos": "n",
+              "gloss": "home, house",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "prefix",
+                  "form": "ay",
+                  "slot": 1,
+                  "meaning": "(plural, more than 3)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "ˈhɛl.ku",
             "unverified": false,
-            "errors": [
-              {
-                "code": "claim_mismatch",
-                "message": "the claimed lemma and affixes match no parse of \"helku.\"",
-                "hint": "kelku ay-"
-              }
-            ]
+            "errors": []
           }
         ],
-        "status": "unvalidated",
+        "status": "validated",
         "sentence": "Pxey swayì kelku si 'awsiteng mì oeyä helku.",
-        "errors": [
-          {
-            "code": "claim_mismatch",
-            "unit": 6,
-            "message": "the claimed lemma and affixes match no parse of \"helku.\"",
-            "hint": "kelku ay-"
-          }
-        ]
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
@@ -6004,6 +7796,159 @@
           "retrieved": 4,
           "missing": []
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Pxey",
+              "reading": {
+                "root": "pxey",
+                "pos": "num",
+                "gloss": "three",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "pʼɛj",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "swayì",
+              "reading": {
+                "root": "swayì",
+                "pos": "n",
+                "gloss": "generation within a family",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈswa.jɪ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "kelku si",
+              "reading": {
+                "root": "kelku",
+                "pos": "nv:si",
+                "gloss": "live, dwell",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈkɛl.ku si",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "'awsiteng",
+              "reading": {
+                "root": "'awsiteng",
+                "pos": "adv",
+                "gloss": "together",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ʔaw.si.ˈtɛŋ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "mì",
+              "reading": {
+                "root": "mì",
+                "pos": "adp:len",
+                "gloss": "in, on",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "mɪ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "oeyä",
+              "reading": {
+                "root": "oe",
+                "pos": "pn",
+                "gloss": "I, me",
+                "case": "genitive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "ä",
+                    "slot": 5,
+                    "meaning": "(genitive case: possessive)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈwɛ.jæ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 6,
+              "surface": "helku.",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "claim_mismatch",
+                  "message": "the claimed lemma and affixes match no parse of \"helku.\"",
+                  "hint": "kelku ay-"
+                }
+              ]
+            }
+          ],
+          "status": "unvalidated",
+          "sentence": "Pxey swayì kelku si 'awsiteng mì oeyä helku.",
+          "errors": [
+            {
+              "code": "claim_mismatch",
+              "unit": 6,
+              "message": "the claimed lemma and affixes match no parse of \"helku.\"",
+              "hint": "kelku ay-"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 2321
       }
     },
     {
@@ -6019,9 +7964,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3026,
-        "cachedInput": 2684,
-        "total": 4220,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 8815,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
@@ -6034,31 +7979,58 @@
           {
             "unit": 0,
             "surface": "Ayoeyä",
-            "reading": null,
+            "reading": {
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "genitive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "prefix",
+                  "form": "ay",
+                  "slot": 1,
+                  "meaning": "(plural, more than 3)"
+                },
+                {
+                  "kind": "suffix",
+                  "form": "ä",
+                  "slot": 5,
+                  "meaning": "(genitive case: possessive)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "a.ˈjo.ɛ.jæ",
             "unverified": false,
-            "errors": [
-              {
-                "code": "claim_mismatch",
-                "message": "the claimed lemma and affixes match no parse of \"Ayoeyä\"",
-                "hint": "oe ay- -ä"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 1,
-            "surface": "atxkxeyl",
-            "reading": null,
+            "surface": "atxkxel",
+            "reading": {
+              "root": "atxkxe",
+              "pos": "n",
+              "gloss": "land",
+              "case": "agentive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "l",
+                  "slot": 5,
+                  "meaning": "(agentive case: subject of transitive verb)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "atʼ.ˈkʼɛl",
             "unverified": false,
-            "errors": [
-              {
-                "code": "unknown_word",
-                "message": "\"atxkxeyl\" is not a word the analyzer knows"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 2,
@@ -6105,45 +8077,44 @@
           },
           {
             "unit": 4,
-            "surface": "tspu'.",
+            "surface": "tspäpu'.",
             "reading": {
               "root": "tspu'",
               "pos": "v:tr",
               "gloss": "extend (something), hold out (something); extend",
               "case": null,
               "attributive": null,
-              "morphemes": [],
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "äp",
+                  "slot": 0,
+                  "meaning": "(reflexive)"
+                }
+              ],
               "status": null,
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "t͡spuʔ",
+            "pronunciation": "t͡spæ.puʔ",
             "unverified": false,
             "errors": []
           }
         ],
-        "status": "unvalidated",
-        "draft": "Ayoeyä atxkxeyl nuä ayram tspu'.",
-        "errors": [
-          {
-            "code": "claim_mismatch",
-            "unit": 0,
-            "message": "the claimed lemma and affixes match no parse of \"Ayoeyä\"",
-            "hint": "oe ay- -ä"
-          },
-          {
-            "code": "unknown_word",
-            "unit": 1,
-            "message": "\"atxkxeyl\" is not a word the analyzer knows"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Ayoeyä atxkxel nuä ayram tspäpu'.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"atxkxeyl\" has no exact parse",
-        "model": null
+        "verdict": "same",
+        "reason": "The plural genitive pronoun makes the land ours, and the reflexive form conveys that it extends itself beyond the plural mountains.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 1789
+        }
       },
       "grounding": {
         "keywords": [
@@ -6159,6 +8130,124 @@
           "retrieved": 3,
           "missing": []
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Ayoeyä",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "claim_mismatch",
+                  "message": "the claimed lemma and affixes match no parse of \"Ayoeyä\"",
+                  "hint": "oe ay- -ä"
+                }
+              ]
+            },
+            {
+              "unit": 1,
+              "surface": "atxkxeyl",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "unknown_word",
+                  "message": "\"atxkxeyl\" is not a word the analyzer knows"
+                }
+              ]
+            },
+            {
+              "unit": 2,
+              "surface": "nuä",
+              "reading": {
+                "root": "nuä",
+                "pos": "adp:len",
+                "gloss": "beyond",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈnu.æ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "ayram",
+              "reading": {
+                "root": "ram",
+                "pos": "n",
+                "gloss": "mountain",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "prefix",
+                    "form": "ay",
+                    "slot": 1,
+                    "meaning": "(plural, more than 3)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "aj.ˈɾam",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "tspu'.",
+              "reading": {
+                "root": "tspu'",
+                "pos": "v:tr",
+                "gloss": "extend (something), hold out (something); extend",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "t͡spuʔ",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Ayoeyä atxkxeyl nuä ayram tspu'.",
+          "errors": [
+            {
+              "code": "claim_mismatch",
+              "unit": 0,
+              "message": "the claimed lemma and affixes match no parse of \"Ayoeyä\"",
+              "hint": "oe ay- -ä"
+            },
+            {
+              "code": "unknown_word",
+              "unit": 1,
+              "message": "\"atxkxeyl\" is not a word the analyzer knows"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 15246
       }
     },
     {
@@ -6321,7 +8410,8 @@
           "retrieved": 4,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "recent-054",
@@ -6520,7 +8610,8 @@
             "loho"
           ]
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "recent-055",
@@ -6674,7 +8765,8 @@
             "flä"
           ]
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "recent-056",
@@ -6858,7 +8950,8 @@
           "retrieved": 3,
           "missing": []
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "recent-057",
@@ -6873,9 +8966,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3117,
-        "cachedInput": 2684,
-        "total": 4360,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 8220,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
@@ -6938,17 +9031,27 @@
           {
             "unit": 2,
             "surface": "futa",
-            "reading": null,
+            "reading": {
+              "root": "fwa",
+              "pos": "ctr",
+              "gloss": "that (subclause marker)",
+              "case": "patientive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "t",
+                  "slot": 5,
+                  "meaning": "(patientive case: direct object of transitive verb)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "fu.ˈta",
             "unverified": false,
-            "errors": [
-              {
-                "code": "claim_mismatch",
-                "message": "the claimed lemma and affixes match no parse of \"futa\"",
-                "hint": "fwa -t"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 3,
@@ -7104,16 +9207,9 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
+        "status": "validated",
         "sentence": "Sa'nokìl oeru futa fyape oel fìrìkti sar sko angu kamar.",
-        "errors": [
-          {
-            "code": "claim_mismatch",
-            "unit": 2,
-            "message": "the claimed lemma and affixes match no parse of \"futa\"",
-            "hint": "fwa -t"
-          }
-        ]
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
@@ -7144,6 +9240,247 @@
             "fyawa"
           ]
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Sa'nokìl",
+              "reading": {
+                "root": "sa'nok",
+                "pos": "n",
+                "gloss": "mother",
+                "case": "agentive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "l",
+                    "slot": 5,
+                    "meaning": "(agentive case: subject of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈsaʔ.no.kɪl",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "oeru",
+              "reading": {
+                "root": "oe",
+                "pos": "pn",
+                "gloss": "I, me",
+                "case": "dative",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "r",
+                    "slot": 5,
+                    "meaning": "(dative case: indirect object)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈwɛ.ɾu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "futa",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "claim_mismatch",
+                  "message": "the claimed lemma and affixes match no parse of \"futa\"",
+                  "hint": "fwa -t"
+                }
+              ]
+            },
+            {
+              "unit": 3,
+              "surface": "fyape",
+              "reading": {
+                "root": "fyape",
+                "pos": "inter",
+                "gloss": "how",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈfja.pɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "oel",
+              "reading": {
+                "root": "oe",
+                "pos": "pn",
+                "gloss": "I, me",
+                "case": "agentive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "l",
+                    "slot": 5,
+                    "meaning": "(agentive case: subject of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "wɛl",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "fìrìkti",
+              "reading": {
+                "root": "rìk",
+                "pos": "n",
+                "gloss": "leaf",
+                "case": "patientive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "prefix",
+                    "form": "fì",
+                    "slot": 0,
+                    "meaning": "this"
+                  },
+                  {
+                    "kind": "suffix",
+                    "form": "t",
+                    "slot": 5,
+                    "meaning": "(patientive case: direct object of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "fɪ.ˈɾɪk̚.ti",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 6,
+              "surface": "sar",
+              "reading": {
+                "root": "sar",
+                "pos": "v:tr",
+                "gloss": "use",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "saɾ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 7,
+              "surface": "sko",
+              "reading": {
+                "root": "sko",
+                "pos": "adp:len",
+                "gloss": "as, in the capacity of, in the role of; (with a repeated noun or pronoun: used to express emphasis)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "sko",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 8,
+              "surface": "angu",
+              "reading": {
+                "root": "angu",
+                "pos": "n",
+                "gloss": "spoon, ladle",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈa.ŋu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 9,
+              "surface": "kamar.",
+              "reading": {
+                "root": "kar",
+                "pos": "v:tr",
+                "gloss": "teach",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "am",
+                    "slot": 1,
+                    "meaning": "(past tense)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ka.ˈmaɾ",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "sentence": "Sa'nokìl oeru futa fyape oel fìrìkti sar sko angu kamar.",
+          "errors": [
+            {
+              "code": "claim_mismatch",
+              "unit": 2,
+              "message": "the claimed lemma and affixes match no parse of \"futa\"",
+              "hint": "fwa -t"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 2759
       }
     },
     {
@@ -7159,14 +9496,14 @@
       "failure": null,
       "tokens": {
         "prompt": 2960,
-        "cachedInput": 2684,
-        "total": 3638,
-        "calls": 1
+        "cachedInput": 5368,
+        "total": 7146,
+        "calls": 2
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "unchecked",
+        "caseCheck": "passed",
         "warnings": [],
         "untranslatable": [],
         "glossLanguage": "en",
@@ -7217,17 +9554,27 @@
           {
             "unit": 2,
             "surface": "Sawtute",
-            "reading": null,
+            "reading": {
+              "root": "tawtute",
+              "pos": "n",
+              "gloss": "Skyperson, human",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "prefix",
+                  "form": "ay",
+                  "slot": 1,
+                  "meaning": "(plural, more than 3)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "saw.tu.tɛ",
             "unverified": false,
-            "errors": [
-              {
-                "code": "claim_mismatch",
-                "message": "the claimed lemma and affixes match no parse of \"Sawtute\"",
-                "hint": "tawtute ay-"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 3,
@@ -7273,16 +9620,9 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
+        "status": "validated",
         "sentence": "Aysä'eko ta Sawtute kawkrr tìftang sayi.",
-        "errors": [
-          {
-            "code": "claim_mismatch",
-            "unit": 2,
-            "message": "the claimed lemma and affixes match no parse of \"Sawtute\"",
-            "hint": "tawtute ay-"
-          }
-        ]
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
@@ -7315,6 +9655,130 @@
             "len"
           ]
         }
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Aysä'eko",
+              "reading": {
+                "root": "sä'eko",
+                "pos": "n",
+                "gloss": "attack",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "prefix",
+                    "form": "ay",
+                    "slot": 1,
+                    "meaning": "(plural, more than 3)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "aj.sæ.ʔɛ.ko",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "ta",
+              "reading": {
+                "root": "ta",
+                "pos": "adp",
+                "gloss": "from (locative), from (temporal sense with other time words)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ta",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "Sawtute",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "claim_mismatch",
+                  "message": "the claimed lemma and affixes match no parse of \"Sawtute\"",
+                  "hint": "tawtute ay-"
+                }
+              ]
+            },
+            {
+              "unit": 3,
+              "surface": "kawkrr",
+              "reading": {
+                "root": "kawkrr",
+                "pos": "adv",
+                "gloss": "never",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "kaw.kr̩ː",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "tìftang sayi.",
+              "reading": {
+                "root": "tìftang",
+                "pos": "nv:si",
+                "gloss": "stop (someone or something) ",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "ay",
+                    "slot": 1,
+                    "meaning": "(future tense)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "tɪ.ftaŋ sa.ji",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "sentence": "Aysä'eko ta Sawtute kawkrr tìftang sayi.",
+          "errors": [
+            {
+              "code": "claim_mismatch",
+              "unit": 2,
+              "message": "the claimed lemma and affixes match no parse of \"Sawtute\"",
+              "hint": "tawtute ay-"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 2537
       }
     },
     {
@@ -7475,7 +9939,8 @@
             "nìngay|ngay"
           ]
         }
-      }
+      },
+      "repair": null
     },
     {
       "id": "recent-060",
@@ -7647,7 +10112,8 @@
           "retrieved": 1,
           "missing": []
         }
-      }
+      },
+      "repair": null
     }
   ]
 }

@@ -255,7 +255,12 @@ async function planningEstimate(budget: Budget): Promise<void> {
         known++;
         knownTokens += error.worstCase;
         const name = error.request.schemaName;
-        const bound = name === TRANSLATION_SCHEMA ? judgeBound(row) : name === KEYWORD_SCHEMA_NAME ? koreanGenerationBound(row) : 0;
+        // A generation into Na'vi may be sent back once: the same prompt with the answer, what was
+        // found wrong with it (taken as no longer than the answer) and the instructions (1 KB).
+        // An uncached call that is itself the repair is counted so too, which only overstates it.
+        const generation = name === TRANSLATION_SCHEMA ? error.worstCase : name === KEYWORD_SCHEMA_NAME ? koreanGenerationBound(row) : 0;
+        const repair = direction === 'to_navi' && generation > 0 ? generation + 2 * BYTES_PER_TOKEN * MAX_OUTPUT_TOKENS + 1024 : 0;
+        const bound = repair + (name === TRANSLATION_SCHEMA ? judgeBound(row) : name === KEYWORD_SCHEMA_NAME ? generation : 0);
         if (bound > 0) {
           dependent++;
           dependentTokens += bound;
@@ -268,7 +273,7 @@ async function planningEstimate(budget: Budget): Promise<void> {
   const n = (x: number) => x.toLocaleString('en-US');
   console.log(`Plan: ${rows.length} rows, ${set} set, ${config}, ${model}, ${direction}, target ${set === 'probes' ? 'per probe' : target}.`);
   console.log(`  uncached calls with a known prompt: ${known}, worst case ${n(knownTokens)} tokens`);
-  console.log(`  calls whose prompt depends on an answer (a judge, a Korean generation): ${dependent}, up to ${n(dependentTokens)} tokens`);
+  console.log(`  calls whose prompt depends on an answer (a judge, a Korean generation, a repair): ${dependent}, up to ${n(dependentTokens)} tokens`);
   console.log(`  left of today's budget (UTC ${new Date().toISOString().slice(0, 10)}): ${n(budget.left())} of ${n(maxTokens)}`);
 }
 
@@ -351,9 +356,10 @@ async function runModel(): Promise<void> {
         const record = await workRow(row, retrying(budget.generate), spec);
         reykunyuCache.flush();
         const outcome = record.result ? record.result.status : `failed (${record.failure?.kind})`;
+        const repaired = record.direction === 'to_navi' && record.repair ? `, repair ${record.repair.outcome}` : '';
         const verdict = record.judged ? `, ${record.judged.verdict}` : '';
         const score = record.direction === 'from_navi' && record.chrf !== null ? `, chrF ${record.chrf.toFixed(1)}` : '';
-        console.log(`  ${row.id}: ${outcome}${verdict}${score}`);
+        console.log(`  ${row.id}: ${outcome}${repaired}${verdict}${score}`);
         return record;
       });
     } finally {

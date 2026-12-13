@@ -4,6 +4,7 @@
 import type { LanguageAdapter } from '../lang/index.ts';
 import { promptLine, type LexiconEntry } from '../lexicon/format.ts';
 import type { Example } from './examples.ts';
+import type { Translation } from './schema.ts';
 
 const RULES = `You translate between Na'vi, the language of the Na'vi in Avatar, and human languages. These rules hold for every request; the request follows them.
 
@@ -93,6 +94,22 @@ ${lines}${examplesBlock(examples, false)}
 
 Input:
 ${text}`;
+}
+
+// The same request again with the model's answer and what the analyzer found wrong with it.
+export function repairContent(content: string, answer: Translation, findings: string[]): string {
+  return `${content}
+
+Your answer was:
+${JSON.stringify(answer)}
+
+A Na'vi analyzer checked it and found:
+${findings.map((f) => `- ${f}`).join('\n')}
+
+Write the whole answer again, correcting these.
+- Keep the meaning of the input, and leave everything the findings do not concern as it is.
+- A word the analyzer does not know, or reaches only by correcting it, is misspelled, has an affix in the wrong place or does not exist: build it again from its dictionary form, or use another word. Take a listed form only if it is the word you meant.
+- Where the claimed lemma and affixes match no reading, compare the readings with what you meant: if one is it, keep the word and correct its token; if none is, the word is wrong, so change the word.`;
 }
 
 // `analysis` has one line per word, and `placeholders` the forms standing for words the dictionary

@@ -16,7 +16,7 @@ const morphology = new LruMorphology(new ReykunyuMorphology(), 500);
 
 const handler = createHandler({
   // The seam reads OPENAI_API_KEY and builds its client with the config timeout and no retries.
-  translate: (input) => translate(input, { generate, morphology, model: MODEL }),
+  translate: (input) => translate(input, { generate, morphology, model: MODEL, onRepair: ({ outcome }) => console.log(JSON.stringify({ repair: outcome })) }),
   keyConfigured: () => Boolean(process.env.OPENAI_API_KEY),
   log: (entry) => console.log(JSON.stringify(entry)),
 });

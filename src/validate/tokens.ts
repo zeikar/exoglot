@@ -1,5 +1,6 @@
 // Rules b, c, e and f: every word unit needs an exact Forest parse, and the model's claims must
-// name one. Units are Reykunyu's, so a si-verb or a phrase entry is checked as one unit.
+// name one, except for a phrase entry claimed word by word (`claimMatches`). Units are Reykunyu's,
+// so a si-verb or a phrase entry is checked as one unit.
 import { normalize } from '../core/normalize.ts';
 import { fold, PUNCTUATION_ONLY } from '../morphology/reykunyu.ts';
 import type { Morpheme, Parse, Unit } from '../morphology/types.ts';
@@ -33,8 +34,11 @@ const affixForm = (a: string) => {
 
 // Whether the claims covering a unit name this parse. A si-verb's lemma is its noun part, so
 // `kaltxì si` (one token or two) names it as well as `kaltxì` does. A combined infix may be
-// claimed whole (`alm`) or by its parts (`am`, `ol`).
+// claimed whole (`alm`) or by its parts (`am`, `ol`). A phrase entry (`zola'u nìprrte'`, welcome)
+// described word by word names its words, never the entry; standing exactly as the entry spells
+// it, it is accepted.
 function claimMatches(parse: Parse, claims: Claim[]): boolean {
+  if (parse.pos === 'phr' && parse.exact && claims.length > 1) return true;
   const lemma = claims.map((c) => normalize(c.lemma).toLowerCase()).join(' ');
   const own = parse.lemma.toLowerCase();
   if (lemma !== own && !(parse.pos === 'nv:si' && lemma === `${own} si`)) return false;

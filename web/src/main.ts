@@ -15,12 +15,12 @@ const labelOf = (code: string) => LANGUAGES.find((l) => l.code === code)?.label 
 export const NOTICE = "Text you enter is sent to OpenAI and shared to improve its models — don't enter anything private.";
 
 const PLACEHOLDER: Record<string, string> = {
-  en: 'I see you, my friend.',
+  en: 'I see you.',
   ko: '만나서 반가워요.',
-  es: 'Te veo, amigo mío.',
-  fr: 'Je te vois, mon ami.',
-  de: 'Ich sehe dich, mein Freund.',
-  pt: 'Eu vejo você, meu amigo.',
+  es: 'Te veo.',
+  fr: 'Je te vois.',
+  de: 'Ich sehe dich.',
+  pt: 'Eu vejo você.',
   ja: 'お会いできてうれしいです。',
   zh: '很高兴见到你。',
   [NAVI]: 'Oel ngati kameie.',

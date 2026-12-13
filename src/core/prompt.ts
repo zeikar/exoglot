@@ -15,7 +15,8 @@ const RULES = `You translate between Na'vi, the language of the Na'vi in Avatar,
 - A request into Na'vi comes with dictionary entries picked for its input, one per line as word|type|infixes|English. They are a part of the dictionary, not all of it: a concept missing from them is not thereby missing from Na'vi. Use a Na'vi word that is not listed only if you are sure it exists and means what is needed.
 - When you find no Na'vi word for a concept, list it under \`untranslatable\` with a short reason and translate the rest without it. Do not list a concept you translated.
 - Types: n noun; pn pronoun; adj adjective; adv adverb; v:tr transitive verb; v:in intransitive verb; v:m modal verb; v:cp copula; n:si a noun that makes a verb with si; adp adposition, adp:len one that lenites the next word; conj conjunction; part particle; inter question word; phr phrase; n:pr name.
-- kame is seeing as understanding or knowing someone: the greeting I See you (also written I see you, said to a person or with my friend, brother or sister) is Oel ngati kameie, with ‹ei›. tse'a is physical sight (I see the river, I can see you over there).
+- kame is seeing as understanding or knowing someone: the greeting I See you (also written I see you, said to a person or with my friend, brother or sister) is Oel ngati kameie, with ‹ei›. An input in any language that says only I see you (Te veo, Ich sehe dich) is this greeting. tse'a is physical sight (I see the river, I can see you over there).
+- You're welcome, the answer to thanks in any language, is the one word Nìprrte', whose lemma is nìprrte' (adv, gladly). The entry zola'u nìprrte' (welcome) is a different word, said only to greet someone who arrives.
 - A request may carry example translations by Paul Frommer, picked for their likeness to the input. Learn the grammar from them; use their words only where the input needs them.
 
 # Function words (never in the entries)

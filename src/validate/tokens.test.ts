@@ -123,6 +123,20 @@ describe('token rules, replayed from cases.json', () => {
     }
   });
 
+  it('takes a phrase entry claimed whole or word by word, whatever lemmas the words claim, but not one claim of another lemma', async () => {
+    const phrase = "zola'u nìprrte'";
+    for (const claims of [
+      [claim(phrase, phrase)],
+      [claim("zola'u", "za'u", ['ol']), claim("nìprrte'", "nìprrte'")],
+      [claim("zola'u", 'kaltxì'), claim("nìprrte'", 'kaltxì')],
+    ]) {
+      const result = await check(phrase, claims);
+      expect(result.errors).toEqual([]);
+      expect(result.admissible[0]!.map((p) => p.lemma)).toEqual([phrase]);
+    }
+    expect(codes((await check(phrase, [claim(phrase, 'kaltxì')])).errors)).toEqual(['claim_mismatch']);
+  });
+
   it('matches a combined infix claimed whole or by its parts', async () => {
     for (const affixes of [['alm'], ['am', 'ol']]) {
       expect((await check('kalmame', [claim('kalmame', 'kame', affixes)])).errors).toEqual([]);

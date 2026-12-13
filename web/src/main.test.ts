@@ -5,14 +5,26 @@ import { NOTICE, mountApp, readouts, scriptLanguage } from './main.ts';
 
 let calls: TranslateRequest[];
 let answer: (outcome: ApiOutcome) => void;
+let spoken: string[];
+let endSound: (error?: Error) => void;
+const stop = vi.fn();
 
 function mount() {
   document.body.innerHTML = '<main id="root"></main>';
   calls = [];
+  spoken = [];
+  stop.mockClear();
   mountApp(document.getElementById('root')!, {
     translate: (request) => {
       calls.push(request);
       return new Promise<ApiOutcome>((resolve) => (answer = resolve));
+    },
+    speaker: {
+      speak: (ipa) => {
+        spoken.push(ipa);
+        return new Promise((resolve, reject) => (endSound = (error) => (error ? reject(error) : resolve())));
+      },
+      stop,
     },
   });
 }
@@ -169,11 +181,30 @@ describe('submitting', () => {
     }
   });
 
-  it('asks for text instead of sending an empty request', () => {
+  it("translates the box's example when nothing is typed, and leaves it in the box", () => {
+    choose(source(), 'ko');
     type('   ');
     submit();
-    expect(calls).toHaveLength(0);
-    expect($('#input-error').textContent).toBe('Type something to translate.');
+    expect(calls).toEqual([{ text: '만나서 반가워요.', source: 'ko', target: 'navi' }]);
+    expect(textarea().value).toBe('만나서 반가워요.');
+    expect($('#count').textContent).toBe('9 / 300');
+    expect($('#input-error').hidden).toBe(true);
+  });
+
+  it("drops the example for the new language's when the language changes, but keeps typed text", async () => {
+    submit();
+    answer({ ok: true, result: fx.validatedPassed });
+    await settle();
+    $('#swap').click();
+    expect(textarea().value).toBe('');
+    expect($('#count').textContent).toBe('0 / 300');
+    submit();
+    expect(calls[1]).toEqual({ text: 'Oel ngati kameie.', source: 'navi', target: 'en' });
+    choose(target(), 'ko');
+    expect(textarea().value).toBe('Oel ngati kameie.');
+    type('Kaltxì');
+    $('#swap').click();
+    expect(textarea().value).toBe('Kaltxì');
   });
 });
 
@@ -248,5 +279,65 @@ describe('decorative readouts', () => {
     expect(readouts('Oel ngati kameie')).toEqual(readouts('Oel ngati kameie'));
     expect(readouts('Oel ngati kameie')).not.toEqual(readouts('Kaltxì'));
     expect(readouts('a').freq).toMatch(/^\d\.\d{3} GHz$/);
+  });
+});
+
+describe('listening', () => {
+  const button = () => $<HTMLButtonElement>('button[data-ipa]');
+  async function showResult() {
+    type('I see you.');
+    submit();
+    answer({ ok: true, result: fx.validatedPassed });
+    await settle();
+  }
+
+  it('speaks the sentence and is a stop button until the sound ends', async () => {
+    await showResult();
+    button().click();
+    expect(spoken).toEqual(['wɛl ˈŋa.ti ˈka.mɛ.i.ɛ |']);
+    expect(button().textContent).toBe('Stop');
+    endSound();
+    await settle();
+    expect(button().textContent).toBe('Listen');
+  });
+
+  it('stops on a second click, and when a new translation starts', async () => {
+    await showResult();
+    stop.mockClear();
+    button().click();
+    button().click();
+    expect(stop).toHaveBeenCalledTimes(1);
+    expect(spoken).toHaveLength(1);
+    expect(button().textContent).toBe('Listen');
+    button().click();
+    submit();
+    expect(stop).toHaveBeenCalledTimes(2);
+  });
+
+  it('ignores the end of a sound that was stopped before another started', async () => {
+    await showResult();
+    button().click();
+    const endFirst = endSound;
+    button().click();
+    button().click();
+    endFirst();
+    await settle();
+    expect(button().textContent).toBe('Stop');
+    endSound();
+    await settle();
+    expect(button().textContent).toBe('Listen');
+  });
+
+  it('says so when the voice fails', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await showResult();
+    button().click();
+    endSound(new Error('no voice'));
+    await settle();
+    expect($('.listen-note').textContent).toContain("Couldn't play the voice");
+    expect(button().textContent).toBe('Listen');
+    button().click();
+    expect($('.listen-note').textContent).toContain('Synthetic voice');
+    log.mockRestore();
   });
 });

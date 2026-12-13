@@ -41,6 +41,12 @@ Every result that was checked also carries a per-word breakdown (`breakdown`), o
 
 Calibration: the rules were tuned on the train split of `eval/naviteri.jsonl` only, and are frozen from there; held-out and recent rows are measured, never tuned against. Every train sentence validates with zero errors (`src/validate/frommer.test.ts`), and none needed a narrowing of the rules.
 
+## Pronunciation
+
+Each word in `breakdown` has its IPA (`pronunciation`), and a sentence whose words all have one gets its IPA and a Listen button; a draft never does. `src/phonetics/ipa.ts` writes the IPA: a dictionary form keeps the syllables and stress Reykunyu gives it, and an inflected one is divided into syllables by rule and stressed where its root is, with the affixes placed by the dictionary's infix positions. `oe` is said `we` before an ending. The rule alone divides 2,996 of the snapshot's 3,048 single-word pronunciations the way the dictionary does. A word with letters Forest Na'vi doesn't have gets no IPA.
+
+The voice is synthetic and approximate: no Na'vi speaker has checked it. It is [eSpeak NG](https://github.com/espeak-ng/espeak-ng) compiled to WebAssembly with only a Na'vi voice in it, whose phonemes are defined in `speech/ph_navi` (the ejectives use eSpeak's ejective recordings, and `rr` is trilled). It runs in the browser, in a worker that loads on the first click, so nothing is sent anywhere to make the sound. `speech/README.md` says how to rebuild it.
+
 ## Grounding
 
 Every request starts with the same rules block (`src/core/prompt.ts`): the pronouns, common particles and adpositions, case endings, infix positions, lenition and the other grammar a dictionary entry doesn't carry. For input in a human language, the dictionary entries for that input follow it: the text is mapped to English keywords (locally for English, by one small model call for every other language), the keywords are matched against the snapshot's English glosses and the input's own words against its Na'vi headwords (except a word some gloss has as a sense, so English `way` is not read as the Na'vi `way`, "song"; the six newer languages match only keywords that stand in the input as words, since Spanish `mi` and German `wo` are also Na'vi words), and at most 60 entries go into the prompt (`src/lexicon/retrieve.ts`). Five example translations come with them, the train-split rows closest to the input; held-out and recent rows never enter a prompt. The entries are a part of the dictionary, not all of it, so a concept the model reports as untranslatable means no verified equivalent was found, not that Na'vi has no word for it.
@@ -103,10 +109,12 @@ The lexicon in `data/` is a snapshot of Reykunyu's `words.json` (CC BY-NC-SA 3.0
 - Paul Frommer, who created the Na'vi language.
 - [Reykunyu](https://reykunyu.lu), whose dictionary and analyzer back the validation.
 - [Fwew](https://github.com/fwew), the Na'vi dictionary project Reykunyu's data builds on.
+- [eSpeak NG](https://github.com/espeak-ng/espeak-ng), the speech synthesizer behind the voice.
 
 ## Licenses
 
-- Code: MIT (see `LICENSE`).
+- Code: MIT (see `LICENSE`), except the voice below.
 - `data/` and `test/fixtures/reykunyu/`: Reykunyu data, CC BY-NC-SA 3.0.
 - `eval/`: examples from Na'viteri, CC BY-SA 2.0.
+- `speech/` and `web/public/speech/`: the voice, built from eSpeak NG, GPL-3.0-or-later (see `web/public/speech/COPYING.txt`). It stays in its own worker and only messages cross over.
 - Fonts: Geologica and Martian Mono, SIL Open Font License 1.1, bundled from `@fontsource-variable`.

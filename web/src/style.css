@@ -420,6 +420,46 @@ mark.as-written {
   font-weight: 400;
 }
 
+.listen {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35rem 0.875rem;
+}
+.listen-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem 0 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--signal);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.listen-button:hover {
+  border-color: var(--signal);
+}
+/* As wide as the longer label, so the IPA doesn't shift when it turns into Stop. */
+.listen-label {
+  min-width: 3.1em;
+  text-align: left;
+}
+/* The page's fonts lack some IPA letters; one system face for all of them keeps a word even. */
+.ipa {
+  font-family: system-ui, sans-serif;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.listen-note {
+  grid-column: 1 / -1;
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
 .verdict {
   display: flex;
   flex-wrap: wrap;

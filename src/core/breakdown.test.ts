@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { en } from '../gloss/en.ts';
 import { diskCache } from '../morphology/cache.ts';
 import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
+import type { RootPronunciation } from '../phonetics/ipa.ts';
 import { validate, type Claim } from '../validate/index.ts';
 import { buildBreakdown } from './breakdown.ts';
 
@@ -59,9 +60,28 @@ describe('buildBreakdown', () => {
   it('gives an unknown word a card with its error and no gloss, and leaves punctuation out', async () => {
     const result = await cards('zorkanit');
     expect(result).toEqual([
-      { unit: 0, surface: 'zorkanit', reading: null, otherReadings: [], unverified: false, errors: [expect.objectContaining({ code: 'unknown_word' })] },
+      { unit: 0, surface: 'zorkanit', reading: null, otherReadings: [], pronunciation: null, unverified: false, errors: [expect.objectContaining({ code: 'unknown_word' })] },
     ]);
     expect((await cards('oel ngati kameie !')).map((c) => c.surface)).toEqual(['oel', 'ngati', 'kameie']);
+  });
+
+  it('gives the IPA of each surface form, stressed where the dictionary stresses the root', async () => {
+    const roots: Record<string, RootPronunciation> = {
+      kaltxì: { syllables: 'kal-txì', stressed: 2, infixes: null },
+      kame: { syllables: 'ka-me', stressed: 1, infixes: 'k.am.e' },
+      tìran: { syllables: 'tì-ran', stressed: 2, infixes: 't.ìr.an' },
+    };
+    const ipa = async (text: string) => {
+      const v = await validate(replay, text);
+      if (!v.ok) throw new Error(v.failure.detail);
+      const admissible = v.admissible.map((parses) => parses.map((p) => ({ ...p, pronunciation: roots[p.lemma] ?? null })));
+      return buildBreakdown({ units: v.units, admissible }, [], en).map((c) => c.pronunciation);
+    };
+    expect(await ipa('kaltxì si')).toEqual(['kal.ˈtʼɪ si']);
+    expect((await ipa('Oel ngati kameie, ma tsmukan.'))[2]).toBe('ˈka.mɛ.i.ɛ');
+    expect(await ipa('kalmame')).toEqual(['kal.ˈma.mɛ']);
+    expect(await ipa('tìranyu')).toEqual(['tɪ.ˈɾan.ju']);
+    expect(await ipa('zorkanit')).toEqual([null]);
   });
 
   it('puts the hint of a corrected form on its card', async () => {

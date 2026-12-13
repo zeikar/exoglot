@@ -15,6 +15,9 @@ export type View =
   | { kind: 'result'; result: TranslateResult; human: string; humanName: string }
   | { kind: 'failure'; failure: ApiFailure };
 
+export const LISTEN = 'Listen';
+export const LISTEN_NOTE = 'Synthetic voice, approximate pronunciation';
+
 export interface Targets {
   result: HTMLElement;
   words: HTMLElement;
@@ -57,6 +60,7 @@ const ICONS = {
   dash: 'M4 8h8',
   alert: 'M8 2.5l6 11H2z M8 6.5v3.5 M8 11.8v.2',
   chevron: 'M4 6l4 4 4-4',
+  play: 'M5 3l8 5-8 5z',
 } as const;
 
 function icon(name: keyof typeof ICONS): SVGSVGElement {
@@ -336,6 +340,7 @@ function renderToNavi(result: Extract<TranslateResult, { direction: 'to_navi' }>
   return {
     panel: [
       slot(markFailingWords(result.sentence, cards, failing), NAVI_LANG),
+      listen(cards),
       h(
         'ul',
         { class: 'verdict', 'aria-label': 'Checks' },
@@ -421,6 +426,22 @@ function renderFromNavi(result: Extract<TranslateResult, { direction: 'from_navi
     ],
     announce: `${wordsVerified ? 'Words verified' : 'Not all words verified'}. ${caseAnnouncement(result.caseCheck)}`,
   };
+}
+
+// The Na'vi sentence's IPA and a button that speaks it; the page handles the click. Left out when any
+// word has no pronunciation, so a sentence is never spoken with a word missing.
+function listen(cards: WordCard[]) {
+  if (cards.length === 0 || cards.some((c) => !c.pronunciation)) return null;
+  const shown = cards.map((c) => c.pronunciation).join(' ');
+  // `|` is a pause, where the sentence has punctuation.
+  const spoken = cards.map((c) => `${c.pronunciation}${/[.,!?:;]$/.test(c.surface) ? ' |' : ''}`).join(' ');
+  return h(
+    'div',
+    { class: 'listen' },
+    h('button', { type: 'button', class: 'listen-button', 'data-ipa': spoken }, icon('play'), h('span', { class: 'listen-label' }, LISTEN)),
+    h('p', { class: 'ipa' }, shown),
+    h('p', { class: 'listen-note' }, LISTEN_NOTE),
+  );
 }
 
 // Errors about a word itself, as opposed to the sentence's case marking or a lost placeholder.
@@ -574,6 +595,8 @@ function words(result: TranslateResult, human: string, humanName: string, option
             )
           : null,
       ),
+      // Into Na'vi the button is under the sentence itself, and a draft has none.
+      ...(result.direction === 'from_navi' ? [listen(cards)].filter((el) => el !== null) : []),
       h('ol', { class: 'cards', 'aria-labelledby': 'words-heading' }, ...cards.map((c) => card(c, options.expanded))),
     );
   }

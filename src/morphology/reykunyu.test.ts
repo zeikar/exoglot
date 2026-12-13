@@ -189,6 +189,21 @@ describe('Reykunyu fetch and guard (stubbed)', () => {
     expect(guardResponse(response)).toMatchObject({ ok: false, failure: { reason: 'shape' } });
   });
 
+  it("reads the dictionary's pronunciation, and drops one of another shape without failing the response", () => {
+    const withPronunciation = (pronunciation: unknown) => {
+      const response = structuredClone(readResponses(casesFile).get('oel ngati kameie')!);
+      Object.assign(response[0]!["sì'eyng"][0]!, { pronunciation });
+      const guarded = guardResponse(response);
+      if (!guarded.ok) throw new Error(guarded.failure.detail);
+      const analysis = mapResponse('oel ngati kameie', guarded.response);
+      if (!analysis.ok) throw new Error(analysis.failure.detail);
+      return analysis.units[0]!.parses[0]!.pronunciation;
+    };
+    expect(withPronunciation([{ syllables: 'o-e', stressed: 1, audio: [] }])).toEqual({ syllables: 'o-e', stressed: 1, infixes: null });
+    expect(withPronunciation([])).toBeNull();
+    expect(withPronunciation('o-e')).toBeNull();
+  });
+
   it('reports a known step type with the wrong slot data as a changed shape', () => {
     const response = structuredClone(readResponses(casesFile).get('oel ngati kameie')!);
     response[0]!["sì'eyng"][0]!.conjugated![0]!.conjugation.affixes = ['', '', '', '', '', 'l'];

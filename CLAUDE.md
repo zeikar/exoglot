@@ -20,6 +20,7 @@ Pushing to `main` ships both halves: GitHub Actions builds the UI to Pages (`htt
 ## Code conventions
 
 - Relative imports carry `.ts` extensions (`tsconfig` is NodeNext): Vercel compiles each file with `tsc` and runs plain Node ESM, so an extensionless import crashes in production while passing locally.
+- `speech/` and `web/public/speech/` are GPL-3.0-or-later (eSpeak NG); the rest of the code is MIT. The page reaches the voice only through worker messages (`web/src/speech.ts`): never import those files into the app or copy eSpeak code out of them. `espeak.js` and `espeak.wasm` are built by `speech/build.sh`; rebuild and commit them with any change to `ph_navi`, `glue.c` or the pinned commit.
 - Unit tests never touch the network. Reykunyu answers come from recorded fixtures (`scripts/record-fixtures.ts`); the model is a fake seam.
 - The UI imports only types, `src/config.ts`, `src/core/normalize.ts` and `src/lang/names.ts` from `src/`, so no zod, rules text or provider SDK lands in the bundle; `grep -rilE 'OPENAI_API_KEY|api\.openai\.com' dist` must print nothing.
 - Branding: no Avatar film imagery or look-alikes (blue-skinned people, jungles, floating mountains, bioluminescent plants, Papyrus). "Na'vi" is used descriptively; the footer keeps the non-affiliation notice.

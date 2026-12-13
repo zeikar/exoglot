@@ -84,6 +84,8 @@ const entry = z.object({
   infixes: z.string().optional(),
   word_raw: z.object({ FN: z.string() }),
   translations,
+  // Only the spoken form reads it, so an odd one is dropped instead of failing the analysis.
+  pronunciation: z.array(z.object({ syllables: z.string(), stressed: z.number().int().positive() })).optional().catch(undefined),
   externalLenition: z.object({ from: z.string(), to: z.string(), by: z.string() }).optional(),
   conjugated: z.array(step).optional(),
 });
@@ -210,6 +212,7 @@ function mapParse(e: Entry, folded: string): Parse {
     })),
     unmapped: steps.some((s) => !known(s.type)),
     gloss: english(e.translations),
+    pronunciation: e.pronunciation?.[0] ? { ...e.pronunciation[0], infixes: e.infixes ?? null } : null,
     licenses,
     exact,
     corrected: exact ? null : licenses[0]!,

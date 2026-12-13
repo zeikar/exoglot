@@ -4,7 +4,8 @@ import { normalize } from '../../src/core/normalize.ts';
 import { languageNames } from '../../src/lang/names.ts';
 import { trackTranslate } from './analytics.ts';
 import { createClient, type ApiOutcome, type TranslateRequest } from './api.ts';
-import { NAVI_LANG, render, type View } from './render.ts';
+import { LISTEN, LISTEN_NOTE, NAVI_LANG, render, type View } from './render.ts';
+import { createSpeaker, type Speaker } from './speech.ts';
 import { createWaveform, hashText } from './waveform.ts';
 
 const NAVI = 'navi';
@@ -43,6 +44,7 @@ export function scriptLanguage(text: string, human: string): string | null {
 
 export interface AppDeps {
   translate(request: TranslateRequest): Promise<ApiOutcome>;
+  speaker: Speaker;
   // Wide screens show the word cards open; narrow ones as rows that open on tap.
   wide?: MediaQueryList | null;
 }
@@ -127,7 +129,11 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     target.value = pair.target;
     lastHuman = pair.source === NAVI ? pair.target : pair.source;
     textarea.lang = pair.source === NAVI ? NAVI_LANG : pair.source;
-    textarea.placeholder = PLACEHOLDER[pair.source] ?? '';
+    // An example left in the box is in the old language; the new one's takes its place.
+    const example = PLACEHOLDER[pair.source] ?? '';
+    if (textarea.value === textarea.placeholder && textarea.placeholder !== example) textarea.value = '';
+    textarea.placeholder = example;
+    updateCount();
     updateScriptHint();
   }
 
@@ -166,7 +172,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     const n = normalize(textarea.value).length;
     count.textContent = `${n} / ${INPUT_CAP}`;
     count.classList.toggle('over', n > INPUT_CAP);
-    if (!inputError.hidden && n > 0 && n <= INPUT_CAP) inputError.hidden = true;
+    if (!inputError.hidden && n <= INPUT_CAP) inputError.hidden = true;
   }
   textarea.addEventListener('input', () => {
     updateCount();
@@ -208,15 +214,53 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     waveform.setBusy(next);
   }
 
+  // The listen button comes and goes with the result, so the click is caught above it.
+  let playing: HTMLButtonElement | null = null;
+  // Counts clicks: a sound that was stopped may end after the same button started another.
+  let listens = 0;
+  function setPlaying(button: HTMLButtonElement | null) {
+    listens++;
+    if (playing) playing.querySelector('.listen-label')!.textContent = LISTEN;
+    playing = button;
+    if (playing) playing.querySelector('.listen-label')!.textContent = 'Stop';
+  }
+  function stopSpeaking() {
+    deps.speaker.stop();
+    setPlaying(null);
+  }
+  root.addEventListener('click', async (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('button[data-ipa]');
+    if (!button) return;
+    if (playing === button) return stopSpeaking();
+    setPlaying(button);
+    const listen = listens;
+    const note = button.parentElement!.querySelector('.listen-note')!;
+    note.textContent = LISTEN_NOTE;
+    try {
+      await deps.speaker.speak(button.dataset.ipa!);
+    } catch (error) {
+      console.error(error);
+      // Stopped or replaced while it loaded: nobody is waiting for the sound.
+      if (listens === listen) announce((note.textContent = "Couldn't play the voice. Try again."));
+    }
+    if (listens === listen) setPlaying(null);
+  });
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (loading) return;
+    // With nothing typed, the example in the box is what gets translated.
+    if (normalize(textarea.value) === '') {
+      textarea.value = textarea.placeholder;
+      updateCount();
+    }
     const text = normalize(textarea.value);
-    const problem = text === '' ? 'Type something to translate.' : text.length > INPUT_CAP ? `Shorten the text to ${INPUT_CAP} characters or fewer.` : null;
+    const problem = text.length > INPUT_CAP ? `Shorten the text to ${INPUT_CAP} characters or fewer.` : null;
     inputError.hidden = problem === null;
     inputError.textContent = problem ?? '';
     if (problem) return;
 
+    stopSpeaking();
     const request = { text, ...pair };
     const human = pair.source === NAVI ? pair.target : pair.source;
     setLoading(true);
@@ -234,7 +278,6 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
   });
 
   setPair(pair);
-  updateCount();
   setSignal('');
   show({ kind: 'empty' });
 }
@@ -243,6 +286,7 @@ const root = document.getElementById('app');
 if (root) {
   mountApp(root, {
     translate: createClient({ url: import.meta.env.VITE_API_URL }),
+    speaker: createSpeaker(`${import.meta.env.BASE_URL}speech/worker.js`),
     wide: window.matchMedia('(min-width: 760px)'),
   });
 }

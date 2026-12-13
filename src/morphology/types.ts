@@ -1,4 +1,5 @@
 // The analysis the validator, the breakdown and the judge all read, whatever produced it.
+import type { RootPronunciation } from '../phonetics/ipa.ts';
 
 export interface Morphology {
   analyze(sentence: string): Promise<Analysis>;
@@ -41,6 +42,8 @@ export interface Parse {
   // A step of a type this mapper doesn't know: its morphology is shown as unmapped.
   unmapped: boolean;
   gloss: string;
+  // The lemma's, not the inflected form's; null when the dictionary has none.
+  pronunciation: RootPronunciation | null;
   // As Reykunyu spells them (a bare proper noun keeps its capital); `exact` compares them in
   // lowercase with the folded token.
   licenses: string[];

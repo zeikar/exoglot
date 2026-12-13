@@ -21,13 +21,14 @@ const word = (unit: number, surface: string, r: CardReading | null, extra: Parti
   surface,
   reading: r,
   otherReadings: [],
+  pronunciation: null,
   unverified: false,
   errors: [],
   ...extra,
 });
 
-const oel = word(0, 'Oel', reading({ root: 'oe', pos: 'pn', gloss: 'I, me', case: 'agentive', morphemes: [AGENTIVE] }));
-const ngati = word(1, 'ngati', reading({ root: 'nga', pos: 'pn', gloss: 'you', case: 'patientive', morphemes: [PATIENTIVE] }));
+const oel = word(0, 'Oel', reading({ root: 'oe', pos: 'pn', gloss: 'I, me', case: 'agentive', morphemes: [AGENTIVE] }), { pronunciation: 'wɛl' });
+const ngati = word(1, 'ngati', reading({ root: 'nga', pos: 'pn', gloss: 'you', case: 'patientive', morphemes: [PATIENTIVE] }), { pronunciation: 'ˈŋa.ti' });
 const kameieReading = reading({
   root: 'kame',
   pos: 'v:tr',
@@ -64,7 +65,7 @@ export const validatedPassed: ToNaviResult = {
   status: 'validated',
   sentence: 'Oel ngati kameie.',
   errors: [],
-  breakdown: [oel, ngati, word(2, 'kameie.', kameieReading)],
+  breakdown: [oel, ngati, word(2, 'kameie.', kameieReading, { pronunciation: 'ˈka.mɛ.i.ɛ' })],
 };
 
 export const caseFailed: ToNaviResult = {

@@ -67,6 +67,32 @@ describe('a sentence in the result slot', () => {
   });
 });
 
+describe('listening', () => {
+  const button = () => document.querySelector<HTMLButtonElement>('button[data-ipa]');
+
+  it("puts the Na'vi sentence's IPA and a button under it, with a pause at punctuation", () => {
+    showResult(fx.validatedPassed);
+    expect(targets.result.contains(button())).toBe(true);
+    expect(button()!.dataset.ipa).toBe('wɛl ˈŋa.ti ˈka.mɛ.i.ɛ |');
+    expect(text(document.querySelector('.ipa'))).toBe('wɛl ˈŋa.ti ˈka.mɛ.i.ɛ');
+    expect(text(document.querySelector('.listen-note'))).toContain('Synthetic voice');
+  });
+
+  it("puts it with the words when the Na'vi is the input", () => {
+    showResult({ ...fx.fromNaviValidated, breakdown: fx.validatedPassed.breakdown } as TranslateResult);
+    expect(targets.words.contains(button())).toBe(true);
+  });
+
+  it('offers nothing for a draft, or when a word has no pronunciation', () => {
+    const spoken = (r: TranslateResult) => ({ ...r, breakdown: r.breakdown!.map((c) => ({ ...c, pronunciation: 'a' })) }) as TranslateResult;
+    showResult(spoken(fx.draftUnknown));
+    expect(button()).toBeNull();
+    // The other words have one.
+    showResult(fx.caseFailed);
+    expect(button()).toBeNull();
+  });
+});
+
 describe('a draft in the diagnostic, never in the result slot', () => {
   it.each([
     ['an invented word', fx.draftUnknown, "tswam'a'", 'Not in the dictionary', null],

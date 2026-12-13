@@ -1,0 +1,120 @@
+// Na'vi (Forest) phonemes for eSpeak NG, on top of its base1 table.
+// Copyright (C) 2026 zeikar. GPL-3.0-or-later, see web/public/speech/COPYING.txt.
+phoneme a
+  vwl starttype #a endtype #a
+  length 170
+  ipa a
+  FMT(vowel/a)
+endphoneme
+phoneme &
+  vwl starttype #a endtype #a
+  length 170
+  ipa æ
+  FMT(vowel/&)
+endphoneme
+phoneme E
+  vwl starttype #e endtype #e
+  length 160
+  ipa ɛ
+  FMT(vowel/ee_1)
+endphoneme
+phoneme i
+  vwl starttype #i endtype #i
+  length 160
+  ipa i
+  FMT(vowel/i)
+endphoneme
+phoneme I
+  vwl starttype #i endtype #i
+  length 140
+  ipa ɪ
+  FMT(vowel/ii)
+endphoneme
+phoneme o
+  vwl starttype #o endtype #o
+  length 170
+  ipa o
+  FMT(vowel/oo_1)
+endphoneme
+phoneme u
+  vwl starttype #u endtype #u
+  length 160
+  ipa u
+  FMT(vowel/u)
+endphoneme
+phoneme aU
+  vwl starttype #a endtype #u
+  length 250
+  ipa aw
+  FMT(vdiph/au)
+endphoneme
+phoneme EU
+  vwl starttype #e endtype #u
+  length 250
+  ipa ɛw
+  FMT(vdiph/eeu)
+endphoneme
+phoneme aI
+  vwl starttype #a endtype #i
+  length 250
+  ipa aj
+  FMT(vdiph/ai)
+endphoneme
+phoneme EI
+  vwl starttype #e endtype #i
+  length 250
+  ipa ɛj
+  FMT(vdiph/eei)
+endphoneme
+phoneme l:
+  vwl starttype #@ endtype #@
+  length 280
+  ipa lU+0329ː
+  FMT(vwl_hi/l-voc)
+endphoneme
+
+// The ejectives, from eSpeak's own ejective recordings.
+phoneme p`
+  vls blb stp
+  lengthmod 2
+  ipa pʼ
+  Vowelin f1=0 f2=1000 -50 -100 f3=-200 80 gpaus
+  Vowelout f1=0 f2=1000 -500 -350 f3=-300 80 rms=20
+  WAV(ustop/p_ejc, 80)
+endphoneme
+phoneme t`
+  vls alv stp
+  lengthmod 2
+  ipa tʼ
+  Vowelin f1=0 f2=1700 -300 300 f3=-100 80 gpaus
+  Vowelout f1=0 f2=1700 -300 250 f3=-100 80 rms=20
+  WAV(ustop/t_ejc, 80)
+endphoneme
+phoneme k`
+  vls vel stp
+  lengthmod 2
+  ipa kʼ
+  Vowelin f1=0 f2=1700 -250 250 f3=-200 80 gpaus f4
+  Vowelout f1=0 f2=2300 300 400 f3=-200 80 rms=20
+  WAV(ustop/k_ejc, 80)
+endphoneme
+
+phoneme ts
+  vls alv afr sib
+  lengthmod 2
+  Vowelin f1=0 f2=1700 -300 300 f3=-100 80
+  Vowelout f1=0 f2=1700 -300 250 f3=-100 80 rms=20
+  WAV(ustop/ts)
+endphoneme
+
+// rr is a short vocalic r with three held trills after it (`r:R#R#R#`): no syllabic r in eSpeak is trilled.
+phoneme r:
+  vwl starttype #@ endtype #@
+  length 90
+  ipa NULL
+  FMT(vowelr/r-voc)
+endphoneme
+phoneme R#
+  import_phoneme base1/R2
+  lengthmod 0
+endphoneme

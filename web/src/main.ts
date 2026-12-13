@@ -220,13 +220,38 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
   let listens = 0;
   function setPlaying(button: HTMLButtonElement | null) {
     listens++;
-    if (playing) playing.querySelector('.listen-label')!.textContent = LISTEN;
+    waveform.setProgress(null);
+    if (playing) {
+      playing.classList.remove('playing');
+      playing.querySelector('.listen-label')!.textContent = LISTEN;
+    }
     playing = button;
-    if (playing) playing.querySelector('.listen-label')!.textContent = 'Stop';
+    if (playing) {
+      playing.classList.add('playing');
+      playing.querySelector('.listen-label')!.textContent = 'Stop';
+    }
   }
   function stopSpeaking() {
     deps.speaker.stop();
     setPlaying(null);
+  }
+  // The strip shows the sound the listen button plays. The sound is made as soon as there is a
+  // result, so the button plays at once; until then, or if it can't be made, the strip is decoration.
+  let shown: string | null = null;
+  function showSound(ipa: string | null) {
+    if (ipa === shown) return;
+    shown = ipa;
+    if (ipa === null) return;
+    deps.speaker.prepare(ipa).then(
+      (sound) => {
+        if (shown === ipa) waveform.setSound(sound);
+      },
+      (error) => {
+        console.error(error);
+        // Nothing to tell the reader yet; pressing Listen tries again and reports it.
+        if (shown === ipa) shown = null;
+      },
+    );
   }
   root.addEventListener('click', async (event) => {
     const button = (event.target as Element).closest<HTMLButtonElement>('button[data-ipa]');
@@ -236,12 +261,17 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     const listen = listens;
     const note = button.parentElement!.querySelector('.listen-note')!;
     note.textContent = LISTEN_NOTE;
+    note.classList.remove('failed');
+    showSound(button.dataset.ipa!);
     try {
-      await deps.speaker.speak(button.dataset.ipa!);
+      await deps.speaker.speak(button.dataset.ipa!, waveform.setProgress);
     } catch (error) {
       console.error(error);
       // Stopped or replaced while it loaded: nobody is waiting for the sound.
-      if (listens === listen) announce((note.textContent = "Couldn't play the voice. Try again."));
+      if (listens === listen) {
+        note.classList.add('failed');
+        announce((note.textContent = "Couldn't play the voice. Try again."));
+      }
     }
     if (listens === listen) setPlaying(null);
   });
@@ -261,6 +291,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     if (problem) return;
 
     stopSpeaking();
+    showSound(null);
     const request = { text, ...pair };
     const human = pair.source === NAVI ? pair.target : pair.source;
     setLoading(true);
@@ -271,6 +302,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     trackTranslate(request.source === NAVI ? 'from_navi' : 'to_navi', human, outcome);
     setLoading(false);
     show(outcome.ok ? { kind: 'result', result: outcome.result, human, humanName: labelOf(human) } : { kind: 'failure', failure: outcome.failure });
+    showSound(root.querySelector<HTMLElement>('button[data-ipa]')?.dataset.ipa ?? null);
   });
 
   deps.wide?.addEventListener('change', () => {

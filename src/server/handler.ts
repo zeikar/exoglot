@@ -17,7 +17,7 @@ export interface HandlerDeps {
 
 export type ErrorCode = 'bad_request' | 'origin_not_allowed' | 'method_not_allowed' | 'not_configured' | 'busy' | 'upstream_error';
 
-// Far above any valid body (300 characters), so a larger one is refused before it is parsed.
+// Far above any valid body (200 characters), so a larger one is refused before it is parsed.
 const MAX_BODY_CHARS = 4096;
 
 const NAVI = 'navi';

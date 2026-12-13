@@ -59,7 +59,7 @@ describe('the app', () => {
     const gtag = vi.fn();
     window.gtag = gtag;
     document.body.innerHTML = '<main id="root"></main>';
-    mountApp(document.getElementById('root')!, { translate: async () => ok(fx.fromNaviValidated), speaker: { speak: async () => {}, stop: () => {} } });
+    mountApp(document.getElementById('root')!, { translate: async () => ok(fx.fromNaviValidated), speaker: { prepare: async () => ({ rate: 1, samples: new Float32Array() }), speak: async () => {}, stop: () => {} } });
     const source = document.querySelector<HTMLSelectElement>('#source')!;
     source.value = 'navi';
     source.dispatchEvent(new Event('change'));

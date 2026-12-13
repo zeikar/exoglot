@@ -2,26 +2,28 @@
 
 export const MODEL = 'gpt-5.6-terra';
 export const REASONING_EFFORT = 'low';
-export const MAX_OUTPUT_TOKENS = 1500;
+// Reasoning included. A sentence takes about 700, but a text near the input cap took up to 6,500
+// (docs/EVAL.md, "Long inputs"), and an answer cut off at the limit is lost whole.
+export const MAX_OUTPUT_TOKENS = 10_000;
 
-export const INPUT_CAP = 300;
+export const INPUT_CAP = 200;
 export const RETRIEVAL_CAP = 60;
 
 // Time budgets nest: the keyword call, a generation, its repair and the two Reykunyu calls that
-// check them fit inside the pipeline deadline (15 + 45 + 5 + 25 + 5 = 95 s < 100 s),
+// check them fit inside the pipeline deadline (25 + 120 + 5 + 50 + 5 = 205 s < 215 s),
 // the function's max duration is above it, and the browser's timeout is above the function's.
-// A human to Na'vi answer averaged 717 output tokens, mostly reasoning, and a 20 s call
-// deadline cut off a quarter of them (docs/EVAL.md).
-export const LLM_TIMEOUT_MS = 45_000;
-// The keyword call every language but English makes: a short list, not a translation.
-export const KEYWORD_TIMEOUT_MS = 15_000;
+// The model writes about 85 tokens a second, so a text near the input cap needs 30 to 75 s.
+export const LLM_TIMEOUT_MS = 120_000;
+// The keyword call every language but English makes: a short list, not a translation. Near the
+// input cap it took up to 11 s.
+export const KEYWORD_TIMEOUT_MS = 25_000;
 // The second generation, asked only when the first one's words or cases did not check out.
-export const REPAIR_TIMEOUT_MS = 25_000;
+export const REPAIR_TIMEOUT_MS = 50_000;
 export const REYKUNYU_TIMEOUT_MS = 5_000;
-export const PIPELINE_DEADLINE_MS = 100_000;
-// Must stay within the Vercel plan's function duration limit (checked at the ship task).
-export const FUNCTION_MAX_DURATION_S = 110;
-export const BROWSER_TIMEOUT_MS = 120_000;
+export const PIPELINE_DEADLINE_MS = 215_000;
+// Must stay within the Vercel plan's function duration limit (300 s on Hobby), and match vercel.json.
+export const FUNCTION_MAX_DURATION_S = 225;
+export const BROWSER_TIMEOUT_MS = 240_000;
 
 export const ALLOWED_ORIGINS = [
   'https://zeikar.dev',

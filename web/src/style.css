@@ -256,14 +256,11 @@ select:hover,
   stroke-linejoin: round;
 }
 
-.text-field {
-  position: relative;
-}
 textarea {
   display: block;
   width: 100%;
   min-height: 9.5rem;
-  padding: 0.9rem 1rem 2rem;
+  padding: 0.9rem 1rem;
   border: 1px solid var(--line-strong);
   background: color-mix(in srgb, var(--void) 70%, var(--deep));
   font-size: 1.375rem;
@@ -277,14 +274,13 @@ textarea:focus-visible {
   outline-offset: 0;
 }
 .count {
-  position: absolute;
-  right: 0.85rem;
-  bottom: 0.6rem;
+  display: block;
+  margin-top: 0.35rem;
   color: var(--dim);
   font-family: var(--mono);
   font-size: 0.75rem;
   font-stretch: 87.5%;
-  pointer-events: none;
+  text-align: right;
 }
 .count.over {
   color: var(--error);
@@ -423,7 +419,7 @@ mark.as-written {
 .listen {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: 0.35rem 0.875rem;
 }
 .listen-button {
@@ -440,8 +436,13 @@ mark.as-written {
   font-weight: 600;
   cursor: pointer;
 }
-.listen-button:hover {
+.listen-button:hover,
+.listen-button.playing {
   border-color: var(--signal);
+}
+.listen-button.playing .icon-play,
+.listen-button:not(.playing) .icon-stop {
+  display: none;
 }
 /* As wide as the longer label, so the IPA doesn't shift when it turns into Stop. */
 .listen-label {
@@ -452,12 +453,22 @@ mark.as-written {
 .ipa {
   font-family: system-ui, sans-serif;
   color: var(--text-2);
+  line-height: 1.5;
+  /* Puts the first line level with the button's label. */
+  padding-top: calc((2.75rem - 1.5em) / 2);
+}
+.ipa span {
+  display: inline-block;
+  max-width: 100%;
   overflow-wrap: anywhere;
 }
 .listen-note {
   grid-column: 1 / -1;
   color: var(--dim);
   font-size: 0.875rem;
+}
+.listen-note.failed {
+  color: var(--error);
 }
 
 .verdict {
@@ -1060,6 +1071,18 @@ mark.as-written {
   }
   .signal {
     height: 3.25rem;
+  }
+  /* The note beside the button, and the IPA on lines of its own. */
+  .listen {
+    align-items: center;
+  }
+  .listen-note {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ipa {
+    grid-column: 1 / -1;
+    padding-top: 0.25rem;
   }
   .cards {
     grid-template-columns: minmax(0, 1fr);

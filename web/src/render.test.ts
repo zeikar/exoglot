@@ -75,7 +75,7 @@ describe('listening', () => {
     expect(targets.result.contains(button())).toBe(true);
     expect(button()!.dataset.ipa).toBe('wɛl ˈŋa.ti ˈka.mɛ.i.ɛ |');
     expect(text(document.querySelector('.ipa'))).toBe('wɛl ˈŋa.ti ˈka.mɛ.i.ɛ');
-    expect(text(document.querySelector('.listen-note'))).toContain('Synthetic voice');
+    expect(text(document.querySelector('.listen-note'))).toBe('Approximate synthetic voice');
   });
 
   it("puts it with the words when the Na'vi is the input", () => {
@@ -269,7 +269,7 @@ describe('failures', () => {
 
   it('shows a timeout', () => {
     show({ kind: 'failure', failure: { kind: 'timeout' } });
-    expect(text(targets.result.querySelector('[data-failure="timeout"]'))).toContain('No answer from the translator after 2 minutes');
+    expect(text(targets.result.querySelector('[data-failure="timeout"]'))).toContain('No answer from the translator after 4 minutes');
   });
 
   it('clears a previous result while loading', () => {

@@ -1,13 +1,21 @@
-// Speaks Na'vi IPA. The voice is eSpeak NG (GPL) in its own worker under public/speech/, loaded on the
-// first use; only messages cross over, so none of it is in the page's bundle.
+// Speaks Na'vi IPA. The voice is eSpeak NG (GPL) in its own worker under public/speech/, loaded
+// with the first sound asked for; only messages cross over, so none of it is in the page's bundle.
+
+export interface Sound {
+  rate: number;
+  samples: Float32Array<ArrayBuffer>;
+}
 
 export interface Speaker {
-  // Resolves when the sound has ended or was stopped; rejects when it could not be made.
-  speak(ipa: string): Promise<void>;
+  // Makes the sound without playing it; `speak` then plays the same one at once.
+  prepare(ipa: string): Promise<Sound>;
+  // Resolves when the sound has ended or was stopped; rejects when it could not be made. `onStart`
+  // gets a function that says how much of the sound has played, 0 to 1.
+  speak(ipa: string, onStart?: (progress: () => number) => void): Promise<void>;
   stop(): void;
 }
 
-type Reply = { id: number; rate: number; samples: Float32Array<ArrayBuffer> } | { id: number; error: string };
+type Reply = ({ id: number } & Sound) | { id: number; error: string };
 
 export function createSpeaker(workerUrl: string): Speaker {
   let worker: Worker | null = null;
@@ -15,8 +23,22 @@ export function createSpeaker(workerUrl: string): Speaker {
   let lastId = 0;
   // Ends the sound being made or played.
   let finish: (() => void) | null = null;
+  // The last sound asked for, kept so that showing it and playing it make it once.
+  let last: { ipa: string; sound: Promise<Sound> } | null = null;
 
-  function samplesOf(ipa: string, id: number): Promise<Extract<Reply, { rate: number }>> {
+  // Async, so that a browser that can't start the worker is a rejection too.
+  async function prepare(ipa: string): Promise<Sound> {
+    if (last?.ipa === ipa) return last.sound;
+    const made = { ipa, sound: samplesOf(ipa, ++lastId) };
+    last = made;
+    // A failure is not kept: the next call tries again.
+    made.sound.catch(() => {
+      if (last === made) last = null;
+    });
+    return made.sound;
+  }
+
+  function samplesOf(ipa: string, id: number): Promise<Sound> {
     worker ??= new Worker(workerUrl, { type: 'module' });
     const current = worker;
     return new Promise((resolve, reject) => {
@@ -52,17 +74,17 @@ export function createSpeaker(workerUrl: string): Speaker {
   }
 
   return {
+    prepare,
     stop,
-    async speak(ipa) {
+    async speak(ipa, onStart) {
       stop();
-      const id = ++lastId;
       let stopped = false;
       finish = () => (stopped = true);
       // Safari starts audio only from the click itself, so this comes before anything is awaited.
       context ??= new AudioContext();
       const audio = context;
       const resumed = audio.resume();
-      const { rate, samples } = await samplesOf(ipa, id);
+      const { rate, samples } = await prepare(ipa);
       await resumed;
       if (stopped) return;
       const buffer = audio.createBuffer(1, samples.length, rate);
@@ -74,6 +96,8 @@ export function createSpeaker(workerUrl: string): Speaker {
         source.onended = () => resolve();
         finish = () => source.stop();
         source.start();
+        const startedAt = audio.currentTime;
+        onStart?.(() => Math.min(1, (audio.currentTime - startedAt) / buffer.duration));
       });
     },
   };

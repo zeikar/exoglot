@@ -16,7 +16,7 @@ export type View =
   | { kind: 'failure'; failure: ApiFailure };
 
 export const LISTEN = 'Listen';
-export const LISTEN_NOTE = 'Synthetic voice, approximate pronunciation';
+export const LISTEN_NOTE = 'Approximate synthetic voice';
 
 export interface Targets {
   result: HTMLElement;
@@ -61,6 +61,7 @@ const ICONS = {
   alert: 'M8 2.5l6 11H2z M8 6.5v3.5 M8 11.8v.2',
   chevron: 'M4 6l4 4 4-4',
   play: 'M5 3l8 5-8 5z',
+  stop: 'M4 4h8v8H4z',
 } as const;
 
 function icon(name: keyof typeof ICONS): SVGSVGElement {
@@ -438,8 +439,9 @@ function listen(cards: WordCard[]) {
   return h(
     'div',
     { class: 'listen' },
-    h('button', { type: 'button', class: 'listen-button', 'data-ipa': spoken }, icon('play'), h('span', { class: 'listen-label' }, LISTEN)),
-    h('p', { class: 'ipa' }, shown),
+    h('button', { type: 'button', class: 'listen-button', 'data-ipa': spoken }, icon('play'), icon('stop'), h('span', { class: 'listen-label' }, LISTEN)),
+    // A line breaks between words only, not at the dots inside one.
+    h('p', { class: 'ipa' }, ...shown.split(' ').flatMap((word) => [h('span', {}, word), ' '])),
     h('p', { class: 'listen-note' }, LISTEN_NOTE),
   );
 }
@@ -653,7 +655,7 @@ export function render(view: View, targets: Targets, options: RenderOptions): st
     case 'loading':
       targets.result.setAttribute('aria-busy', 'true');
       targets.result.replaceChildren(
-        h('div', { class: 'empty loading' }, h('p', { class: 'empty-lead' }, 'Translating…'), h('p', {}, 'Checking each word against the dictionary.')),
+        h('div', { class: 'empty loading' }, h('p', { class: 'empty-lead' }, 'Translating…'), h('p', {}, 'Checking each word against the dictionary. A long text can take a minute or two.')),
       );
       return 'Translating.';
     case 'failure': {

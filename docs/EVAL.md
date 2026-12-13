@@ -71,7 +71,7 @@ All four runs used `gpt-5.6-terra` with the ungrounded prompt (`src/core/prompt.
 
 ### The call deadline: 20 s, then 45 s
 
-The runs first went out with a 20 s deadline per model call (`LLM_TIMEOUT_MS`). It cut off 14 of the 58 human to Na'vi generations (10 of 40 Frommer rows, 4 of 18 probes) and none of the 68 Na'vi to human ones. A human to Na'vi answer took 717 output tokens on average (median 689, at most 1,288), most of them reasoning even at effort `low`, against 61 for the reverse direction, so the deadline was cutting off the model mid-answer rather than catching a failure. The deadline is now 45 s, and the nesting in `src/config.ts` moved with it (pipeline 100 s, function 110 s, browser 120 s).
+The runs first went out with a 20 s deadline per model call (`LLM_TIMEOUT_MS`). It cut off 14 of the 58 human to Na'vi generations (10 of 40 Frommer rows, 4 of 18 probes) and none of the 68 Na'vi to human ones. A human to Na'vi answer took 717 output tokens on average (median 689, at most 1,288), most of them reasoning even at effort `low`, against 61 for the reverse direction, so the deadline was cutting off the model mid-answer rather than catching a failure. The deadline went up to 45 s, and the nesting in `src/config.ts` with it (pipeline 100 s, function 110 s, browser 120 s); both went up again for long texts ("Long inputs").
 
 The 14 rows' timed-out calls were sent again: every answered call stayed in the cache, so the human to Na'vi and probe runs were repeated with the same commands and only those rows changed. The two Na'vi to human runs had no timeout and are unchanged. At 45 s no call timed out. Three calls (`recent-058`, `probe-010`, `probe-015`) instead stopped at the 1,500-token output limit (`incomplete`) and count as failed rows.
 
@@ -192,7 +192,7 @@ The grounded prompt (`src/core/prompt.ts`, `src/core/pipeline.ts`) is what the t
 
 The model is told that the entries are a part of the dictionary picked for the input, not all of it, so a concept missing from them is not thereby missing from Na'vi; that it may use an unlisted word only if it is sure the word exists and means what is needed; never to coin one; and to list any concept it found no word for under `untranslatable`. Held-out and recent rows never enter a prompt: the example pool is the 20 train rows (`src/core/examples.test.ts`).
 
-Same settings as the baseline: reasoning effort `low`, 1,500 output tokens at most, 45 s per generation. The judge is `gpt-5.6-terra` for every run, the `gpt-5.6-luna` ones included, so the verdicts compare. Every call reported the model it was asked for. The validator changed once, before the current prompt's runs: a dictionary phrase claimed word by word is accepted (Known issues).
+Same settings as the baseline: reasoning effort `low`, 1,500 output tokens at most, 45 s per generation (production allows more since 2026-12-13, "Long inputs" below). The judge is `gpt-5.6-terra` for every run, the `gpt-5.6-luna` ones included, so the verdicts compare. Every call reported the model it was asked for. The validator changed once, before the current prompt's runs: a dictionary phrase claimed word by word is accepted (Known issues).
 
 Every number below is from runs on 2026-12-12 (UTC), the current prompt's on 2026-12-13, with the current judge rubric, which answers `unresolved` only for readings that fit the sentence's grammar. They span four prompts. The *older prompt* is the rules block that writes `u` for `ù` and tells the model to claim the unspoken `ay-` of a short plural (`sute`: lemma `tute`, claims `ay-`). The *`surface` prompt* adds the first two fixes listed under Known issues: a token's `surface` is copied letter for letter from the sentence, and retrieval reads an input word that is also a gloss's sense as English. The *`kame` prompt* adds one rule on `kame` against `tse'a`. The *current prompt* extends that rule to a bare *I see you* in any language and adds one on the two words for "welcome" (both in Known issues). Only terra's English to Na'vi run and terra's probes were run on the current, `kame` and `surface` prompts (rows labelled `terra`, `terra, kame` and `terra, surface`); the two earliest terra English to Na'vi trials (`terra, older 1` and `terra, older 2`), the earliest terra probes, every luna run and both Na'vi to human directions are on the older prompt. Where a newer run replaced a result file, the earlier file is in git history (`eval/results/` at commit 256dab2 for the `kame` prompt, 6f94fbb for the `surface` prompt, f734417 for the older one). The two grounded runs of 2026-12-11 (before the `surface` prompt's fixes) are described under "One run is noisy" below and are not in the tables. `gpt-5.6-luna` ran the same four runs, the plan's optional comparison. `terra` and `luna` below are short for the two models.
 
@@ -377,7 +377,7 @@ The `kame` run's two invented words are in gap probes that flagged their gap cor
 
 ### One repair
 
-When a first Na'vi answer has any error, the model is asked once more (`toNavi` in `src/core/pipeline.ts`): the same request, then its own answer, what the analyzer found, and for a misspelled or misdescribed word the readings the analyzer has, with their glosses (`repairContent` in `src/core/prompt.ts`). The second answer is checked the same way and used only if it got further (validated, then a sentence, then a draft) or has fewer errors at the same stage; otherwise, or if the second call fails or passes its 25 s deadline or Reykunyu can't check its answer, the first answer stands (a refused API key fails the request, as it does on a first call). An answer with no word in it, and one Reykunyu could not check, is not sent back, and a first call that fails (the output limit) is not repaired.
+When a first Na'vi answer has any error, the model is asked once more (`toNavi` in `src/core/pipeline.ts`): the same request, then its own answer, what the analyzer found, and for a misspelled or misdescribed word the readings the analyzer has, with their glosses (`repairContent` in `src/core/prompt.ts`). The second answer is checked the same way and used only if it got further (validated, then a sentence, then a draft) or has fewer errors at the same stage; otherwise, or if the second call fails or passes its deadline (25 s in this run, 50 s now) or Reykunyu can't check its answer, the first answer stands (a refused API key fails the request, as it does on a first call). An answer with no word in it, and one Reykunyu could not check, is not sent back, and a first call that fails (the output limit) is not repaired.
 
 Run 2026-12-13 on the current prompt. The first answers are the ones in the tables above, replayed from the cache, so before and after are the same draw and the difference is the repair alone:
 
@@ -410,6 +410,23 @@ The repair's wording was written before this run and not changed after it. A rep
 | `medium` | 24/40 | 34/40 | 31 / 2 / 2 / 5 / 0 | 5,297 | 14.6 s / 35.3 s |
 
 More reasoning did not write better Na'vi: `medium` makes the same kinds of error (`pengiv`, `tsuniv`, `tsalik`, a lemma claimed by its surface). One run each can't rank them, but nothing here pays for 6 more seconds, so production stays at `low`. `medium` had no row at the output limit, with a limit 2.7 times as high.
+
+### Long inputs
+
+The scored sentences are short (109 characters at most), and the first limits, 1,500 output tokens and 45 s a generation, were set by them. The page took 300 characters then, and English texts of 214 to 222 characters failed every time (6 of 6, three of them through the page), all at the output limit. On 2026-12-13 the limits went up to 10,000 output tokens, 120 s a generation, 50 s a repair and 25 s (from 15) for the keyword call, and the input cap came down to 200 characters. Single calls outside the harness and its ledger, each text once, at limits of 6,000 tokens and 75 s or more:
+
+| input | characters | first answer | repair | whole translation |
+| --- | --- | --- | --- | --- |
+| English | 303, 304, 307 | 2,606 to 3,867 tokens, 30 to 46 s | 1,481 to 2,042 tokens, 11 to 21 s | 53 to 60 s |
+| English | 218 | 3,376 tokens, 42 s | 1,216 tokens, 10 s | 55 s |
+| Korean | 117 | 4,184 tokens, 51 s | 1,604 tokens, 15 s | 75 s |
+| Korean | 242 | 5,121 tokens, 61 s | 2,573 tokens, 22 s | 98 s |
+| Korean | 287 | 4,824 tokens, 54 s | 2,629 tokens, 21 s | 89 s |
+| Japanese | 194 | 6,521 tokens, 75 s | 2,821 tokens, 23 s | 110 s |
+
+All eight needed the repair and validated after it; what they mean was not judged. A Korean text of exactly 300 characters failed in the keyword call, at the 15 s deadline it had then (the other four took 5 to 11 s), which is one reason the cap came down rather than the limits going up further. The other is the wait, and about 20,000 tokens for the Korean and Japanese texts where a sentence takes 5,000.
+
+The output limit is part of the eval's cache key, so the next run sends every call again. It is also what a call reserves from the budget until it answers, so a run stops further short of its `--max-tokens` than before, and the worst case the plan prints is far above what a run uses. The published runs were made at 1,500 tokens (4,000 for `medium`) and 45 s. An answer that finished under them is not touched by a higher limit, so of the current prompt's rows only `heldout-045`, cut off at 1,500, could come out otherwise.
 
 ### Prompt size, cache and tokens
 

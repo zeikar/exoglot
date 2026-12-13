@@ -47,10 +47,10 @@ describe('handler', () => {
     expect(await errorCode(res)).toBe('method_not_allowed');
   });
 
-  it('caps the text at 300 characters, after normalizing', async () => {
+  it('caps the text at 200 characters, after normalizing', async () => {
     const { post, translate } = setup();
-    expect((await post({ ...good, text: 'a'.repeat(301) })).status).toBe(400);
-    expect((await post({ ...good, text: 'a'.repeat(300) })).status).toBe(200);
+    expect((await post({ ...good, text: 'a'.repeat(201) })).status).toBe(400);
+    expect((await post({ ...good, text: 'a'.repeat(200) })).status).toBe(200);
     expect(translate).toHaveBeenCalledTimes(1);
   });
 

@@ -18,10 +18,14 @@ class FakeWorker extends EventTarget {
 }
 
 const started: { onended: (() => void) | null; stop: () => void }[] = [];
+const played = { now: 10 };
 class FakeContext {
+  get currentTime() {
+    return played.now;
+  }
   destination = {};
   resume = async () => {};
-  createBuffer = () => ({ copyToChannel: () => {} });
+  createBuffer = (_: number, length: number, rate: number) => ({ duration: length / rate, copyToChannel: () => {} });
   createBufferSource() {
     const source = { buffer: null, onended: null as (() => void) | null, connect: () => {}, start: () => started.push(source), stop: () => source.onended?.() };
     return source;
@@ -52,6 +56,25 @@ describe('createSpeaker', () => {
     }
     expect(FakeWorker.all).toHaveLength(1);
     expect(started).toHaveLength(2);
+  });
+
+  it('plays the sound it prepared without making it again, and tells how far it is', async () => {
+    const speaker = createSpeaker('worker.js');
+    const prepared = speaker.prepare('a');
+    expect(FakeWorker.all[0]!.sent).toHaveLength(1);
+    FakeWorker.all[0]!.reply({ rate: 100, samples: new Float32Array(200) });
+    expect((await prepared).samples).toHaveLength(200);
+    let progress = () => -1;
+    const done = speaker.speak('a', (p) => (progress = p));
+    await settle();
+    expect(FakeWorker.all[0]!.sent).toHaveLength(1);
+    expect(progress()).toBe(0);
+    played.now += 1;
+    expect(progress()).toBe(0.5);
+    played.now += 5;
+    expect(progress()).toBe(1);
+    started[0]!.onended!();
+    await done;
   });
 
   it('plays nothing when stopped while it loads, and stops a sound that plays', async () => {

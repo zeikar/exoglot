@@ -1,11 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ApiOutcome, TranslateRequest } from './api.ts';
 import * as fx from './fixtures.ts';
+import type { Sound } from './speech.ts';
 import { NOTICE, mountApp, readouts, scriptLanguage } from './main.ts';
+
+// happy-dom has no canvas, so the strip is its own test (waveform.test.ts); here, what it is told.
+const strip = vi.hoisted(() => ({ setSeed: vi.fn(), setSound: vi.fn(), setProgress: vi.fn(), setBusy: vi.fn() }));
+vi.mock('./waveform.ts', async (original) => ({ ...(await original<typeof import('./waveform.ts')>()), createWaveform: () => strip }));
 
 let calls: TranslateRequest[];
 let answer: (outcome: ApiOutcome) => void;
 let spoken: string[];
+let prepared: string[];
+let prepare: () => Promise<Sound>;
+let startSound: (progress: () => number) => void;
 let endSound: (error?: Error) => void;
 const stop = vi.fn();
 
@@ -13,6 +21,8 @@ function mount() {
   document.body.innerHTML = '<main id="root"></main>';
   calls = [];
   spoken = [];
+  prepared = [];
+  prepare = async () => ({ rate: 22050, samples: new Float32Array(8) });
   stop.mockClear();
   mountApp(document.getElementById('root')!, {
     translate: (request) => {
@@ -20,8 +30,13 @@ function mount() {
       return new Promise<ApiOutcome>((resolve) => (answer = resolve));
     },
     speaker: {
-      speak: (ipa) => {
+      prepare: (ipa) => {
+        prepared.push(ipa);
+        return prepare();
+      },
+      speak: (ipa, onStart) => {
         spoken.push(ipa);
+        startSound = (progress) => onStart?.(progress);
         return new Promise((resolve, reject) => (endSound = (error) => (error ? reject(error) : resolve())));
       },
       stop,
@@ -65,15 +80,15 @@ describe('before anything is submitted', () => {
     expect($('#submit').textContent).toBe('Translate');
   });
 
-  it('counts characters against the 300 cap', () => {
-    expect($('#count').textContent).toBe('0 / 300');
+  it('counts characters against the 200 cap', () => {
+    expect($('#count').textContent).toBe('0 / 200');
     type('Oel ngati kameie');
-    expect($('#count').textContent).toBe('16 / 300');
-    type('a'.repeat(301));
+    expect($('#count').textContent).toBe('16 / 200');
+    type('a'.repeat(201));
     expect($('#count').classList.contains('over')).toBe(true);
     submit();
     expect(calls).toHaveLength(0);
-    expect($('#input-error').textContent).toBe('Shorten the text to 300 characters or fewer.');
+    expect($('#input-error').textContent).toBe('Shorten the text to 200 characters or fewer.');
   });
 
   it('lists the registered languages and Na\'vi on both sides', () => {
@@ -187,7 +202,7 @@ describe('submitting', () => {
     submit();
     expect(calls).toEqual([{ text: '만나서 반가워요.', source: 'ko', target: 'navi' }]);
     expect(textarea().value).toBe('만나서 반가워요.');
-    expect($('#count').textContent).toBe('9 / 300');
+    expect($('#count').textContent).toBe('9 / 200');
     expect($('#input-error').hidden).toBe(true);
   });
 
@@ -197,7 +212,7 @@ describe('submitting', () => {
     await settle();
     $('#swap').click();
     expect(textarea().value).toBe('');
-    expect($('#count').textContent).toBe('0 / 300');
+    expect($('#count').textContent).toBe('0 / 200');
     submit();
     expect(calls[1]).toEqual({ text: 'Oel ngati kameie.', source: 'navi', target: 'en' });
     choose(target(), 'ko');
@@ -296,9 +311,11 @@ describe('listening', () => {
     button().click();
     expect(spoken).toEqual(['wɛl ˈŋa.ti ˈka.mɛ.i.ɛ |']);
     expect(button().textContent).toBe('Stop');
+    expect(button().classList.contains('playing')).toBe(true);
     endSound();
     await settle();
     expect(button().textContent).toBe('Listen');
+    expect(button().classList.contains('playing')).toBe(false);
   });
 
   it('stops on a second click, and when a new translation starts', async () => {
@@ -328,6 +345,60 @@ describe('listening', () => {
     expect(button().textContent).toBe('Listen');
   });
 
+  it('makes the sound once there is a result, and again on a click only if that failed', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await showResult();
+    expect(prepared).toEqual(['wɛl ˈŋa.ti ˈka.mɛ.i.ɛ |']);
+    button().click();
+    expect(prepared).toHaveLength(1);
+    prepare = async () => Promise.reject(new Error('no voice'));
+    await showResult();
+    expect(prepared).toHaveLength(2);
+    expect($('.listen-note').textContent).toBe('Approximate synthetic voice');
+    button().click();
+    expect(prepared).toHaveLength(3);
+    log.mockRestore();
+  });
+
+  it('shows the sound in the strip, and how far it is while it plays', async () => {
+    const sound = { rate: 22050, samples: new Float32Array(8) };
+    prepare = async () => sound;
+    strip.setSound.mockClear();
+    await showResult();
+    expect(strip.setSound).toHaveBeenCalledExactlyOnceWith(sound);
+    button().click();
+    const progress = () => 0.5;
+    startSound(progress);
+    expect(strip.setProgress).toHaveBeenLastCalledWith(progress);
+    endSound();
+    await settle();
+    expect(strip.setProgress).toHaveBeenLastCalledWith(null);
+    button().click();
+    startSound(progress);
+    button().click();
+    expect(strip.setProgress).toHaveBeenLastCalledWith(null);
+  });
+
+  it('does not show a sound that arrives after a new translation started', async () => {
+    let arrive = (_: Sound) => {};
+    prepare = () => new Promise((resolve) => (arrive = resolve));
+    strip.setSound.mockClear();
+    await showResult();
+    submit();
+    arrive({ rate: 22050, samples: new Float32Array(8) });
+    await settle();
+    expect(strip.setSound).not.toHaveBeenCalled();
+  });
+
+  it('makes no sound for a result that has no listen button', async () => {
+    type('x');
+    submit();
+    answer({ ok: true, result: fx.draftUnknown });
+    await settle();
+    expect(button()).toBeNull();
+    expect(prepared).toEqual([]);
+  });
+
   it('says so when the voice fails', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     await showResult();
@@ -335,9 +406,10 @@ describe('listening', () => {
     endSound(new Error('no voice'));
     await settle();
     expect($('.listen-note').textContent).toContain("Couldn't play the voice");
+    expect($('.listen-note').classList.contains('failed')).toBe(true);
     expect(button().textContent).toBe('Listen');
     button().click();
-    expect($('.listen-note').textContent).toContain('Synthetic voice');
+    expect($('.listen-note').textContent).toBe('Approximate synthetic voice');
     log.mockRestore();
   });
 });

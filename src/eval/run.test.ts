@@ -240,7 +240,10 @@ describe("Na'vi to human rows", () => {
   it('withholds the Korean verdict of a withheld translation without asking the judge', async () => {
     // The model drops the placeholder standing for the unknown word, so the translation is withheld.
     const { seam, calls } = fakeSeam(korean);
-    const record = (await workRow(naviteri('zorkanit', 'Something.'), seam, spec('from_navi', 'ko'))) as FromNaviRecord;
+    const evalFile = new URL('../../test/fixtures/reykunyu/eval.json', import.meta.url);
+    const recorded = new ReykunyuMorphology(diskCache(evalFile, null).source);
+    const row = naviteri("Polpxaya 'itu lu ngar?", 'How many children do you have?');
+    const record = (await workRow(row, seam, { ...spec('from_navi', 'ko'), morphology: recorded })) as FromNaviRecord;
     expect(calls).toEqual(['translation']);
     expect(record.result).toMatchObject({ status: 'unvalidated' });
     expect(record.result).not.toHaveProperty('translation');

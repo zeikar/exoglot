@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ApiOutcome, TranslateRequest } from './api.ts';
 import * as fx from './fixtures.ts';
-import { NOTICE, mountApp, readouts } from './main.ts';
+import { NOTICE, mountApp, readouts, scriptLanguage } from './main.ts';
 
 let calls: TranslateRequest[];
 let answer: (outcome: ApiOutcome) => void;
@@ -174,6 +174,72 @@ describe('submitting', () => {
     submit();
     expect(calls).toHaveLength(0);
     expect($('#input-error').textContent).toBe('Type something to translate.');
+  });
+});
+
+describe('text in another script than the chosen language', () => {
+  it('reads the language off the script, and leaves Latin text and the odd foreign name alone', () => {
+    expect(scriptLanguage('배고파', 'navi')).toBe('ko');
+    expect(scriptLanguage('お腹が空いた', 'en')).toBe('ja');
+    expect(scriptLanguage('我饿了', 'en')).toBe('zh');
+    expect(scriptLanguage('東京', 'ja')).toBe('ja');
+    expect(scriptLanguage('大韓民國 만세', 'ko')).toBe('ko');
+    expect(scriptLanguage('我爱の你们', 'zh')).toBe('zh');
+    expect(scriptLanguage('お腹が空いた', 'zh')).toBe('ja');
+    expect(scriptLanguage('東京大学に行く', 'zh')).toBe('ja');
+    expect(scriptLanguage('Oel ngati kameie', 'en')).toBeNull();
+    expect(scriptLanguage('Oel ngati kameie, ma 민수', 'navi')).toBeNull();
+    expect(scriptLanguage('', 'navi')).toBeNull();
+  });
+
+  it('offers to translate from that language, and does it in one press', () => {
+    choose(source(), 'navi');
+    type('배고파');
+    expect($('#script-hint').hidden).toBe(false);
+    expect($('#script-hint').textContent).toBe('This looks like Korean. Translate from Korean');
+    $('#script-switch').click();
+    expect(calls).toEqual([{ text: '배고파', source: 'ko', target: 'navi' }]);
+    expect([source().value, target().value]).toEqual(['ko', 'navi']);
+    expect($('#script-hint').hidden).toBe(true);
+    expect(document.activeElement).toBe($('#submit'));
+  });
+
+  it("goes by the pair's human side, so kanji typed as Na'vi reads as Japanese there", () => {
+    choose(source(), 'ja');
+    choose(source(), 'navi');
+    expect([source().value, target().value]).toEqual(['navi', 'ja']);
+    type('東京大学');
+    expect($('#script-switch').textContent).toBe('Translate from Japanese');
+  });
+
+  it('announces the suggestion in the live region', async () => {
+    vi.useFakeTimers();
+    try {
+      type('배고파');
+      await vi.advanceTimersByTimeAsync(200);
+      expect($('#live').textContent).toBe('This looks like Korean.');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('waits for the request under way, and says so', () => {
+    type('배고파');
+    submit();
+    expect($('#script-switch').getAttribute('aria-disabled')).toBe('true');
+    $('#script-switch').click();
+    expect(calls).toHaveLength(1);
+    expect(source().value).toBe('en');
+  });
+
+  it('goes away when the text or the language changes to match', () => {
+    type('배고파');
+    expect($('#script-hint').hidden).toBe(false);
+    choose(source(), 'ko');
+    expect($('#script-hint').hidden).toBe(true);
+    choose(source(), 'en');
+    type('hungry');
+    expect($('#script-hint').hidden).toBe(true);
   });
 });
 

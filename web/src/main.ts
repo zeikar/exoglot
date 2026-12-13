@@ -25,6 +25,22 @@ const PLACEHOLDER: Record<string, string> = {
   [NAVI]: 'Oel ngati kameie.',
 };
 
+// The language a text's own script gives away, or null. Latin letters are left alone: Na'vi and
+// most of the languages share them. `human` is the pair's human language, which settles text that
+// could be more than one: Han alone is Japanese, and Hanja beside Hangul Korean, if that is chosen.
+export function scriptLanguage(text: string, human: string): string | null {
+  const count = (script: RegExp) => text.match(script)?.length ?? 0;
+  const hangul = count(/\p{Script=Hangul}/gu);
+  const kana = count(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu);
+  const han = count(/\p{Script=Han}/gu);
+  // A foreign name inside a sentence is not a wrong choice of language.
+  if (hangul + kana + han <= count(/\p{Script=Latin}/gu)) return null;
+  if (hangul >= kana + han || (human === 'ko' && hangul > 0)) return 'ko';
+  // A の or two in Chinese is a flourish; Japanese sentences carry more kana.
+  if (human === 'zh' && han > 3 * kana) return 'zh';
+  return kana > 0 || human === 'ja' ? 'ja' : 'zh';
+}
+
 export interface AppDeps {
   translate(request: TranslateRequest): Promise<ApiOutcome>;
   // Wide screens show the word cards open; narrow ones as rows that open on tap.
@@ -49,6 +65,7 @@ const TEMPLATE = `
     <span class="count" id="count"></span>
   </div>
   <p class="notice" id="notice"></p>
+  <p class="script-hint" id="script-hint" hidden><span id="script-hint-text"></span> <button type="button" id="script-switch"></button></p>
   <p class="input-error" id="input-error" role="alert" hidden></p>
   <button type="submit" class="submit" id="submit">Translate</button>
 </form>
@@ -82,6 +99,8 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
   const textarea = $<HTMLTextAreaElement>('text');
   const count = $('count');
   const inputError = $('input-error');
+  const scriptHint = $('script-hint');
+  const scriptSwitch = $<HTMLButtonElement>('script-switch');
   const submit = $<HTMLButtonElement>('submit');
   const live = $('live');
   const targets = { result: $('result'), words: $('words') };
@@ -109,7 +128,29 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     lastHuman = pair.source === NAVI ? pair.target : pair.source;
     textarea.lang = pair.source === NAVI ? NAVI_LANG : pair.source;
     textarea.placeholder = PLACEHOLDER[pair.source] ?? '';
+    updateScriptHint();
   }
+
+  // Offers the language the text is written in when another one is chosen.
+  let suggested: string | null = null;
+  function updateScriptHint() {
+    const found = scriptLanguage(normalize(textarea.value), lastHuman);
+    const next = found === pair.source ? null : found;
+    if (next === suggested) return;
+    suggested = next;
+    scriptHint.hidden = next === null;
+    const name = languageNames.find((l) => l.code === next)?.name ?? '';
+    $('script-hint-text').textContent = next ? `This looks like ${name}.` : '';
+    scriptSwitch.textContent = next ? `Translate from ${name}` : '';
+    if (next) announce(`This looks like ${name}.`);
+  }
+  scriptSwitch.addEventListener('click', () => {
+    if (loading || suggested === null) return;
+    setPair({ source: suggested, target: NAVI });
+    // The button is hidden now, so focus moves to the one that does the same.
+    submit.focus();
+    form.requestSubmit();
+  });
   // One side is always Na'vi: a human language on one side puts Na'vi on the other.
   source.addEventListener('change', () => {
     const s = source.value;
@@ -127,7 +168,10 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     count.classList.toggle('over', n > INPUT_CAP);
     if (!inputError.hidden && n > 0 && n <= INPUT_CAP) inputError.hidden = true;
   }
-  textarea.addEventListener('input', updateCount);
+  textarea.addEventListener('input', () => {
+    updateCount();
+    updateScriptHint();
+  });
   textarea.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {
       event.preventDefault();
@@ -158,6 +202,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     loading = next;
     // aria-disabled, not disabled, so focus stays on the button; the `loading` guard blocks resubmits.
     submit.setAttribute('aria-disabled', String(next));
+    scriptSwitch.setAttribute('aria-disabled', String(next));
     submit.textContent = next ? 'Translating…' : 'Translate';
     form.setAttribute('aria-busy', String(next));
     waveform.setBusy(next);

@@ -131,6 +131,22 @@ async function fromNavi(text: string, language: LanguageAdapter, deps: PipelineD
     return { ...base, breakdown: cards(validation.errors), status: 'unvalidated', errors: validation.errors, untranslatable: [], unverifiedInput: [] };
   }
 
+  // With every word masked (unknown, misspelt or not Forest) there is nothing to translate, so the
+  // input goes back as written, its hints with it.
+  if (validation.units.every((u, i) => u.kind !== 'word' || masked.spans.some((s) => s.unit === i))) {
+    const restored = restoreSpans(masked.text, masked);
+    if (!restored.ok) throw new Error('the masked input lost its own placeholders');
+    return {
+      ...base,
+      breakdown: cards(validation.errors),
+      status: 'unvalidated',
+      translation: restored.translation,
+      errors: validation.errors,
+      untranslatable: [],
+      unverifiedInput: masked.spans.map((s, i) => ({ unit: s.unit, text: s.text, at: restored.at[i]! })),
+    };
+  }
+
   const { output } = await deps.generate({
     model: deps.model,
     prefix: rulesBlock(),

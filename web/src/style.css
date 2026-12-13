@@ -301,6 +301,24 @@ textarea:focus-visible {
   color: var(--error);
   font-size: 0.875rem;
 }
+.script-hint {
+  font-size: 0.9375rem;
+}
+.script-hint button {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--signal);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.script-hint button[aria-disabled='true'] {
+  color: var(--dim);
+  cursor: progress;
+}
 
 .submit {
   min-height: 3rem;

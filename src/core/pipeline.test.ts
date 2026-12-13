@@ -21,6 +21,11 @@ const withBang: Morphology = {
     return { ok: true, units: [analysis.units[3]!] };
   },
 };
+// A recorded sentence whose first word Reykunyu does not know, beside words it does.
+const evalFile = new URL('../../test/fixtures/reykunyu/eval.json', import.meta.url);
+const MIXED = "Polpxaya 'itu lu ngar?";
+const mixed = new ReykunyuMorphology(diskCache(evalFile, null).source);
+
 const down: Morphology = { analyze: async () => ({ ok: false, failure: { reason: 'timeout', detail: 'stubbed' } }) };
 
 const english = getLanguage('en')!;
@@ -245,39 +250,59 @@ describe('Na\'vi to human', () => {
   });
 
   it('hides an unknown word behind a placeholder and restores it in place', async () => {
-    const { generate, calls } = fake('The ⟦1⟧ is here.');
-    const result = await fromNavi('zorkanit', generate);
+    const { generate, calls } = fake('You have ⟦1⟧ children?');
+    const result = await fromNavi(MIXED, generate, mixed);
     const content = calls[0]!.content;
-    expect(content).toContain('Input:\n⟦1⟧\n\nPlaceholders: ⟦1⟧\n');
+    expect(content).toContain("Input:\n⟦1⟧ 'itu lu ngar?\n\nPlaceholders: ⟦1⟧\n");
     expect(content).toContain('⟦1⟧: not in the dictionary');
-    expect(content).not.toContain('zorkanit');
+    expect(content).not.toContain('Polpxaya');
     expect(result).toMatchObject({
       status: 'unvalidated',
-      translation: 'The zorkanit is here.',
-      unverifiedInput: [{ unit: 0, text: 'zorkanit', at: 4 }],
+      translation: 'You have Polpxaya children?',
+      unverifiedInput: [{ unit: 0, text: 'Polpxaya', at: 9 }],
     });
     expect(result.errors.map((e) => e.code)).toEqual(['unknown_word']);
-    expect(result.breakdown).toEqual([
-      expect.objectContaining({ surface: 'zorkanit', reading: null, unverified: true, errors: [expect.objectContaining({ code: 'unknown_word' })] }),
-    ]);
+    expect(result.breakdown?.[0]).toMatchObject({ surface: 'Polpxaya', reading: null, unverified: true, errors: [{ code: 'unknown_word' }] });
+    expect(result.breakdown?.slice(1).map((c) => c.unverified)).toEqual([false, false, false]);
+  });
+
+  it('returns an input of only unknown words as written, with no model call', async () => {
+    const { generate, calls } = fake('never used');
+    const result = await fromNavi('zorkanit', generate);
+    expect(calls).toHaveLength(0);
+    expect(result).toMatchObject({
+      status: 'unvalidated',
+      translation: 'zorkanit',
+      errors: [expect.objectContaining({ code: 'unknown_word', unit: 0 })],
+      untranslatable: [],
+      unverifiedInput: [{ unit: 0, text: 'zorkanit', at: 0 }],
+      breakdown: [{ surface: 'zorkanit', reading: null, unverified: true }],
+    });
+  });
+
+  it('does the same for a misspelt word alone, and keeps its hint', async () => {
+    const { generate, calls } = fake('never used');
+    const result = await fromNavi('kaeiyme', generate);
+    expect(calls).toHaveLength(0);
+    expect(result).toMatchObject({ translation: 'kaeiyme', errors: [{ code: 'corrected_form', hint: expect.stringContaining('kameie') }] });
   });
 
   it('marks the card of a withheld span unverified too', async () => {
     const { generate } = fake('The thing is here.');
-    const result = await fromNavi('zorkanit', generate);
-    expect(result.breakdown).toEqual([expect.objectContaining({ surface: 'zorkanit', unverified: true })]);
+    const result = await fromNavi(MIXED, generate, mixed);
+    expect(result.breakdown?.[0]).toMatchObject({ surface: 'Polpxaya', unverified: true });
   });
 
   it.each([
     ['drops the placeholder', 'The thing is here.', 'lost'],
     ['repeats it', 'The ⟦1⟧ is ⟦1⟧.', 'repeated'],
-    ['writes the word itself', 'The zorkanit is here.', 'lost'],
+    ['writes the word itself', 'The Polpxaya is here.', 'lost'],
     ['writes a guess', 'The sword is here.', 'lost'],
   ])('withholds the translation when the model %s', async (_, sentence, said) => {
     const { generate } = fake(sentence);
-    const result = await fromNavi('zorkanit', generate);
+    const result = await fromNavi(MIXED, generate, mixed);
     expect(result).not.toHaveProperty('translation');
-    expect(result).toMatchObject({ status: 'unvalidated', unverifiedInput: [{ unit: 0, text: 'zorkanit', at: null }] });
+    expect(result).toMatchObject({ status: 'unvalidated', unverifiedInput: [{ unit: 0, text: 'Polpxaya', at: null }] });
     const placeholder = result.errors.filter((e) => e.code === 'placeholder');
     expect(placeholder).toHaveLength(1);
     expect(placeholder[0]).toMatchObject({ unit: 0, message: expect.stringContaining(said) });
@@ -286,7 +311,7 @@ describe('Na\'vi to human', () => {
 
   it('withholds the translation when the model invents a placeholder', async () => {
     const { generate } = fake('The ⟦1⟧ and the ⟦2⟧.');
-    const result = await fromNavi('zorkanit', generate);
+    const result = await fromNavi(MIXED, generate, mixed);
     expect(result).not.toHaveProperty('translation');
     expect(result.errors).toContainEqual({ code: 'placeholder', unit: null, message: expect.stringContaining('⟦2⟧') });
   });

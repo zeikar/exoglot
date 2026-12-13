@@ -1,6 +1,7 @@
 # Exoglot: Na'vi Translator
 
-An interspecies translator for *Sawtute* and beyond.
+An interspecies translator for *Sawtute* and beyond.<br>
+*Ralpengyu a Sawtutefpi sì frapofpi.*
 
 **Try it: [zeikar.dev/exoglot](https://zeikar.dev/exoglot/)**
 

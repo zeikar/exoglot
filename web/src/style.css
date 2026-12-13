@@ -170,6 +170,10 @@ a:hover {
   font-weight: 350;
   line-height: 1.6;
 }
+.motto-navi {
+  color: var(--signal);
+  font-size: 0.875em;
+}
 .readouts {
   display: flex;
   flex-wrap: wrap;
@@ -1055,7 +1059,8 @@ mark.as-written {
   .motto {
     padding-left: 0;
     border-left: 0;
-    font-size: 1rem;
+    /* Keeps the English line on one row down to 360px. */
+    font-size: min(1rem, 3.7vw);
   }
   .readouts {
     gap: 0.2rem 1rem;

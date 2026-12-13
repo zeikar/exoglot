@@ -32,7 +32,7 @@ import { latency, type ToNaviRecord } from '../src/eval/metrics.ts';
 import { referenceReport, retrievalReport, runReport, type ReferenceRecord, type RetrievalRecord } from '../src/eval/report.ts';
 import { hasUsableResult, rejudge, workRow, type Row, type RunSpec } from '../src/eval/run.ts';
 import { englishKeywords } from '../src/lang/en.ts';
-import { KEYWORD_SCHEMA_NAME } from '../src/lang/ko.ts';
+import { KEYWORD_SCHEMA_NAME } from '../src/lang/modelKeywords.ts';
 import { promptLine, type LexiconEntry } from '../src/lexicon/format.ts';
 import { retrieve } from '../src/lexicon/retrieve.ts';
 import { diskCache } from '../src/morphology/cache.ts';

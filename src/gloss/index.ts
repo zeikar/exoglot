@@ -1,6 +1,6 @@
 // A language with its own provider gets its glosses; every other gets English, and the provider's
 // own `code` is what the response labels the glosses with. There is none besides English, and
-// Korean glosses are not planned.
+// glosses in other languages are not planned.
 import { en } from './en.ts';
 import type { GlossProvider } from './types.ts';
 

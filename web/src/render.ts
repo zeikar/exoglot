@@ -622,7 +622,7 @@ export function render(view: View, targets: Targets, options: RenderOptions): st
         h(
           'div',
           { class: 'empty' },
-          h('p', { class: 'empty-lead' }, "Type English or Korean to get Na'vi, or paste Na'vi to read it."),
+          h('p', { class: 'empty-lead' }, "Pick your language and type to get Na'vi, or paste Na'vi to read it."),
           h('p', {}, "Every Na'vi word is checked against the Reykunyu dictionary, and each one is broken down into its parts below."),
         ),
       );

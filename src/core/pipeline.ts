@@ -1,7 +1,8 @@
 // One translation, checked once, with no repair. Human-language input is grounded by keyword
 // retrieval from the lexicon and train-split examples; Na'vi input by its own analysis and examples.
 import { glossProviderFor } from '../gloss/index.ts';
-import type { LanguageAdapter } from '../lang/index.ts';
+import type { Keyword, LanguageAdapter } from '../lang/index.ts';
+import { foldNavi } from '../lexicon/format.ts';
 import { retrieve, type Retrieval } from '../lexicon/retrieve.ts';
 import type { Morphology, UpstreamFailure } from '../morphology/types.ts';
 import { validate, type Claim } from '../validate/index.ts';
@@ -28,7 +29,7 @@ export interface Grounding {
   retrieval: Retrieval;
 }
 
-// Every model call of a request goes through `generate`, the Korean keyword call included; the
+// Every model call of a request goes through `generate`, the keyword call included; the
 // time budgets in src/config.ts count that call inside the pipeline deadline.
 export interface PipelineDeps {
   generate: Generate;
@@ -48,10 +49,20 @@ const upstream = (failure: UpstreamFailure): [UpstreamIssue] => [
   { code: 'upstream', unit: null, reason: failure.reason, message: `the dictionary could not check this: ${failure.detail}` },
 ];
 
+// The keywords that stand in the input as whole words: a Na'vi word someone typed, not the English
+// `pay` the model gave for *pagar*, which is also Na'vi for "water". Only Latin letters bound a
+// word, so `ikran` is found in French *l'ikran* and unspaced Japanese, and `pay` is not in *payer*.
+function typedKeywords(keywords: Keyword[], input: string): string {
+  const text = foldNavi(input);
+  const typed = (word: string) =>
+    new RegExp(`(?<!\\p{Script=Latin})${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{Script=Latin})`, 'u').test(text);
+  return keywords.map((k) => foldNavi(k.word)).filter(typed).join(' ');
+}
+
 async function toNavi(text: string, language: LanguageAdapter, deps: PipelineDeps): Promise<ToNaviResult> {
   const input = normalize(text);
   const keywords = await language.keywords(input, deps);
-  const retrieval = retrieve(keywords, input);
+  const retrieval = retrieve(keywords, language.naviWordsFrom === 'keywords' ? typedKeywords(keywords, input) : input);
   deps.onGrounding?.({ keywords: keywords.map((k) => k.word), retrieval });
   const examples = examplesForKeywords(keywords.flatMap((k) => k.forms));
   const { output } = await deps.generate({

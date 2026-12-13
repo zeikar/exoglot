@@ -98,6 +98,28 @@ describe('human to Na\'vi', () => {
     expect(calls[1]!.content).toMatch(/^kame\|v:tr\|/m);
   });
 
+  it("does not read a Spanish word as the Na'vi headword it is spelled like, but finds a Na'vi word the keywords name", async () => {
+    const { generate, calls } = fake('oel ngati kameie', seeYou, [], ['see', 'kame']);
+    await translate({ text: 'Te veo (kame), mi hermana.', direction: 'to_navi', language: getLanguage('es')! }, { generate, morphology: replay, model: MODEL });
+    expect(calls[1]!.content).toContain("Translate from Spanish into Na'vi.");
+    expect(calls[1]!.content).toMatch(/^kame\|v:tr\|/m);
+    expect(calls[1]!.content).not.toMatch(/^(mi|te)\|/m);
+  });
+
+  it("does not read an English keyword as Na'vi unless it stands in the input as a word", async () => {
+    const entries = async (code: string, text: string, keywords: string[]) => {
+      const { generate, calls } = fake('oel ngati kameie', seeYou, [], keywords);
+      await translate({ text, direction: 'to_navi', language: getLanguage(code)! }, { generate, morphology: replay, model: MODEL });
+      return calls[1]!.content;
+    };
+    // Na'vi `pay` is "water" and `run` is "find".
+    expect(await entries('es', 'Tengo que pagar el pescado.', ['pay', 'fish'])).not.toMatch(/^pay\|/m);
+    expect(await entries('fr', 'Je dois payer.', ['pay'])).not.toMatch(/^pay\|/m);
+    expect(await entries('de', 'Er ist weggelaufen.', ['run away'])).not.toMatch(/^run\|/m);
+    expect(await entries('fr', "J'ai vu l'olo'eyktan.", ["olo'eyktan", 'see'])).toMatch(/^olo'eyktan\|/m);
+    expect(await entries('ja', '私はkameが好きです。', ['kame', 'like'])).toMatch(/^kame\|/m);
+  });
+
   it('keeps validated with caseCheck unchecked when the case rule cannot judge the shape', async () => {
     const { generate } = fake('ngati kameie', seeYou.slice(1));
     const result = await toNavi(generate);

@@ -16,6 +16,12 @@ export const NOTICE = "Text you enter is sent to OpenAI and shared to improve it
 const PLACEHOLDER: Record<string, string> = {
   en: 'I see you, my friend.',
   ko: '만나서 반가워요.',
+  es: 'Te veo, amigo mío.',
+  fr: 'Je te vois, mon ami.',
+  de: 'Ich sehe dich, mein Freund.',
+  pt: 'Eu vejo você, meu amigo.',
+  ja: 'お会いできてうれしいです。',
+  zh: '很高兴见到你。',
   [NAVI]: 'Oel ngati kameie.',
 };
 

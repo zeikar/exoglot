@@ -68,6 +68,12 @@ describe('before anything is submitted', () => {
     expect([...source().options].map((o) => [o.value, o.text])).toEqual([
       ['en', 'English'],
       ['ko', '한국어'],
+      ['es', 'Español'],
+      ['fr', 'Français'],
+      ['de', 'Deutsch'],
+      ['pt', 'Português'],
+      ['ja', '日本語'],
+      ['zh', '中文'],
       ['navi', "Na'vi"],
     ]);
     expect([source().value, target().value]).toEqual(['en', 'navi']);

@@ -91,8 +91,9 @@ function englishSenses(keywords: Keyword[]): Set<string> {
   return senses;
 }
 
-// The input's own words are matched against Na'vi headwords, so a Na'vi word typed in it brings
-// its entry. A word that is also a keyword whose form is a gloss's sense is read as English and
+// `input` is the text to look for Na'vi words in: the request's input, or for some languages only
+// the keywords found in it (`naviWordsFrom`). Its words are matched against Na'vi headwords, so a
+// Na'vi word typed in it brings its entry. A word that is also a keyword whose form is a gloss's sense is read as English and
 // skips that match, so English `way` brings `fya'o`, not the Na'vi `way` ("song") ahead of it;
 // `kame` or `torùk`, which no gloss has as a sense, still match, and `ikran`, whose own entry is
 // glossed "ikran", comes in through its keyword. Entries the rules block already names are never

@@ -374,6 +374,16 @@ textarea:focus-visible {
   font-family: var(--hangul);
   letter-spacing: 0;
 }
+/* The system picks the Japanese or Chinese face from the element's lang; --sans names a Korean one. */
+textarea:lang(ja),
+textarea:lang(zh) {
+  font-family: 'Geologica', system-ui, sans-serif;
+}
+.slot:lang(ja),
+.slot:lang(zh) {
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0;
+}
 mark.flag {
   background: none;
   color: inherit;
@@ -938,6 +948,24 @@ mark.as-written {
   color: var(--text-2);
 }
 
+/* Between the two layouts the input panel takes half, so the longest language name fits its select. */
+@media (max-width: 1099px) {
+  .console {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pair {
+    gap: 0.4rem;
+  }
+  select {
+    padding: 0 1.6rem 0 0.75rem;
+    background-position: right 0.4rem center, 0 0;
+    font-size: 1rem;
+  }
+  .swap {
+    width: 2.75rem;
+  }
+}
+
 /* Narrow screens: one column, the word cards as rows that open on tap. */
 @media (max-width: 759px) {
   .console {
@@ -967,17 +995,6 @@ mark.as-written {
   .input-panel,
   .result-panel {
     padding: 1rem;
-  }
-  .pair {
-    gap: 0.4rem;
-  }
-  select {
-    padding: 0 1.9rem 0 0.75rem;
-    background-position: right 0.6rem center, 0 0;
-    font-size: 1rem;
-  }
-  .swap {
-    width: 2.75rem;
   }
   textarea {
     min-height: 7.5rem;
@@ -1063,6 +1080,17 @@ mark.as-written {
   .phrases .literal {
     grid-column: 2;
     font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 374px) {
+  select {
+    padding: 0 1.4rem 0 0.5rem;
+    background-position: right 0.3rem center, 0 0;
+    font-size: 0.875rem;
+  }
+  .swap {
+    width: 2.25rem;
   }
 }
 

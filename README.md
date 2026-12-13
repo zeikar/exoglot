@@ -4,7 +4,7 @@ Language beyond Earth.
 
 **Try it: [zeikar.dev/exoglot](https://zeikar.dev/exoglot/)**
 
-Exoglot translates between English or Korean and Na'vi. A language model writes the translation from a dictionary-grounded prompt, then a validator checks every Na'vi word, and the sentence's case marking where it can, against [Reykunyu](https://reykunyu.lu). "Validated" means every word has an exact parse, not that the meaning was checked; case agreement is reported separately and may be `unchecked`.
+Exoglot translates between Na'vi and English, Korean, Spanish, French, German, Portuguese, Japanese or Chinese. Only English and Korean have been measured (see [Evaluation](#evaluation)). A language model writes the translation from a dictionary-grounded prompt, then a validator checks every Na'vi word, and the sentence's case marking where it can, against [Reykunyu](https://reykunyu.lu). "Validated" means every word has an exact parse, not that the meaning was checked; case agreement is reported separately and may be `unchecked`.
 
 Exoglot is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by the makers of Avatar or their rights holders. "Na'vi" is used descriptively, as the name of the language.
 
@@ -41,7 +41,7 @@ Calibration: the rules were tuned on the train split of `eval/naviteri.jsonl` on
 
 ## Grounding
 
-Every request starts with the same rules block (`src/core/prompt.ts`): the pronouns, common particles and adpositions, case endings, infix positions, lenition and the other grammar a dictionary entry doesn't carry. For English or Korean input, the dictionary entries for that input follow it: the text is mapped to English keywords (locally for English, by one small model call for Korean), the keywords are matched against the snapshot's English glosses and the input's own words against its Na'vi headwords (except a word some gloss has as a sense, so English `way` is not read as the Na'vi `way`, "song"), and at most 60 entries go into the prompt (`src/lexicon/retrieve.ts`). Five example translations come with them, the train-split rows closest to the input; held-out and recent rows never enter a prompt. The entries are a part of the dictionary, not all of it, so a concept the model reports as untranslatable means no verified equivalent was found, not that Na'vi has no word for it.
+Every request starts with the same rules block (`src/core/prompt.ts`): the pronouns, common particles and adpositions, case endings, infix positions, lenition and the other grammar a dictionary entry doesn't carry. For input in a human language, the dictionary entries for that input follow it: the text is mapped to English keywords (locally for English, by one small model call for every other language), the keywords are matched against the snapshot's English glosses and the input's own words against its Na'vi headwords (except a word some gloss has as a sense, so English `way` is not read as the Na'vi `way`, "song"; the six newer languages match only keywords that stand in the input as words, since Spanish `mi` and German `wo` are also Na'vi words), and at most 60 entries go into the prompt (`src/lexicon/retrieve.ts`). Five example translations come with them, the train-split rows closest to the input; held-out and recent rows never enter a prompt. The entries are a part of the dictionary, not all of it, so a concept the model reports as untranslatable means no verified equivalent was found, not that Na'vi has no word for it.
 
 ## Evaluation
 
@@ -58,7 +58,7 @@ curl -X POST localhost:3001 -H 'Origin: http://localhost:5173' -H 'Content-Type:
   -d '{"text":"I see you","source":"en","target":"navi"}'
 ```
 
-The body is `text` (at most 300 characters), `source` and `target`: `navi` on one side and `en` or `ko` on the other. Only `https://zeikar.dev` and the local dev ports may call it from a browser (`403` otherwise). Errors are `{ "error": { "code", "message" } }`: `bad_request` 400, `busy` 503 (the model timed out, was rate limited or overloaded), `not_configured` 503 (no key, or a key OpenAI rejects), `upstream_error` 502. The log carries status, lengths and timings, never the text. `vercel.json` sets the function's max duration (110 s, within Hobby's 300 s under fluid compute) and includes `data/lexicon.json` and `eval/naviteri.jsonl`, which the function reads at cold start; `vercel.json` also sets `framework: null` and a `public` output holding only a `robots.txt` that disallows crawling (Vercel refuses an empty output), so the repo root is not served as static files, and it redirects `/` to the UI at `https://zeikar.dev/exoglot/`. Imports carry `.ts` extensions because Vercel compiles each file with `tsc` and runs it as plain Node ESM. A test fails unless the time budgets in `src/config.ts` nest inside it.
+The body is `text` (at most 300 characters), `source` and `target`: `navi` on one side and `en`, `ko`, `es`, `fr`, `de`, `pt`, `ja` or `zh` on the other. Only `https://zeikar.dev` and the local dev ports may call it from a browser (`403` otherwise). Errors are `{ "error": { "code", "message" } }`: `bad_request` 400, `busy` 503 (the model timed out, was rate limited or overloaded), `not_configured` 503 (no key, or a key OpenAI rejects), `upstream_error` 502. The log carries status, lengths and timings, never the text. `vercel.json` sets the function's max duration (110 s, within Hobby's 300 s under fluid compute) and includes `data/lexicon.json` and `eval/naviteri.jsonl`, which the function reads at cold start; `vercel.json` also sets `framework: null` and a `public` output holding only a `robots.txt` that disallows crawling (Vercel refuses an empty output), so the repo root is not served as static files, and it redirects `/` to the UI at `https://zeikar.dev/exoglot/`. Imports carry `.ts` extensions because Vercel compiles each file with `tsc` and runs it as plain Node ESM. A test fails unless the time budgets in `src/config.ts` nest inside it.
 
 `npm run dev` serves the UI (`web/`, vanilla TypeScript and Vite) on `http://localhost:5173/exoglot/`, and it calls the API at `VITE_API_URL`, which the committed `.env.development` points at `npm run dev:api`. Vite reads env files from the repo root (`envDir` in `vite.config.ts`), not from `web/`. `npm run build` type checks everything and builds the UI into `dist/` at the repo root, `npm run preview` serves that build, and `npm run check:base` confirms its assets load from `/exoglot/`. The UI imports only types, `src/config.ts`, `src/core/normalize.ts` and the language names in `src/lang/names.ts` from `src/`, so no adapter code, zod or provider SDK lands in the bundle. The UI's tests (`web/src/*.test.ts`) run in happy-dom; everything else runs in Node. The phrases, the greeting's breakdown, the how-it-works text and the questions under the translator are static text in `web/index.html`, outside the element the app fills, so search engines read them too; before adding a phrase, check it as Na'vi input in the app and make sure it comes back with no errors. The signal waveform and the header's `freq` and `coord` readouts are decoration, derived from the input text: they measure nothing.
 
@@ -74,11 +74,11 @@ The UI is a static Vite build on GitHub Pages at `https://zeikar.dev/exoglot/` (
 
 ## Cost
 
-Translations run on OpenAI's complimentary daily tokens for organizations that share data with it: 2.5M tokens a day on the owner's tier, shared with every other use of that pool and reset at 00:00 UTC. An English to Na'vi translation uses about 3,500 tokens, so the pool covers roughly 710 a day (about 2,700 if cached input does not count against it); Korean to Na'vi, with its keyword call, about 690. Past the pool, requests are billed at normal rates, and a request that crosses it is billed in full; the project's enforced spend limit is what stops that.
+Translations run on OpenAI's complimentary daily tokens for organizations that share data with it: 2.5M tokens a day on the owner's tier, shared with every other use of that pool and reset at 00:00 UTC. An English to Na'vi translation uses about 3,500 tokens, so the pool covers roughly 710 a day (about 2,700 if cached input does not count against it); Korean to Na'vi, with its keyword call, about 690; the other languages make the same two calls. Past the pool, requests are billed at normal rates, and a request that crosses it is billed in full; the project's enforced spend limit is what stops that.
 
 ## Privacy
 
-Text you enter is sent to OpenAI and shared with it to improve its models, because the project has data sharing on. Do not enter anything private. The function logs status, lengths and timings, never the text. Na'vi text, what you type or the translation, is also sent to [Reykunyu](https://reykunyu.lu) to be analysed; English and Korean text is not.
+Text you enter is sent to OpenAI and shared with it to improve its models, because the project has data sharing on. Do not enter anything private. The function logs status, lengths and timings, never the text. Na'vi text, what you type or the translation, is also sent to [Reykunyu](https://reykunyu.lu) to be analysed; text in a human language is not.
 
 On zeikar.dev the page uses Google Analytics for page views and one `translate` event with the direction, the human language and the result status, never the text.
 
@@ -88,12 +88,13 @@ On zeikar.dev the page uses Google Analytics for page views and one `translate` 
 - "No verified equivalent found" means retrieval and the model found no word for the concept, not that Na'vi has none.
 - Validation depends on Reykunyu being up; when it is not, the result says so: a translation into Na'vi is shown as an unverified draft, and Na'vi input is not translated.
 - Forest dialect only. Case agreement is checked only for simple clause shapes; other sentences say `unchecked`.
-- Glosses on the word cards are English, also for Korean.
+- Glosses on the word cards are English for every language.
+- Spanish, French, German, Portuguese, Japanese and Chinese have no eval data: their output was spot-checked when they were added, never measured.
 - The eval set is small (40 scored sentences, 18 probes), and single rows vary between identical runs.
 
 ## Data
 
-The lexicon in `data/` is a snapshot of Reykunyu's `words.json` (CC BY-NC-SA 3.0), with a trimmed copy for lookup; `data/SNAPSHOT.json` records the download date, entry count and SHA-256. Refresh it with `npm run build:lexicon`, which replaces the files and leaves older snapshots to git history. The non-commercial term means no ads and no paid tier while this data is used. The word cards' glosses are the English glosses in Reykunyu's analysis, for every language: Korean glosses are not planned.
+The lexicon in `data/` is a snapshot of Reykunyu's `words.json` (CC BY-NC-SA 3.0), with a trimmed copy for lookup; `data/SNAPSHOT.json` records the download date, entry count and SHA-256. Refresh it with `npm run build:lexicon`, which replaces the files and leaves older snapshots to git history. The non-commercial term means no ads and no paid tier while this data is used. The word cards' glosses are the English glosses in Reykunyu's analysis, for every language; glosses in other languages are not planned.
 
 ## Credits
 

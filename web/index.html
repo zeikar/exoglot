@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#080a19" />
     <title>English–Na'vi Translator, Every Word Checked | Exoglot</title>
-    <meta name="description" content="Free Na'vi translator: English or Korean to Na'vi, and back. Every Na'vi word is checked against the Reykunyu dictionary and broken down into its parts." />
+    <meta name="description" content="Free Na'vi translator for English, Spanish, French, German, Japanese and more. Every Na'vi word is checked against a dictionary and broken down into its parts." />
     <link rel="canonical" href="https://zeikar.dev/exoglot/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
@@ -48,7 +48,7 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "Exoglot",
-        "description": "Translate between English or Korean and Na'vi. Every Na'vi word is checked against the Reykunyu dictionary and broken down into its parts.",
+        "description": "Translate between Na'vi and English, Korean, Spanish, French, German, Portuguese, Japanese or Chinese. Every Na'vi word is checked against the Reykunyu dictionary and broken down into its parts.",
         "url": "https://zeikar.dev/exoglot/",
         "image": "https://zeikar.dev/exoglot/og.png",
         "applicationCategory": "ReferenceApplication",
@@ -56,14 +56,14 @@
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "inLanguage": ["en", "ko", "art-x-navi"],
+        "inLanguage": ["en", "ko", "es", "fr", "de", "pt", "ja", "zh", "art-x-navi"],
         "featureList": [
-          "Translate English or Korean to Na'vi, and Na'vi to English or Korean",
+          "Translate to and from Na'vi in English, Korean, Spanish, French, German, Portuguese, Japanese and Chinese",
           "Every Na'vi word checked against the Reykunyu dictionary",
           "Word-by-word breakdown of each Na'vi word into its root, prefixes, infixes and suffixes",
           "Flags a concept with \"No verified equivalent found\" when no verified Na'vi word turns up for it"
         ],
-        "keywords": "Na'vi translator, English to Na'vi, Korean to Na'vi, Na'vi dictionary, Reykunyu, constructed language",
+        "keywords": "Na'vi translator, English to Na'vi, Na'vi to English, Na'vi dictionary, Reykunyu, constructed language",
         "author": {
           "@type": "Person",
           "name": "Zeikar",
@@ -173,7 +173,7 @@
       <main id="app" class="console">
         <!-- What a crawler or a page without scripts reads; the app replaces it on load. -->
         <div class="empty intro">
-          <p class="empty-lead">Translate English or Korean to Na'vi, or Na'vi to English or Korean.</p>
+          <p class="empty-lead">Translate English, Korean, Spanish, French, German, Portuguese, Japanese or Chinese to Na'vi, and back.</p>
           <p>Every Na'vi word is checked against the Reykunyu dictionary and broken down into its parts.</p>
         </div>
         <noscript><p class="noscript">Exoglot needs JavaScript to translate.</p></noscript>
@@ -230,12 +230,12 @@
         <section class="questions" aria-labelledby="questions">
           <h2 id="questions">Questions</h2>
           <div>
-            <h3>Can it translate Na'vi to English?</h3>
-            <p>Yes. Swap the languages and paste the Na'vi. It also translates to and from Korean.</p>
+            <h3>Which languages does it translate?</h3>
+            <p>English, Korean, Spanish, French, German, Portuguese, Japanese and Chinese, each to and from Na'vi. To translate Na'vi to English, swap the languages and paste the Na'vi.</p>
           </div>
           <div>
             <h3>How accurate is it?</h3>
-            <p>“Words verified” means Reykunyu recognizes every Na'vi word in exactly that form. It doesn't mean the meaning or the whole sentence's grammar was checked, so ask a Na'vi speaker before a tattoo. The <a href="https://github.com/zeikar/exoglot/blob/main/docs/EVAL.md">test results</a> are public.</p>
+            <p>“Words verified” means Reykunyu recognizes every Na'vi word in exactly that form. It doesn't mean the meaning or the whole sentence's grammar was checked, so ask a Na'vi speaker before a tattoo. The <a href="https://github.com/zeikar/exoglot/blob/main/docs/EVAL.md">test results</a> are public, and cover English and Korean only.</p>
           </div>
           <div>
             <h3>What if there is no Na'vi word for something?</h3>

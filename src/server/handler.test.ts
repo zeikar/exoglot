@@ -55,7 +55,7 @@ describe('handler', () => {
   });
 
   it.each([
-    ['an unknown language', { ...good, source: 'fr' }],
+    ['an unknown language', { ...good, source: 'xx' }],
     ['two human languages', { ...good, target: 'ko' }],
     ['navi on both sides', { ...good, source: 'navi' }],
     ['blank text', { ...good, text: '  ' }],

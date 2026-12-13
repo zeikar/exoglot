@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#080a19" />
-    <title>Exoglot — Na'vi translator that checks every word</title>
-    <meta name="description" content="Translate between English or Korean and Na'vi. Every Na'vi word is checked against the Reykunyu dictionary and broken down into its parts." />
+    <title>English–Na'vi Translator, Every Word Checked | Exoglot</title>
+    <meta name="description" content="Free Na'vi translator: English or Korean to Na'vi, and back. Every Na'vi word is checked against the Reykunyu dictionary and broken down into its parts." />
     <link rel="canonical" href="https://zeikar.dev/exoglot/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
@@ -61,7 +61,7 @@
           "Translate English or Korean to Na'vi, and Na'vi to English or Korean",
           "Every Na'vi word checked against the Reykunyu dictionary",
           "Word-by-word breakdown of each Na'vi word into its root, prefixes, infixes and suffixes",
-          "Says \"No verified equivalent found\" instead of coining a word"
+          "Flags a concept with \"No verified equivalent found\" when no verified Na'vi word turns up for it"
         ],
         "keywords": "Na'vi translator, English to Na'vi, Korean to Na'vi, Na'vi dictionary, Reykunyu, constructed language",
         "author": {
@@ -178,6 +178,75 @@
         </div>
         <noscript><p class="noscript">Exoglot needs JavaScript to translate.</p></noscript>
       </main>
+      <!-- Reference text for readers and search engines, outside #app so the app never replaces it.
+           Every phrase passes the validator with no errors; check a new one the same way. -->
+      <div class="guide">
+        <section aria-labelledby="phrases">
+          <h2 id="phrases">Common Na'vi phrases</h2>
+          <table class="phrases">
+            <thead>
+              <tr><th scope="col">Na'vi</th><th scope="col">English</th><th scope="col">Literally</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" lang="art-x-navi">Kaltxì.</th><td>Hello.</td><td class="literal"></td></tr>
+              <tr><th scope="row" lang="art-x-navi">Oel ngati kameie.</th><td>I see you.</td><td class="literal">I see into you</td></tr>
+              <tr><th scope="row" lang="art-x-navi">Nga yawne lu oer.</th><td>I love you.</td><td class="literal">You are beloved to me</td></tr>
+              <tr><th scope="row" lang="art-x-navi">Irayo.</th><td>Thank you.</td><td class="literal"></td></tr>
+              <tr><th scope="row" lang="art-x-navi">Nìprrte'.</th><td>You're welcome.</td><td class="literal">Gladly, with pleasure</td></tr>
+              <tr><th scope="row" lang="art-x-navi">Ngaru lu fpom srak?</th><td>How are you?</td><td class="literal">Do you have wellbeing?</td></tr>
+              <tr><th scope="row" lang="art-x-navi">Fyape fko syaw ngar?</th><td>What's your name?</td><td class="literal">How do they call you?</td></tr>
+              <tr><th scope="row" lang="art-x-navi">Oeru txoa livu.</th><td>I'm sorry.</td><td class="literal">May I have forgiveness</td></tr>
+              <tr><th scope="row" lang="art-x-navi">Kìyevame.</th><td>Goodbye, see you again soon.</td><td class="literal"></td></tr>
+              <tr><th scope="row" lang="art-x-navi">Eywa ngahu.</th><td>Goodbye.</td><td class="literal">Eywa be with you</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section aria-labelledby="greeting">
+          <h2 id="greeting">What “<span lang="art-x-navi">Oel ngati kameie</span>” means</h2>
+          <p>It is the Na'vi greeting “I see you”. Na'vi has two verbs for seeing: <i lang="art-x-navi">tse'a</i> is seeing with your eyes, and <i lang="art-x-navi">kame</i> is seeing into someone, understanding them. The greeting uses <i lang="art-x-navi">kame</i>.</p>
+          <div class="greeting-parts">
+              <ol class="chain" aria-label="Parts of oel">
+                <li class="morph morph-root"><span class="morph-form" lang="art-x-navi">oe</span><span class="morph-meaning">I</span></li>
+                <li class="morph morph-suffix"><span class="morph-form" lang="art-x-navi">-l</span><span class="morph-meaning">subject</span></li>
+              </ol>
+              <ol class="chain" aria-label="Parts of ngati">
+                <li class="morph morph-root"><span class="morph-form" lang="art-x-navi">nga</span><span class="morph-meaning">you</span></li>
+                <li class="morph morph-suffix"><span class="morph-form" lang="art-x-navi">-ti</span><span class="morph-meaning">object</span></li>
+              </ol>
+              <ol class="chain" aria-label="Parts of kameie">
+                <li class="morph morph-root"><span class="morph-form" lang="art-x-navi">kame</span><span class="morph-meaning">see into</span></li>
+                <li class="morph morph-infix"><span class="morph-form" lang="art-x-navi">‹ei›</span><span class="morph-meaning">warm feeling</span></li>
+              </ol>
+          </div>
+          <p>The endings mark who sees and who is seen, and <i lang="art-x-navi">‹ei›</i> goes inside the verb to show the speaker is glad about it.</p>
+        </section>
+        <section aria-labelledby="how">
+          <h2 id="how">How the translator works</h2>
+          <p>Going into Na'vi, Exoglot looks up your words in a dictionary, then a language model writes the sentence from the matching entries and a set of grammar rules.</p>
+          <p>Reykunyu, a Na'vi dictionary and analyzer, then checks every word. If it can't parse one exactly, that word is marked and the sentence is shown as a draft.</p>
+          <p>Coming from Na'vi, the check runs first, and words Reykunyu doesn't recognize are left as you wrote them.</p>
+          <p>Each Na'vi word also gets a card with its root, prefixes, infixes and suffixes, and what each part means.</p>
+        </section>
+        <section class="questions" aria-labelledby="questions">
+          <h2 id="questions">Questions</h2>
+          <div>
+            <h3>Can it translate Na'vi to English?</h3>
+            <p>Yes. Swap the languages and paste the Na'vi. It also translates to and from Korean.</p>
+          </div>
+          <div>
+            <h3>How accurate is it?</h3>
+            <p>“Words verified” means Reykunyu recognizes every Na'vi word in exactly that form. It doesn't mean the meaning or the whole sentence's grammar was checked, so ask a Na'vi speaker before a tattoo. The <a href="https://github.com/zeikar/exoglot/blob/main/docs/EVAL.md">test results</a> are public.</p>
+          </div>
+          <div>
+            <h3>What if there is no Na'vi word for something?</h3>
+            <p>Exoglot shows “No verified equivalent found”. The model is told not to invent a word, and if it does anyway, the check marks any word Reykunyu can't parse. Na'vi may still have a word that the lookup missed.</p>
+          </div>
+          <div>
+            <h3>Is Na'vi a real language?</h3>
+            <p>It is a constructed language with its own grammar and vocabulary. Linguist Paul Frommer created it for the film Avatar and has published new words on his blog, <a href="https://naviteri.org/">Na'viteri</a>.</p>
+          </div>
+        </section>
+      </div>
       <footer class="footer">
         <p>Exoglot is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by the makers of Avatar or their rights holders.</p>
         <p>The Na'vi language was created by Paul Frommer. Words are checked with <a href="https://reykunyu.lu">Reykunyu</a>, whose dictionary data (<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>) builds on <a href="https://github.com/fwew">Fwew</a>.</p>

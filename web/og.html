@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- The source of public/og.png; the build leaves it out. To redraw: `npm run dev`, open
+     http://localhost:5173/exoglot/og.html in a 1200x630 viewport and save a screenshot at 1x. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>og.png</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <style>
+      body { width: 1200px; height: 630px; overflow: hidden; }
+      .og { position: absolute; inset: 0; padding: 72px 80px; }
+      .og h1 { font-size: 104px; font-weight: 700; line-height: 1; letter-spacing: -0.025em; font-variation-settings: 'SHRP' 60; }
+      .tagline { margin-top: 22px; color: var(--text-2); font-size: 36px; font-weight: 350; line-height: 1.3; }
+      .obs { position: absolute; top: 82px; right: 80px; color: var(--dim); font: 18px var(--mono); font-stretch: 87.5%; }
+      canvas { display: block; width: 1040px; height: 96px; margin: 36px 0 34px; color: var(--signal); }
+      .sentence { font-size: 50px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+      .parts { display: flex; align-items: center; gap: 14px; margin-top: 24px; font-size: 26px; font-weight: 600; line-height: 1; }
+      .part { padding: 9px 14px 11px; border: 2px solid var(--line-strong); border-radius: 9px; background: var(--deep-2); }
+      .part.infix { border-color: color-mix(in srgb, var(--signal) 60%, transparent); background: none; color: var(--signal); }
+      .checked { margin-left: 18px; color: var(--signal); font-weight: 400; }
+    </style>
+  </head>
+  <body>
+    <div class="og">
+      <h1>Exoglot</h1>
+      <p class="tagline">An interspecies translator for Sawtute and beyond.</p>
+      <p class="obs">obs exg-01</p>
+      <canvas></canvas>
+      <p class="sentence">Oel ngati kameie.</p>
+      <div class="parts">
+        <span class="part">kame</span>
+        <span class="part infix">‹ei›</span>
+        <span class="checked">✓ every Na'vi word checked against the dictionary</span>
+      </div>
+    </div>
+    <script type="module">
+      import page from './index.html?raw';
+      import { createWaveform } from './src/waveform.ts';
+      // The site's own sky, so the stars and orbits are drawn in one place.
+      document.body.prepend(new DOMParser().parseFromString(page, 'text/html').querySelector('.sky'));
+      createWaveform(document.querySelector('canvas')).setSeed('Oel ngati kameie.');
+    </script>
+  </body>
+</html>

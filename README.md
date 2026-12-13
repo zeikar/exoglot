@@ -1,6 +1,6 @@
-# Exoglot
+# Exoglot: Na'vi Translator
 
-Language beyond Earth.
+An interspecies translator for *Sawtute* and beyond.
 
 **Try it: [zeikar.dev/exoglot](https://zeikar.dev/exoglot/)**
 

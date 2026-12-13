@@ -2,7 +2,7 @@
   "name": "exoglot",
   "version": "0.0.0",
   "private": true,
-  "description": "Language beyond Earth. A Na'vi translator that checks every word against a dictionary.",
+  "description": "Na'vi translator that checks every word against a dictionary. For Sawtute and beyond.",
   "license": "MIT",
   "type": "module",
   "engines": {

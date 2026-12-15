@@ -1,19 +1,50 @@
-# Exoglot: Na'vi Translator
+<p align="center">
+  <a href="https://zeikar.dev/exoglot/"><img src="web/public/og.png" alt="Exoglot, Na'vi Translator: the sentence Oel ngati kameie over a signal waveform" width="820"></a>
+</p>
 
-An interspecies translator for *Sawtute* and beyond.<br>
-*Ralpengyu a Sawtutefpi sì frapofpi.*
+<h1 align="center">Exoglot: Na'vi Translator</h1>
 
-**Try it: [zeikar.dev/exoglot](https://zeikar.dev/exoglot/)**
+<p align="center">
+  An interspecies translator for <em>Sawtute</em> and beyond.<br>
+  <em>Ralpengyu a Sawtutefpi sì frapofpi.</em>
+</p>
 
-Exoglot translates into Na'vi from any language, with nothing to choose, and out of Na'vi into English, Korean, Spanish, French, German, Portuguese, Japanese or Chinese. Only English and Korean have been measured (see [Evaluation](#evaluation)). A language model writes the translation from a dictionary-grounded prompt, then a validator checks every Na'vi word, and the sentence's case marking where it can, against [Reykunyu](https://reykunyu.lu). "Validated" means every word has an exact parse, not that the meaning was checked; case agreement is reported separately and may be `unchecked`.
+<p align="center">
+  <a href="https://zeikar.dev/exoglot/"><b>Try it: zeikar.dev/exoglot</b></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/zeikar/exoglot/actions/workflows/ci.yml"><img src="https://github.com/zeikar/exoglot/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+</p>
+
+- **Any language into Na'vi.** Just write; there is no input language to choose.
+- **Na'vi into 8 languages.** English, Korean, Spanish, French, German, Portuguese, Japanese or Chinese.
+- **Every Na'vi word checked.** A language model writes the translation from a dictionary-grounded prompt, then a validator checks each word, and the sentence's case marking where it can, against [Reykunyu](https://reykunyu.lu).
+- **Word by word.** Each word is broken down into its root, prefixes, infixes and suffixes, with their meanings.
+- **Text-to-speech.** A sentence whose words all have a pronunciation gets its IPA and can be played aloud in a synthetic voice (see [Pronunciation](#pronunciation)).
+
+For example, the greeting *Oel ngati kameie*, "I see you":
+
+| Word | Parts | IPA |
+| --- | --- | --- |
+| **oel** | `oe` I + `-l` subject | wɛl |
+| **ngati** | `nga` you + `-ti` object | ˈŋa.ti |
+| **kameie** | `kame` see into + `‹ei›` warm feeling | ˈka.mɛ.i.ɛ |
+
+> [!NOTE]
+> "Validated" means every word has an exact parse, not that the meaning was checked; case agreement is reported separately and may be `unchecked`. Only English and Korean have been measured (see [Evaluation](#evaluation)).
+
+> [!WARNING]
+> Don't enter anything private: text you enter is sent to OpenAI and shared with it (see [Privacy](#privacy)).
 
 Exoglot is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by the makers of Avatar or their rights holders. "Na'vi" is used descriptively, as the name of the language.
-
-Don't enter anything private: text you enter is sent to OpenAI and shared with it (see [Privacy](#privacy)).
 
 ## Validation
 
 Every Na'vi sentence is analyzed by Reykunyu in the Forest dialect, and the validator (`src/validate/`) reads that analysis. Reykunyu decides the units: a si-verb (`kaltxì si`) or a multi-word entry is checked as one unit, and standalone punctuation is skipped.
+
+<details>
+<summary><b>The word rules and the case rule in full</b></summary>
 
 Word rules:
 
@@ -29,6 +60,8 @@ Case rule, for simple clauses only, over the parses the word rules admitted (the
 - Transitive verb, with no adposition, no vocative `ma` and no conjunction: the core arguments are the nouns and pronouns that are unmarked or take `-l` or `-t/-ti` (genitive, dative and topical ones don't count). If there are exactly two, one must take `-l` and the other `-t/-ti`. So `oe ngati kameie` and `oe nga kameie` both fail.
 
 Case outcomes: `passed` and `failed` are given only on that evidence; everything else is `unchecked`. The shapes not judged: no verb or more than one; a modal, `si` alone or a verb of unknown type; a causative or reflexive; a verb-derived word; a dropped subject or object (`ngati kameie`); a transitive clause with an adposition, `ma` or a conjunction, or with more or fewer than two core arguments; an intransitive clause with no noun or pronoun; any word with no admitted parse or whose claim doesn't match; claimed words that don't spell the sentence; and any word whose admitted parses disagree on part of speech, case, verb type, derivation or a causative or reflexive infix (`kur` as "lie" or as `kxu` with `-ay` and `-r`), since no reading is picked just because it would pass.
+
+</details>
 
 The response status:
 

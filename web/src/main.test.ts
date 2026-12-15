@@ -18,7 +18,7 @@ let endSound: (error?: Error) => void;
 const stop = vi.fn();
 
 function mount(preferred: string[] = ['en-US']) {
-  document.body.innerHTML = '<main id="root"></main>';
+  document.body.innerHTML = '<main id="root"></main><table id="phrases"><tr><th data-ipa="i.ˈɾa.jo |">Irayo.</th></tr></table>';
   calls = [];
   spoken = [];
   prepared = [];
@@ -30,6 +30,7 @@ function mount(preferred: string[] = ['en-US']) {
       return new Promise<ApiOutcome>((resolve) => (answer = resolve));
     },
     preferred,
+    phrases: document.getElementById('phrases'),
     speaker: {
       prepare: (ipa) => {
         prepared.push(ipa);
@@ -313,7 +314,8 @@ describe('decorative readouts', () => {
 });
 
 describe('listening', () => {
-  const button = () => $<HTMLButtonElement>('button[data-ipa]');
+  const button = () => $<HTMLButtonElement>('.listen button');
+  const wordButtons = () => [...document.querySelectorAll<HTMLButtonElement>('.card-item > button')];
   async function showResult() {
     type('I see you.');
     submit();
@@ -412,6 +414,50 @@ describe('listening', () => {
     await settle();
     expect(button()).toBeNull();
     expect(prepared).toEqual([]);
+  });
+
+  it('speaks one word from its card, leaving the card and the strip as they are', async () => {
+    await showResult();
+    strip.setProgress.mockClear();
+    const [first, second] = wordButtons();
+    const card = second!.nextElementSibling as HTMLDetailsElement;
+    const open = card.open;
+    button().click();
+    first!.click();
+    second!.click();
+    expect(spoken).toEqual(['wɛl ˈŋa.ti ˈka.mɛ.i.ɛ |', 'wɛl', 'ˈŋa.ti']);
+    expect(card.open).toBe(open);
+    expect(second!.textContent).toBe('Stop: ngati');
+    expect(document.querySelectorAll('.playing')).toHaveLength(1);
+    startSound(() => 0.5);
+    expect(strip.setProgress.mock.calls.flat().filter(Boolean)).toEqual([]);
+    endSound();
+    await settle();
+    expect(second!.textContent).toBe('Listen: ngati');
+  });
+
+  it('speaks a phrase of the table outside the app', async () => {
+    const phrase = $<HTMLButtonElement>('#phrases button');
+    expect(phrase.textContent).toBe('Listen: Irayo.');
+    phrase.click();
+    expect(spoken).toEqual(['i.ˈɾa.jo |']);
+    phrase.click();
+    expect(phrase.textContent).toBe('Listen: Irayo.');
+    expect(stop).toHaveBeenCalledTimes(1);
+  });
+
+  it('marks the button of a word whose voice fails, until it is tried again', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const phrase = $<HTMLButtonElement>('#phrases button');
+    phrase.click();
+    endSound(new Error('no voice'));
+    await settle();
+    expect(phrase.classList.contains('failed')).toBe(true);
+    expect(phrase.title).toContain("Couldn't play the voice");
+    phrase.click();
+    expect(phrase.classList.contains('failed')).toBe(false);
+    expect(phrase.title).toBe('');
+    log.mockRestore();
   });
 
   it('says so when the voice fails', async () => {

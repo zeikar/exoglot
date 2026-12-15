@@ -5,7 +5,7 @@ import { languageNames } from '../../src/lang/names.ts';
 import type { Direction } from '../../src/core/types.ts';
 import { trackTranslate } from './analytics.ts';
 import { createClient, type ApiOutcome, type TranslateRequest } from './api.ts';
-import { LISTEN, LISTEN_NOTE, NAVI_LANG, render, type View } from './render.ts';
+import { LISTEN, LISTEN_NOTE, listenButton, NAVI_LANG, render, type View } from './render.ts';
 import { createSpeaker, type Speaker } from './speech.ts';
 import { createWaveform, hashText } from './waveform.ts';
 
@@ -48,6 +48,8 @@ export function preferredLanguage(preferred: readonly string[]): string {
 export interface AppDeps {
   translate(request: TranslateRequest): Promise<ApiOutcome>;
   speaker: Speaker;
+  // Na'vi outside the app that can be spoken: each `[data-ipa]` in it gets a button.
+  phrases?: HTMLElement | null;
   // Wide screens show the word cards open; narrow ones as rows that open on tap.
   wide?: MediaQueryList | null;
   // The reader's languages, best first (navigator.languages): the first one offered for output.
@@ -223,7 +225,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     waveform.setBusy(next);
   }
 
-  // The listen button comes and goes with the result, so the click is caught above it.
+  // The listen buttons come and go with the result, so the click is caught above them.
   let playing: HTMLButtonElement | null = null;
   // Counts clicks: a sound that was stopped may end after the same button started another.
   let listens = 0;
@@ -262,28 +264,45 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
       },
     );
   }
-  root.addEventListener('click', async (event) => {
+  async function onListen(event: Event) {
     const button = (event.target as Element).closest<HTMLButtonElement>('button[data-ipa]');
     if (!button) return;
     if (playing === button) return stopSpeaking();
     setPlaying(button);
     const listen = listens;
-    const note = button.parentElement!.querySelector('.listen-note')!;
-    note.textContent = LISTEN_NOTE;
-    note.classList.remove('failed');
-    showSound(button.dataset.ipa!);
+    // Only the sentence has a note, and only its sound is the one on the strip.
+    const note = button.parentElement!.querySelector('.listen-note');
+    button.classList.remove('failed');
+    button.removeAttribute('title');
+    if (note) {
+      note.textContent = LISTEN_NOTE;
+      note.classList.remove('failed');
+      showSound(button.dataset.ipa!);
+    }
     try {
-      await deps.speaker.speak(button.dataset.ipa!, waveform.setProgress);
+      await deps.speaker.speak(button.dataset.ipa!, note ? waveform.setProgress : undefined);
     } catch (error) {
       console.error(error);
       // Stopped or replaced while it loaded: nobody is waiting for the sound.
       if (listens === listen) {
-        note.classList.add('failed');
-        announce((note.textContent = "Couldn't play the voice. Try again."));
+        const failed = "Couldn't play the voice. Try again.";
+        if (note) {
+          note.classList.add('failed');
+          note.textContent = failed;
+        } else {
+          button.classList.add('failed');
+          button.title = failed;
+        }
+        announce(failed);
       }
     }
     if (listens === listen) setPlaying(null);
-  });
+  }
+  root.addEventListener('click', onListen);
+  deps.phrases?.addEventListener('click', onListen);
+  for (const phrase of deps.phrases?.querySelectorAll<HTMLElement>('[data-ipa]') ?? []) {
+    phrase.prepend(listenButton(phrase.dataset.ipa!, phrase.textContent));
+  }
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -311,7 +330,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     trackTranslate(request.target === NAVI ? 'to_navi' : 'from_navi', output, outcome);
     setLoading(false);
     show(outcome.ok ? { kind: 'result', result: outcome.result, human: output, humanName: output ? labelOf(output) : null } : { kind: 'failure', failure: outcome.failure });
-    showSound(root.querySelector<HTMLElement>('button[data-ipa]')?.dataset.ipa ?? null);
+    showSound(root.querySelector<HTMLElement>('.listen button')?.dataset.ipa ?? null);
   });
 
   deps.wide?.addEventListener('change', () => {
@@ -329,6 +348,7 @@ if (root) {
     translate: createClient({ url: import.meta.env.VITE_API_URL }),
     speaker: createSpeaker(`${import.meta.env.BASE_URL}speech/worker.js`),
     wide: window.matchMedia('(min-width: 760px)'),
+    phrases: document.querySelector<HTMLElement>('.phrases'),
     preferred: navigator.languages,
   });
 }

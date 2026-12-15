@@ -58,6 +58,21 @@ describe('createSpeaker', () => {
     expect(started).toHaveLength(2);
   });
 
+  it('keeps the prepared sound while others are played', async () => {
+    const speaker = createSpeaker('worker.js');
+    const prepared = speaker.prepare('a b');
+    FakeWorker.all[0]!.reply(sound);
+    await prepared;
+    for (const ipa of ['a', 'a b']) {
+      const done = speaker.speak(ipa);
+      FakeWorker.all[0]!.reply(sound);
+      await settle();
+      started.at(-1)!.onended!();
+      await done;
+    }
+    expect(FakeWorker.all[0]!.sent.map((m) => m.ipa)).toEqual(['a b', 'a']);
+  });
+
   it('plays the sound it prepared without making it again, and tells how far it is', async () => {
     const speaker = createSpeaker('worker.js');
     const prepared = speaker.prepare('a');

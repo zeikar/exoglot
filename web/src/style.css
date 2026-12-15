@@ -471,6 +471,20 @@ mark.as-written {
   min-width: 3.1em;
   text-align: left;
 }
+/* The same button as an icon beside a word or phrase. Its border shows on hover and while it plays. */
+.listen-icon {
+  justify-content: center;
+  flex: none;
+  width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+  border-color: transparent;
+}
+.listen-icon.failed {
+  border-style: dashed;
+  border-color: var(--error);
+  color: var(--error);
+}
 /* The page's fonts lack some IPA letters; one system face for all of them keeps a word even. */
 .ipa {
   font-family: system-ui, sans-serif;
@@ -699,7 +713,20 @@ mark.as-written {
   list-style: none;
 }
 .card-item {
+  position: relative;
   min-width: 0;
+}
+/* In the card's top right corner, left of the arrow on a card that opens. */
+.card-item > .listen-icon {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.6rem;
+}
+.card-item > .listen-icon:has(+ details) {
+  right: 2.6rem;
+}
+.card-item > .listen-icon + .card .surface {
+  padding-right: 2.25rem;
 }
 .card {
   height: 100%;
@@ -995,6 +1022,16 @@ mark.as-written {
   font-weight: 650;
   font-variation-settings: 'SHRP' 60;
 }
+/* The button hangs left of the phrase, so a second line starts under the first. */
+.phrases th:has(.listen-icon) {
+  position: relative;
+  padding-left: 1.9rem;
+}
+.phrases .listen-icon {
+  position: absolute;
+  top: calc(0.6rem + 0.75em - 1.125rem);
+  left: -0.65rem;
+}
 .phrases .literal {
   padding-right: 0;
   color: var(--dim);
@@ -1129,6 +1166,20 @@ mark.as-written {
   .card summary > .icon-chevron {
     grid-column: 3;
   }
+  /* Before the word, where the row has room; a word without one keeps the column even. */
+  .card summary,
+  .card-head {
+    padding-left: 1.8rem;
+  }
+  .card-item > .listen-icon,
+  .card-item > .listen-icon:has(+ details) {
+    top: calc(0.7rem + 0.69rem - 1.125rem);
+    right: auto;
+    left: 0.2rem;
+  }
+  .card-item > .listen-icon + .card .surface {
+    padding-right: 0;
+  }
   .sum {
     grid-column: 2;
     grid-row: 1;
@@ -1184,6 +1235,9 @@ mark.as-written {
   .phrases tbody th {
     grid-row: span 2;
     font-size: 1.0625rem;
+  }
+  .phrases .listen-icon {
+    top: calc(0.75em - 1.125rem);
   }
   .phrases .literal {
     grid-column: 2;

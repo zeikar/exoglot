@@ -23,7 +23,8 @@ export function createSpeaker(workerUrl: string): Speaker {
   let lastId = 0;
   // Ends the sound being made or played.
   let finish: (() => void) | null = null;
-  // The last sound asked for, kept so that showing it and playing it make it once.
+  // The last sound prepared, kept so that showing it and playing it make it once, whatever else is
+  // played in between.
   let last: { ipa: string; sound: Promise<Sound> } | null = null;
 
   // Async, so that a browser that can't start the worker is a rejection too.
@@ -84,7 +85,7 @@ export function createSpeaker(workerUrl: string): Speaker {
       context ??= new AudioContext();
       const audio = context;
       const resumed = audio.resume();
-      const { rate, samples } = await prepare(ipa);
+      const { rate, samples } = await (last?.ipa === ipa ? last.sound : samplesOf(ipa, ++lastId));
       await resumed;
       if (stopped) return;
       const buffer = audio.createBuffer(1, samples.length, rate);

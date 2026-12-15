@@ -430,7 +430,20 @@ function renderFromNavi(result: Extract<TranslateResult, { direction: 'from_navi
   };
 }
 
-// The Na'vi sentence's IPA and a button that speaks it; the page handles the click. Left out when any
+// A button that speaks `ipa`; the page handles the click (`data-ipa`). Given the word or phrase it
+// speaks, it is an icon of its own beside it, with the name read out; without one, it says Listen.
+export function listenButton(ipa: string, name?: string) {
+  return h(
+    'button',
+    { type: 'button', class: name === undefined ? 'listen-button' : 'listen-button listen-icon', 'data-ipa': ipa },
+    icon('play'),
+    icon('stop'),
+    h('span', { class: name === undefined ? 'listen-label' : 'listen-label sr-only' }, LISTEN),
+    name === undefined ? null : h('span', { class: 'sr-only' }, ': ', h('span', { lang: NAVI_LANG }, name)),
+  );
+}
+
+// The Na'vi sentence's IPA and a button that speaks it. Left out when any
 // word has no pronunciation, so a sentence is never spoken with a word missing.
 function listen(cards: WordCard[]) {
   if (cards.length === 0 || cards.some((c) => !c.pronunciation)) return null;
@@ -440,7 +453,7 @@ function listen(cards: WordCard[]) {
   return h(
     'div',
     { class: 'listen' },
-    h('button', { type: 'button', class: 'listen-button', 'data-ipa': spoken }, icon('play'), icon('stop'), h('span', { class: 'listen-label' }, LISTEN)),
+    listenButton(spoken),
     // A line breaks between words only, not at the dots inside one.
     h('p', { class: 'ipa' }, ...shown.split(' ').flatMap((word) => [h('span', {}, word), ' '])),
     h('p', { class: 'listen-note' }, LISTEN_NOTE),
@@ -547,13 +560,16 @@ function card(word: WordCard, expanded: boolean) {
       : null,
   ].filter(Boolean);
   const unit = String(word.unit);
+  // Beside the card, not in its summary: a press there would open or close the card too.
+  const speak = word.pronunciation ? listenButton(word.pronunciation, bare(word.surface)) : null;
   // A word with nothing more to show is a plain row; there is nothing to open.
   if (body.length === 0) {
-    return h('li', { class: 'card-item' }, h('div', { class: 'card card-flat', 'data-unit': unit }, h('div', { class: 'card-head' }, ...summaryParts)));
+    return h('li', { class: 'card-item' }, speak, h('div', { class: 'card card-flat', 'data-unit': unit }, h('div', { class: 'card-head' }, ...summaryParts)));
   }
   return h(
     'li',
     { class: 'card-item' },
+    speak,
     h('details', { class: 'card', open: expanded, 'data-unit': unit }, h('summary', {}, ...summaryParts, icon('chevron')), h('div', { class: 'card-body' }, body)),
   );
 }

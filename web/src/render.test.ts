@@ -68,7 +68,7 @@ describe('a sentence in the result slot', () => {
 });
 
 describe('listening', () => {
-  const button = () => document.querySelector<HTMLButtonElement>('button[data-ipa]');
+  const button = () => document.querySelector<HTMLButtonElement>('.listen button');
 
   it("puts the Na'vi sentence's IPA and a button under it, with a pause at punctuation", () => {
     showResult(fx.validatedPassed);
@@ -83,7 +83,15 @@ describe('listening', () => {
     expect(targets.words.contains(button())).toBe(true);
   });
 
-  it('offers nothing for a draft, or when a word has no pronunciation', () => {
+  it('puts a button beside each word that has a pronunciation, in a draft too', () => {
+    const [first, ...rest] = fx.draftUnknown.breakdown!;
+    showResult({ ...fx.draftUnknown, breakdown: [{ ...first!, pronunciation: 'a' }, ...rest.map((c) => ({ ...c, pronunciation: null }))] } as TranslateResult);
+    const items = [...document.querySelectorAll('.card-item')];
+    expect(items.length).toBeGreaterThan(1);
+    expect(items.map((li) => li.querySelector<HTMLElement>('button')?.dataset.ipa ?? null)).toEqual(['a', ...rest.map(() => null)]);
+  });
+
+  it('offers no sentence for a draft, or when a word has no pronunciation', () => {
     const spoken = (r: TranslateResult) => ({ ...r, breakdown: r.breakdown!.map((c) => ({ ...c, pronunciation: 'a' })) }) as TranslateResult;
     showResult(spoken(fx.draftUnknown));
     expect(button()).toBeNull();

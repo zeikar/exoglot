@@ -8,6 +8,7 @@ import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
 import type { Generate, GenerateRequest } from './llm.ts';
 import { translate } from './pipeline.ts';
 import { englishKeywords } from '../lang/en.ts';
+import { KEYWORD_PREFIX } from '../lang/keywords.ts';
 import { retrieve } from '../lexicon/retrieve.ts';
 import { RULE_ENGLISH, RULE_NAVI } from '../lang/covered.ts';
 import { rulesBlock, toNaviContent } from './prompt.ts';
@@ -28,13 +29,13 @@ describe('the rules block', () => {
       return { output: request.schema.parse(output), model: request.model, usage: { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 } };
     };
     const deps = { generate, morphology: replay, model: 'test-model' };
-    await translate({ text: 'I see you.', direction: 'to_navi', language: getLanguage('en')! }, deps);
+    await translate({ text: 'I see you.', direction: 'to_navi' }, deps);
     await translate({ text: 'Oel ngati kameie, ma tsmukan.', direction: 'from_navi', language: getLanguage('ko')! }, deps);
-    // Three calls: the empty token list fails the first one's check, so it is sent back once.
-    expect(prefixes).toEqual([block, block, block]);
+    // The keyword call has its own prefix; the empty token list fails the first answer's check, so it is sent back once.
+    expect(prefixes).toEqual([KEYWORD_PREFIX, block, block, block]);
   });
 
-  it('names every English word the keyword mapping drops', () => {
+  it('names every English word the keywords leave out', () => {
     expect(RULE_ENGLISH.filter((w) => !hasWord(block, w))).toEqual([]);
   });
 
@@ -46,7 +47,7 @@ describe('the rules block', () => {
 
   it('shows retrieved entries without ù', () => {
     const text = 'Lava came out.';
-    const content = toNaviContent(text, getLanguage('en')!, retrieve(englishKeywords(text), text).entries, []);
+    const content = toNaviContent(text, retrieve(englishKeywords(text), text).entries, []);
     expect(content).toMatch(/^txekxumpay\|n\|\|/m);
     expect(content).not.toMatch(/ù/i);
   });

@@ -1,6 +1,7 @@
 {
   "set": "scored",
   "config": "retrieval",
+  "model": "gpt-5.6-terra",
   "rows": 60,
   "summary": {
     "train": {
@@ -14,24 +15,24 @@
         "k": 16,
         "of": 20
       },
-      "meanEntries": 11.15,
-      "maxEntries": 27,
-      "unmatchedKeywords": 3
+      "meanEntries": 11.6,
+      "maxEntries": 32,
+      "unmatchedKeywords": 0
     },
     "heldout": {
       "rows": 28,
       "content": {
-        "k": 92,
+        "k": 86,
         "of": 114
       },
       "rules": 60,
       "fullyCovered": {
-        "k": 14,
+        "k": 11,
         "of": 28
       },
-      "meanEntries": 13.964285714285714,
-      "maxEntries": 25,
-      "unmatchedKeywords": 10
+      "meanEntries": 11.75,
+      "maxEntries": 21,
+      "unmatchedKeywords": 13
     },
     "recent": {
       "rows": 12,
@@ -44,24 +45,35 @@
         "k": 6,
         "of": 12
       },
-      "meanEntries": 10.916666666666666,
+      "meanEntries": 10.166666666666666,
       "maxEntries": 20,
-      "unmatchedKeywords": 3
+      "unmatchedKeywords": 4
     },
     "scored": {
       "rows": 40,
       "content": {
-        "k": 122,
+        "k": 116,
         "of": 152
       },
       "rules": 88,
       "fullyCovered": {
-        "k": 20,
+        "k": 17,
         "of": 40
       },
-      "meanEntries": 13.05,
-      "maxEntries": 25,
-      "unmatchedKeywords": 13
+      "meanEntries": 11.275,
+      "maxEntries": 21,
+      "unmatchedKeywords": 17
+    }
+  },
+  "usage": {
+    "gpt-5.6-terra": {
+      "uncachedInput": 13548,
+      "cachedInput": 0,
+      "cacheWrite": 0,
+      "output": 4831,
+      "total": 18379,
+      "sent": 60,
+      "fromCache": 0
     }
   },
   "records": [
@@ -71,31 +83,24 @@
       "en": "The person you’re looking for doesn’t exist.",
       "keywords": [
         "person",
-        "looking",
-        "for",
+        "look",
         "exist"
       ],
       "unmatched": [],
-      "entries": 18,
+      "entries": 12,
       "retrieved": [
         "tute",
         "tìng nari",
-        "fwew",
         "fkeytok",
         "txanro'tu",
         "'ùr",
-        "pey",
         "kiantu",
-        "sayrìp",
-        "natkenong",
+        "fwew",
         "txurtu",
-        "srefereiey nìprrte'",
-        "vin",
-        "lomtu",
-        "wo",
-        "fyeyntu",
         "nìn",
-        "'anla"
+        "lomtu",
+        "vewng",
+        "fyeyntu"
       ],
       "coverage": {
         "rules": 3,
@@ -110,18 +115,21 @@
       "en": "The current situation is very dangerous.",
       "keywords": [
         "current",
+        "present",
         "situation",
         "very",
         "dangerous"
       ],
       "unmatched": [],
-      "entries": 10,
+      "entries": 12,
       "retrieved": [
         "lefkrr",
+        "sekrr",
         "tìfkeytok",
         "nìtxan",
         "lehrrap",
         "tswesya",
+        "muwìntxu",
         "txanlal",
         "txasom",
         "txawew",
@@ -141,17 +149,23 @@
       "en": "What’s the condition of the river today?",
       "keywords": [
         "condition",
+        "state",
         "river",
         "today"
       ],
       "unmatched": [],
-      "entries": 5,
+      "entries": 10,
       "retrieved": [
         "tìfkeytok",
         "kilvan",
         "fìtrr",
+        "tìtxen",
         "Swotulu",
-        "Kapsavan"
+        "var",
+        "Kapsavan",
+        "tìkezin",
+        "lehìpey",
+        "tìspxin"
       ],
       "coverage": {
         "rules": 2,
@@ -165,41 +179,46 @@
       "group": "train",
       "en": "It was drizzling this morning, but it’s really started coming down now!",
       "keywords": [
-        "drizzling",
+        "drizzle",
         "morning",
-        "really",
-        "started",
-        "coming",
+        "real",
+        "start",
+        "come",
         "down",
+        "rain",
         "now"
       ],
-      "unmatched": [
-        "really"
-      ],
-      "entries": 26,
+      "unmatched": [],
+      "entries": 32,
       "retrieved": [
         "tompameyp",
         "rewon",
+        "lefkeytongay",
         "tsyul",
         "za'u",
         "nekll",
+        "tompa",
         "set",
         "rewonay",
         "tìtsyul",
         "kllza'u",
         "yän",
+        "sosùl",
         "pxiset",
         "rewonam",
         "lesngä'i",
         "fäza'u",
         "keyn",
+        "tompawll",
         "kay",
         "fìrewon",
         "san",
         "wrrza'u",
         "raw",
+        "txantompa",
         "mesrray",
         "srer",
+        "tompatayng",
         "mesrray",
         "lesar",
         "kllkä",
@@ -221,24 +240,18 @@
       "group": "train",
       "en": "He asked for a new crossbow.",
       "keywords": [
-        "asked",
-        "for",
+        "ask",
         "new",
         "crossbow"
       ],
       "unmatched": [],
-      "entries": 10,
+      "entries": 5,
       "retrieved": [
         "pawm",
-        "fwew",
         "mip",
         "tskalep",
         "vin",
-        "pey",
-        "Nìyu Yorkì",
-        "natkenong",
-        "wo",
-        "'anla"
+        "Nìyu Yorkì"
       ],
       "coverage": {
         "rules": 1,
@@ -252,7 +265,7 @@
       "group": "train",
       "en": "I heard they want to leave.",
       "keywords": [
-        "heard",
+        "hear",
         "leave"
       ],
       "unmatched": [],
@@ -275,15 +288,14 @@
       "group": "train",
       "en": "You told me that he died.",
       "keywords": [
-        "told",
-        "died"
+        "tell",
+        "die"
       ],
       "unmatched": [],
-      "entries": 3,
+      "entries": 2,
       "retrieved": [
         "peng",
-        "terkùp",
-        "lemrey"
+        "terkùp"
       ],
       "coverage": {
         "rules": 4,
@@ -298,7 +310,7 @@
       "en": "I don’t know where they’re going.",
       "keywords": [
         "know",
-        "going"
+        "go"
       ],
       "unmatched": [],
       "entries": 12,
@@ -308,13 +320,13 @@
         "omùm",
         "salew",
         "kame",
-        "ngeyä kxetse lu oeru",
-        "kemùm",
-        "ropx",
-        "komùm",
         "lonu",
+        "kemùm",
+        "nui",
+        "komùm",
+        "kllkä",
         "newomùm",
-        "nui"
+        "fäkä"
       ],
       "coverage": {
         "rules": 4,
@@ -332,7 +344,7 @@
       "keywords": [
         "brother",
         "just",
-        "got",
+        "get",
         "new",
         "bow",
         "happy",
@@ -350,21 +362,21 @@
         "lefpom",
         "kaltxì",
         "pxiswawam",
-        "ngeyä kxetse lu oeru",
+        "tslolam",
         "Nìyu Yorkì",
         "tsko swizaw",
         "nitram",
         "kezemplltxe",
         "pxiswaway",
-        "tolel",
+        "walew",
         "tìnitramnga'",
         "lawk",
         "zìma'uyu",
-        "tslolam",
-        "ftxozä",
-        "walew",
-        "nitram nì'aw",
         "zoslu",
+        "ftxozä",
+        "tsan'ul",
+        "nitram nì'aw",
+        "fe'ul",
         "seykxel sì nitram"
       ],
       "coverage": {
@@ -379,15 +391,14 @@
       "group": "train",
       "en": "He lent me his breastplate.",
       "keywords": [
-        "lent",
+        "lend",
         "breastplate"
       ],
       "unmatched": [],
-      "entries": 3,
+      "entries": 2,
       "retrieved": [
         "käsrìn",
-        "masat",
-        "säsrìn"
+        "masat"
       ],
       "coverage": {
         "rules": 3,
@@ -425,7 +436,7 @@
       "en": "The sun is rising.",
       "keywords": [
         "sun",
-        "rising"
+        "rise"
       ],
       "unmatched": [],
       "entries": 5,
@@ -471,15 +482,12 @@
       "en": "If a branch bends too much, it might break.",
       "keywords": [
         "branch",
-        "bends",
+        "bend",
         "too",
         "much",
-        "might",
         "break"
       ],
-      "unmatched": [
-        "might"
-      ],
+      "unmatched": [],
       "entries": 15,
       "retrieved": [
         "vul",
@@ -512,7 +520,7 @@
       "keywords": [
         "bib",
         "necklace",
-        "hangs",
+        "hang",
         "woman",
         "neck"
       ],
@@ -542,18 +550,17 @@
       "group": "train",
       "en": "I tried, but unfortunately I failed.",
       "keywords": [
-        "tried",
+        "try",
         "unfortunately",
-        "failed"
+        "fail"
       ],
       "unmatched": [],
-      "entries": 5,
+      "entries": 4,
       "retrieved": [
         "may'",
         "nìkeftxo",
         "nui",
-        "may'",
-        "yewla"
+        "may'"
       ],
       "coverage": {
         "rules": 2,
@@ -570,18 +577,17 @@
         "first",
         "jake",
         "fly",
-        "steadily"
+        "steady"
       ],
       "unmatched": [],
-      "entries": 14,
+      "entries": 13,
       "retrieved": [
         "'awve",
         "Tseyk",
         "tswayon",
-        "nìler",
+        "ler",
         "nì'awve",
         "Tsyeyk",
-        "nìk'ärìp",
         "nìsngä'i",
         "Lo'ak",
         "kxìmyu nga",
@@ -603,29 +609,37 @@
       "en": "Jake warned the Na’vi about the Skypeople.",
       "keywords": [
         "jake",
-        "warned",
+        "warn",
         "na'vi",
-        "skypeople"
+        "sky",
+        "person"
       ],
-      "unmatched": [
-        "skypeople"
-      ],
-      "entries": 14,
+      "unmatched": [],
+      "entries": 23,
       "retrieved": [
         "Na'vi",
         "Tseyk",
         "penghrr",
         "nìNa'vi",
+        "taw",
+        "tute",
         "Tsyeyk",
         "pllhrr",
         "Kapsavan",
+        "tautral",
+        "txanro'tu",
         "Lo'ak",
         "leNa'vi",
+        "tawtsngal",
+        "kiantu",
         "Tuktirey",
         "Iknimaya",
+        "txurtu",
         "Neteyam",
         "kxan'epe",
-        "Peyral"
+        "lomtu",
+        "Peyral",
+        "fyeyntu"
       ],
       "coverage": {
         "rules": 1,
@@ -642,32 +656,36 @@
       "en": "Neytiri taught Jake the right way to hold a bow.",
       "keywords": [
         "neytiri",
-        "taught",
+        "teach",
         "jake",
         "right",
+        "correct",
+        "proper",
         "way",
         "hold",
         "bow"
       ],
       "unmatched": [],
-      "entries": 27,
+      "entries": 29,
       "retrieved": [
         "Neytiri",
         "kar",
         "Tseyk",
         "skien",
+        "eyawr",
+        "muiä",
         "fya'o",
         "fpak",
         "tsko",
         "sänume",
         "Tsyeyk",
-        "eyawr",
+        "eyawrfya",
+        "kem amuiä kum afe'",
         "pxasìk",
         "tspu'",
         "tsko swizaw",
         "Lo'ak",
-        "muiä",
-        "eyawrfya",
+        "kxal",
         "fpaksye",
         "Tuktirey",
         "kefya srak",
@@ -693,8 +711,8 @@
       "en": "My dog vomited because it ate too much.",
       "keywords": [
         "dog",
-        "vomited",
-        "ate",
+        "vomit",
+        "eat",
         "too",
         "much"
       ],
@@ -728,7 +746,7 @@
       "keywords": [
         "delighted",
         "na'vi",
-        "improving",
+        "improve",
         "day"
       ],
       "unmatched": [],
@@ -766,7 +784,7 @@
       "keywords": [
         "situation",
         "skypeople",
-        "improved",
+        "improve",
         "one",
         "bit"
       ],
@@ -828,27 +846,16 @@
       "group": "heldout",
       "en": "Do you have any suggestions for improvement?",
       "keywords": [
-        "any",
-        "suggestions",
-        "for",
+        "suggestion",
         "improvement"
       ],
       "unmatched": [],
-      "entries": 13,
+      "entries": 4,
       "retrieved": [
-        "vey",
         "sämok",
-        "fwew",
         "tìtsan'ul",
-        "seyn",
         "tìmok",
-        "pey",
-        "sätsan'ul",
-        "wùwùk",
-        "natkenong",
-        "vin",
-        "wo",
-        "'anla"
+        "sätsan'ul"
       ],
       "coverage": {
         "rules": 3,
@@ -862,24 +869,27 @@
       "group": "heldout",
       "en": "The worsening of his depression is very disappointing.",
       "keywords": [
+        "worsen",
         "worsening",
         "depression",
+        "sadness",
+        "illness",
         "very",
-        "disappointing"
+        "disappoint"
       ],
       "unmatched": [],
       "entries": 13,
       "retrieved": [
+        "fe'ul",
         "säfe'ul",
         "sängä'än",
+        "tìkeftxo",
+        "säspxin",
         "nìtxan",
-        "leyewla",
+        "yewla",
         "tìfe'ul",
         "txanlal",
-        "yewla",
-        "fe'ul",
         "txasom",
-        "nìyewla",
         "txawew",
         "hìkrr",
         "rùrùr"
@@ -887,8 +897,10 @@
       "coverage": {
         "rules": 2,
         "content": 4,
-        "retrieved": 4,
-        "missing": []
+        "retrieved": 3,
+        "missing": [
+          "leyewla"
+        ]
       }
     },
     {
@@ -897,7 +909,8 @@
       "en": "That obligation comes from Eywa.",
       "keywords": [
         "obligation",
-        "comes",
+        "duty",
+        "come",
         "eywa"
       ],
       "unmatched": [],
@@ -927,18 +940,21 @@
       "en": "I’m sorry that I’m obliged to tell you this news.",
       "keywords": [
         "sorry",
-        "obliged",
+        "regret",
+        "oblige",
         "tell",
         "news"
       ],
       "unmatched": [
-        "obliged"
+        "oblige"
       ],
-      "entries": 5,
+      "entries": 7,
       "retrieved": [
         "ngaytxoa",
+        "lapx",
         "peng",
         "fmawn",
+        "tìlapx",
         "mip",
         "Nìyu Yorkì"
       ],
@@ -956,34 +972,27 @@
       "group": "heldout",
       "en": "He observes his duty to care for the kids every day.",
       "keywords": [
-        "observes",
+        "observe",
         "duty",
         "care",
-        "for",
-        "kids",
+        "kid",
         "day"
       ],
       "unmatched": [
-        "observes"
+        "observe"
       ],
-      "entries": 17,
+      "entries": 11,
       "retrieved": [
         "tson",
         "tìtxukxefu",
-        "fwew",
         "'evi",
         "trr",
         "txukxefu",
-        "pey",
         "fratrr",
         "vewng",
-        "natkenong",
         "trrpeve",
-        "vin",
         "'oktrr",
-        "wo",
         "zìsìtnuntrr",
-        "'anla",
         "Fleltrr"
       ],
       "coverage": {
@@ -1003,24 +1012,26 @@
       "keywords": [
         "good",
         "leader",
+        "lead",
         "skilled",
-        "assigning",
-        "tasks"
+        "assign",
+        "task"
       ],
       "unmatched": [],
-      "entries": 17,
+      "entries": 18,
       "retrieved": [
         "sìltsan",
         "eyktan",
+        "eyk",
         "tsùlfätu",
-        "tìkxìm",
+        "kxìm",
         "tìnvi",
         "tsìltsan",
         "eykyu",
-        "kxìm",
+        "säzärìp",
+        "tìnvi",
         "ftxìlor",
         "olo'eyktan",
-        "tìnvi",
         "tsantu",
         "olo'eykte",
         "sayrìp",
@@ -1031,9 +1042,10 @@
       "coverage": {
         "rules": 1,
         "content": 4,
-        "retrieved": 3,
+        "retrieved": 2,
         "missing": [
-          "fnan"
+          "fnan",
+          "tìkxìm"
         ]
       }
     },
@@ -1075,40 +1087,30 @@
       "en": "Your sister is not only beautiful but also intelligent.",
       "keywords": [
         "sister",
-        "only",
         "beautiful",
-        "also",
         "intelligent"
       ],
       "unmatched": [],
-      "entries": 20,
+      "entries": 9,
       "retrieved": [
         "tsmuke",
-        "nì'aw",
         "yuey",
-        "kop",
         "kanu",
         "Silwanin",
-        "le'aw",
         "lor",
-        "nìteng",
-        "ken'aw",
         "miklor",
-        "släkop",
-        "nitram nì'aw",
         "narlor",
-        "kop",
-        "tsapo",
         "loreyu",
-        "kxetse sì mikyun kop plltxe",
-        "pxorna'lor",
-        "Mo'ara"
+        "pxorna'lor"
       ],
       "coverage": {
         "rules": 2,
         "content": 5,
-        "retrieved": 5,
-        "missing": []
+        "retrieved": 3,
+        "missing": [
+          "ken'aw",
+          "släkop"
+        ]
       }
     },
     {
@@ -1116,32 +1118,27 @@
       "group": "heldout",
       "en": "Your questions are always difficult but also important.",
       "keywords": [
-        "questions",
+        "question",
         "always",
         "difficult",
-        "also",
         "important"
       ],
       "unmatched": [],
-      "entries": 11,
+      "entries": 5,
       "retrieved": [
         "tìpawm",
         "frakrr",
         "ngäzìk",
-        "kop",
         "letsranten",
-        "nìfrakrr",
-        "nìteng",
-        "släkop",
-        "kop",
-        "kxetse sì mikyun kop plltxe",
-        "Mo'ara"
+        "nìfrakrr"
       ],
       "coverage": {
         "rules": 2,
         "content": 5,
-        "retrieved": 5,
-        "missing": []
+        "retrieved": 4,
+        "missing": [
+          "släkop"
+        ]
       }
     },
     {
@@ -1150,35 +1147,29 @@
       "en": "The arrival of the Sky People was a great threat to the Na’vi.",
       "keywords": [
         "arrival",
-        "sky",
-        "people",
+        "sky people",
         "great",
         "threat",
         "na'vi"
       ],
-      "unmatched": [],
-      "entries": 22,
+      "unmatched": [
+        "sky people"
+      ],
+      "entries": 15,
       "retrieved": [
         "Na'vi",
         "tìpähem",
-        "taw",
-        "tute",
         "nawm",
         "kxap",
         "nìNa'vi",
-        "tautral",
-        "leNa'vi",
         "tuvom",
         "Kapsavan",
-        "tawtsngal",
         "säro'a",
-        "aysupe",
+        "leNa'vi",
         "nawmtu",
         "Iknimaya",
-        "paysu",
         "lawnol",
         "kxan'epe",
-        "pongu",
         "torùk",
         "Peyral"
       ],
@@ -1197,36 +1188,39 @@
       "group": "heldout",
       "en": "Your threatening words don’t scare me one bit.",
       "keywords": [
+        "threaten",
         "threatening",
-        "words",
+        "word",
         "scare",
+        "frighten",
         "one",
         "bit"
       ],
       "unmatched": [
         "scare"
       ],
-      "entries": 20,
+      "entries": 21,
       "retrieved": [
+        "kxap",
         "kxapnga'",
         "lì'u",
+        "txopu sleyku",
         "'aw",
         "'it",
-        "kxap",
-        "fayluta",
+        "räptùlì'u",
         "pùm",
         "nì'it",
         "saa",
-        "alu",
+        "pamrìrlì'u",
         "pan",
         "lì'fyavi",
-        "wayä aylì'u",
+        "lì'upe",
         "yawntu",
         "kaw'it",
-        "räptùlì'u",
+        "tstxolì'ukìngvi",
         "yawnetu",
         "mowar",
-        "pamrìrlì'u",
+        "pelì'u",
         "pupxì"
       ],
       "coverage": {
@@ -1277,7 +1271,7 @@
       "en": "Your ikran needs enough open space to be able to land.",
       "keywords": [
         "ikran",
-        "needs",
+        "need",
         "enough",
         "open",
         "space",
@@ -1324,32 +1318,20 @@
       "en": "When a volcano erupts, a lot of lava comes out.",
       "keywords": [
         "volcano",
-        "erupts",
+        "erupt",
         "lot",
         "lava",
-        "comes",
-        "out"
+        "come out"
       ],
       "unmatched": [
-        "erupts",
+        "erupt",
         "lot"
       ],
-      "entries": 14,
+      "entries": 3,
       "retrieved": [
         "txepram",
         "txekxùmpay",
-        "za'u",
-        "kurakx",
-        "kllza'u",
-        "nari",
-        "fäza'u",
-        "ftumfa",
-        "wrrza'u",
-        "leym",
-        "srer",
-        "tong",
-        "lesar",
-        "may'"
+        "wrrza'u"
       ],
       "coverage": {
         "rules": 1,
@@ -1369,12 +1351,12 @@
       "keywords": [
         "last",
         "night",
-        "dreamed",
-        "flying",
+        "dream",
+        "fly",
         "neytiri"
       ],
       "unmatched": [],
-      "entries": 18,
+      "entries": 17,
       "retrieved": [
         "tor",
         "txon",
@@ -1384,7 +1366,6 @@
         "syen",
         "fratxon",
         "unil",
-        "sätswayon",
         "hamalo",
         "txonkrr",
         "Uniltaron",
@@ -1410,44 +1391,40 @@
         "pray",
         "eywa",
         "son",
-        "great",
-        "mother",
+        "great mother",
         "give",
         "strength"
       ],
-      "unmatched": [],
-      "entries": 24,
+      "unmatched": [
+        "great mother"
+      ],
+      "entries": 16,
       "retrieved": [
         "aho",
         "Eywa",
         "'itan",
-        "nawm",
-        "sa'nok",
         "tìng",
         "tìtxur",
         "Eywa ngahu",
         "'itu",
-        "tuvom",
-        "sa'ewrang",
         "irayo",
         "maitan",
-        "säro'a",
         "sänume",
         "Ateyitan",
-        "nawmtu",
         "'on",
         "kalweyaveng",
-        "lawnol",
         "ftxulì'u",
         "Lo'ak",
-        "torùk",
         "velek"
       ],
       "coverage": {
         "rules": 3,
         "content": 7,
-        "retrieved": 7,
-        "missing": []
+        "retrieved": 5,
+        "missing": [
+          "nawm",
+          "sa'nok"
+        ]
       }
     },
     {
@@ -1455,22 +1432,18 @@
       "group": "heldout",
       "en": "May Eywa bless you, my daughter.",
       "keywords": [
-        "may",
         "eywa",
         "bless",
         "daughter"
       ],
       "unmatched": [],
-      "entries": 12,
+      "entries": 9,
       "retrieved": [
-        "vospxìmrr",
         "Eywa",
         "tìng syawn",
         "'ite",
-        "tsùnslu",
         "Eywa ngahu",
         "'itu",
-        "'ivong nìk'ong",
         "'itetsyìp",
         "maite",
         "Mo'at'ite",
@@ -1492,7 +1465,7 @@
       "en": "My friend speaks Na’vi extraordinarily fluently.",
       "keywords": [
         "friend",
-        "speaks",
+        "speak",
         "na'vi",
         "extraordinarily",
         "fluently"
@@ -1532,28 +1505,34 @@
       "en": "A little fire was burning in the fireplace.",
       "keywords": [
         "little",
+        "small",
         "fire",
-        "burning",
+        "burn",
         "fireplace"
       ],
       "unmatched": [
         "fireplace"
       ],
-      "entries": 13,
+      "entries": 18,
       "retrieved": [
         "hì'i",
         "txep",
         "nekx",
         "swawtsyìp",
+        "hìm",
         "txeptun",
         "palon",
         "tswintsyìp",
+        "hìmpxì",
         "txeprina'",
-        "txeptseng",
         "sa'nutsyìp",
+        "'it",
         "ylltxep",
         "tìpängkxotsyìp",
-        "taronyutsyìp"
+        "nì'it",
+        "txeptseng",
+        "taronyutsyìp",
+        "tìsyortsyìp"
       ],
       "coverage": {
         "rules": 1,
@@ -1568,39 +1547,35 @@
       "en": "The wood of this tree is an important fuel for the Na’vi.",
       "keywords": [
         "wood",
+        "timber",
         "tree",
         "important",
         "fuel",
-        "for",
         "na'vi"
       ],
-      "unmatched": [],
-      "entries": 25,
+      "unmatched": [
+        "timber"
+      ],
+      "entries": 19,
       "retrieved": [
         "Na'vi",
         "rìn",
         "utral",
         "letsranten",
         "rem",
-        "fwew",
         "nìNa'vi",
         "lerìn",
         "tsawlapx",
-        "pey",
         "Kapsavan",
         "nget",
         "tautral",
-        "natkenong",
         "leNa'vi",
         "renten",
         "pxiut",
-        "vin",
         "Iknimaya",
         "apxangrr",
-        "wo",
         "kxan'epe",
         "rumut",
-        "'anla",
         "Peyral"
       ],
       "coverage": {
@@ -1615,10 +1590,12 @@
       "group": "heldout",
       "en": "His hands tremble, so he will not be able to hit the hexapede.",
       "keywords": [
-        "hands",
+        "hand",
         "tremble",
+        "shake",
         "able",
         "hit",
+        "strike",
         "hexapede"
       ],
       "unmatched": [],
@@ -1628,8 +1605,8 @@
         "rìkxi",
         "naer",
         "hupx",
+        "takùk",
         "yerik",
-        "taksyokx",
         "rìktsyokx",
         "ingyentsyìp",
         "fyep",
@@ -1638,10 +1615,8 @@
       "coverage": {
         "rules": 4,
         "content": 4,
-        "retrieved": 3,
-        "missing": [
-          "takuk"
-        ]
+        "retrieved": 4,
+        "missing": []
       }
     },
     {
@@ -1649,23 +1624,23 @@
       "group": "heldout",
       "en": "These actions of his do not represent the loyalty that is required of him.",
       "keywords": [
-        "actions",
+        "action",
         "represent",
         "loyalty",
-        "required"
+        "require"
       ],
       "unmatched": [],
       "entries": 9,
       "retrieved": [
-        "alo",
+        "fpak",
         "kenong",
         "tìsay",
         "fngo'",
-        "fpak",
         "kem amuiä kum afe'",
         "kekem",
         "var",
-        "kempe"
+        "kempe",
+        "tsakem"
       ],
       "coverage": {
         "rules": 6,
@@ -1706,30 +1681,27 @@
         "point",
         "endless",
         "speech",
-        "left"
+        "leave"
       ],
       "unmatched": [],
-      "entries": 19,
+      "entries": 16,
       "retrieved": [
         "lik",
         "txewluke",
         "säftxulì'u",
-        "ftär",
+        "txìng",
         "syon",
         "tì'iluke",
         "ftxulì'u",
-        "txìng",
+        "hùm",
         "txinfpìl",
         "plltxepam",
-        "hùm",
+        "sweyn",
         "vll",
         "nawfwe",
-        "nìftär",
         "säwäte",
         "fayluta",
-        "ftärpa",
-        "yak",
-        "skien"
+        "yak"
       ],
       "coverage": {
         "rules": 5,
@@ -1745,10 +1717,10 @@
       "keywords": [
         "time",
         "five",
-        "o'clock"
+        "clock"
       ],
       "unmatched": [
-        "o'clock"
+        "clock"
       ],
       "entries": 8,
       "retrieved": [
@@ -1778,9 +1750,12 @@
       "en": "Your song surpasses mine.",
       "keywords": [
         "song",
-        "surpasses"
+        "surpass",
+        "exceed"
       ],
-      "unmatched": [],
+      "unmatched": [
+        "exceed"
+      ],
       "entries": 6,
       "retrieved": [
         "way",
@@ -1833,7 +1808,7 @@
       "en": "Three generations live together in my home.",
       "keywords": [
         "three",
-        "generations",
+        "generation",
         "live",
         "together",
         "home"
@@ -1872,21 +1847,20 @@
       "en": "Our land extends beyond the mountains.",
       "keywords": [
         "land",
-        "extends",
-        "mountains"
+        "extend",
+        "mountain"
       ],
       "unmatched": [],
-      "entries": 9,
+      "entries": 8,
       "retrieved": [
         "atxkxe",
         "tspu'",
         "ram",
         "kllpä",
-        "ayRam aLusìng",
-        "kllwo",
         "se'ayl",
-        "reym",
-        "ikran"
+        "kllwo",
+        "ikran",
+        "reym"
       ],
       "coverage": {
         "rules": 2,
@@ -1931,20 +1905,20 @@
       "group": "recent",
       "en": "How that’s used surprises me.",
       "keywords": [
-        "used",
-        "surprises"
+        "use",
+        "surprise"
       ],
       "unmatched": [],
       "entries": 8,
       "retrieved": [
         "sar",
         "tìloho",
-        "te",
+        "tsaktap",
         "tewti",
-        "säyìm",
-        "syìm",
-        "sa'nutsyìp",
-        "swoasey"
+        "lì'fyeng",
+        "fngä'",
+        "lesar",
+        "plltxe räptùm"
       ],
       "coverage": {
         "rules": 4,
@@ -1963,24 +1937,18 @@
       "keywords": [
         "sadly",
         "search",
-        "for",
         "brother",
         "unsuccessful"
       ],
       "unmatched": [
         "unsuccessful"
       ],
-      "entries": 9,
+      "entries": 4,
       "retrieved": [
         "nìkeftxo",
         "säfwew",
-        "fwew",
         "tsmukan",
-        "pey",
-        "natkenong",
-        "vin",
-        "wo",
-        "'anla"
+        "fwew"
       ],
       "coverage": {
         "rules": 2,
@@ -2038,7 +2006,7 @@
       "en": "Mother taught me how to use this leaf as a spoon.",
       "keywords": [
         "mother",
-        "taught",
+        "teach",
         "use",
         "leaf",
         "spoon"
@@ -2077,7 +2045,7 @@
       "group": "recent",
       "en": "The attacks from the Skypeople will never stop.",
       "keywords": [
-        "attacks",
+        "attack",
         "skypeople",
         "never",
         "stop"
@@ -2141,25 +2109,22 @@
       "group": "recent",
       "en": "How many sons and daughters do you have?",
       "keywords": [
-        "many",
-        "sons",
-        "daughters"
+        "how many",
+        "son",
+        "daughter"
       ],
       "unmatched": [],
-      "entries": 16,
+      "entries": 13,
       "retrieved": [
-        "pxay",
+        "holpxaype",
         "'itan",
         "'ite",
-        "nìpxay",
+        "polpxay",
         "'itu",
-        "nìhol",
         "maitan",
         "'itetsyìp",
-        "holpxaype",
         "Ateyitan",
         "maite",
-        "polpxay",
         "kalweyaveng",
         "Mo'at'ite",
         "Lo'ak",

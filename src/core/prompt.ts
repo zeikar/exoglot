@@ -1,7 +1,7 @@
 // The grounded prompt. The rules block is one static text for both directions and every language,
 // so it is one prompt-cache prefix; everything that varies goes in the per-request content.
 // Retrieval brings content words only, so the block carries the rest of the grammar.
-import type { LanguageAdapter } from '../lang/index.ts';
+import type { Language } from '../lang/index.ts';
 import { promptLine, type LexiconEntry } from '../lexicon/format.ts';
 import type { Example } from './examples.ts';
 import type { Translation } from './schema.ts';
@@ -77,7 +77,7 @@ export function rulesBlock(): string {
   return RULES;
 }
 
-const note = (language: LanguageAdapter) => (language.note ? `\n${language.note}` : '');
+const note = (language: Language) => (language.note ? `\n${language.note}` : '');
 
 function examplesBlock(examples: Example[], naviFirst: boolean): string {
   if (examples.length === 0) return '';
@@ -85,9 +85,9 @@ function examplesBlock(examples: Example[], naviFirst: boolean): string {
   return `\n\nExamples:\n${pairs.join('\n\n')}`;
 }
 
-export function toNaviContent(text: string, language: LanguageAdapter, entries: LexiconEntry[], examples: Example[]): string {
+export function toNaviContent(text: string, entries: LexiconEntry[], examples: Example[]): string {
   const lines = entries.length > 0 ? entries.map(promptLine).join('\n') : '(none found)';
-  return `Translate from ${language.name} into Na'vi.${note(language)}
+  return `Translate the input into Na'vi. It may be in any language, and it may leave a subject or object unstated; Na'vi can drop them too, so supply one only where the meaning needs it.
 
 Dictionary entries:
 ${lines}${examplesBlock(examples, false)}
@@ -118,7 +118,7 @@ export function fromNaviContent(
   text: string,
   analysis: string[],
   placeholders: string[],
-  language: LanguageAdapter,
+  language: Language,
   examples: Example[],
 ): string {
   const listed = placeholders.length > 0 ? `\n\nPlaceholders: ${placeholders.join(', ')}` : '';

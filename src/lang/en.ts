@@ -1,7 +1,7 @@
-// English keywords are local: no model call.
+// English words and their dictionary forms, made locally. A translation's keywords come from the
+// model (keywords.ts), which takes its forms from here; the train examples are indexed by these.
 import { RULE_ENGLISH } from './covered.ts';
-import { EN } from './names.ts';
-import type { Keyword, LanguageAdapter } from './types.ts';
+import type { Keyword } from './types.ts';
 
 // The rules block carries these, so they are not looked up.
 const COVERED = new Set(RULE_ENGLISH);
@@ -74,8 +74,3 @@ export function englishKeywords(text: string): Keyword[] {
   }
   return keywords;
 }
-
-export const en: LanguageAdapter = {
-  ...EN,
-  keywords: async (text) => englishKeywords(text),
-};

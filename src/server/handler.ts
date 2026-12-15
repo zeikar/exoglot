@@ -32,18 +32,15 @@ function parse(body: string): TranslateInput {
   } catch {
     throw new BadRequest('the body is not JSON');
   }
-  const { text, source, target } = (json && typeof json === 'object' ? json : {}) as Record<string, unknown>;
-  if (typeof text !== 'string' || typeof source !== 'string' || typeof target !== 'string') {
-    throw new BadRequest('text, source and target must be strings');
-  }
-  if ((source === NAVI) === (target === NAVI)) throw new BadRequest("exactly one of source and target must be 'navi'");
-  const human = source === NAVI ? target : source;
-  const language = getLanguage(human);
-  if (!language) throw new BadRequest(`unknown language '${human.slice(0, 20)}'`);
+  // A page loaded before the input language went away also sends `source`; it says nothing `target` doesn't.
+  const { text, target } = (json && typeof json === 'object' ? json : {}) as Record<string, unknown>;
+  if (typeof text !== 'string' || typeof target !== 'string') throw new BadRequest('text and target must be strings');
+  const language = target === NAVI ? null : getLanguage(target);
+  if (target !== NAVI && !language) throw new BadRequest(`unknown language '${target.slice(0, 20)}'`);
   const normalized = normalize(text);
   if (normalized === '') throw new BadRequest('the text is empty');
   if (normalized.length > INPUT_CAP) throw new BadRequest(`the text is over ${INPUT_CAP} characters`);
-  return { text: normalized, direction: source === NAVI ? 'from_navi' : 'to_navi', language };
+  return language ? { text: normalized, direction: 'from_navi', language } : { text: normalized, direction: 'to_navi' };
 }
 
 // A provider that is busy, rate limited or too slow is worth retrying later; anything else is
@@ -93,7 +90,7 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
       throw error;
     }
     entry.direction = input.direction;
-    entry.language = input.language.code;
+    if (input.direction === 'from_navi') entry.language = input.language.code;
     entry.chars = input.text.length;
 
     if (!deps.keyConfigured()) return fail(503, 'not_configured', 'the translator is not configured');

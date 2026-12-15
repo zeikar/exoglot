@@ -30,7 +30,7 @@ export interface Judged<V> {
   model: ModelIds | null;
 }
 
-// What the translation's own calls reported (the Korean keyword call, the generation and its
+// What the translation's own calls reported (the keyword call into Na'vi, the generation and its
 // repair, never the judge); replayed answers carry their original usage. A call that failed reports none.
 export interface TranslationTokens {
   // The generation's input, cached or not; null when the generation did not answer.

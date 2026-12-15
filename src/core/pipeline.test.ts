@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getLanguage } from '../lang/index.ts';
+import { KEYWORD_PREFIX } from '../lang/keywords.ts';
 import { diskCache } from '../morphology/cache.ts';
 import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
 import type { Morphology } from '../morphology/types.ts';
@@ -36,19 +37,21 @@ const token = (surface: string, lemma: string, affixes: string[] = [], pos = 'n'
 
 const usage = { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 };
 
-// Answers a keyword call with `keywords` and the translation call with the rest.
-function fake(sentence: string, tokens: Token[] = [], untranslatable: Translation['untranslatable'] = [], keywords: string[] = []) {
+// Answers the keyword call with `keywords` and the translation call with the rest. `calls` holds
+// the translation calls, `keywordCalls` the keyword ones.
+function fake(sentence: string, tokens: Token[] = [], untranslatable: Translation['untranslatable'] = [], keywords: string[] = ['see']) {
   const calls: GenerateRequest<unknown>[] = [];
+  const keywordCalls: GenerateRequest<unknown>[] = [];
   const generate: Generate = async (request) => {
-    calls.push(request);
+    (request.schemaName === 'keywords' ? keywordCalls : calls).push(request);
     const output = request.schemaName === 'keywords' ? { keywords } : { sentence, tokens, untranslatable };
     return { output: request.schema.parse(output), model: request.model, usage };
   };
-  return { generate, calls };
+  return { generate, calls, keywordCalls };
 }
 
 const toNavi = (generate: Generate, morphology: Morphology = replay) =>
-  translate({ text: 'I see you.', direction: 'to_navi', language: english }, { generate, morphology, model: MODEL });
+  translate({ text: 'I see you.', direction: 'to_navi' }, { generate, morphology, model: MODEL });
 const fromNavi = (text: string, generate: Generate, morphology: Morphology = withBang) =>
   translate({ text, direction: 'from_navi', language: english }, { generate, morphology, model: MODEL });
 
@@ -74,15 +77,16 @@ describe('human to Na\'vi', () => {
     expect(result.breakdown?.[2]?.reading?.morphemes).toEqual([expect.objectContaining({ form: 'ei', slot: 2 })]);
     expect(calls).toHaveLength(1);
     expect(calls[0]).toMatchObject({ model: MODEL, prefix: rulesBlock(), schemaName: 'translation' });
-    expect(calls[0]!.content).toContain("Translate from English into Na'vi.");
+    expect(calls[0]!.content).toContain("Translate the input into Na'vi. It may be in any language");
     expect(calls[0]!.content).toContain('I see you.');
   });
 
-  it('grounds an English input with retrieved entries and train examples, with no keyword call', async () => {
-    const { generate, calls } = fake('oel ngati kameie', seeYou);
+  it("grounds the input with the model's keywords, retrieved entries and train examples", async () => {
+    const { generate, calls, keywordCalls } = fake('oel ngati kameie', seeYou, [], ['see', 'I', 'you']);
     const seen: Grounding[] = [];
-    await translate({ text: 'I see you.', direction: 'to_navi', language: english }, { generate, morphology: replay, model: MODEL, onGrounding: (g) => seen.push(g) });
-    expect(calls.map((c) => c.schemaName)).toEqual(['translation']);
+    await translate({ text: 'I see you.', direction: 'to_navi' }, { generate, morphology: replay, model: MODEL, onGrounding: (g) => seen.push(g) });
+    expect(keywordCalls).toHaveLength(1);
+    expect(calls).toHaveLength(1);
     const content = calls[0]!.content;
     expect(content).toMatch(/^Dictionary entries:\n/m);
     expect(content).toMatch(/^kame\|v:tr\|k\.am\.e\|/m);
@@ -93,36 +97,37 @@ describe('human to Na\'vi', () => {
     expect(content).not.toMatch(/^oe\|/m);
   });
 
-  it('asks the Korean adapter for keywords through the same seam, with its own deadline', async () => {
-    const { generate, calls } = fake('oel ngati kameie', seeYou, [], ['see']);
-    await translate({ text: '당신이 보여요.', direction: 'to_navi', language: getLanguage('ko')! }, { generate, morphology: replay, model: MODEL });
-    expect(calls.map((c) => c.schemaName)).toEqual(['keywords', 'translation']);
-    expect(calls[0]).toMatchObject({ model: MODEL, timeoutMs: KEYWORD_TIMEOUT_MS });
-    expect(calls[0]!.content).toContain('당신이 보여요.');
-    expect(calls[1]!.content).toContain("Translate from Korean into Na'vi.");
-    expect(calls[1]!.content).toMatch(/^kame\|v:tr\|/m);
+  it('asks for keywords the same way whatever the language, through the same seam with its own deadline', async () => {
+    for (const text of ['I see you.', '당신이 보여요.']) {
+      const { generate, calls, keywordCalls } = fake('oel ngati kameie', seeYou);
+      await translate({ text, direction: 'to_navi' }, { generate, morphology: replay, model: MODEL });
+      expect(keywordCalls).toEqual([expect.objectContaining({ model: MODEL, prefix: KEYWORD_PREFIX, timeoutMs: KEYWORD_TIMEOUT_MS, content: `Text:\n${text}` })]);
+      expect(calls[0]!.content).not.toMatch(/Translate from|Korean/);
+      expect(calls[0]!.content).toMatch(/^kame\|v:tr\|/m);
+    }
   });
 
   it("does not read a Spanish word as the Na'vi headword it is spelled like, but finds a Na'vi word the keywords name", async () => {
     const { generate, calls } = fake('oel ngati kameie', seeYou, [], ['see', 'kame']);
-    await translate({ text: 'Te veo (kame), mi hermana.', direction: 'to_navi', language: getLanguage('es')! }, { generate, morphology: replay, model: MODEL });
-    expect(calls[1]!.content).toContain("Translate from Spanish into Na'vi.");
-    expect(calls[1]!.content).toMatch(/^kame\|v:tr\|/m);
-    expect(calls[1]!.content).not.toMatch(/^(mi|te)\|/m);
+    await translate({ text: 'Te veo (kame), mi hermana.', direction: 'to_navi' }, { generate, morphology: replay, model: MODEL });
+    expect(calls[0]!.content).toMatch(/^kame\|v:tr\|/m);
+    expect(calls[0]!.content).not.toMatch(/^(mi|te)\|/m);
   });
 
   it("does not read an English keyword as Na'vi unless it stands in the input as a word", async () => {
-    const entries = async (code: string, text: string, keywords: string[]) => {
+    const entries = async (text: string, keywords: string[]) => {
       const { generate, calls } = fake('oel ngati kameie', seeYou, [], keywords);
-      await translate({ text, direction: 'to_navi', language: getLanguage(code)! }, { generate, morphology: replay, model: MODEL });
-      return calls[1]!.content;
+      await translate({ text, direction: 'to_navi' }, { generate, morphology: replay, model: MODEL });
+      return calls[0]!.content;
     };
-    // Na'vi `pay` is "water" and `run` is "find".
-    expect(await entries('es', 'Tengo que pagar el pescado.', ['pay', 'fish'])).not.toMatch(/^pay\|/m);
-    expect(await entries('fr', 'Je dois payer.', ['pay'])).not.toMatch(/^pay\|/m);
-    expect(await entries('de', 'Er ist weggelaufen.', ['run away'])).not.toMatch(/^run\|/m);
-    expect(await entries('fr', "J'ai vu l'olo'eyktan.", ["olo'eyktan", 'see'])).toMatch(/^olo'eyktan\|/m);
-    expect(await entries('ja', '私はkameが好きです。', ['kame', 'like'])).toMatch(/^kame\|/m);
+    // Na'vi `pay` is "water", `run` is "find" and `way` is "song".
+    expect(await entries('Tengo que pagar el pescado.', ['pay', 'fish'])).not.toMatch(/^pay\|/m);
+    expect(await entries('Je dois payer.', ['pay'])).not.toMatch(/^pay\|/m);
+    expect(await entries('Er ist weggelaufen.', ['run away'])).not.toMatch(/^run\|/m);
+    expect(await entries("J'ai vu l'olo'eyktan.", ["olo'eyktan", 'see'])).toMatch(/^olo'eyktan\|/m);
+    expect(await entries('私はkameが好きです。', ['kame', 'like'])).toMatch(/^kame\|/m);
+    // An English word that is also a Na'vi headword stands in English input, and is read as English.
+    expect(await entries('Which way is the river?', ['way', 'river'])).not.toMatch(/^way\|/m);
   });
 
   it('keeps validated with caseCheck unchecked when the case rule cannot judge the shape', async () => {
@@ -203,6 +208,7 @@ describe('sending a failed answer back', () => {
     const calls: GenerateRequest<unknown>[] = [];
     const repairs: Repair[] = [];
     const generate: Generate = async (request) => {
+      if (request.schemaName === 'keywords') return { output: request.schema.parse({ keywords: ['see'] }), model: request.model, usage };
       calls.push(request);
       const next = answers[calls.length - 1];
       if (!next) throw new Error('one call too many');
@@ -210,7 +216,7 @@ describe('sending a failed answer back', () => {
       return { output: request.schema.parse(next), model: request.model, usage };
     };
     const result = await translate(
-      { text: 'I see you.', direction: 'to_navi', language: english },
+      { text: 'I see you.', direction: 'to_navi' },
       { generate, morphology, model: MODEL, onRepair: (r) => repairs.push(r) },
     );
     return { result, calls, repairs };

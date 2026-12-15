@@ -3,7 +3,8 @@
 // with what the analyzer found. Na'vi input is grounded by its own analysis and examples.
 import { REPAIR_TIMEOUT_MS } from '../config.ts';
 import { glossProviderFor } from '../gloss/index.ts';
-import type { Keyword, LanguageAdapter } from '../lang/index.ts';
+import type { Keyword, Language } from '../lang/index.ts';
+import { keywords as findKeywords } from '../lang/keywords.ts';
 import { foldNavi } from '../lexicon/format.ts';
 import { retrieve, type Retrieval } from '../lexicon/retrieve.ts';
 import type { Morphology, UpstreamFailure } from '../morphology/types.ts';
@@ -17,16 +18,13 @@ import { normalize } from './normalize.ts';
 import { maskUnknownWords, restoreSpans } from './placeholders.ts';
 import { fromNaviContent, repairContent, rulesBlock, toNaviContent } from './prompt.ts';
 import { translationSchema, type Translation } from './schema.ts';
-import type { Direction, FromNaviResult, PlaceholderIssue, ResultIssue, ToNaviResult, TranslateResult, UpstreamIssue } from './types.ts';
+import type { FromNaviResult, PlaceholderIssue, ResultIssue, ToNaviResult, TranslateResult, UpstreamIssue } from './types.ts';
 
-export interface TranslateInput {
-  text: string;
-  direction: Direction;
-  // The human side of the translation, whichever direction it runs.
-  language: LanguageAdapter;
-}
+// Into Na'vi the input may be in any language, and it is not named; out of Na'vi, `language` is the
+// one to translate into.
+export type TranslateInput = { text: string; direction: 'to_navi' } | { text: string; direction: 'from_navi'; language: Language };
 
-// What grounded one human to Na'vi request: the keywords as the adapter gave them and what
+// What grounded one human to Na'vi request: the keywords as the model gave them and what
 // retrieval made of them.
 export interface Grounding {
   keywords: string[];
@@ -55,7 +53,7 @@ export interface PipelineDeps {
 export const SCHEMA_NAME = 'translation';
 
 export function translate(input: TranslateInput, deps: PipelineDeps): Promise<TranslateResult> {
-  return input.direction === 'to_navi' ? toNavi(input.text, input.language, deps) : fromNavi(input.text, input.language, deps);
+  return input.direction === 'to_navi' ? toNavi(input.text, deps) : fromNavi(input.text, input.language, deps);
 }
 
 const upstream = (failure: UpstreamFailure): [UpstreamIssue] => [
@@ -65,28 +63,30 @@ const upstream = (failure: UpstreamFailure): [UpstreamIssue] => [
 // The keywords that stand in the input as whole words: a Na'vi word someone typed, not the English
 // `pay` the model gave for *pagar*, which is also Na'vi for "water". Only Latin letters bound a
 // word, so `ikran` is found in French *l'ikran* and unspaced Japanese, and `pay` is not in *payer*.
-function typedKeywords(keywords: Keyword[], input: string): string {
+export function typedKeywords(keywords: Keyword[], input: string): string {
   const text = foldNavi(input);
   const typed = (word: string) =>
     new RegExp(`(?<!\\p{Script=Latin})${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{Script=Latin})`, 'u').test(text);
   return keywords.map((k) => foldNavi(k.word)).filter(typed).join(' ');
 }
 
-async function toNavi(text: string, language: LanguageAdapter, deps: PipelineDeps): Promise<ToNaviResult> {
+async function toNavi(text: string, deps: PipelineDeps): Promise<ToNaviResult> {
   const input = normalize(text);
-  const keywords = await language.keywords(input, deps);
-  const retrieval = retrieve(keywords, language.naviWordsFrom === 'keywords' ? typedKeywords(keywords, input) : input);
+  const keywords = await findKeywords(input, deps);
+  // Na'vi words are looked for among the keywords only, since words of other languages can be
+  // spelled like Na'vi ones (Spanish `mi`, German `wo`).
+  const retrieval = retrieve(keywords, typedKeywords(keywords, input));
   deps.onGrounding?.({ keywords: keywords.map((k) => k.word), retrieval });
   const examples = examplesForKeywords(keywords.flatMap((k) => k.forms));
   const request = {
     model: deps.model,
     prefix: rulesBlock(),
-    content: toNaviContent(input, language, retrieval.entries, examples),
+    content: toNaviContent(input, retrieval.entries, examples),
     schema: translationSchema,
     schemaName: SCHEMA_NAME,
   };
   const { output } = await deps.generate(request);
-  const { result: first, validation } = await checkNavi(output, language, deps);
+  const { result: first, validation } = await checkNavi(output, deps);
   // With no word in it (every concept flagged as a gap) there is nothing to correct.
   if (!validation || first.status === 'validated' || rank(first) === 0) return first;
 
@@ -97,7 +97,7 @@ async function toNavi(text: string, language: LanguageAdapter, deps: PipelineDep
       content: repairContent(request.content, output, findings(validation)),
       timeoutMs: REPAIR_TIMEOUT_MS,
     });
-    second = (await checkNavi(again.output, language, deps)).result;
+    second = (await checkNavi(again.output, deps)).result;
   } catch (error) {
     // The first answer is still worth showing, its errors with it. A refused key is everyone's
     // failure, not this answer's: an eval run must stop on it.
@@ -136,7 +136,6 @@ function findings({ units, errors }: Validation): string[] {
 // `validation` is null when Reykunyu could not check the answer.
 async function checkNavi(
   output: Translation,
-  language: LanguageAdapter,
   deps: PipelineDeps,
 ): Promise<{ result: ToNaviResult; validation: Validation | null }> {
   const sentence = normalize(output.sentence);
@@ -155,7 +154,8 @@ async function checkNavi(
     };
     return { result, validation: null };
   }
-  const gloss = glossProviderFor(language.code);
+  // The input's language is not known, and English is the glosses' own.
+  const gloss = glossProviderFor('en');
   const common = {
     direction: 'to_navi' as const,
     caseCheck: validation.caseCheck,
@@ -174,7 +174,7 @@ async function checkNavi(
   return { result, validation };
 }
 
-async function fromNavi(text: string, language: LanguageAdapter, deps: PipelineDeps): Promise<FromNaviResult> {
+async function fromNavi(text: string, language: Language, deps: PipelineDeps): Promise<FromNaviResult> {
   const validation = await validate(deps.morphology, text);
   // Without an analysis no unknown word could be kept from the model, so nothing is sent.
   if (!validation.ok) {

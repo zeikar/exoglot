@@ -14,13 +14,9 @@ export interface KeywordModel {
   model: string;
 }
 
-// A human language Exoglot translates to and from. Na'vi is not one of these.
-export interface LanguageAdapter extends LanguageNames {
-  // Told to the model whenever this language is the input or the output.
+// A human language a Na'vi text is translated into. Text into Na'vi may be in any language and is
+// not named. Na'vi is not one of these.
+export interface Language extends LanguageNames {
+  // Told to the model when this language is the output.
   note?: string;
-  // Where retrieval looks for Na'vi words typed in the input: the whole input, unless this says only
-  // the keywords that stand in it, for a language whose own words can be spelled like Na'vi ones.
-  naviWordsFrom?: 'keywords';
-  // Text in, English dictionary-form keywords out, for retrieval from the English glosses.
-  keywords(text: string, llm: KeywordModel): Promise<Keyword[]>;
 }

@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { LlmError, type GenerateRequest } from '../core/llm.ts';
 import type { Translation } from '../core/schema.ts';
+import { englishKeywords } from '../lang/en.ts';
 import { diskCache } from '../morphology/cache.ts';
 import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
 import type { Answer, TimedSeam } from './budget.ts';
@@ -48,11 +49,19 @@ const seeYou: Translation = {
   untranslatable: [],
 };
 
+// Every human to Na'vi row asks for keywords first: answered with the text's English words, at no
+// cost and with no time, and not listed among a seam's calls.
+function keywordAnswer<T>(r: GenerateRequest<T>): Answer<T> {
+  const words = englishKeywords(r.content.replace(/^Text:\n/, '')).map((k) => k.word);
+  return { output: r.schema.parse({ keywords: words }), model: r.model, usage: { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 }, ms: 0 };
+}
+
 // Answers the translation schema with `translation` (or throws it), and the judges with
 // `verdict`; each answer reports a model id and a time of its own kind.
 function fakeSeam(translation: Translation | LlmError, verdict = 'same') {
   const calls: string[] = [];
   const seam: TimedSeam = async <T,>(r: GenerateRequest<T>): Promise<Answer<T>> => {
+    if (r.schemaName === 'keywords') return keywordAnswer(r);
     calls.push(r.schemaName);
     const usage = { uncachedInput: 40, cachedRead: 60, cacheWrite: 0, output: 7 };
     if (r.schemaName === 'translation') {
@@ -165,14 +174,14 @@ describe("human to Na'vi rows", () => {
       coverage: { rules: 2, content: 1, retrieved: 1, missing: [] },
     });
     expect(record.grounding!.entries).toBeGreaterThan(0);
-    expect(record.tokens).toEqual({ prompt: 100, cachedInput: 60, total: 107, calls: 1 });
+    expect(record.tokens).toEqual({ prompt: 100, cachedInput: 60, total: 107, calls: 2 });
   });
 
   it('keeps the grounding of a row whose generation failed, with no prompt size', async () => {
     const { seam } = fakeSeam(timeout());
     const record = (await workRow(probe, seam, spec('to_navi'))) as ToNaviRecord;
     expect(record.grounding).toMatchObject({ keywords: ['see'], coverage: null });
-    expect(record.tokens).toEqual({ prompt: null, cachedInput: 0, total: 0, calls: 0 });
+    expect(record.tokens).toEqual({ prompt: null, cachedInput: 0, total: 0, calls: 1 });
   });
 
   it('withholds the verdict of a failed call without asking the judge', async () => {
@@ -196,17 +205,20 @@ describe("human to Na'vi rows", () => {
 
   it('records a repair with the first answer and its own time, and counts its tokens', async () => {
     const answers: Translation[] = [{ sentence: 'zorkanit', tokens: [], untranslatable: [] }, seeYou];
-    const seam: TimedSeam = async <T,>(r: GenerateRequest<T>): Promise<Answer<T>> => ({
-      output: r.schema.parse(answers.shift()),
-      model: r.model,
-      usage: { uncachedInput: 40, cachedRead: 60, cacheWrite: 0, output: 7 },
-      ms: answers.length === 1 ? GEN_MS : GEN_MS * 2,
-    });
+    const seam: TimedSeam = async <T,>(r: GenerateRequest<T>): Promise<Answer<T>> =>
+      r.schemaName === 'keywords'
+        ? keywordAnswer(r)
+        : {
+            output: r.schema.parse(answers.shift()),
+            model: r.model,
+            usage: { uncachedInput: 40, cachedRead: 60, cacheWrite: 0, output: 7 },
+            ms: answers.length === 1 ? GEN_MS : GEN_MS * 2,
+          };
     const record = (await workRow(probe, seam, spec('to_navi'))) as ToNaviRecord;
     expect(record.result).toMatchObject({ status: 'validated' });
     expect(record.repair).toMatchObject({ outcome: 'used', first: { draft: 'zorkanit' }, ms: GEN_MS * 2 });
     expect(record.model.ms).toBe(GEN_MS);
-    expect(record.tokens).toEqual({ prompt: 100, cachedInput: 120, total: 214, calls: 2 });
+    expect(record.tokens).toEqual({ prompt: 100, cachedInput: 120, total: 214, calls: 3 });
     expect(repairStats([record])).toEqual({ asked: 1, used: 1, failed: 0, validatedFirst: 0, validated: 1 });
   });
 
@@ -222,6 +234,7 @@ describe("human to Na'vi rows", () => {
   it('withholds the verdict when the judge call itself fails', async () => {
     const calls: string[] = [];
     const seam: TimedSeam = async <T,>(r: GenerateRequest<T>): Promise<Answer<T>> => {
+      if (r.schemaName === 'keywords') return keywordAnswer(r);
       calls.push(r.schemaName);
       if (r.schemaName !== 'translation') throw timeout();
       const usage = { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 };
@@ -242,7 +255,7 @@ describe("human to Na'vi rows", () => {
 
   it('stops the run on a reported model that is not the requested one', async () => {
     const seam: TimedSeam = async <T,>(r: GenerateRequest<T>): Promise<Answer<T>> => ({
-      output: r.schema.parse(seeYou),
+      output: r.schema.parse(r.schemaName === 'keywords' ? { keywords: ['see'] } : seeYou),
       model: 'gpt-5.6-luna',
       usage: { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 },
       ms: 1,

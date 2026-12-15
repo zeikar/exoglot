@@ -1,13 +1,20 @@
-// Adding a language is its names in names.ts (which the UI reads), an adapter (one line in more.ts
-// unless it needs its own file) and its place here.
-import { en } from './en.ts';
-import { ko } from './ko.ts';
-import { de, es, fr, ja, pt, zh } from './more.ts';
-import type { LanguageAdapter } from './types.ts';
+// The languages a Na'vi text is translated into. Adding one is its names in names.ts (which the UI
+// reads) and its place here.
+import { DE, EN, ES, FR, JA, KO, PT, ZH } from './names.ts';
+import type { Language } from './types.ts';
 
-export type { Keyword, KeywordModel, LanguageAdapter } from './types.ts';
+export type { Keyword, KeywordModel, Language } from './types.ts';
 
-export const languages: readonly LanguageAdapter[] = [en, ko, es, fr, de, pt, ja, zh];
+export const languages: readonly Language[] = [
+  EN,
+  { ...KO, note: 'When writing Korean, use the polite 해요체 style.' },
+  ES,
+  FR,
+  DE,
+  { ...PT, note: 'When writing Portuguese, use Brazilian Portuguese.' },
+  { ...JA, note: 'When writing Japanese, use the polite です・ます style.' },
+  { ...ZH, note: 'When writing Chinese, use Simplified characters.' },
+];
 
 // Null for an unknown code, and for `navi`, which is the other side of every translation.
-export const getLanguage = (code: string): LanguageAdapter | null => languages.find((l) => l.code === code) ?? null;
+export const getLanguage = (code: string): Language | null => languages.find((l) => l.code === code) ?? null;

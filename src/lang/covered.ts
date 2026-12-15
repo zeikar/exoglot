@@ -14,7 +14,7 @@ export const RULE_NAVI: readonly string[] = [
   'kip', 'mìkam', 'pxaw', 'nemfa', 'maw', 'sre', 'ìlä', 'fpi', 'wä', 'lok', 'nuä', 'sko',
 ];
 
-// The English words whose meaning the block carries; the English keyword mapping drops them.
+// The English words whose meaning the block carries; keywords (keywords.ts, en.ts) leave them out.
 export const RULE_ENGLISH: readonly string[] = [
   'i', 'me', 'my', 'mine', 'you', 'your', 'yours', 'he', 'him', 'his', 'himself', 'she', 'her', 'herself',
   'we', 'us', 'they', 'them', 'their', 'themselves', 'it', 'our', 'this', 'that', 'these', 'those', 'here', 'there',

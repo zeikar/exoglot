@@ -17,7 +17,7 @@ function setup(over: Partial<HandlerDeps> = {}) {
   return { translate, log, handler, post };
 }
 
-const good = { text: 'I see you', source: 'en', target: 'navi' };
+const good = { text: 'I see you', target: 'navi' };
 const errorCode = async (res: Response) => ((await res.json()) as { error: { code: string } }).error.code;
 
 describe('handler', () => {
@@ -55,9 +55,9 @@ describe('handler', () => {
   });
 
   it.each([
-    ['an unknown language', { ...good, source: 'xx' }],
-    ['two human languages', { ...good, target: 'ko' }],
-    ['navi on both sides', { ...good, source: 'navi' }],
+    ['an unknown language', { ...good, target: 'xx' }],
+    ['no target', { text: 'I see you' }],
+    ['a non-string target', { ...good, target: 5 }],
     ['blank text', { ...good, text: '  ' }],
     ['a non-string text', { ...good, text: 5 }],
     ['not JSON', 'oops'],
@@ -76,10 +76,25 @@ describe('handler', () => {
     expect(to.status).toBe(200);
     expect(to.headers.get('Access-Control-Allow-Origin')).toBe(ORIGIN);
     expect((await to.json()) as TranslateResult).toMatchObject({ status: 'validated', caseCheck: 'passed' });
-    expect(translate.mock.calls[0]![0]).toMatchObject({ text: 'I see you', direction: 'to_navi', language: { code: 'en' } });
+    expect(translate.mock.calls[0]![0]).toEqual({ text: 'I see you', direction: 'to_navi' });
 
-    await post({ text: 'Oel ngati kameie', source: 'navi', target: 'ko' });
+    await post({ text: 'Oel ngati kameie', target: 'ko' });
     expect(translate.mock.calls[1]![0]).toMatchObject({ direction: 'from_navi', language: { code: 'ko' } });
+  });
+
+  it('still answers a page that sends the input language too', async () => {
+    const { post, translate } = setup();
+    expect((await post({ text: '안녕', source: 'ko', target: 'navi' })).status).toBe(200);
+    expect((await post({ text: 'Kaltxì', source: 'navi', target: 'ko' })).status).toBe(200);
+    expect(translate.mock.calls.map(([input]) => input.direction)).toEqual(['to_navi', 'from_navi']);
+  });
+
+  it('logs the language only where one is asked for', async () => {
+    const { post, log } = setup();
+    await post(good);
+    await post({ text: 'Kaltxì', target: 'ko' });
+    expect(log.mock.calls[0]![0]).not.toHaveProperty('language');
+    expect(log.mock.calls[1]![0]).toMatchObject({ language: 'ko' });
   });
 
   it('passes a validation_unavailable result through as a 200', async () => {

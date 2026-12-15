@@ -3,7 +3,7 @@
 import { LlmError, type Usage } from '../core/llm.ts';
 import { SCHEMA_NAME as TRANSLATION_SCHEMA, translate, type Grounding, type PipelineDeps, type Repair } from '../core/pipeline.ts';
 import type { Direction, ToNaviResult } from '../core/types.ts';
-import { getLanguage, type LanguageAdapter } from '../lang/index.ts';
+import { getLanguage, type Language } from '../lang/index.ts';
 import type { Morphology } from '../morphology/types.ts';
 import { validate } from '../validate/index.ts';
 import type { TimedSeam } from './budget.ts';
@@ -74,7 +74,7 @@ export async function judged<V extends string>(
   return { ...judgement.value, model: judgement.value.model && call ? idsOf(call) : null };
 }
 
-function language(code: string): LanguageAdapter {
+function language(code: string): Language {
   const adapter = getLanguage(code);
   if (!adapter) throw new Error(`no language adapter for ${code}`);
   return adapter;
@@ -129,11 +129,10 @@ export async function rejudge(record: ToNaviRecord, seam: TimedSeam, morphology:
 
 async function toNaviRow(row: Row, seam: TimedSeam, spec: RunSpec, deps: PipelineDeps, candidate: () => ModelIds, tokens: () => TranslationTokens, repairMs: () => number | null): Promise<ToNaviRecord> {
   const input = row.kind === 'naviteri' ? row.data.en : row.data.text;
-  const lang = row.kind === 'naviteri' ? 'en' : row.data.lang;
   let grounding: Grounding | null = null;
   let repair: Repair | null = null;
   const run = await attempt(() =>
-    translate({ text: input, direction: 'to_navi', language: language(lang) }, { ...deps, onGrounding: (g) => (grounding = g), onRepair: (r) => (repair = r) }),
+    translate({ text: input, direction: 'to_navi' }, { ...deps, onGrounding: (g) => (grounding = g), onRepair: (r) => (repair = r) }),
   );
   // translate's result type covers both directions; this call's is always human to Na'vi.
   const result = run.value?.direction === 'to_navi' ? run.value : null;

@@ -10,6 +10,7 @@ import {
   repairStats,
   tokenStats,
   toNaviMetrics,
+  type CallFailure,
   type Count,
   type CoverageSide,
   type FromNaviRecord,
@@ -62,11 +63,13 @@ export function referenceReport(records: ReferenceRecord[]) {
   return { summary, lines };
 }
 
-// `--config retrieval`: Frommer's English through keyword mapping and retrieval, no model call.
+// `--config retrieval`: Frommer's English through the keyword call and retrieval, no translation.
 export interface RetrievalRecord extends GroundingRecord {
   id: string;
   group: string;
   en: string;
+  // Set when the keyword call failed: nothing was retrieved.
+  failure?: CallFailure;
   retrieved: string[];
   coverage: Coverage;
 }

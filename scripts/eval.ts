@@ -1,4 +1,4 @@
-// Runs the eval. `--config reference` and `--config retrieval` need no key; `grounded` reads
+// Runs the eval. `--config reference` needs no key; `retrieval` (the keyword call) and `grounded` read
 // OPENAI_API_KEY from the environment (loading .env.local first, if it exists) and never writes it.
 // The ungrounded baseline ran at commit 24778a1, before the grounded prompt replaced its prompt;
 // its results stay in eval/results/.
@@ -22,7 +22,7 @@ import { MAX_OUTPUT_TOKENS, MODEL, RETRIEVAL_CAP } from '../src/config.ts';
 import { EXAMPLE_COUNT, examplePool } from '../src/core/examples.ts';
 import { generate as callOpenAI, LlmError } from '../src/core/llm.ts';
 import { normalize } from '../src/core/normalize.ts';
-import { SCHEMA_NAME as TRANSLATION_SCHEMA } from '../src/core/pipeline.ts';
+import { SCHEMA_NAME as TRANSLATION_SCHEMA, typedKeywords } from '../src/core/pipeline.ts';
 import { rulesBlock } from '../src/core/prompt.ts';
 import { createBudget, DEFAULT_MAX_TOKENS, REQUEST_OVERHEAD, runRows, Uncached, type Budget, type RunUsage, type TimedSeam } from '../src/eval/budget.ts';
 import { coverage } from '../src/eval/coverage.ts';
@@ -30,9 +30,8 @@ import { loadNaviteri, loadProbes } from '../src/eval/dataset.ts';
 import { JUDGE_MODEL, KOREAN_PREFIX, NAVI_PREFIX } from '../src/eval/judge.ts';
 import { latency, type ToNaviRecord } from '../src/eval/metrics.ts';
 import { referenceReport, retrievalReport, runReport, type ReferenceRecord, type RetrievalRecord } from '../src/eval/report.ts';
-import { hasUsableResult, rejudge, workRow, type Row, type RunSpec } from '../src/eval/run.ts';
-import { englishKeywords } from '../src/lang/en.ts';
-import { KEYWORD_SCHEMA_NAME } from '../src/lang/modelKeywords.ts';
+import { attempt, hasUsableResult, rejudge, tapModels, workRow, type Row, type RunSpec } from '../src/eval/run.ts';
+import { keywords as findKeywords, KEYWORD_SCHEMA_NAME } from '../src/lang/keywords.ts';
 import { promptLine, type LexiconEntry } from '../src/lexicon/format.ts';
 import { retrieve } from '../src/lexicon/retrieve.ts';
 import { diskCache } from '../src/morphology/cache.ts';
@@ -82,7 +81,8 @@ const positive = (name: string, value: string): number =>
 const set = oneOf('set', values.set, ['scored', 'probes'] as const);
 const rescoreFile = values.rescore ?? null;
 const config = rescoreFile ? ('rescore' as const) : oneOf('config', values.config, ['reference', 'retrieval', 'grounded'] as const);
-const keyless = config === 'reference' || config === 'retrieval';
+// Runs on Frommer's English and Na'vi, no probes and no translation.
+const scoredOnly = config === 'reference' || config === 'retrieval';
 const model = values.model;
 const target = oneOf('target', values.target, ['en', 'ko'] as const);
 const split = values.split === undefined ? null : oneOf('split', values.split, ['heldout', 'recent'] as const);
@@ -91,12 +91,12 @@ const maxTokens = positive('max-tokens', values['max-tokens']);
 const trial = positive('trial', values.trial);
 if (trial > 1 && config !== 'grounded') fail('--trial repeats a grounded run');
 const direction =
-  keyless || set === 'probes' || config === 'rescore'
+  scoredOnly || set === 'probes' || config === 'rescore'
     ? ('to_navi' as const)
     : oneOf('direction', values.direction, ['to_navi', 'from_navi'] as const);
-if (keyless && set === 'probes') fail(`the ${config} config runs on the scored set only: probes have no Na'vi`);
+if (scoredOnly && set === 'probes') fail(`the ${config} config runs on the scored set only: probes have no Na'vi`);
 if (set === 'probes' && values.direction === 'from_navi') fail('probes run human to Na\'vi only');
-if (set === 'scored' && !keyless && direction === 'to_navi' && target === 'ko') {
+if (set === 'scored' && !scoredOnly && direction === 'to_navi' && target === 'ko') {
   fail("Korean to Na'vi has no reference translations; it is covered by the probes (--set probes)");
 }
 
@@ -166,32 +166,44 @@ async function runReference(): Promise<void> {
   writeResult('scored-reference', true, { set, config, rows: rows.length, summary, records });
 }
 
-// --- Retrieval: Frommer's English through the English mapping and retrieval, no model call.
+// --- Retrieval: Frommer's English through the keyword call and retrieval, no translation.
 
 async function runRetrieval(): Promise<void> {
-  const records: RetrievalRecord[] = [];
-  for (const row of rows) {
+  requireKey();
+  const budget = createBudget({ dir: path('.cache/llm/'), maxTokens, seam: callOpenAI });
+  const generate = tapModels(retrying(budget.generate), []);
+  const { records, stop } = await runRows(rows, async (row): Promise<RetrievalRecord> => {
     if (row.kind !== 'naviteri') return fail(`${row.id}: the retrieval config runs on Na'viteri rows only`);
     const reference = await validate(references, row.data.navi);
     if (!reference.ok) return fail(`${row.id}: no recorded analysis of "${row.data.navi}": ${reference.failure.detail}`);
-    // As the pipeline does it: normalized input, the English adapter's keywords, then retrieval.
+    // As the pipeline does it: normalized input, the model's keywords, then retrieval.
     const input = normalize(row.data.en);
-    const keywords = englishKeywords(input);
-    const { entries, unmatched } = retrieve(keywords, input);
-    records.push({
+    // A failed call finds nothing, so its row stays in the count with every lemma missed.
+    const call = await attempt(() => findKeywords(input, { generate, model }));
+    if (call.failure) console.log(`  ${row.id}: the keyword call failed (${call.failure.kind})`);
+    const keywords = call.value ?? [];
+    const { entries, unmatched } = retrieve(keywords, typedKeywords(keywords, input));
+    return {
       id: row.id,
       group: row.group,
       en: row.data.en,
+      ...(call.failure ? { failure: call.failure } : {}),
       keywords: keywords.map((k) => k.word),
       unmatched,
       entries: entries.length,
       retrieved: entries.map((e) => e.word),
       coverage: coverage(reference, entries),
-    });
-  }
+    };
+  });
+  if (stop) console.log(`\nStopped after ${records.length} of ${rows.length} rows: ${stop.message}`);
   const { summary, lines } = retrievalReport(records);
   console.log(`\n${lines.join('\n')}`);
-  writeResult('scored-retrieval', true, { set, config, rows: rows.length, summary, records });
+  const usage = budget.usage();
+  printUsage(usage, budget);
+  // Another model's keywords go to a file of their own, beside the production model's.
+  writeResult(`scored-retrieval${model === MODEL ? '' : `-${model}`}`, stop === null, { set, config, model, rows: records.length, ...(stop ? { stop: stop.message } : {}), summary, usage, records });
+  budget.release();
+  if (stop) process.exitCode = 2;
 }
 
 // --- LLM configs.
@@ -218,11 +230,11 @@ function retrying(seam: TimedSeam): TimedSeam {
 const BYTES_PER_TOKEN = 4;
 const ANALYSIS_BYTES_PER_TOKEN = 8;
 
-// A Korean row's generation waits on its keywords, so it is counted at the largest the limits
+// A generation waits on its row's keywords, so it is counted at the largest the limits
 // allow: the rules block, the cap's worth of the longest entry lines, the longest examples and
 // the input, at a byte a token.
 let groundedBound: number | null = null;
-function koreanGenerationBound(row: Row): number {
+function generationBound(row: Row): number {
   if (groundedBound === null) {
     const lexicon = JSON.parse(readFileSync(path('data/lexicon.json'), 'utf8')) as LexiconEntry[];
     const longest = (xs: number[], n: number) => xs.sort((a, b) => b - a).slice(0, n).reduce((a, b) => a + b, 0);
@@ -231,7 +243,7 @@ function koreanGenerationBound(row: Row): number {
     // 512 bytes for the content's own framing and the language note.
     groundedBound = Buffer.byteLength(rulesBlock()) + lines + examples + 512 + REQUEST_OVERHEAD + MAX_OUTPUT_TOKENS;
   }
-  return groundedBound + Buffer.byteLength(row.kind === 'probe' ? row.data.text : '');
+  return groundedBound + Buffer.byteLength(row.kind === 'probe' ? row.data.text : row.data.en);
 }
 
 // Before a run: what the calls not in the cache would need, beside what is left today.
@@ -258,9 +270,9 @@ async function planningEstimate(budget: Budget): Promise<void> {
         // A generation into Na'vi may be sent back once: the same prompt with the answer, what was
         // found wrong with it (taken as no longer than the answer) and the instructions (1 KB).
         // An uncached call that is itself the repair is counted so too, which only overstates it.
-        const generation = name === TRANSLATION_SCHEMA ? error.worstCase : name === KEYWORD_SCHEMA_NAME ? koreanGenerationBound(row) : 0;
+        const generation = name === TRANSLATION_SCHEMA ? error.worstCase : name === KEYWORD_SCHEMA_NAME ? generationBound(row) : 0;
         const repair = direction === 'to_navi' && generation > 0 ? generation + 2 * BYTES_PER_TOKEN * MAX_OUTPUT_TOKENS + 1024 : 0;
-        const bound = repair + (name === TRANSLATION_SCHEMA ? judgeBound(row) : name === KEYWORD_SCHEMA_NAME ? generation : 0);
+        const bound = repair + (generation > 0 ? judgeBound(row) : 0) + (name === KEYWORD_SCHEMA_NAME ? generation : 0);
         if (bound > 0) {
           dependent++;
           dependentTokens += bound;
@@ -273,7 +285,7 @@ async function planningEstimate(budget: Budget): Promise<void> {
   const n = (x: number) => x.toLocaleString('en-US');
   console.log(`Plan: ${rows.length} rows, ${set} set, ${config}, ${model}, ${direction}, target ${set === 'probes' ? 'per probe' : target}.`);
   console.log(`  uncached calls with a known prompt: ${known}, worst case ${n(knownTokens)} tokens`);
-  console.log(`  calls whose prompt depends on an answer (a judge, a Korean generation, a repair): ${dependent}, up to ${n(dependentTokens)} tokens`);
+  console.log(`  rows with calls whose prompt depends on an answer (a judge, a generation, a repair): ${dependent}, up to ${n(dependentTokens)} tokens`);
   console.log(`  left of today's budget (UTC ${new Date().toISOString().slice(0, 10)}): ${n(budget.left())} of ${n(maxTokens)}`);
 }
 
@@ -289,7 +301,7 @@ function cost(usage: Record<string, RunUsage>): number | null {
 
 function requireKey(): void {
   if (existsSync(path('.env.local'))) process.loadEnvFile(path('.env.local'));
-  if (!process.env.OPENAI_API_KEY) fail('OPENAI_API_KEY is not set (the reference and retrieval configs need none)');
+  if (!process.env.OPENAI_API_KEY) fail('OPENAI_API_KEY is not set (only the reference config needs none)');
 }
 
 function printUsage(usage: Record<string, RunUsage>, budget: Budget): number | null {

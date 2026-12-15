@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Exoglot translates English, Korean and six more languages (`src/lang/`) to and from Na'vi: an LLM writes from a dictionary-grounded prompt, and Reykunyu's analyzer checks every Na'vi word. README.md covers what it does, how to run it and how it is deployed; docs/EVAL.md holds every measured number and the open quality issues ("Known issues → Open").
+Exoglot translates any language into Na'vi and Na'vi into English, Korean and six more (`src/lang/`): an LLM writes from a dictionary-grounded prompt, and Reykunyu's analyzer checks every Na'vi word. README.md covers what it does, how to run it and how it is deployed; docs/EVAL.md holds every measured number and the open quality issues ("Known issues → Open").
 
 ## Shipping
 

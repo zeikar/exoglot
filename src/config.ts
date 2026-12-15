@@ -14,7 +14,7 @@ export const RETRIEVAL_CAP = 60;
 // the function's max duration is above it, and the browser's timeout is above the function's.
 // The model writes about 85 tokens a second, so a text near the input cap needs 30 to 75 s.
 export const LLM_TIMEOUT_MS = 120_000;
-// The keyword call every language but English makes: a short list, not a translation. Near the
+// The keyword call every translation into Na'vi makes: a short list, not a translation. Near the
 // input cap it took up to 11 s.
 export const KEYWORD_TIMEOUT_MS = 25_000;
 // The second generation, asked only when the first one's words or cases did not check out.

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { KEYWORD_TIMEOUT_MS } from '../config.ts';
 import { LlmError, type Generate, type GenerateRequest } from '../core/llm.ts';
-import { getLanguage, languages, type KeywordModel } from './index.ts';
+import { englishForms, englishWords } from './en.ts';
+import { getLanguage, languages } from './index.ts';
+import { KEYWORD_PREFIX, keywords } from './keywords.ts';
 import { languageNames } from './names.ts';
 
 describe('language registry', () => {
@@ -23,17 +25,53 @@ describe('language registry', () => {
   it('does not treat navi as a human language', () => {
     expect(getLanguage('navi')).toBeNull();
   });
+
+  it('tells the model only how to write a language, never how to read one', () => {
+    for (const { note } of languages) if (note) expect(note).toMatch(/^When writing /);
+  });
 });
 
-describe('keyword mapping', () => {
-  const noCall: KeywordModel = {
-    generate: () => Promise.reject(new Error('English keywords make no model call')),
-    model: 'test-model',
-  };
+describe('keywords', () => {
+  function model(answer: string[]) {
+    const requests: GenerateRequest<unknown>[] = [];
+    const generate: Generate = async <T,>(request: GenerateRequest<T>) => {
+      requests.push(request);
+      return { output: request.schema.parse({ keywords: answer }), model: request.model, usage: { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 } };
+    };
+    return { generate, requests };
+  }
 
+  it('asks the model through the seam it is given, the same way for any text', async () => {
+    for (const text of ['My mother gave me a new bow.', '어머니가 나에게 새 활을 주었어.']) {
+      const { generate, requests } = model(['bow']);
+      await keywords(text, { generate, model: 'test-model' });
+      expect(requests).toEqual([expect.objectContaining({ model: 'test-model', prefix: KEYWORD_PREFIX, schemaName: 'keywords', timeoutMs: KEYWORD_TIMEOUT_MS, content: `Text:\n${text}` })]);
+    }
+    expect(KEYWORD_PREFIX).toContain('any language');
+    expect(KEYWORD_PREFIX).toContain('(translator, dancer), give the verb as well');
+  });
+
+  it('lowercases, trims and dedupes, leaves out what the rules block covers, and offers lighter forms', async () => {
+    const { generate } = model(['Bow', 'give', ' mothers ', 'give', 'I', 'beyond', '']);
+    expect(await keywords('x', { generate, model: 'test-model' })).toEqual([
+      { word: 'bow', forms: ['bow'] },
+      { word: 'give', forms: ['give'] },
+      { word: 'mothers', forms: ['mothers', 'mother'] },
+    ]);
+  });
+
+  it('raises a failed call as the typed provider error', async () => {
+    const generate: Generate = () => Promise.reject(new LlmError('timeout', 'no response within 25000 ms'));
+    const error = await keywords('안녕하세요', { generate, model: 'test-model' }).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(LlmError);
+    expect(error).toMatchObject({ kind: 'timeout' });
+  });
+});
+
+describe('english forms', () => {
   it('maps English locally: lowercased, punctuation gone, plural and -ing forms offered', async () => {
-    const keywords = await getLanguage('en')!.keywords('The hunters were hunting birds, quietly!', noCall);
-    expect(keywords).toEqual([
+    const { englishKeywords } = await import('./en.ts');
+    expect(englishKeywords('The hunters were hunting birds, quietly!')).toEqual([
       { word: 'hunters', forms: ['hunters', 'hunter'] },
       { word: 'hunting', forms: ['hunting', 'hunt', 'hunte'] },
       { word: 'birds', forms: ['birds', 'bird'] },
@@ -41,67 +79,12 @@ describe('keyword mapping', () => {
     ]);
   });
 
-  it('drops only the words the rules block covers, and undoes contractions', async () => {
-    const keywords = await getLanguage('en')!.keywords("I don't know where they're going; the woman’s bow broke.", noCall);
-    expect(keywords.map((k) => k.word)).toEqual(['know', 'going', 'woman', 'bow', 'broke']);
-    expect(keywords.find((k) => k.word === 'broke')!.forms).toContain('break');
-  });
-
-  it('asks the model for Korean keywords through the seam it is given', async () => {
-    const requests: GenerateRequest<unknown>[] = [];
-    const generate: Generate = async <T,>(request: GenerateRequest<T>) => {
-      requests.push(request);
-      return {
-        output: request.schema.parse({ keywords: ['Bow', 'give', ' mother ', 'give'] }),
-        model: request.model,
-        usage: { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 },
-      };
-    };
-    const keywords = await getLanguage('ko')!.keywords('어머니가 나에게 새 활을 주었어.', { generate, model: 'test-model' });
-    expect(keywords).toEqual([
-      { word: 'bow', forms: ['bow'] },
-      { word: 'give', forms: ['give'] },
-      { word: 'mother', forms: ['mother'] },
-    ]);
-    expect(requests).toHaveLength(1);
-    expect(requests[0]).toMatchObject({ model: 'test-model', schemaName: 'keywords', timeoutMs: KEYWORD_TIMEOUT_MS });
-    expect(requests[0]!.content).toContain('어머니가 나에게 새 활을 주었어.');
-  });
-
-  it('names the text\'s own language in every other keyword call', async () => {
-    for (const language of languages.filter((l) => l.code !== 'en')) {
-      const prefixes: string[] = [];
-      const generate: Generate = async <T,>(request: GenerateRequest<T>) => {
-        prefixes.push(request.prefix);
-        return {
-          output: request.schema.parse({ keywords: ['bow'] }),
-          model: request.model,
-          usage: { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 },
-        };
-      };
-      expect(await language.keywords('x', { generate, model: 'test-model' })).toEqual([{ word: 'bow', forms: ['bow'] }]);
-      expect(prefixes).toHaveLength(1);
-      expect(prefixes[0]).toContain(`looking up a ${language.name} text`);
-    }
-  });
-
-  it('raises a failed Korean keyword call as the typed provider error', async () => {
-    const generate: Generate = () => Promise.reject(new LlmError('timeout', 'no response within 15000 ms'));
-    const error = await getLanguage('ko')!.keywords('안녕하세요', { generate, model: 'test-model' }).catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(LlmError);
-    expect(error).toMatchObject({ kind: 'timeout' });
-  });
-});
-
-describe('english forms', () => {
-  it("does not read inherited object properties as contractions", async () => {
-    const { englishWords } = await import('./en.ts');
+  it('does not read inherited object properties as contractions', () => {
     expect(englishWords("constructorn't")).toEqual(['constructor']);
     expect(englishWords("don't")).toEqual(['do']);
   });
 
-  it('does not read inherited object properties as irregular forms', async () => {
-    const { englishForms } = await import('./en.ts');
+  it('does not read inherited object properties as irregular forms', () => {
     expect(englishForms('constructor')).toEqual(['constructor']);
     expect(englishForms('paid')).toContain('pay');
   });

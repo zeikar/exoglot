@@ -3,9 +3,10 @@ import { BROWSER_TIMEOUT_MS } from '../../src/config.ts';
 import type { TranslateResult } from '../../src/core/types.ts';
 import type { ErrorCode } from '../../src/server/handler.ts';
 
+// `target` is `navi` into Na'vi, where the input may be in any language, or the language to
+// translate a Na'vi text into.
 export interface TranslateRequest {
   text: string;
-  source: string;
   target: string;
 }
 

@@ -60,12 +60,18 @@ describe('the app', () => {
     window.gtag = gtag;
     document.body.innerHTML = '<main id="root"></main>';
     mountApp(document.getElementById('root')!, { translate: async () => ok(fx.fromNaviValidated), speaker: { prepare: async () => ({ rate: 1, samples: new Float32Array() }), speak: async () => {}, stop: () => {} } });
-    const source = document.querySelector<HTMLSelectElement>('#source')!;
-    source.value = 'navi';
-    source.dispatchEvent(new Event('change'));
-    document.querySelector<HTMLTextAreaElement>('#text')!.value = 'Oel ngati kameie';
-    document.querySelector<HTMLFormElement>('#form')!.requestSubmit();
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(gtag.mock.calls).toEqual([['event', 'translate', { direction: 'from_navi', lang: 'en', result: 'validated' }]]);
+    const send = async () => {
+      document.querySelector<HTMLTextAreaElement>('#text')!.value = 'Oel ngati kameie';
+      document.querySelector<HTMLFormElement>('#form')!.requestSubmit();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    };
+    await send();
+    document.querySelector<HTMLButtonElement>('#swap')!.click();
+    await send();
+    // Into Na'vi the input's language is not known.
+    expect(gtag.mock.calls).toEqual([
+      ['event', 'translate', { direction: 'to_navi', lang: 'any', result: 'validated' }],
+      ['event', 'translate', { direction: 'from_navi', lang: 'en', result: 'validated' }],
+    ]);
   });
 });

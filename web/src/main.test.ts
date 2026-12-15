@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ApiOutcome, TranslateRequest } from './api.ts';
 import * as fx from './fixtures.ts';
 import type { Sound } from './speech.ts';
-import { NOTICE, mountApp, readouts, scriptLanguage } from './main.ts';
+import { ANY_LANGUAGE, NOTICE, mountApp, notNaviScript, preferredLanguage, readouts } from './main.ts';
 
 // happy-dom has no canvas, so the strip is its own test (waveform.test.ts); here, what it is told.
 const strip = vi.hoisted(() => ({ setSeed: vi.fn(), setSound: vi.fn(), setProgress: vi.fn(), setBusy: vi.fn() }));
@@ -17,7 +17,7 @@ let startSound: (progress: () => number) => void;
 let endSound: (error?: Error) => void;
 const stop = vi.fn();
 
-function mount() {
+function mount(preferred: string[] = ['en-US']) {
   document.body.innerHTML = '<main id="root"></main>';
   calls = [];
   spoken = [];
@@ -29,6 +29,7 @@ function mount() {
       calls.push(request);
       return new Promise<ApiOutcome>((resolve) => (answer = resolve));
     },
+    preferred,
     speaker: {
       prepare: (ipa) => {
         prepared.push(ipa);
@@ -46,7 +47,7 @@ function mount() {
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const textarea = () => $<HTMLTextAreaElement>('#text');
-const source = () => $<HTMLSelectElement>('#source');
+const sides = () => [$('#from').textContent, $('#to').textContent];
 const target = () => $<HTMLSelectElement>('#target');
 const type = (value: string) => {
   textarea().value = value;
@@ -59,7 +60,7 @@ const choose = (select: HTMLSelectElement, value: string) => {
 const submit = () => $<HTMLFormElement>('#form').requestSubmit();
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-beforeEach(mount);
+beforeEach(() => mount());
 
 describe('before anything is submitted', () => {
   it('shows the sharing notice right beside the input', () => {
@@ -73,10 +74,11 @@ describe('before anything is submitted', () => {
   });
 
   it('labels every control', () => {
+    $('#swap').click();
     for (const control of document.querySelectorAll('select, textarea')) {
       expect(document.querySelector(`label[for="${control.id}"]`)?.textContent).toBeTruthy();
     }
-    expect($('#swap').getAttribute('aria-label')).toBe('Swap languages');
+    expect($('#swap').getAttribute('aria-label')).toBe('Swap direction');
     expect($('#submit').textContent).toBe('Translate');
   });
 
@@ -91,39 +93,43 @@ describe('before anything is submitted', () => {
     expect($('#input-error').textContent).toBe('Shorten the text to 200 characters or fewer.');
   });
 
-  it('lists the registered languages and Na\'vi on both sides', () => {
-    expect([...source().options].map((o) => [o.value, o.text])).toEqual([
-      ['en', 'English'],
-      ['ko', '한국어'],
-      ['es', 'Español'],
-      ['fr', 'Français'],
-      ['de', 'Deutsch'],
-      ['pt', 'Português'],
-      ['ja', '日本語'],
-      ['zh', '中文'],
-      ['navi', "Na'vi"],
-    ]);
-    expect([source().value, target().value]).toEqual(['en', 'navi']);
+  it("starts into Na'vi from any language, with nothing to choose", () => {
+    expect(sides()).toEqual([`From ${ANY_LANGUAGE}`, "Into Na'vi"]);
+    expect(document.querySelector('select')).toBeNull();
   });
 });
 
-describe('the language pair', () => {
-  it('puts Na\'vi on the other side when a human language is chosen', () => {
-    choose(source(), 'navi');
-    expect([source().value, target().value]).toEqual(['navi', 'en']);
-    choose(target(), 'ko');
-    expect([source().value, target().value]).toEqual(['navi', 'ko']);
-    choose(target(), 'navi');
-    expect([source().value, target().value]).toEqual(['ko', 'navi']);
-    choose(source(), 'en');
-    expect([source().value, target().value]).toEqual(['en', 'navi']);
-  });
-
-  it('swaps direction and keeps the text', () => {
+describe('the direction', () => {
+  it("swaps, and out of Na'vi offers the registered languages to translate into", () => {
     type('I see you');
     $('#swap').click();
-    expect([source().value, target().value]).toEqual(['navi', 'en']);
+    expect(sides()).toEqual(["From Na'vi", 'Translate intoEnglish한국어EspañolFrançaisDeutschPortuguês日本語中文']);
+    expect([...target().options].map((o) => o.value)).toEqual(['en', 'ko', 'es', 'fr', 'de', 'pt', 'ja', 'zh']);
+    expect(target().value).toBe('en');
     expect(textarea().value).toBe('I see you');
+    expect(textarea().lang).toBe('art-x-navi');
+    $('#swap').click();
+    expect(sides()).toEqual([`From ${ANY_LANGUAGE}`, "Into Na'vi"]);
+    expect(textarea().lang).toBe('');
+  });
+
+  it("offers the reader's own language first", () => {
+    expect(preferredLanguage(['ko-KR', 'en-US'])).toBe('ko');
+    expect(preferredLanguage(['it', 'pt-BR'])).toBe('pt');
+    expect(preferredLanguage(['it'])).toBe('en');
+    expect(preferredLanguage([])).toBe('en');
+    mount(['ko-KR']);
+    expect(textarea().placeholder).toBe('만나서 반가워요.');
+    $('#swap').click();
+    expect(target().value).toBe('ko');
+  });
+
+  it('keeps the chosen language when the direction goes back and forth', () => {
+    $('#swap').click();
+    choose(target(), 'ja');
+    $('#swap').click();
+    $('#swap').click();
+    expect(target().value).toBe('ja');
   });
 });
 
@@ -156,28 +162,44 @@ describe('submitting', () => {
     expect(document.activeElement).toBe($('#submit'));
   });
 
-  it('sends the pair and the normalized text', () => {
-    choose(source(), 'navi');
+  it("sends the normalized text and the target: Na'vi, or the language to translate it into", () => {
+    type('  I   see you ');
+    submit();
+    expect(calls[0]).toEqual({ text: 'I see you', target: 'navi' });
+    answer({ ok: false, failure: { kind: 'timeout' } });
+    mount();
+    $('#swap').click();
+    choose(target(), 'ko');
     type('  Oel  ngati kame’ie ');
     submit();
-    expect(calls[0]).toEqual({ text: "Oel ngati kame'ie", source: 'navi', target: 'en' });
+    expect(calls[0]).toEqual({ text: "Oel ngati kame'ie", target: 'ko' });
   });
 
-  it('keeps the text and the pair after a failed request and after a new result', async () => {
-    choose(source(), 'ko');
+  it('keeps the text and the direction after a failed request and after a new result', async () => {
     type('나는 형을 정말 사랑해.');
     submit();
     answer({ ok: false, failure: { kind: 'api', status: 502, code: 'upstream_error', message: 'the translation failed' } });
     await settle();
     expect($('[data-failure="upstream_error"]')).not.toBeNull();
     expect(textarea().value).toBe('나는 형을 정말 사랑해.');
-    expect([source().value, target().value]).toEqual(['ko', 'navi']);
+    expect(sides()).toEqual([`From ${ANY_LANGUAGE}`, "Into Na'vi"]);
 
     submit();
     answer({ ok: true, result: fx.koreanValidatedGap });
     await settle();
     expect(textarea().value).toBe('나는 형을 정말 사랑해.');
-    expect([source().value, target().value]).toEqual(['ko', 'navi']);
+    expect(sides()).toEqual([`From ${ANY_LANGUAGE}`, "Into Na'vi"]);
+    // Into Na'vi the input's language is not known, so the English glosses are not set against it.
+    expect(document.querySelector('[data-gloss-lang]')).toBeNull();
+  });
+
+  it("says the glosses are English when a Na'vi text is translated into another language", async () => {
+    $('#swap').click();
+    choose(target(), 'ko');
+    type('Oel ngati kameie');
+    submit();
+    answer({ ok: true, result: fx.fromNaviValidated });
+    await settle();
     expect($('[data-gloss-lang]').textContent).toBe('Glosses in English, not 한국어');
   });
 
@@ -197,16 +219,15 @@ describe('submitting', () => {
   });
 
   it("translates the box's example when nothing is typed, and leaves it in the box", () => {
-    choose(source(), 'ko');
     type('   ');
     submit();
-    expect(calls).toEqual([{ text: '만나서 반가워요.', source: 'ko', target: 'navi' }]);
-    expect(textarea().value).toBe('만나서 반가워요.');
-    expect($('#count').textContent).toBe('9 / 200');
+    expect(calls).toEqual([{ text: 'I see you.', target: 'navi' }]);
+    expect(textarea().value).toBe('I see you.');
+    expect($('#count').textContent).toBe('10 / 200');
     expect($('#input-error').hidden).toBe(true);
   });
 
-  it("drops the example for the new language's when the language changes, but keeps typed text", async () => {
+  it('drops the example for the new one when the direction or language changes, but keeps typed text', async () => {
     submit();
     answer({ ok: true, result: fx.validatedPassed });
     await settle();
@@ -214,77 +235,71 @@ describe('submitting', () => {
     expect(textarea().value).toBe('');
     expect($('#count').textContent).toBe('0 / 200');
     submit();
-    expect(calls[1]).toEqual({ text: 'Oel ngati kameie.', source: 'navi', target: 'en' });
+    expect(calls[1]).toEqual({ text: 'Oel ngati kameie.', target: 'en' });
     choose(target(), 'ko');
     expect(textarea().value).toBe('Oel ngati kameie.');
+    $('#swap').click();
+    expect(textarea().value).toBe('');
+    expect(textarea().placeholder).toBe('만나서 반가워요.');
     type('Kaltxì');
     $('#swap').click();
     expect(textarea().value).toBe('Kaltxì');
   });
 });
 
-describe('text in another script than the chosen language', () => {
-  it('reads the language off the script, and leaves Latin text and the odd foreign name alone', () => {
-    expect(scriptLanguage('배고파', 'navi')).toBe('ko');
-    expect(scriptLanguage('お腹が空いた', 'en')).toBe('ja');
-    expect(scriptLanguage('我饿了', 'en')).toBe('zh');
-    expect(scriptLanguage('東京', 'ja')).toBe('ja');
-    expect(scriptLanguage('大韓民國 만세', 'ko')).toBe('ko');
-    expect(scriptLanguage('我爱の你们', 'zh')).toBe('zh');
-    expect(scriptLanguage('お腹が空いた', 'zh')).toBe('ja');
-    expect(scriptLanguage('東京大学に行く', 'zh')).toBe('ja');
-    expect(scriptLanguage('Oel ngati kameie', 'en')).toBeNull();
-    expect(scriptLanguage('Oel ngati kameie, ma 민수', 'navi')).toBeNull();
-    expect(scriptLanguage('', 'navi')).toBeNull();
+describe("text that is plainly not Na'vi", () => {
+  it('is told by its script, leaving Latin text and the odd foreign name alone', () => {
+    for (const text of ['배고파', 'お腹が空いた', '我饿了', 'Я голоден', '大韓民國 만세']) expect(notNaviScript(text), text).toBe(true);
+    for (const text of ['Oel ngati kameie', 'Oel ngati kameie, ma 민수', 'I am hungry', '']) expect(notNaviScript(text), text).toBe(false);
   });
 
-  it('offers to translate from that language, and does it in one press', () => {
-    choose(source(), 'navi');
+  it("offers to translate it into Na'vi instead, and does it in one press", () => {
+    $('#swap').click();
     type('배고파');
     expect($('#script-hint').hidden).toBe(false);
-    expect($('#script-hint').textContent).toBe('This looks like Korean. Translate from Korean');
+    expect($('#script-hint').textContent).toBe("This doesn't look like Na'vi. Translate into Na'vi");
     $('#script-switch').click();
-    expect(calls).toEqual([{ text: '배고파', source: 'ko', target: 'navi' }]);
-    expect([source().value, target().value]).toEqual(['ko', 'navi']);
+    expect(calls).toEqual([{ text: '배고파', target: 'navi' }]);
+    expect(sides()).toEqual([`From ${ANY_LANGUAGE}`, "Into Na'vi"]);
     expect($('#script-hint').hidden).toBe(true);
     expect(document.activeElement).toBe($('#submit'));
   });
 
-  it("goes by the pair's human side, so kanji typed as Na'vi reads as Japanese there", () => {
-    choose(source(), 'ja');
-    choose(source(), 'navi');
-    expect([source().value, target().value]).toEqual(['navi', 'ja']);
-    type('東京大学');
-    expect($('#script-switch').textContent).toBe('Translate from Japanese');
+  it("is never questioned on the way into Na'vi", () => {
+    type('배고파');
+    expect($('#script-hint').hidden).toBe(true);
   });
 
   it('announces the suggestion in the live region', async () => {
     vi.useFakeTimers();
     try {
+      $('#swap').click();
       type('배고파');
       await vi.advanceTimersByTimeAsync(200);
-      expect($('#live').textContent).toBe('This looks like Korean.');
+      expect($('#live').textContent).toBe("This doesn't look like Na'vi.");
     } finally {
       vi.useRealTimers();
     }
   });
 
   it('waits for the request under way, and says so', () => {
+    $('#swap').click();
     type('배고파');
     submit();
     expect($('#script-switch').getAttribute('aria-disabled')).toBe('true');
     $('#script-switch').click();
     expect(calls).toHaveLength(1);
-    expect(source().value).toBe('en');
+    expect(sides()[0]).toBe("From Na'vi");
   });
 
-  it('goes away when the text or the language changes to match', () => {
+  it('goes away when the text or the direction changes', () => {
+    $('#swap').click();
     type('배고파');
     expect($('#script-hint').hidden).toBe(false);
-    choose(source(), 'ko');
+    $('#swap').click();
     expect($('#script-hint').hidden).toBe(true);
-    choose(source(), 'en');
-    type('hungry');
+    $('#swap').click();
+    type('Kaltxì');
     expect($('#script-hint').hidden).toBe(true);
   });
 });

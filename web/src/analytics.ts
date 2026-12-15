@@ -26,6 +26,7 @@ function failureLabel(failure: ApiFailure): string {
   return failure.kind === 'api' ? failure.code : failure.kind;
 }
 
-export function trackTranslate(direction: Direction, lang: string, outcome: Finished) {
-  window.gtag?.('event', 'translate', { direction, lang, result: resultLabel(outcome) });
+// `lang` is the output language out of Na'vi; into Na'vi the input's is not known, and it is `any`.
+export function trackTranslate(direction: Direction, lang: string | null, outcome: Finished) {
+  window.gtag?.('event', 'translate', { direction, lang: lang ?? 'any', result: resultLabel(outcome) });
 }

@@ -11,8 +11,9 @@ import type { ApiFailure } from './api.ts';
 export type View =
   | { kind: 'empty' }
   | { kind: 'loading' }
-  // `human` is the request's human language code, `humanName` how the page names it.
-  | { kind: 'result'; result: TranslateResult; human: string; humanName: string }
+  // `human` is the language a Na'vi text was translated into and `humanName` how the page names it;
+  // both null into Na'vi, where the input's language is not known.
+  | { kind: 'result'; result: TranslateResult; human: string | null; humanName: string | null }
   | { kind: 'failure'; failure: ApiFailure };
 
 export const LISTEN = 'Listen';
@@ -579,7 +580,7 @@ function gaps(result: TranslateResult) {
   );
 }
 
-function words(result: TranslateResult, human: string, humanName: string, options: RenderOptions): Node[] {
+function words(result: TranslateResult, human: string | null, humanName: string | null, options: RenderOptions): Node[] {
   const cards = result.breakdown ?? [];
   const out: Node[] = [];
   if (cards.length > 0) {
@@ -589,7 +590,7 @@ function words(result: TranslateResult, human: string, humanName: string, option
         'div',
         { class: 'words-head' },
         h('h2', { id: 'words-heading' }, draft ? 'Words in the draft' : 'Word by word'),
-        result.glossLanguage !== human
+        human !== null && result.glossLanguage !== human
           ? h(
               'p',
               { class: 'gloss-lang', 'data-gloss-lang': result.glossLanguage },
@@ -647,7 +648,7 @@ export function render(view: View, targets: Targets, options: RenderOptions): st
         h(
           'div',
           { class: 'empty' },
-          h('p', { class: 'empty-lead' }, "Pick your language and type to get Na'vi, or paste Na'vi to read it."),
+          h('p', { class: 'empty-lead' }, "Type in your own language to get Na'vi, or swap and paste Na'vi to read it."),
           h('p', {}, "Every Na'vi word is checked against the Reykunyu dictionary, and each one is broken down into its parts below."),
         ),
       );
@@ -674,7 +675,7 @@ export function render(view: View, targets: Targets, options: RenderOptions): st
     }
     case 'result': {
       const { result, human, humanName } = view;
-      const rendered = result.direction === 'to_navi' ? renderToNavi(result) : renderFromNavi(result, human);
+      const rendered = result.direction === 'to_navi' ? renderToNavi(result) : renderFromNavi(result, human ?? 'en');
       targets.result.replaceChildren();
       append(targets.result, rendered.panel);
       targets.words.replaceChildren(...words(result, human, humanName, options));

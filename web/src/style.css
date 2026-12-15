@@ -236,6 +236,24 @@ select {
   font-size: 1.0625rem;
   cursor: pointer;
 }
+/* A side with nothing to choose: drawn like a select, without its arrow or border. */
+.side {
+  min-width: 0;
+}
+.side-fixed {
+  display: flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0 0.95rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--deep-2) 55%, transparent);
+  color: var(--text);
+  font-size: 1.0625rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 select:hover,
 .swap:hover {
   border-color: var(--dim);
@@ -1029,6 +1047,10 @@ mark.as-written {
   .pair {
     gap: 0.4rem;
   }
+  .side-fixed {
+    padding: 0 0.75rem;
+    font-size: 1rem;
+  }
   select {
     padding: 0 1.6rem 0 0.75rem;
     background-position: right 0.4rem center, 0 0;
@@ -1170,6 +1192,10 @@ mark.as-written {
 }
 
 @media (max-width: 374px) {
+  .side-fixed {
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+  }
   select {
     padding: 0 1.4rem 0 0.5rem;
     background-position: right 0.3rem center, 0 0;

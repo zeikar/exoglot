@@ -2,6 +2,7 @@ import './style.css';
 import { INPUT_CAP } from '../../src/config.ts';
 import { normalize } from '../../src/core/normalize.ts';
 import { languageNames } from '../../src/lang/names.ts';
+import type { Direction } from '../../src/core/types.ts';
 import { trackTranslate } from './analytics.ts';
 import { createClient, type ApiOutcome, type TranslateRequest } from './api.ts';
 import { LISTEN, LISTEN_NOTE, NAVI_LANG, render, type View } from './render.ts';
@@ -9,8 +10,9 @@ import { createSpeaker, type Speaker } from './speech.ts';
 import { createWaveform, hashText } from './waveform.ts';
 
 const NAVI = 'navi';
-const LANGUAGES = [...languageNames.map((l) => ({ code: l.code, label: l.endonym })), { code: NAVI, label: "Na'vi" }];
-const labelOf = (code: string) => LANGUAGES.find((l) => l.code === code)?.label ?? code;
+const labelOf = (code: string) => languageNames.find((l) => l.code === code)?.endonym ?? code;
+// What the human side is called when it is the input: any language goes, and none is chosen.
+export const ANY_LANGUAGE = 'Your language';
 
 export const NOTICE = "Text you enter is sent to OpenAI and shared to improve its models — don't enter anything private.";
 
@@ -26,20 +28,21 @@ const PLACEHOLDER: Record<string, string> = {
   [NAVI]: 'Oel ngati kameie.',
 };
 
-// The language a text's own script gives away, or null. Latin letters are left alone: Na'vi and
-// most of the languages share them. `human` is the pair's human language, which settles text that
-// could be more than one: Han alone is Japanese, and Hanja beside Hangul Korean, if that is chosen.
-export function scriptLanguage(text: string, human: string): string | null {
+// Text that is mostly in a script Na'vi is never written in. Latin letters are left alone: Na'vi and
+// most languages share them, and a foreign name inside a Na'vi sentence is no reason to object.
+export function notNaviScript(text: string): boolean {
   const count = (script: RegExp) => text.match(script)?.length ?? 0;
-  const hangul = count(/\p{Script=Hangul}/gu);
-  const kana = count(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu);
-  const han = count(/\p{Script=Han}/gu);
-  // A foreign name inside a sentence is not a wrong choice of language.
-  if (hangul + kana + han <= count(/\p{Script=Latin}/gu)) return null;
-  if (hangul >= kana + han || (human === 'ko' && hangul > 0)) return 'ko';
-  // A の or two in Chinese is a flourish; Japanese sentences carry more kana.
-  if (human === 'zh' && han > 3 * kana) return 'zh';
-  return kana > 0 || human === 'ja' ? 'ja' : 'zh';
+  const other = count(/[\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thai}\p{Script=Devanagari}]/gu);
+  return other > count(/\p{Script=Latin}/gu);
+}
+
+// The first of the reader's languages the page translates into, or English.
+export function preferredLanguage(preferred: readonly string[]): string {
+  for (const tag of preferred) {
+    const found = languageNames.find((l) => l.code === tag.toLowerCase().split('-')[0]);
+    if (found) return found.code;
+  }
+  return 'en';
 }
 
 export interface AppDeps {
@@ -47,6 +50,8 @@ export interface AppDeps {
   speaker: Speaker;
   // Wide screens show the word cards open; narrow ones as rows that open on tap.
   wide?: MediaQueryList | null;
+  // The reader's languages, best first (navigator.languages): the first one offered for output.
+  preferred?: readonly string[];
 }
 
 const SWAP_ICON =
@@ -55,11 +60,9 @@ const SWAP_ICON =
 const TEMPLATE = `
 <form class="panel input-panel" id="form" novalidate>
   <div class="pair">
-    <label class="sr-only" for="source">Translate from</label>
-    <select id="source" name="source"></select>
-    <button type="button" class="swap" id="swap" aria-label="Swap languages">${SWAP_ICON}</button>
-    <label class="sr-only" for="target">Translate to</label>
-    <select id="target" name="target"></select>
+    <div class="side" id="from"></div>
+    <button type="button" class="swap" id="swap" aria-label="Swap direction">${SWAP_ICON}</button>
+    <div class="side" id="to"></div>
   </div>
   <div class="text-field">
     <label class="sr-only" for="text">Text to translate</label>
@@ -67,7 +70,7 @@ const TEMPLATE = `
     <span class="count" id="count"></span>
   </div>
   <p class="notice" id="notice"></p>
-  <p class="script-hint" id="script-hint" hidden><span id="script-hint-text"></span> <button type="button" id="script-switch"></button></p>
+  <p class="script-hint" id="script-hint" hidden>This doesn't look like Na'vi. <button type="button" id="script-switch">Translate into Na'vi</button></p>
   <p class="input-error" id="input-error" role="alert" hidden></p>
   <button type="submit" class="submit" id="submit">Translate</button>
 </form>
@@ -95,8 +98,8 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
   root.innerHTML = TEMPLATE;
   const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
   const form = $<HTMLFormElement>('form');
-  const source = $<HTMLSelectElement>('source');
-  const target = $<HTMLSelectElement>('target');
+  const from = $('from');
+  const to = $('to');
   const swap = $<HTMLButtonElement>('swap');
   const textarea = $<HTMLTextAreaElement>('text');
   const count = $('count');
@@ -109,64 +112,70 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
   const waveform = createWaveform(root.querySelector('canvas')!);
   $('notice').textContent = NOTICE;
 
-  for (const select of [source, target]) {
-    for (const { code, label } of LANGUAGES) {
-      const option = document.createElement('option');
-      option.value = code;
-      option.textContent = label;
-      select.append(option);
-    }
+  // The one choice there is: the language a Na'vi text is translated into.
+  const target = document.createElement('select');
+  target.id = 'target';
+  target.name = 'target';
+  for (const { code, endonym } of languageNames) {
+    const option = document.createElement('option');
+    option.value = code;
+    option.textContent = endonym;
+    target.append(option);
   }
+  const targetLabel = Object.assign(document.createElement('label'), { className: 'sr-only', htmlFor: 'target', textContent: 'Translate into' });
+  const fixed = (prefix: string, name: string) => {
+    const box = document.createElement('span');
+    box.className = 'side-fixed';
+    box.append(Object.assign(document.createElement('span'), { className: 'sr-only', textContent: prefix }), name);
+    return box;
+  };
 
-  let pair = { source: 'en', target: NAVI };
-  let lastHuman = 'en';
+  // Into Na'vi the input may be in any language and none is chosen; out of Na'vi, `human` is the
+  // output. It also picks the example shown in the box either way.
+  let direction: Direction = 'to_navi';
+  let human = preferredLanguage(deps.preferred ?? []);
   let loading = false;
   const expanded = () => deps.wide?.matches ?? true;
 
-  function setPair(next: { source: string; target: string }) {
-    pair = next;
-    source.value = pair.source;
-    target.value = pair.target;
-    lastHuman = pair.source === NAVI ? pair.target : pair.source;
-    textarea.lang = pair.source === NAVI ? NAVI_LANG : pair.source;
+  function setDirection(next: Direction) {
+    direction = next;
+    target.value = human;
+    if (direction === 'to_navi') {
+      from.replaceChildren(fixed('From ', ANY_LANGUAGE));
+      to.replaceChildren(fixed('Into ', "Na'vi"));
+    } else {
+      from.replaceChildren(fixed('From ', "Na'vi"));
+      to.replaceChildren(targetLabel, target);
+    }
+    textarea.lang = direction === 'from_navi' ? NAVI_LANG : '';
     // An example left in the box is in the old language; the new one's takes its place.
-    const example = PLACEHOLDER[pair.source] ?? '';
+    const example = PLACEHOLDER[direction === 'from_navi' ? NAVI : human] ?? '';
     if (textarea.value === textarea.placeholder && textarea.placeholder !== example) textarea.value = '';
     textarea.placeholder = example;
     updateCount();
     updateScriptHint();
   }
 
-  // Offers the language the text is written in when another one is chosen.
-  let suggested: string | null = null;
+  // Offers to translate into Na'vi when the text going out of it is plainly not Na'vi.
+  let hinted = false;
   function updateScriptHint() {
-    const found = scriptLanguage(normalize(textarea.value), lastHuman);
-    const next = found === pair.source ? null : found;
-    if (next === suggested) return;
-    suggested = next;
-    scriptHint.hidden = next === null;
-    const name = languageNames.find((l) => l.code === next)?.name ?? '';
-    $('script-hint-text').textContent = next ? `This looks like ${name}.` : '';
-    scriptSwitch.textContent = next ? `Translate from ${name}` : '';
-    if (next) announce(`This looks like ${name}.`);
+    const next = direction === 'from_navi' && notNaviScript(normalize(textarea.value));
+    if (next === hinted) return;
+    hinted = next;
+    scriptHint.hidden = !next;
+    if (next) announce("This doesn't look like Na'vi.");
   }
   scriptSwitch.addEventListener('click', () => {
-    if (loading || suggested === null) return;
-    setPair({ source: suggested, target: NAVI });
+    if (loading || !hinted) return;
+    setDirection('to_navi');
     // The button is hidden now, so focus moves to the one that does the same.
     submit.focus();
     form.requestSubmit();
   });
-  // One side is always Na'vi: a human language on one side puts Na'vi on the other.
-  source.addEventListener('change', () => {
-    const s = source.value;
-    setPair({ source: s, target: s === NAVI ? (pair.target === NAVI ? lastHuman : pair.target) : NAVI });
-  });
   target.addEventListener('change', () => {
-    const t = target.value;
-    setPair({ source: t === NAVI ? (pair.source === NAVI ? lastHuman : pair.source) : NAVI, target: t });
+    human = target.value;
   });
-  swap.addEventListener('click', () => setPair({ source: pair.target, target: pair.source }));
+  swap.addEventListener('click', () => setDirection(direction === 'to_navi' ? 'from_navi' : 'to_navi'));
 
   function updateCount() {
     const n = normalize(textarea.value).length;
@@ -292,16 +301,16 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
 
     stopSpeaking();
     showSound(null);
-    const request = { text, ...pair };
-    const human = pair.source === NAVI ? pair.target : pair.source;
+    const request = { text, target: direction === 'to_navi' ? NAVI : human };
+    const output = direction === 'from_navi' ? human : null;
     setLoading(true);
     setSignal(text);
     show({ kind: 'loading' });
     const outcome = await deps.translate(request);
     if (!outcome.ok && 'aborted' in outcome) return;
-    trackTranslate(request.source === NAVI ? 'from_navi' : 'to_navi', human, outcome);
+    trackTranslate(request.target === NAVI ? 'to_navi' : 'from_navi', output, outcome);
     setLoading(false);
-    show(outcome.ok ? { kind: 'result', result: outcome.result, human, humanName: labelOf(human) } : { kind: 'failure', failure: outcome.failure });
+    show(outcome.ok ? { kind: 'result', result: outcome.result, human: output, humanName: output ? labelOf(output) : null } : { kind: 'failure', failure: outcome.failure });
     showSound(root.querySelector<HTMLElement>('button[data-ipa]')?.dataset.ipa ?? null);
   });
 
@@ -309,7 +318,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     for (const card of targets.words.querySelectorAll<HTMLDetailsElement>('details.card')) card.open = expanded();
   });
 
-  setPair(pair);
+  setDirection(direction);
   setSignal('');
   show({ kind: 'empty' });
 }
@@ -320,5 +329,6 @@ if (root) {
     translate: createClient({ url: import.meta.env.VITE_API_URL }),
     speaker: createSpeaker(`${import.meta.env.BASE_URL}speech/worker.js`),
     wide: window.matchMedia('(min-width: 760px)'),
+    preferred: navigator.languages,
   });
 }

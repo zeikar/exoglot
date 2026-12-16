@@ -164,6 +164,14 @@ a:hover {
   letter-spacing: -0.025em;
   font-variation-settings: 'SHRP' 60;
 }
+.brand h1 span {
+  display: block;
+  margin-top: 0.55rem;
+  color: var(--text-2);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
 .motto {
   padding-left: 1.25rem;
   border-left: 1px solid var(--line-strong);
@@ -1154,7 +1162,7 @@ mark.as-written {
   .brand {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.25rem;
+    gap: 0.6rem;
   }
   .motto {
     padding-left: 0;

@@ -27,17 +27,19 @@
 }
 
 :root {
-  --void: #080a19;
-  --deep: #0d1027;
-  --deep-2: #131737;
-  --line: #232852;
-  --line-strong: #363d78;
+  /* Blues for the surfaces, text and signal; amber (`action`) for the one main button; `clay` for gaps. */
+  --void: #06111a;
+  --deep: #0b1b28;
+  --deep-2: #12293b;
+  --line: #1d3a50;
+  --line-strong: #34607f;
   --text: #e8ebf6;
-  --text-2: #b9bedb;
-  --dim: #8a91b8;
-  --signal: #5bf0c4;
-  --signal-ink: #04261c;
-  --amber: #f3b562;
+  --text-2: #c0d5e0;
+  --dim: #8ba8ba;
+  --signal: #62b5e0;
+  --action: #eeac26;
+  --action-ink: #1f1402;
+  --clay: #e9a077;
   --error: #ff8f8f;
 
   --hangul: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
@@ -73,7 +75,7 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   background:
-    radial-gradient(120% 60% at 75% -10%, rgba(54, 61, 120, 0.35), transparent 60%),
+    radial-gradient(120% 60% at 75% -10%, rgba(58, 97, 129, 0.4), transparent 60%),
     var(--void);
 }
 
@@ -230,7 +232,7 @@ select {
   padding: 0 2.5rem 0 0.95rem;
   border: 1px solid var(--line-strong);
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23b9bedb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23c0d5e0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
       right 0.85rem center / 1rem no-repeat,
     var(--deep-2);
   font-size: 1.0625rem;
@@ -342,18 +344,18 @@ textarea:focus-visible {
 .submit {
   min-height: 3rem;
   border: 0;
-  background: var(--signal);
-  color: var(--signal-ink);
+  background: var(--action);
+  color: var(--action-ink);
   font-size: 1.125rem;
   font-weight: 650;
   cursor: pointer;
 }
 .submit:hover {
-  background: color-mix(in srgb, var(--signal) 85%, white);
+  background: color-mix(in srgb, var(--action) 85%, white);
 }
 .submit[aria-disabled='true'] {
   cursor: progress;
-  background: color-mix(in srgb, var(--signal) 45%, var(--deep));
+  background: color-mix(in srgb, var(--action) 65%, var(--deep));
 }
 
 /* Result */
@@ -957,7 +959,7 @@ mark.as-written {
   font-size: 0.9375rem;
 }
 
-/* Gaps: amber is kept for these alone. */
+/* Gaps: clay is kept for these alone. */
 .gaps {
   display: grid;
   gap: 0.6rem;
@@ -966,21 +968,21 @@ mark.as-written {
   display: flex;
   gap: 0.8rem;
   padding: 0.9rem 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--amber) 65%, transparent);
+  border: 1px solid color-mix(in srgb, var(--clay) 65%, transparent);
   border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--amber) 7%, transparent);
+  background: color-mix(in srgb, var(--clay) 7%, transparent);
 }
 .gap > .icon {
   width: 1.35rem;
   height: 1.35rem;
   margin-top: 0.1rem;
-  color: var(--amber);
+  color: var(--clay);
 }
 .gap-title {
   font-size: 1.0625rem;
 }
 .gap-title strong {
-  color: var(--amber);
+  color: var(--clay);
   font-weight: 650;
 }
 .gap-reason {

@@ -79,7 +79,7 @@ export function createWaveform(canvas: HTMLCanvasElement): Waveform {
   let morph: { from: number[]; start: number } | null = null;
   let frame = 0;
 
-  const colour = () => getComputedStyle(canvas).color || '#5bf0c4';
+  const colour = () => getComputedStyle(canvas).color || '#62b5e0';
 
   function draw(values: number[], dim = false, played = 1) {
     if (!context) return;

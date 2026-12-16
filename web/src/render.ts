@@ -63,6 +63,7 @@ const ICONS = {
   chevron: 'M4 6l4 4 4-4',
   play: 'M5 3l8 5-8 5z',
   stop: 'M4 4h8v8H4z',
+  thumb: 'M5.5 7v6.5H2.5V7z M5.5 7l2.7-5c1 0 1.7.8 1.7 1.7V6.5h2.7c.8 0 1.3.7 1.1 1.5l-1.1 4.4c-.2.7-.7 1.1-1.4 1.1H5.5',
 } as const;
 
 function icon(name: keyof typeof ICONS): SVGSVGElement {
@@ -622,6 +623,40 @@ function words(result: TranslateResult, human: string | null, humanName: string 
   const gap = gaps(result);
   if (gap) out.push(gap);
   return out;
+}
+
+export type Rating = 'good' | 'bad';
+
+// What there is to rate: the translation, or the draft shown in its place.
+export function outputOf(result: TranslateResult): string | null {
+  const text = result.direction === 'to_navi' ? (result.sentence ?? result.draft) : result.translation;
+  return text?.trim() ? text : null;
+}
+
+// One rating per result. A bad one offers `onSuggest`, where the reader can send a better translation:
+// a button, not a link, because GA's outbound-click event would record the link's URL and the texts in it.
+export function feedback(onSuggest: () => void, onRate: (rating: Rating) => void) {
+  const answer = h('p', { class: 'feedback-answer', role: 'status' });
+  const suggest = h('button', { type: 'button', class: 'suggest' }, 'Suggest it on GitHub');
+  suggest.addEventListener('click', onSuggest);
+  const buttons = (['good', 'bad'] as const).map((rating) => {
+    const button = h('button', { type: 'button', class: `rate rate-${rating}`, 'aria-pressed': 'false', 'aria-label': rating === 'good' ? 'Right' : 'Wrong' }, icon('thumb'));
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      // aria-disabled, not disabled, so focus stays on the button.
+      for (const b of buttons) b.setAttribute('aria-disabled', 'true');
+      button.setAttribute('aria-pressed', 'true');
+      append(
+        answer,
+        rating === 'good'
+          ? ['Thanks!']
+          : ['Thanks. Know a better one? ', suggest, ' (a public issue, with both texts).'],
+      );
+      onRate(rating);
+    });
+    return button;
+  });
+  return h('div', { class: 'feedback', role: 'group', 'aria-label': 'Rate this result' }, h('span', {}, 'Is this right?'), ...buttons, answer);
 }
 
 const duration = (ms: number) => {

@@ -3,9 +3,9 @@ import { INPUT_CAP } from '../../src/config.ts';
 import { normalize } from '../../src/core/normalize.ts';
 import { languageNames } from '../../src/lang/names.ts';
 import type { Direction } from '../../src/core/types.ts';
-import { trackTranslate } from './analytics.ts';
+import { trackFeedback, trackTranslate } from './analytics.ts';
 import { createClient, type ApiOutcome, type TranslateRequest } from './api.ts';
-import { LISTEN, LISTEN_NOTE, listenButton, NAVI_LANG, render, type View } from './render.ts';
+import { feedback, LISTEN, LISTEN_NOTE, listenButton, NAVI_LANG, outputOf, render, type View } from './render.ts';
 import { createSpeaker, type Speaker } from './speech.ts';
 import { createWaveform, hashText } from './waveform.ts';
 
@@ -14,7 +14,13 @@ const labelOf = (code: string) => languageNames.find((l) => l.code === code)?.en
 // What the human side is called when it is the input: any language goes, and none is chosen.
 export const ANY_LANGUAGE = 'Your language';
 
-export const NOTICE = "Text you enter is sent to OpenAI and shared to improve its models — don't enter anything private.";
+export const NOTICE = "No private text: OpenAI may keep and train on it; we may read it.";
+
+// A new-issue page with both texts filled in, for a reader who knows a better translation.
+export function suggestUrl(input: string, output: string): string {
+  const body = `**Text**\n\`\`\`text\n${input}\n\`\`\`\n\n**Exoglot's answer**\n\`\`\`text\n${output}\n\`\`\`\n\n**A better translation, and why**\n\n`;
+  return `https://github.com/zeikar/exoglot/issues/new?${new URLSearchParams({ title: 'Better translation', body })}`;
+}
 
 const PLACEHOLDER: Record<string, string> = {
   en: 'I see you.',
@@ -327,9 +333,12 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     show({ kind: 'loading' });
     const outcome = await deps.translate(request);
     if (!outcome.ok && 'aborted' in outcome) return;
-    trackTranslate(request.target === NAVI ? 'to_navi' : 'from_navi', output, outcome);
+    const translated: Direction = request.target === NAVI ? 'to_navi' : 'from_navi';
+    trackTranslate(translated, output, outcome);
     setLoading(false);
     show(outcome.ok ? { kind: 'result', result: outcome.result, human: output, humanName: output ? labelOf(output) : null } : { kind: 'failure', failure: outcome.failure });
+    const rated = outcome.ok ? outputOf(outcome.result) : null;
+    if (rated !== null) targets.result.append(feedback(() => window.open(suggestUrl(text, rated), '_blank', 'noopener,noreferrer'), (rating) => trackFeedback(rating, translated, output, outcome)));
     showSound(root.querySelector<HTMLElement>('.listen button')?.dataset.ipa ?? null);
   });
 

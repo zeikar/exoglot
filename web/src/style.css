@@ -322,7 +322,8 @@ textarea:focus-visible {
 .script-hint {
   font-size: 0.9375rem;
 }
-.script-hint button {
+.script-hint button,
+.suggest {
   padding: 0.25rem 0;
   border: 0;
   background: none;
@@ -553,6 +554,44 @@ mark.as-written {
   color: var(--text-2);
   font-size: 0.9375rem;
   max-width: 64ch;
+}
+
+.feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.rate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text-2);
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+.rate-bad .icon {
+  transform: rotate(180deg);
+}
+.rate:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.rate[aria-disabled='true'] {
+  border-color: transparent;
+  color: var(--dim);
+  cursor: default;
+}
+.rate[aria-pressed='true'] {
+  border-color: var(--signal);
+  color: var(--signal);
 }
 
 .issues,

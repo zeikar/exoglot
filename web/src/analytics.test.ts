@@ -73,5 +73,10 @@ describe('the app', () => {
       ['event', 'translate', { direction: 'to_navi', lang: 'any', result: 'validated' }],
       ['event', 'translate', { direction: 'from_navi', lang: 'en', result: 'validated' }],
     ]);
+    // A rating says which kind of result it was about, and no more.
+    gtag.mockClear();
+    document.querySelector<HTMLButtonElement>('.rate-bad')!.click();
+    document.querySelector<HTMLButtonElement>('.rate-bad')!.click();
+    expect(gtag.mock.calls).toEqual([['event', 'translate_feedback', { rating: 'bad', direction: 'from_navi', lang: 'en', result: 'validated' }]]);
   });
 });

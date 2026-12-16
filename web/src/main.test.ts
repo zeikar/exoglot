@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ApiOutcome, TranslateRequest } from './api.ts';
 import * as fx from './fixtures.ts';
 import type { Sound } from './speech.ts';
-import { ANY_LANGUAGE, NOTICE, mountApp, notNaviScript, preferredLanguage, readouts } from './main.ts';
+import { ANY_LANGUAGE, NOTICE, mountApp, notNaviScript, preferredLanguage, readouts, suggestUrl } from './main.ts';
 
 // happy-dom has no canvas, so the strip is its own test (waveform.test.ts); here, what it is told.
 const strip = vi.hoisted(() => ({ setSeed: vi.fn(), setSound: vi.fn(), setProgress: vi.fn(), setBusy: vi.fn() }));
@@ -67,7 +67,7 @@ describe('before anything is submitted', () => {
   it('shows the sharing notice right beside the input', () => {
     const notice = $('#notice');
     expect(notice.textContent).toBe(NOTICE);
-    expect(NOTICE).toBe("Text you enter is sent to OpenAI and shared to improve its models — don't enter anything private.");
+    expect(NOTICE).toBe("No private text: OpenAI may keep and train on it; we may read it.");
     expect(notice.hidden).toBe(false);
     // The element right after the text field, and read out with it.
     expect(textarea().closest('.text-field')!.nextElementSibling).toBe(notice);
@@ -97,6 +97,47 @@ describe('before anything is submitted', () => {
   it("starts into Na'vi from any language, with nothing to choose", () => {
     expect(sides()).toEqual([`From ${ANY_LANGUAGE}`, "Into Na'vi"]);
     expect(document.querySelector('select')).toBeNull();
+  });
+});
+
+describe('rating a translation', () => {
+  const rate = (rating: 'good' | 'bad') => $<HTMLButtonElement>(`.rate-${rating}`);
+  const translate = async (outcome: ApiOutcome, text = 'I see you') => {
+    type(text);
+    submit();
+    answer(outcome);
+    await settle();
+  };
+
+  it('offers an issue with both texts after a bad rating, and takes one rating', async () => {
+    await translate({ ok: true, result: fx.validatedPassed });
+    expect(document.querySelector('.suggest')).toBeNull();
+    rate('bad').click();
+    rate('good').click();
+    expect(rate('bad').getAttribute('aria-pressed')).toBe('true');
+    expect(rate('good').getAttribute('aria-pressed')).toBe('false');
+    expect(document.querySelectorAll('.suggest')).toHaveLength(1);
+    // A link would hand its URL, and the texts in it, to GA's outbound-click event.
+    expect(document.querySelector('.feedback a')).toBeNull();
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    $('.suggest').click();
+    expect(open).toHaveBeenCalledWith(suggestUrl('I see you', fx.validatedPassed.sentence!), '_blank', 'noopener,noreferrer');
+    open.mockRestore();
+  });
+
+  it('fills the issue in with the texts as they are', () => {
+    const body = new URL(suggestUrl('배고파 & #1?', "Oel ngati kameie")).searchParams.get('body')!;
+    expect(body).toContain('\n배고파 & #1?\n');
+    expect(body).toContain('\nOel ngati kameie\n');
+  });
+
+  it('asks about a draft, but not when there is no output', async () => {
+    await translate({ ok: true, result: fx.draftUnknown });
+    expect(document.querySelector('.feedback')).not.toBeNull();
+    await translate({ ok: true, result: fx.fromNaviWithheld });
+    expect(document.querySelector('.feedback')).toBeNull();
+    await translate({ ok: false, failure: { kind: 'timeout' } });
+    expect(document.querySelector('.feedback')).toBeNull();
   });
 });
 

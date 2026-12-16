@@ -1,7 +1,8 @@
-// The one custom GA4 event. gtag exists only on zeikar.dev (the inline script in index.html), so
-// this is a no-op in dev, preview and tests. It never carries the text, its length or the output.
+// The two custom GA4 events. gtag exists only on zeikar.dev (the inline script in index.html), so
+// they are no-ops in dev, preview and tests. Neither carries the text, its length or the output.
 import type { Direction } from '../../src/core/types.ts';
 import type { ApiFailure, ApiOutcome } from './api.ts';
+import type { Rating } from './render.ts';
 
 declare global {
   interface Window {
@@ -27,6 +28,12 @@ function failureLabel(failure: ApiFailure): string {
 }
 
 // `lang` is the output language out of Na'vi; into Na'vi the input's is not known, and it is `any`.
+const paramsOf = (direction: Direction, lang: string | null, outcome: Finished) => ({ direction, lang: lang ?? 'any', result: resultLabel(outcome) });
+
 export function trackTranslate(direction: Direction, lang: string | null, outcome: Finished) {
-  window.gtag?.('event', 'translate', { direction, lang: lang ?? 'any', result: resultLabel(outcome) });
+  window.gtag?.('event', 'translate', paramsOf(direction, lang, outcome));
+}
+
+export function trackFeedback(rating: Rating, direction: Direction, lang: string | null, outcome: Finished) {
+  window.gtag?.('event', 'translate_feedback', { rating, ...paramsOf(direction, lang, outcome) });
 }

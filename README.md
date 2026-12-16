@@ -35,7 +35,7 @@ For example, the greeting *Oel ngati kameie*, "I see you":
 > "Validated" means every word has an exact parse, not that the meaning was checked; case agreement is reported separately and may be `unchecked`. Only English and Korean have been measured (see [Evaluation](#evaluation)).
 
 > [!WARNING]
-> Don't enter anything private: text you enter is sent to OpenAI and shared with it (see [Privacy](#privacy)).
+> Don't enter anything private: OpenAI may train on your text, and the maintainer may read it (see [Privacy](#privacy)).
 
 Exoglot is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by the makers of Avatar or their rights holders. "Na'vi" is used descriptively, as the name of the language.
 
@@ -122,9 +122,9 @@ Translations run on OpenAI's complimentary daily tokens for organizations that s
 
 ## Privacy
 
-Text you enter is sent to OpenAI and shared with it to improve its models, because the project has data sharing on. Do not enter anything private. The function logs status, lengths, timings and how a repair ended, never the text. Na'vi text, what you type or the translation, is also sent to [Reykunyu](https://reykunyu.lu) to be analysed; text in a human language is not.
+Do not enter anything private. Your text goes to OpenAI, which may train on it, since the project has data sharing on, and keeps it with the translation in the project's logs, where the maintainer may read them to improve Exoglot. The function itself logs status, lengths, timings and how a repair ended, never the text. Na'vi text, what you type or the translation, is also sent to [Reykunyu](https://reykunyu.lu) to be analysed; text in a human language is not.
 
-On zeikar.dev the page uses Google Analytics for page views and one `translate` event with the direction, the output language (`any` into Na'vi) and the result status, never the text.
+On zeikar.dev the page uses Google Analytics for page views, a `translate` event with the direction, the output language (`any` into Na'vi) and the result status, and a `translate_feedback` event that adds a rating, never the text. The button after a bad rating opens a GitHub issue with both texts filled in, public once submitted.
 
 ## Known limitations
 

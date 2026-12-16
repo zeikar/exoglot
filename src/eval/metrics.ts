@@ -144,8 +144,7 @@ export function repairStats(records: ToNaviRecord[]): RepairStats {
     asked: repairs.length,
     used,
     failed: repairs.filter((r) => r.outcome !== 'used' && r.outcome !== 'kept').length,
-    // A first answer that validated is never sent back.
-    validatedFirst: validated - records.filter((r) => r.repair && r.result?.status === 'validated').length,
+    validatedFirst: records.filter((r) => (r.repair?.first ?? r.result)?.status === 'validated').length,
     validated,
   };
 }

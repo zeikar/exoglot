@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { KEYWORD_TIMEOUT_MS } from '../config.ts';
+import { GAP_TIMEOUT_MS, KEYWORD_TIMEOUT_MS } from '../config.ts';
 import { LlmError, type Generate, type GenerateRequest } from '../core/llm.ts';
 import { englishForms, englishWords } from './en.ts';
 import { getLanguage, languages } from './index.ts';
-import { KEYWORD_PREFIX, keywords } from './keywords.ts';
+import { GAP_PREFIX, gapKeywords, KEYWORD_PREFIX, keywords } from './keywords.ts';
 import { languageNames } from './names.ts';
 
 describe('language registry', () => {
@@ -58,6 +58,12 @@ describe('keywords', () => {
       { word: 'give', forms: ['give'] },
       { word: 'mothers', forms: ['mothers', 'mother'] },
     ]);
+  });
+
+  it('looks a gap up as it stands, then under the words the model gives for it', async () => {
+    const { generate, requests } = model(['Certainly', 'of course']);
+    expect((await gapKeywords('Of course.', ['Of course'], { generate, model: 'test-model' })).map((k) => k.word)).toEqual(['of course', 'certainly']);
+    expect(requests).toEqual([expect.objectContaining({ prefix: GAP_PREFIX, timeoutMs: GAP_TIMEOUT_MS, content: 'Text:\nOf course.\n\nParts:\n- Of course' })]);
   });
 
   it('raises a failed call as the typed provider error', async () => {

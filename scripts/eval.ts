@@ -34,7 +34,7 @@ import { JUDGE_MODEL, KOREAN_PREFIX, NAVI_PREFIX } from '../src/eval/judge.ts';
 import { latency, type ToNaviRecord } from '../src/eval/metrics.ts';
 import { referenceReport, retrievalReport, runReport, type ReferenceRecord, type RetrievalRecord } from '../src/eval/report.ts';
 import { attempt, hasUsableResult, rejudge, tapModels, workRow, type Row, type RunSpec } from '../src/eval/run.ts';
-import { keywords as findKeywords, KEYWORD_SCHEMA_NAME } from '../src/lang/keywords.ts';
+import { GAP_PREFIX, keywords as findKeywords, KEYWORD_SCHEMA_NAME } from '../src/lang/keywords.ts';
 import { promptLine, type LexiconEntry } from '../src/lexicon/format.ts';
 import { retrieve } from '../src/lexicon/retrieve.ts';
 import { diskCache } from '../src/morphology/cache.ts';
@@ -248,12 +248,16 @@ const ANALYSIS_BYTES_PER_TOKEN = 8;
 // A generation waits on its row's keywords, so it is counted at the largest the limits
 // allow: the rules block, the cap's worth of the longest entry lines, the longest examples and
 // the input, at a byte a token.
+const longest = (xs: number[], n: number) => xs.sort((a, b) => b - a).slice(0, n).reduce((a, b) => a + b, 0);
+let entriesBound: number | null = null;
+function longestEntries(): number {
+  const lexicon = () => JSON.parse(readFileSync(path('data/lexicon.json'), 'utf8')) as LexiconEntry[];
+  return (entriesBound ??= longest(lexicon().map((e) => Buffer.byteLength(promptLine(e)) + 1), RETRIEVAL_CAP));
+}
 let groundedBound: number | null = null;
 function generationBound(row: Row): number {
   if (groundedBound === null) {
-    const lexicon = JSON.parse(readFileSync(path('data/lexicon.json'), 'utf8')) as LexiconEntry[];
-    const longest = (xs: number[], n: number) => xs.sort((a, b) => b - a).slice(0, n).reduce((a, b) => a + b, 0);
-    const lines = longest(lexicon.map((e) => Buffer.byteLength(promptLine(e)) + 1), RETRIEVAL_CAP);
+    const lines = longestEntries();
     const examples = longest(examplePool().map((e) => Buffer.byteLength(`English: ${e.en}\nNa'vi: ${e.navi}\n\n`)), EXAMPLE_COUNT);
     // 512 bytes for the content's own framing and the language note.
     groundedBound = Buffer.byteLength(rulesBlock()) + lines + examples + 512 + REQUEST_OVERHEAD + MAX_OUTPUT_TOKENS;
@@ -283,11 +287,15 @@ async function planningEstimate(budget: Budget): Promise<void> {
         knownTokens += error.worstCase;
         const name = error.request.schemaName;
         // A generation into Na'vi may be sent back once: the same prompt with the answer, what was
-        // found wrong with it (taken as no longer than the answer) and the instructions (1 KB).
+        // found wrong with it (taken as no longer than the answer), the entries looked up again for
+        // what it left out and the instructions (2 KB). The keyword call for those comes before it.
         // An uncached call that is itself the repair is counted so too, which only overstates it.
+        // After the keyword call for the gaps only the repair and the judge are left.
+        const isGaps = error.request.prefix === GAP_PREFIX;
         const generation = name === TRANSLATION_SCHEMA ? error.worstCase : name === KEYWORD_SCHEMA_NAME ? generationBound(row) : 0;
-        const repair = direction === 'to_navi' && generation > 0 ? generation + 2 * BYTES_PER_TOKEN * MAX_OUTPUT_TOKENS + 1024 : 0;
-        const bound = repair + (generation > 0 ? judgeBound(row) : 0) + (name === KEYWORD_SCHEMA_NAME ? generation : 0);
+        const repair = direction === 'to_navi' && generation > 0 ? generation + 2 * BYTES_PER_TOKEN * MAX_OUTPUT_TOKENS + longestEntries() + 2048 : 0;
+        const gaps = repair > 0 && !isGaps ? Buffer.byteLength(GAP_PREFIX + (row.kind === 'probe' ? row.data.text : row.data.en)) + (BYTES_PER_TOKEN + 1) * MAX_OUTPUT_TOKENS + REQUEST_OVERHEAD : 0;
+        const bound = gaps + repair + (generation > 0 ? judgeBound(row) : 0) + (name === KEYWORD_SCHEMA_NAME && !isGaps ? generation : 0);
         if (bound > 0) {
           dependent++;
           dependentTokens += bound;

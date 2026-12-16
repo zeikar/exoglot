@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getLanguage } from '../lang/index.ts';
-import { KEYWORD_PREFIX } from '../lang/keywords.ts';
+import { GAP_PREFIX, KEYWORD_PREFIX } from '../lang/keywords.ts';
 import { diskCache } from '../morphology/cache.ts';
 import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
 import type { Morphology } from '../morphology/types.ts';
@@ -204,10 +204,14 @@ describe('sending a failed answer back', () => {
   const right = answer('oel ngati kameie', seeYou);
 
   // Gives the answers in order, and fails on a call past the last.
-  async function run(answers: Answer[], morphology: Morphology = replay) {
+  async function run(answers: Answer[], morphology: Morphology = replay, gapWords: string[] | Error = [], text = 'I see you.') {
     const calls: GenerateRequest<unknown>[] = [];
     const repairs: Repair[] = [];
     const generate: Generate = async (request) => {
+      if (request.prefix === GAP_PREFIX) {
+        if (gapWords instanceof Error) throw gapWords;
+        return { output: request.schema.parse({ keywords: gapWords }), model: request.model, usage };
+      }
       if (request.schemaName === 'keywords') return { output: request.schema.parse({ keywords: ['see'] }), model: request.model, usage };
       calls.push(request);
       const next = answers[calls.length - 1];
@@ -216,7 +220,7 @@ describe('sending a failed answer back', () => {
       return { output: request.schema.parse(next), model: request.model, usage };
     };
     const result = await translate(
-      { text: 'I see you.', direction: 'to_navi' },
+      { text, direction: 'to_navi' },
       { generate, morphology, model: MODEL, onRepair: (r) => repairs.push(r) },
     );
     return { result, calls, repairs };
@@ -286,6 +290,93 @@ describe('sending a failed answer back', () => {
     await expect(run([caseError, new Error('a bug')])).rejects.toThrow('a bug');
     // A refused key fails every call alike, so it is not hidden behind the first answer.
     await expect(run([caseError, new LlmError('auth', 'bad key')])).rejects.toThrow('bad key');
+  });
+
+  describe('a concept left out', () => {
+    const gap = (concept: string) => [{ concept, reason: 'no word' }];
+    const partial = answer('oel ngati kameie', seeYou, gap('brother'));
+    const filled = answer('Oel ngati kameie, ma tsmukan.', [token('Oel', 'oe', ['-l'], 'pn'), ...seeYou.slice(1), token('ma', 'ma', [], 'part'), token('tsmukan', 'tsmukan')]);
+
+    it('is looked up again, and what is found goes back with the answer, even a validated one', async () => {
+      const { result, calls, repairs } = await run([partial, filled]);
+      expect(calls).toHaveLength(2);
+      expect(calls[1]!.content).toMatch(/^tsmukan\|/m);
+      expect(calls[1]!.content).not.toContain('analyzer checked it');
+      expect(result).toMatchObject({ status: 'validated', sentence: filled.sentence, untranslatable: [] });
+      expect(repairs).toMatchObject([{ outcome: 'used', first: { status: 'validated', untranslatable: gap('brother') } }]);
+    });
+
+    it('goes back in the same call as an error', async () => {
+      const { calls } = await run([{ ...caseError, untranslatable: gap('goggles') }, right]);
+      expect(calls).toHaveLength(2);
+      expect(calls[1]!.content).toContain('analyzer checked it');
+      expect(calls[1]!.content).toMatch(/^renten\|/m);
+      expect(calls[1]!.content.match(/Write the whole answer again/g)).toHaveLength(1);
+    });
+
+    it('is asked about again when its entry was there and overlooked, in whatever language it is named', async () => {
+      const { calls } = await run([{ ...right, untranslatable: gap('보다') }, right], replay, ['see']);
+      expect(calls[0]!.content).toMatch(/^kame\|/m);
+      expect(calls[1]!.content.split('searched again')[1]).toMatch(/^kame\|/m);
+    });
+
+    it('is looked up among the Na\'vi words too when the input has it', async () => {
+      const { calls } = await run([{ ...right, untranslatable: gap('renten') }, right], replay, [], 'I see renten.');
+      expect(calls[1]!.content).toMatch(/^renten\|/m);
+    });
+
+    it('keeps its warning unless a word found for it is in the new answer', async () => {
+      const goggles = { ...right, untranslatable: gap('goggles') };
+      const bang = answer('oel ngati kameie !', [...seeYou, token('!', '!', [], 'punct')]);
+      for (const second of [right, bang]) expect((await run([goggles, second])).result.untranslatable).toEqual(gap('goggles'));
+      // An answer taken for its corrected error too.
+      const corrected = await run([{ ...caseError, untranslatable: gap('goggles') }, right]);
+      expect(corrected.result).toMatchObject({ status: 'validated', untranslatable: gap('goggles') });
+    });
+
+    it('keeps its warning when the word found was for another gap, beside a gap named since', async () => {
+      const both = { ...partial, untranslatable: [...gap('brother'), ...gap('smartphone')] };
+      expect((await run([both, filled])).result).toMatchObject({ sentence: filled.sentence, untranslatable: gap('smartphone') });
+      const one = { ...partial, untranslatable: [...gap('goggles'), ...gap('smartphone')] };
+      const corrected = await run([{ ...caseError, untranslatable: one.untranslatable }, { ...right, untranslatable: gap('tonight') }]);
+      expect(corrected.result.untranslatable).toEqual([...gap('tonight'), ...one.untranslatable]);
+      // Another name for a gap still listed is not a second one.
+      expect((await run([both, { ...filled, untranslatable: gap('phone') }])).result.untranslatable).toEqual(gap('phone'));
+    });
+
+    it('is filled by a word found under another name', async () => {
+      const { result } = await run([{ ...partial, untranslatable: gap('동생') }, filled], replay, ['brother']);
+      expect(result.untranslatable).toEqual([]);
+    });
+
+    it('is not filled by a reading the answer did not mean, or a word inside a phrase', async () => {
+      const harm = { ...answer('Po ftang.', [token('Po', 'po', [], 'pn'), token('ftang', 'ftang', [], 'v:in')]), untranslatable: gap('harm') };
+      const hangs = answer('Po kur.', [token('Po', 'po', [], 'pn'), token('kur', 'kur', [], 'v:in')]);
+      expect((await run([harm, hangs])).result.untranslatable).toEqual(gap('harm'));
+      const gladly = { ...partial, untranslatable: gap('gladly') };
+      const welcome = answer("zola'u nìprrte'", [token("zola'u", "za'u", ['‹ol›'], 'v:in'), token("nìprrte'", "nìprrte'", [], 'adv')]);
+      const { result, calls } = await run([gladly, welcome]);
+      expect(calls[1]!.content).toMatch(/^nìprrte'\|/m);
+      expect(result.untranslatable).toEqual(gap('gladly'));
+    });
+
+    it('is not filled by an answer with no words or an unchecked one', async () => {
+      const empty = answer('', [], gap('goggles'));
+      expect((await run([empty, answer('')])).result.untranslatable).toEqual(gap('goggles'));
+      const flaky: Morphology = { analyze: (s) => (s.trim() === '' ? replay.analyze(s) : down.analyze(s)) };
+      const { result, repairs } = await run([empty, right], flaky);
+      expect(result).toMatchObject({ untranslatable: gap('goggles') });
+      expect(result.status).not.toBe('validation_unavailable');
+      expect(repairs).toMatchObject([{ outcome: 'unchecked' }]);
+    });
+
+    it('stays left out when the dictionary has nothing new, the look-up fails, or the new answer is worse', async () => {
+      const unknown = answer('oel ngati kameie', seeYou, gap('smartphone'));
+      expect((await run([unknown])).result.untranslatable).toEqual(gap('smartphone'));
+      expect((await run([{ ...right, untranslatable: gap('goggles') }], replay, new LlmError('timeout', 'too slow'))).result.untranslatable).toEqual(gap('goggles'));
+      expect((await run([{ ...right, untranslatable: gap('goggles') }, caseError])).result).toMatchObject({ status: 'validated', untranslatable: gap('goggles') });
+      await expect(run([{ ...right, untranslatable: gap('goggles') }], replay, new LlmError('auth', 'bad key'))).rejects.toThrow('bad key');
+    });
   });
 
   it('does not ask again for a validated answer, one with no word, or one the dictionary could not check', async () => {

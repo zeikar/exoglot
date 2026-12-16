@@ -5,7 +5,7 @@
   "outputDirectory": "public",
   "functions": {
     "api/translate.ts": {
-      "maxDuration": 225,
+      "maxDuration": 235,
       "includeFiles": "{data/lexicon.json,eval/naviteri.jsonl}"
     }
   },

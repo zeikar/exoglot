@@ -10,16 +10,16 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 51971,
-      "cachedInput": 150304,
+      "uncachedInput": 0,
+      "cachedInput": 0,
       "cacheWrite": 0,
-      "output": 33175,
-      "total": 235450,
-      "sent": 95,
-      "fromCache": 40
+      "output": 0,
+      "total": 0,
+      "sent": 0,
+      "fromCache": 138
     }
   },
-  "costAtListPrice": 0.5321028000000001,
+  "costAtListPrice": 0,
   "metrics": {
     "heldout": {
       "n": 28,
@@ -34,17 +34,17 @@
         "corrected_form": 1
       },
       "caseOutcomes": {
-        "passed": 14,
+        "passed": 13,
         "failed": 0,
-        "unchecked": 14
+        "unchecked": 15
       },
       "caseAgreement": {
-        "k": 14,
-        "of": 14
+        "k": 13,
+        "of": 13
       },
       "verdicts": {
-        "same": 22,
-        "partial": 4,
+        "same": 23,
+        "partial": 3,
         "different": 1,
         "unresolved": 1,
         "withheld": 0
@@ -62,7 +62,7 @@
         "noOutput": 0
       },
       "falseFlags": {
-        "k": 1,
+        "k": 0,
         "of": 28
       }
     },
@@ -71,18 +71,20 @@
       "failed": 0,
       "drafts": 0,
       "validated": {
-        "k": 12,
+        "k": 11,
         "of": 12
       },
-      "categories": {},
+      "categories": {
+        "claim_mismatch": 1
+      },
       "caseOutcomes": {
-        "passed": 6,
+        "passed": 5,
         "failed": 0,
-        "unchecked": 6
+        "unchecked": 7
       },
       "caseAgreement": {
-        "k": 6,
-        "of": 6
+        "k": 5,
+        "of": 5
       },
       "verdicts": {
         "same": 11,
@@ -104,7 +106,7 @@
         "noOutput": 0
       },
       "falseFlags": {
-        "k": 1,
+        "k": 0,
         "of": 12
       }
     },
@@ -113,25 +115,25 @@
       "failed": 0,
       "drafts": 1,
       "validated": {
-        "k": 38,
+        "k": 37,
         "of": 40
       },
       "categories": {
-        "claim_mismatch": 1,
+        "claim_mismatch": 2,
         "corrected_form": 1
       },
       "caseOutcomes": {
-        "passed": 20,
+        "passed": 18,
         "failed": 0,
-        "unchecked": 20
+        "unchecked": 22
       },
       "caseAgreement": {
-        "k": 20,
-        "of": 20
+        "k": 18,
+        "of": 18
       },
       "verdicts": {
-        "same": 33,
-        "partial": 5,
+        "same": 34,
+        "partial": 4,
         "different": 1,
         "unresolved": 1,
         "withheld": 0
@@ -149,7 +151,7 @@
         "noOutput": 0
       },
       "falseFlags": {
-        "k": 2,
+        "k": 0,
         "of": 40
       }
     },
@@ -190,35 +192,35 @@
       "missed": {
         "n": 23,
         "validated": {
-          "k": 23,
+          "k": 22,
           "of": 23
         },
         "verdicts": {
-          "same": 19,
-          "partial": 4,
+          "same": 20,
+          "partial": 3,
           "different": 0,
           "unresolved": 0,
           "withheld": 0
         },
         "falseFlags": {
-          "k": 2,
+          "k": 0,
           "of": 23
         }
       }
     },
     "repairs": {
-      "asked": 16,
-      "used": 15,
+      "asked": 17,
+      "used": 16,
       "failed": 0,
       "validatedFirst": 24,
-      "validated": 38
+      "validated": 37
     },
     "tokens": {
       "n": 40,
       "meanPrompt": 3077,
       "maxPrompt": 3230,
-      "meanPerTranslation": 5525,
-      "cachedInput": 150304,
+      "meanPerTranslation": 5657,
+      "cachedInput": 152988,
       "outputLimit": 0
     }
   },
@@ -229,13 +231,13 @@
       "maxMs": 31625
     },
     "repair": {
-      "n": 16,
-      "meanMs": 6036,
+      "n": 17,
+      "meanMs": 6381,
       "maxMs": 12109
     },
     "judge": {
       "n": 39,
-      "meanMs": 2832,
+      "meanMs": 2789,
       "maxMs": 7754
     }
   },
@@ -825,26 +827,68 @@
       "failure": null,
       "tokens": {
         "prompt": 2943,
-        "cachedInput": 2684,
-        "total": 3714,
-        "calls": 2
+        "cachedInput": 5368,
+        "total": 7610,
+        "calls": 4
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "passed",
+        "caseCheck": "unchecked",
         "warnings": [],
-        "untranslatable": [
-          {
-            "concept": "practice",
-            "reason": "No known Na'vi word available for this concept."
-          }
-        ],
+        "untranslatable": [],
         "glossLanguage": "en",
         "breakdown": [
           {
             "unit": 0,
-            "surface": "Ke",
+            "surface": "Luke",
+            "reading": {
+              "root": "luke",
+              "pos": "adp",
+              "gloss": "without",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈlu.kɛ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "tskxekeng",
+            "reading": {
+              "root": "tskxekeng",
+              "pos": "n",
+              "gloss": "training, exercise",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [
+              {
+                "root": "tskxekeng",
+                "pos": "n:si",
+                "gloss": "exercise, train",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              }
+            ],
+            "pronunciation": "ˈt͡skʼɛ.kɛŋ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "ke",
             "reading": {
               "root": "ke",
               "pos": "adv",
@@ -861,7 +905,7 @@
             "errors": []
           },
           {
-            "unit": 1,
+            "unit": 3,
             "surface": "lu",
             "reading": {
               "root": "lu",
@@ -879,7 +923,7 @@
             "errors": []
           },
           {
-            "unit": 2,
+            "unit": 4,
             "surface": "tìtsan'ul.",
             "reading": {
               "root": "tìtsan'ul",
@@ -892,24 +936,24 @@
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "tɪ.t͡san.ʔul",
+            "pronunciation": "tɪ.ˈt͡san.ʔul",
             "unverified": false,
             "errors": []
           }
         ],
         "status": "validated",
-        "sentence": "Ke lu tìtsan'ul.",
+        "sentence": "Luke tskxekeng ke lu tìtsan'ul.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "partial",
-        "reason": "It says there is no improvement, but omits the condition “without practice.”",
+        "verdict": "same",
+        "reason": "It states that without training/practice, improvement does not exist.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2372
+          "ms": 1855
         }
       },
       "grounding": {
@@ -930,7 +974,81 @@
           ]
         }
       },
-      "repair": null
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "passed",
+          "warnings": [],
+          "untranslatable": [
+            {
+              "concept": "practice",
+              "reason": "No known Na'vi word available for this concept."
+            }
+          ],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Ke",
+              "reading": {
+                "root": "ke",
+                "pos": "adv",
+                "gloss": "not",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "kɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "lu",
+              "reading": {
+                "root": "lu",
+                "pos": "v:cp",
+                "gloss": "to be",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "lu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "tìtsan'ul.",
+              "reading": {
+                "root": "tìtsan'ul",
+                "pos": "n",
+                "gloss": "improvement (in the general or abstract sense)",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "tɪ.t͡san.ʔul",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "validated",
+          "sentence": "Ke lu tìtsan'ul.",
+          "errors": []
+        },
+        "outcome": "used",
+        "ms": 3404
+      }
     },
     {
       "id": "heldout-024",
@@ -9195,20 +9313,15 @@
       "tokens": {
         "prompt": 2977,
         "cachedInput": 5368,
-        "total": 8016,
-        "calls": 3
+        "total": 9389,
+        "calls": 4
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "passed",
+        "caseCheck": "unchecked",
         "warnings": [],
-        "untranslatable": [
-          {
-            "concept": "unsuccessful",
-            "reason": "No known Na'vi word was provided or confidently known for this outcome."
-          }
-        ],
+        "untranslatable": [],
         "glossLanguage": "en",
         "breakdown": [
           {
@@ -9293,31 +9406,21 @@
           {
             "unit": 4,
             "surface": "smukan",
-            "reading": {
-              "root": "tsmukan",
-              "pos": "n",
-              "gloss": "brother",
-              "case": "subjective",
-              "attributive": null,
-              "morphemes": [
-                {
-                  "kind": "prefix",
-                  "form": "ay",
-                  "slot": 1,
-                  "meaning": "(plural, more than 3)"
-                }
-              ],
-              "status": null,
-              "unmapped": false
-            },
+            "reading": null,
             "otherReadings": [],
-            "pronunciation": "ˈsmu.kan",
+            "pronunciation": null,
             "unverified": false,
-            "errors": []
+            "errors": [
+              {
+                "code": "claim_mismatch",
+                "message": "the claimed lemma and affixes match no parse of \"smukan\"",
+                "hint": "tsmukan ay-"
+              }
+            ]
           },
           {
             "unit": 5,
-            "surface": "lu.",
+            "surface": "lu",
             "reading": {
               "root": "lu",
               "pos": "v:cp",
@@ -9332,21 +9435,46 @@
             "pronunciation": "lu",
             "unverified": false,
             "errors": []
+          },
+          {
+            "unit": 6,
+            "surface": "sänui.",
+            "reading": {
+              "root": "sänui",
+              "pos": "n",
+              "gloss": "failure (particular instance of failure)",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "sæ.ˈnu.i",
+            "unverified": false,
+            "errors": []
           }
         ],
-        "status": "validated",
-        "sentence": "Nìkeftxo, säfwew fpi oeyä smukan lu.",
-        "errors": []
+        "status": "unvalidated",
+        "sentence": "Nìkeftxo, säfwew fpi oeyä smukan lu sänui.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 4,
+            "message": "the claimed lemma and affixes match no parse of \"smukan\"",
+            "hint": "tsmukan ay-"
+          }
+        ]
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "partial",
-        "reason": "It says sadly that there was a search for my brothers, but does not express that the search was unsuccessful and uses plural brothers.",
+        "reason": "It says sadly that the search for my brothers was a failure, but the reference specifies one brother.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2933
+          "ms": 1753
         }
       },
       "grounding": {
@@ -9507,7 +9635,7 @@
           ]
         },
         "outcome": "used",
-        "ms": 3336
+        "ms": 11836
       }
     },
     {

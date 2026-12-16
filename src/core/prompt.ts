@@ -96,20 +96,33 @@ Input:
 ${text}`;
 }
 
-// The same request again with the model's answer and what the analyzer found wrong with it.
-export function repairContent(content: string, answer: Translation, findings: string[]): string {
-  return `${content}
-
-Your answer was:
-${JSON.stringify(answer)}
-
-A Na'vi analyzer checked it and found:
-${findings.map((f) => `- ${f}`).join('\n')}
-
-Write the whole answer again, correcting these.
-- Keep the meaning of the input, and leave everything the findings do not concern as it is.
-- A word the analyzer does not know, or reaches only by correcting it, is misspelled, has an affix in the wrong place or does not exist: build it again from its dictionary form, or use another word. Take a listed form only if it is the word you meant.
-- Where the claimed lemma and affixes match no reading, compare the readings with what you meant: if one is it, keep the word and correct its token; if none is, the word is wrong, so change the word.`;
+// The same request again with the model's answer and what to do about it: what the analyzer found
+// wrong with it, and the entries found for what it left out. Either may be empty, not both.
+export function repairContent(content: string, answer: Translation, findings: string[], found: LexiconEntry[]): string {
+  const wrong = findings.length > 0;
+  const missing = found.length > 0;
+  const task = !missing ? 'correcting these' : `${wrong ? 'correcting what the analyzer found and ' : ''}adding only what these entries truly have a word for`;
+  const list = (title: string, lines: string[]) => `${title}\n${lines.join('\n')}`;
+  return [
+    content,
+    `Your answer was:\n${JSON.stringify(answer)}`,
+    ...(wrong ? [list("A Na'vi analyzer checked it and found:", findings.map((f) => `- ${f}`))] : []),
+    ...(missing
+      ? [list('You listed concepts under `untranslatable`. The dictionary was searched again for them, with more words, and has these entries:', found.map(promptLine))]
+      : []),
+    list(`Write the whole answer again, ${task}.`, [
+      `- Keep the meaning of the input, and leave everything ${missing ? 'else' : 'the findings do not concern'} as it is.`,
+      ...(wrong
+        ? [
+            '- A word the analyzer does not know, or reaches only by correcting it, is misspelled, has an affix in the wrong place or does not exist: build it again from its dictionary form, or use another word. Take a listed form only if it is the word you meant.',
+            '- Where the claimed lemma and affixes match no reading, compare the readings with what you meant: if one is it, keep the word and correct its token; if none is, the word is wrong, so change the word.',
+          ]
+        : []),
+      ...(missing
+        ? ['- Many of these entries will not fit: they were found by English words, which can have another meaning (the bank of a river is not a bank for money). Translate a listed concept, and take it off the list, only if an entry means what the input means by it. An entry for something related, more general or merely similar is not a translation: leave that concept on the list and out of the sentence, as before.']
+        : []),
+    ]),
+  ].join('\n\n');
 }
 
 // `analysis` has one line per word, and `placeholders` the forms standing for words the dictionary

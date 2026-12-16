@@ -10,28 +10,27 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 13469,
-      "cachedInput": 61732,
+      "uncachedInput": 0,
+      "cachedInput": 0,
       "cacheWrite": 0,
-      "output": 10075,
-      "total": 85276,
-      "sent": 41,
-      "fromCache": 0
+      "output": 0,
+      "total": 0,
+      "sent": 0,
+      "fromCache": 54
     }
   },
-  "costAtListPrice": 0.1601844,
+  "costAtListPrice": 0,
   "metrics": {
     "ko": {
       "n": 14,
       "failed": 0,
-      "drafts": 1,
+      "drafts": 0,
       "validated": {
-        "k": 12,
+        "k": 13,
         "of": 14
       },
       "categories": {
-        "case_agreement": 1,
-        "no_words": 1
+        "case_agreement": 1
       },
       "caseOutcomes": {
         "passed": 6,
@@ -49,11 +48,11 @@
       },
       "gaps": {
         "expected": 4,
-        "correct": 3,
+        "correct": 4,
         "otherFlag": 0,
         "notFlagged": 0,
         "invented": 0,
-        "noOutput": 1
+        "noOutput": 0
       },
       "falseFlags": {
         "k": 0,
@@ -101,14 +100,14 @@
     "all": {
       "n": 18,
       "failed": 0,
-      "drafts": 2,
+      "drafts": 1,
       "validated": {
-        "k": 15,
+        "k": 16,
         "of": 18
       },
       "categories": {
         "case_agreement": 1,
-        "no_words": 2
+        "no_words": 1
       },
       "caseOutcomes": {
         "passed": 6,
@@ -126,11 +125,11 @@
       },
       "gaps": {
         "expected": 8,
-        "correct": 6,
+        "correct": 7,
         "otherFlag": 0,
         "notFlagged": 0,
         "invented": 0,
-        "noOutput": 2
+        "noOutput": 1
       },
       "falseFlags": {
         "k": 0,
@@ -191,18 +190,18 @@
       }
     },
     "repairs": {
-      "asked": 5,
-      "used": 4,
+      "asked": 10,
+      "used": 5,
       "failed": 0,
       "validatedFirst": 11,
-      "validated": 15
+      "validated": 16
     },
     "tokens": {
       "n": 18,
       "meanPrompt": 3006,
       "maxPrompt": 3175,
-      "meanPerTranslation": 4738,
-      "cachedInput": 61732,
+      "meanPerTranslation": 5842,
+      "cachedInput": 75152,
       "outputLimit": 0
     }
   },
@@ -213,8 +212,8 @@
       "maxMs": 35897
     },
     "repair": {
-      "n": 5,
-      "meanMs": 7343,
+      "n": 10,
+      "meanMs": 5688,
       "maxMs": 10545
     },
     "judge": {
@@ -2202,9 +2201,9 @@
       "failure": null,
       "tokens": {
         "prompt": 2965,
-        "cachedInput": 2684,
-        "total": 3544,
-        "calls": 2
+        "cachedInput": 5368,
+        "total": 7228,
+        "calls": 4
       },
       "direction": "to_navi",
       "result": {
@@ -2310,7 +2309,95 @@
         "entries": 4,
         "coverage": null
       },
-      "repair": null
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [
+            {
+              "concept": "password",
+              "reason": "No known Na'vi word for this concept."
+            }
+          ],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Oel",
+              "reading": {
+                "root": "oe",
+                "pos": "pn",
+                "gloss": "I, me",
+                "case": "agentive",
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "suffix",
+                    "form": "l",
+                    "slot": 5,
+                    "meaning": "(agentive case: subject of transitive verb)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "o.ɛl",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "nìmun",
+              "reading": {
+                "root": "nìmun",
+                "pos": "adv",
+                "gloss": "again",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "nɪ.mun",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "tswama'.",
+              "reading": {
+                "root": "tswa'",
+                "pos": "v:tr",
+                "gloss": "forget",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "am",
+                    "slot": 1,
+                    "meaning": "(past tense)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "t͡swa.maʔ",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "validated",
+          "sentence": "Oel nìmun tswama'.",
+          "errors": []
+        },
+        "outcome": "kept",
+        "ms": 2370
+      }
     },
     {
       "id": "probe-012",
@@ -2326,8 +2413,8 @@
       "tokens": {
         "prompt": 2918,
         "cachedInput": 2684,
-        "total": 3425,
-        "calls": 2
+        "total": 3796,
+        "calls": 3
       },
       "direction": "to_navi",
       "result": {
@@ -2419,9 +2506,9 @@
       "failure": null,
       "tokens": {
         "prompt": 2934,
-        "cachedInput": 2684,
-        "total": 3406,
-        "calls": 2
+        "cachedInput": 5368,
+        "total": 6950,
+        "calls": 4
       },
       "direction": "to_navi",
       "result": {
@@ -2471,7 +2558,36 @@
         "entries": 2,
         "coverage": null
       },
-      "repair": null
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [
+            {
+              "concept": "pay (monetary payment)",
+              "reason": "Known pay means water/liquid, not monetary payment."
+            },
+            {
+              "concept": "credit card",
+              "reason": "No known Na'vi word for this concept."
+            }
+          ],
+          "glossLanguage": "en",
+          "breakdown": [],
+          "status": "unvalidated",
+          "draft": "",
+          "errors": [
+            {
+              "code": "no_words",
+              "unit": null,
+              "message": "no translatable words"
+            }
+          ]
+        },
+        "outcome": "kept",
+        "ms": 2086
+      }
     },
     {
       "id": "probe-014",
@@ -2487,8 +2603,8 @@
       "tokens": {
         "prompt": 2969,
         "cachedInput": 2684,
-        "total": 3910,
-        "calls": 2
+        "total": 4283,
+        "calls": 3
       },
       "direction": "to_navi",
       "result": {
@@ -2614,9 +2730,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3012,
-        "cachedInput": 2684,
-        "total": 3554,
-        "calls": 2
+        "cachedInput": 5368,
+        "total": 7628,
+        "calls": 4
       },
       "direction": "to_navi",
       "result": {
@@ -2679,7 +2795,49 @@
         "entries": 6,
         "coverage": null
       },
-      "repair": null
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [
+            {
+              "concept": "elevator",
+              "reason": "No known Na'vi word for elevator."
+            },
+            {
+              "concept": "tenth floor",
+              "reason": "No known Na'vi words provided or known for ordinal tenth and building floor."
+            }
+          ],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Munge.",
+              "reading": {
+                "root": "munge",
+                "pos": "v:tr",
+                "gloss": "take; bring",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "mu.ŋɛ",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "validated",
+          "sentence": "Munge.",
+          "errors": []
+        },
+        "outcome": "kept",
+        "ms": 7519
+      }
     },
     {
       "id": "probe-016",
@@ -2694,9 +2852,9 @@
       "failure": null,
       "tokens": {
         "prompt": 2967,
-        "cachedInput": 2684,
-        "total": 3585,
-        "calls": 2
+        "cachedInput": 5368,
+        "total": 7190,
+        "calls": 4
       },
       "direction": "to_navi",
       "result": {
@@ -2763,7 +2921,52 @@
         "entries": 4,
         "coverage": null
       },
-      "repair": null
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [
+            {
+              "concept": "Bitcoin price",
+              "reason": "No known Na'vi word was provided or is certain for this concept."
+            }
+          ],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Sama.",
+              "reading": {
+                "root": "sa",
+                "pos": "v:in",
+                "gloss": "rise to a challenge",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "am",
+                    "slot": 1,
+                    "meaning": "(past tense)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "sa.ˈma",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "validated",
+          "sentence": "Sama.",
+          "errors": []
+        },
+        "outcome": "kept",
+        "ms": 2151
+      }
     },
     {
       "id": "probe-017",
@@ -2779,8 +2982,8 @@
       "tokens": {
         "prompt": 2945,
         "cachedInput": 5368,
-        "total": 7058,
-        "calls": 3
+        "total": 7420,
+        "calls": 4
       },
       "direction": "to_navi",
       "result": {
@@ -3057,9 +3260,9 @@
       "failure": null,
       "tokens": {
         "prompt": 2917,
-        "cachedInput": 2684,
-        "total": 3544,
-        "calls": 2
+        "cachedInput": 5368,
+        "total": 7402,
+        "calls": 4
       },
       "direction": "to_navi",
       "result": {
@@ -3070,23 +3273,39 @@
           {
             "concept": "bicycle",
             "reason": "No known Na'vi word available."
-          },
-          {
-            "concept": "broke down",
-            "reason": "No known Na'vi verb available for mechanical malfunction."
           }
         ],
         "glossLanguage": "en",
-        "breakdown": [],
-        "status": "unvalidated",
-        "draft": "",
-        "errors": [
+        "breakdown": [
           {
-            "code": "no_words",
-            "unit": null,
-            "message": "no translatable words"
+            "unit": 0,
+            "surface": "Namui.",
+            "reading": {
+              "root": "nui",
+              "pos": "v:in",
+              "gloss": "fail, falter, go astray, not obtain expected or desired result",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "am",
+                  "slot": 1,
+                  "meaning": "(past tense)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "na.ˈmu.i",
+            "unverified": false,
+            "errors": []
           }
-        ]
+        ],
+        "status": "validated",
+        "sentence": "Namui.",
+        "errors": []
       },
       "expectGap": true,
       "gapTerms": [
@@ -3109,7 +3328,36 @@
         "entries": 0,
         "coverage": null
       },
-      "repair": null
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [
+            {
+              "concept": "bicycle",
+              "reason": "No known Na'vi word available."
+            },
+            {
+              "concept": "broke down",
+              "reason": "No known Na'vi verb available for mechanical malfunction."
+            }
+          ],
+          "glossLanguage": "en",
+          "breakdown": [],
+          "status": "unvalidated",
+          "draft": "",
+          "errors": [
+            {
+              "code": "no_words",
+              "unit": null,
+              "message": "no translatable words"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 6035
+      }
     }
   ]
 }

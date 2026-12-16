@@ -225,8 +225,12 @@ describe("human to Na'vi rows", () => {
   it('counts a repair that failed, and reads a record saved before repairs existed', async () => {
     const { seam } = fakeSeam(seeYou);
     const { repair: _, ...old } = (await workRow(probe, seam, spec('to_navi'))) as ToNaviRecord;
-    const failed: ToNaviRecord = { ...old, repair: { first: old.result!, outcome: 'timeout', ms: null }, result: { ...old.result!, status: 'unvalidated' } as ToNaviRecord['result'] };
+    const wrong = { ...old.result!, status: 'unvalidated' } as NonNullable<ToNaviRecord['result']>;
+    const failed: ToNaviRecord = { ...old, repair: { first: wrong, outcome: 'timeout', ms: null }, result: wrong };
     expect(repairStats([old, failed])).toEqual({ asked: 1, used: 0, failed: 1, validatedFirst: 1, validated: 1 });
+    // A validated answer is sent back too, for what it left out.
+    const filled: ToNaviRecord = { ...old, repair: { first: old.result!, outcome: 'used', ms: 1 } };
+    expect(repairStats([filled])).toEqual({ asked: 1, used: 1, failed: 0, validatedFirst: 1, validated: 1 });
     expect(runReport([old], 'to_navi', 'en').lines.join('\n')).not.toContain('Repair:');
     expect(runReport([old, failed], 'to_navi', 'en').lines.join('\n')).toContain('Repair: 1 first answers sent back, 0 second answers used, 1 not checked or failed');
   });

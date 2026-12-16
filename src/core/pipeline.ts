@@ -4,8 +4,9 @@
 import { REPAIR_TIMEOUT_MS } from '../config.ts';
 import { glossProviderFor } from '../gloss/index.ts';
 import type { Keyword, Language } from '../lang/index.ts';
-import { keywords as findKeywords } from '../lang/keywords.ts';
-import { foldNavi } from '../lexicon/format.ts';
+import { englishForms } from '../lang/en.ts';
+import { gapKeywords, keywords as findKeywords } from '../lang/keywords.ts';
+import { foldNavi, type LexiconEntry } from '../lexicon/format.ts';
 import { retrieve, type Retrieval } from '../lexicon/retrieve.ts';
 import type { Morphology, UpstreamFailure } from '../morphology/types.ts';
 import { validate, type Claim } from '../validate/index.ts';
@@ -87,17 +88,27 @@ async function toNavi(text: string, deps: PipelineDeps): Promise<ToNaviResult> {
   };
   const { output } = await deps.generate(request);
   const { result: first, validation } = await checkNavi(output, deps);
+  if (!validation) return first;
   // With no word in it (every concept flagged as a gap) there is nothing to correct.
-  if (!validation || first.status === 'validated' || rank(first) === 0) return first;
+  const wrong = first.status === 'validated' || rank(first) === 0 ? [] : findings(validation);
+  const found = await entriesForGaps(input, first.untranslatable, deps);
+  if (wrong.length === 0 && found.length === 0) return first;
 
   let second: ToNaviResult;
   try {
     const again = await deps.generate({
       ...request,
-      content: repairContent(request.content, output, findings(validation)),
+      content: repairContent(request.content, output, wrong, found),
       timeoutMs: REPAIR_TIMEOUT_MS,
     });
-    second = (await checkNavi(again.output, deps)).result;
+    const checked = await checkNavi(again.output, deps);
+    second = checked.result;
+    if (checked.validation) {
+      const before = lemmas(validation);
+      const after = lemmas(checked.validation);
+      const added = found.filter((e) => after.has(foldNavi(e.word)) && !before.has(foldNavi(e.word)));
+      second = { ...second, untranslatable: [...second.untranslatable, ...unfilled(first.untranslatable, second.untranslatable, added)] };
+    }
   } catch (error) {
     // The first answer is still worth showing, its errors with it. A refused key is everyone's
     // failure, not this answer's: an eval run must stop on it.
@@ -105,10 +116,47 @@ async function toNavi(text: string, deps: PipelineDeps): Promise<ToNaviResult> {
     deps.onRepair?.({ first, outcome: error.kind });
     return first;
   }
-  const better = rank(second) > rank(first) || (rank(second) === rank(first) && second.errors.length < first.errors.length);
+  const better = isBetter(second, first);
   deps.onRepair?.({ first, outcome: better ? 'used' : second.status === 'validation_unavailable' ? 'unchecked' : 'kept' });
   return better ? second : first;
 }
+
+// Never an answer with no words, or one Reykunyu could not check.
+function isBetter(second: ToNaviResult, first: ToNaviResult): boolean {
+  if (rank(second) !== rank(first)) return rank(second) > rank(first);
+  if (rank(second) === 0) return false;
+  return (second.errors.length - first.errors.length || second.untranslatable.length - first.untranslatable.length) < 0;
+}
+
+// The dictionary's entries for the concepts an answer left out, the request's own among them: it may
+// have overlooked one. None if the look-up fails: the answer can be shown with its gaps.
+async function entriesForGaps(input: string, gaps: Translation['untranslatable'], deps: PipelineDeps): Promise<LexiconEntry[]> {
+  if (gaps.length === 0) return [];
+  try {
+    const keywords = await gapKeywords(input, gaps.map((g) => g.concept), deps);
+    return retrieve(keywords, typedKeywords(keywords, input)).entries;
+  } catch (error) {
+    if (!(error instanceof LlmError) || error.kind === 'auth') throw error;
+    return [];
+  }
+}
+
+// The gaps gone from the second answer's list that nothing in it accounts for: those were not
+// translated, only no longer mentioned. `added` are the entries found for the gaps that are new in
+// the answer. One that the gap's own words find fills that gap. Which gap another one fills is not
+// known, nor which a newly named gap is another name for, so each stands for one of the rest.
+function unfilled(before: Translation['untranslatable'], after: Translation['untranslatable'], added: LexiconEntry[]): Translation['untranslatable'] {
+  const name = (g: { concept: string }) => g.concept.trim().toLowerCase();
+  const missing = (from: typeof before, list: typeof before) => from.filter((g) => !list.some((h) => name(h) === name(g)));
+  const own = (g: { concept: string }) => new Set(retrieve([{ word: name(g), forms: englishForms(name(g)) }], name(g)).entries);
+  const gone = missing(before, after).map((gap) => ({ gap, own: own(gap) }));
+  const rest = gone.filter((g) => !added.some((e) => g.own.has(e)));
+  const others = new Set(added.filter((e) => !gone.some((g) => g.own.has(e))).map((e) => foldNavi(e.word)));
+  return rest.length > others.size + missing(after, before).length ? rest.map((g) => g.gap) : [];
+}
+
+// In the readings the validator accepted: `kur` claimed as "hang" is not `kxu`, "harm".
+const lemmas = ({ admissible }: Validation) => new Set(admissible.flat().map((p) => foldNavi(p.lemma)));
 
 // How far an answer got: no words at all (or never checked), a draft, a sentence with errors, validated.
 function rank(result: ToNaviResult): number {

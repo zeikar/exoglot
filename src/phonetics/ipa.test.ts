@@ -53,6 +53,40 @@ describe('toIpa', () => {
     expect(toIpa('oeyä', oe, [suffix('ä')])).toBe('ˈwɛ.jæ');
   });
 
+  it.each([
+    ['ayoe', 'o-e', 1, 'a.ˈjo.ɛ'],
+    ['ayoel', 'o-e', 1, 'aj.ˈwɛl'],
+    ['ayoeru', 'o-e', 1, 'aj.ˈwɛ.ɾu'],
+    ['moeru', 'o-e', 1, 'ˈmo.ɛ.ɾu'],
+    ['pxoel', 'o-e', 1, 'ˈpʼo.ɛl'],
+    ['oeng', 'o-eng', 2, 'o.ˈɛŋ'],
+    ['oengaru', 'o-eng', 2, 'wɛ.ˈŋa.ɾu'],
+    ['oengeyä', 'o-eng', 2, 'wɛ.ˈŋɛ.jæ'],
+    ['ayoeng', 'o-eng', 2, 'aj.ˈwɛŋ'],
+    ['ayoengal', 'o-eng', 2, 'aj.wɛ.ˈŋal'],
+    ['pxoeng', 'o-eng', 2, 'ˈpʼo.ɛŋ'],
+    ['pxoengaru', 'o-eng', 2, 'pʼo.ɛ.ˈŋa.ɾu'],
+    ['oengsì', 'o-eng', 2, 'ˈwɛŋ.sɪ'],
+    ['ayoengne', 'o-eng', 2, 'aj.ˈwɛŋ.nɛ'],
+    ['pxoengsì', 'o-eng', 2, 'ˈpʼo.ɛŋ.sɪ'],
+  ])('says the pronoun %s (%s)', (word, syllables, stressed, ipa) => {
+    const number = ([['ay', 'ay'], ['px', 'pxe'], ['m', 'me']] as const).find(([start]) => word.startsWith(start));
+    expect(toIpa(word, root(syllables, stressed), number ? [prefix(number[1])] : [])).toBe(ipa);
+  });
+
+  it.each([
+    ['oetsyìp', 'oetsyìp', root('we-tsyìp', 1), [], 'ˈwɛ.t͡sjɪp̚'],
+    ['nìayoeng', 'nìayoeng', root('nay-weng', 2), [], 'naj.ˈwɛŋ'],
+    ['zenke', 'zenke', root('zeng-ke', 1, 'z.en.(e)ke'), [], 'ˈzɛŋ.kɛ'],
+    ['zivenke', 'zenke', root('zeng-ke', 1, 'z.en.(e)ke'), [infix('iv', 1)], 'zi.ˈvɛŋ.kɛ'],
+    // The n is no longer before the k.
+    ['zenuyeke', 'zenke', root('zeng-ke', 1, 'z.en.(e)ke'), [infix('uy', 2)], 'ˈzɛ.nu.jɛ.kɛ'],
+    ['aystunkem', 'tstunkem', root('tstung-kem', 1), [prefix('ay')], 'aj.ˈstuŋ.kɛm'],
+    ['kameie', 'kame', root('ka-me', 1, 'k.am.e'), [infix('ei', 2)], 'ˈka.mɛ.i.ɛ'],
+  ])('says %s the way the entry %s is said', (word, lemma, r, affixes, ipa) => {
+    expect(toIpa(word, r, affixes, lemma)).toBe(ipa);
+  });
+
   it('opens a syllable with the glide before ll', () => {
     expect(toIpa("'ewllit", root("'e-wll", 1), [suffix('t')])).toBe('ˈʔɛ.wl̩ː.it̚');
   });

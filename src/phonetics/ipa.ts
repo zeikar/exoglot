@@ -131,13 +131,49 @@ function write(syllables: string[][], stressed: number | null): string {
     .join('.');
 }
 
-// `oe` (I) is said `we` once it has an ending: `oeru` is ˈwɛ.ɾu.
-const isOeWithEnding = (word: string, root: RootPronunciation) => root.syllables === 'o-e' && /^oe./i.test(word);
+// The pronouns made from `oe` (I). It is said `we` once it has an ending (`oeru` is ˈwɛ.ɾu) and in `ayoeng`,
+// but not after `me-` or `pxe-`, since no Na'vi word starts with mw or pxw. Before a case
+// ending the inclusive ones get the whole `nga` back, and the stress with it (`oengaru`); otherwise
+// `pxoeng` is stressed on its first syllable. (Horen 3.2.1; en.wikibooks.org/wiki/Na'vi/Phonology.)
+function pronoun(word: string, { syllables }: RootPronunciation): { word: string; root: RootPronunciation } | null {
+  const parts = (syllables === 'o-e' ? /^(ay|)oe()(.+)$/i : syllables === 'o-eng' ? /^(ay|px|)oe(ng)(.*)$/i : null)?.exec(word);
+  if (!parts) return null;
+  const [prefix, ng, ending] = parts.slice(1) as [string, string, string];
+  // The dictionary gives `oeng` itself as o-eng.
+  if (!prefix && !ending) return null;
+  const oe = prefix.toLowerCase() === 'px' ? 'o-e' : 'we';
+  const nga = ng !== '' && /^[aeä]/i.test(ending);
+  const said = nga ? `${oe}-ng${ending[0]}` : `${oe}${ng}`;
+  return {
+    word: `${prefix}${oe.replace('-', '')}${ng}${ending}`,
+    root: { syllables: said, stressed: nga ? said.split('-').length : 1, infixes: null },
+  };
+}
+
+// The word respelled as its entry is said, for the entries whose pronunciation isn't their spelling:
+// `zenke` is zeng-ke and `oetsyìp` we-tsyìp. An infix or a changed first letter may have split off the
+// start of the entry (`zivenke`), so the longest end of it that is still whole is looked for,
+// down to the letter before the first difference (`zenuyeke` has no n before its k).
+function asSaid(word: string, root: RootPronunciation, lemma: string): string {
+  const written = plain(lemma);
+  const said = plain(root.syllables).replaceAll('-', '');
+  if (written === said) return word;
+  const text = plain(word);
+  for (let at = 0; at === 0 || written.slice(0, at + 1) === said.slice(0, at + 1); at += 1) {
+    if (text.includes(written.slice(at))) return text.replace(written.slice(at), said.slice(at));
+  }
+  return word;
+}
 
 // One word's IPA, or null when it is not spelled in Forest Na'vi letters. Without a root, or when
-// the root can't be found in the word, the stress is left unmarked.
-export function toIpa(word: string, root: RootPronunciation | null, affixes: Affix[] = []): string | null {
-  if (root && isOeWithEnding(word, root)) return toIpa(`w${word.slice(1)}`, { ...root, syllables: 'we' }, affixes);
+// the root can't be found in the word, the stress is left unmarked. `lemma` is the root's spelling.
+export function toIpa(word: string, root: RootPronunciation | null, affixes: Affix[] = [], lemma?: string): string | null {
+  const said = root && lemma ? asSaid(word, root, lemma) : word;
+  const reduced = root && pronoun(said, root);
+  return reduced ? transcribe(reduced.word, reduced.root, affixes) : transcribe(said, root, affixes);
+}
+
+function transcribe(word: string, root: RootPronunciation | null, affixes: Affix[]): string | null {
   const surface = letters(word);
   if (surface === null || !surface.some(isNucleus)) return null;
   const known = root?.syllables.split('-').flatMap((s) => {

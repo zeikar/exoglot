@@ -66,7 +66,7 @@ const readingOf = (parse: Parse, gloss: GlossProvider): CardReading => ({
 function pronounce(tokens: string[], parse: Parse): string | null {
   // The affixes of a si-verb are on `si`.
   const affixes = tokens.length === 1 ? parse.morphemes : [];
-  const words = tokens.map((t, i) => toIpa(fold(t), i === 0 ? parse.pronunciation : null, affixes));
+  const words = tokens.map((t, i) => toIpa(fold(t), i === 0 ? parse.pronunciation : null, affixes, parse.lemma));
   return words.includes(null) ? null : words.join(' ');
 }
 

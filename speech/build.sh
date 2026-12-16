@@ -32,7 +32,7 @@ cp "$here/ph_navi" "$work/data/phsource/ph_navi"
 awk '/ADDITIONAL PHONEME TABLES/{exit} {print}' "$src/phsource/phonemes" > "$work/data/phsource/phonemes"
 printf '\nphonemetable navi base1\ninclude ph_navi\n' >> "$work/data/phsource/phonemes"
 printf "name navi\nlanguage art-x-navi\nphonemes navi\ndictionary navi\n" > "$data/lang/art/navi"
-# The page sends phonemes, so the dictionary is empty, but eSpeak won't load a voice without one.
+# The page sends phonemes, so the dictionary is empty; without one, eSpeak complains that it can't read it.
 mkdir "$work/data/dict"
 touch "$work/data/dict/navi_rules" "$work/data/dict/navi_list"
 export ESPEAK_DATA_PATH="$work/data"

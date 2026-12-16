@@ -1,9 +1,10 @@
 // Records Reykunyu's analyses of the test cases and the eval sentences into test/fixtures/reykunyu/.
-// Run with `npm run fixtures:record`; it replaces both files.
+// Run with `npm run fixtures:record`; it replaces both files. With `-- --new` it only adds the eval
+// sentences that have no recording yet.
 import { readFileSync } from 'node:fs';
 import { normalize } from '../src/core/normalize.ts';
 import { loadNaviteri } from '../src/eval/dataset.ts';
-import { writeResponses } from '../src/morphology/cache.ts';
+import { readResponses, writeResponses } from '../src/morphology/cache.ts';
 import { fetchFwew, mapResponse, type FwewResponse } from '../src/morphology/reykunyu.ts';
 import type { Unit } from '../src/morphology/types.ts';
 
@@ -20,7 +21,7 @@ function describe(unit: Unit): string {
 }
 
 let sent = 0;
-async function record(sentences: string[]): Promise<Map<string, FwewResponse>> {
+async function record(sentences: string[], unread = new Set<string>()): Promise<Map<string, FwewResponse>> {
   const out = new Map<string, FwewResponse>();
   for (const line of sentences) {
     const text = normalize(line);
@@ -29,12 +30,22 @@ async function record(sentences: string[]): Promise<Map<string, FwewResponse>> {
     if (!fetched.ok) throw new Error(`"${text}": ${fetched.failure.reason}: ${fetched.failure.detail}`);
     const analysis = mapResponse(text, fetched.response);
     if (!analysis.ok) throw new Error(`"${text}": ${analysis.failure.detail}`);
-    console.log(analysis.units.map(describe).join(' '));
+    console.log(unread.has(line) ? '(a test row)' : analysis.units.map(describe).join(' '));
     out.set(text, fetched.response);
   }
   return out;
 }
 
-const cases = readFileSync(new URL('cases.txt', dir), 'utf8').split('\n').filter(Boolean);
-writeResponses(new URL('cases.json', dir), await record(cases));
-writeResponses(new URL('eval.json', dir), await record(loadNaviteri().map((r) => r.navi)));
+const evalFile = new URL('eval.json', dir);
+const rows = loadNaviteri();
+const sentences = rows.map((r) => r.navi);
+const unread = new Set(rows.filter((r) => r.split === 'test').map((r) => r.navi));
+if (process.argv.includes('--new')) {
+  const recorded = readResponses(evalFile);
+  const added = await record(sentences.filter((s) => !recorded.has(normalize(s))), unread);
+  writeResponses(evalFile, new Map([...recorded, ...added]));
+} else {
+  const cases = readFileSync(new URL('cases.txt', dir), 'utf8').split('\n').filter(Boolean);
+  writeResponses(new URL('cases.json', dir), await record(cases));
+  writeResponses(evalFile, await record(sentences, unread));
+}

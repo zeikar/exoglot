@@ -1,0 +1,32 @@
+{
+  "set": "scored",
+  "config": "reference",
+  "split": "test",
+  "rows": 55,
+  "summary": [
+    {
+      "group": "test",
+      "n": 55,
+      "rejected": 2,
+      "notExact": 2,
+      "case": {
+        "passed": 12,
+        "failed": 0,
+        "unchecked": 43
+      },
+      "warned": 4
+    },
+    {
+      "group": "all",
+      "n": 55,
+      "rejected": 2,
+      "notExact": 2,
+      "case": {
+        "passed": 12,
+        "failed": 0,
+        "unchecked": 43
+      },
+      "warned": 4
+    }
+  ]
+}

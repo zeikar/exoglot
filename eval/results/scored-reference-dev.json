@@ -1,0 +1,1120 @@
+{
+  "set": "scored",
+  "config": "reference",
+  "split": "dev",
+  "rows": 116,
+  "summary": [
+    {
+      "group": "dev",
+      "n": 116,
+      "rejected": 5,
+      "notExact": 5,
+      "case": {
+        "passed": 27,
+        "failed": 0,
+        "unchecked": 89
+      },
+      "warned": 2
+    },
+    {
+      "group": "all",
+      "n": 116,
+      "rejected": 5,
+      "notExact": 5,
+      "case": {
+        "passed": 27,
+        "failed": 0,
+        "unchecked": 89
+      },
+      "warned": 2
+    }
+  ],
+  "records": [
+    {
+      "id": "dev-061",
+      "group": "dev",
+      "navi": "Lu ngaru 'eveng apukap, slä smon oer fota pum amrr nì'aw.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-062",
+      "group": "dev",
+      "navi": "Na'viyä luyu hapxì.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-063",
+      "group": "dev",
+      "navi": "Tsayerik kllkxem sìn yì akxayl.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-064",
+      "group": "dev",
+      "navi": "Ngey tskoti yem tsayìsìn tsakrr za'u fìtseng!",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-065",
+      "group": "dev",
+      "navi": "Lì'fyari pol tok peyìt?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-066",
+      "group": "dev",
+      "navi": "Lì'fyari tsatawtute peyì?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-067",
+      "group": "dev",
+      "navi": "Tok yìt akesran.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-068",
+      "group": "dev",
+      "navi": "Fol fnan futa 'em teylut a fì'u sìn peyì?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-069",
+      "group": "dev",
+      "navi": "Fwa ngeyä tsmukan tul nìwin sìn peyì?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-070",
+      "group": "dev",
+      "navi": "Sìn yì a ke tsun kawtu spivaw, nìwin frato.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-071",
+      "group": "dev",
+      "navi": "Krra ultxa si nga tsatxanro'tuhu, zerok futa zene henga sivi, ma 'eveng.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-072",
+      "group": "dev",
+      "navi": "Nawnumtsengä aynumeyuri ley ayngaru tìtengwotx, ayoeru ketengsyon.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-073",
+      "group": "dev",
+      "navi": "Fwa kxapaytsre' lu txavä'.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-074",
+      "group": "dev",
+      "navi": "Längu zama spxintu mì sray oeyä.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-075",
+      "group": "dev",
+      "navi": "Eyweveng lu lornusrr.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-076",
+      "group": "dev",
+      "navi": "Teynga lumpe po holum ke lu law.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-077",
+      "group": "dev",
+      "navi": "Omum oel teyngta lumpe po holum.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-078",
+      "group": "dev",
+      "navi": "Tìrunìl teyngä lumpe po holum oeti keftxo 'eykolefu.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-079",
+      "group": "dev",
+      "navi": "Ngeyä fìtìkangkemvi atxantsan ke slayu na fkxen eo fkio.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-080",
+      "group": "dev",
+      "navi": "Fìzìsìtä sätsawn txantsan leiu.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-081",
+      "group": "dev",
+      "navi": "Tutanur a eyktanayti tspolang oeyä sempul tsefta sayi.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-082",
+      "group": "dev",
+      "navi": "Aysutel nìwotx new tìlayrot.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-083",
+      "group": "dev",
+      "navi": "Ramu ke lu txur nìtxan, slä uvanit yolora', ti'a.",
+      "errors": [
+        {
+          "code": "unknown_word",
+          "unit": 0,
+          "message": "\"Ramu\" is not a word the analyzer knows"
+        }
+      ],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": false
+    },
+    {
+      "id": "dev-084",
+      "group": "dev",
+      "navi": "Fìtìkangkemvi hasey lu napxì nì'aw.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-085",
+      "group": "dev",
+      "navi": "Peyä aylì'uri atxumnga' wätumìl pesenget?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-086",
+      "group": "dev",
+      "navi": "Nga merewn pelun, ma paskalin?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-087",
+      "group": "dev",
+      "navi": "Zola'u ftu käpxì numtsengviyä sämewn awok.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-088",
+      "group": "dev",
+      "navi": "Nìwin 'ìp tì'ewan, nìwin pähem tìkoak.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-089",
+      "group": "dev",
+      "navi": "Ftumfa kxala karyuä kxa za'u sänume a ley.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-090",
+      "group": "dev",
+      "navi": "Tìkxalìl tìkxälit zeyko.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-091",
+      "group": "dev",
+      "navi": "Po sìn pa'li fäkolä makto neto.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-092",
+      "group": "dev",
+      "navi": "Nikreri Riniyä 'ur fkan lor.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-093",
+      "group": "dev",
+      "navi": "Raluri fahew fkan oeru na yerik.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-094",
+      "group": "dev",
+      "navi": "Tìhìpey tsun krro krro lesar livu.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-095",
+      "group": "dev",
+      "navi": "Sar tsalì'ut a fì'uri lu oeru tìhìpey nì'it.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-096",
+      "group": "dev",
+      "navi": "Taronyul lehìpey kan smarit nìlkeftang slä ke takuk kawkrr.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-097",
+      "group": "dev",
+      "navi": "Fìtsnganur a snoläm längu fahew akxänäng.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-098",
+      "group": "dev",
+      "navi": "Zene fko tsko swizawit sivar nìtrrtrr fteke fìtsu'o sniväm.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-099",
+      "group": "dev",
+      "navi": "Txewì plltxe san kllrikx txewm lamu sìk.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-100",
+      "group": "dev",
+      "navi": "'Onìri tskoä lu tìkin sälatemä ahì'i.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-101",
+      "group": "dev",
+      "navi": "Yosìn kilvanä lu tatx.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-102",
+      "group": "dev",
+      "navi": "Ngari txo fìkem sivi fìfya, krrti 'avun.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-103",
+      "group": "dev",
+      "navi": "Mawkrra palulukan posìn spolä, ke tsängun fko pot tivarep.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-104",
+      "group": "dev",
+      "navi": "Maw tsafekem, new tareptu sneyä tarepyur irayo sivi.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-105",
+      "group": "dev",
+      "navi": "Lala tsarelmì arusikx, yemstokx tsantul hawre'ti ateyr, kawngtul pumit alayon.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-106",
+      "group": "dev",
+      "navi": "Merìk alor paysìn fwarmum.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-107",
+      "group": "dev",
+      "navi": "Ngahu mllte oe zam mì zam.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-108",
+      "group": "dev",
+      "navi": "Po tsantxäl soli oer tsnì ziva'u kelkune.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-109",
+      "group": "dev",
+      "navi": "Leiu po ken'aw sayrìp släkop say.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-110",
+      "group": "dev",
+      "navi": "Hufwa ngeyä tìhawlìri ke lu kea kxeyey, tsalsungay oeru ke ha' nìtam.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-111",
+      "group": "dev",
+      "navi": "Tsranten frato a syon tsamsiyuä lu tìtstew.",
+      "errors": [],
+      "warnings": [
+        {
+          "code": "unconfirmed",
+          "unit": 4,
+          "message": "tsam is marked unconfirmed in the dictionary"
+        }
+      ],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-112",
+      "group": "dev",
+      "navi": "Fra'uä ran ngäpop fa frasyon tseyä.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-113",
+      "group": "dev",
+      "navi": "Yamì tsun fko tsive'a loranit renuä kilvanä slä klltesìn wäpan.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-114",
+      "group": "dev",
+      "navi": "Nìran lu Loak mi 'eveng slä tsun tivaron nìtengfya na fyeyntu.",
+      "errors": [
+        {
+          "code": "unknown_word",
+          "unit": 2,
+          "message": "\"Loak\" is not a word the analyzer knows"
+        }
+      ],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": false
+    },
+    {
+      "id": "dev-115",
+      "group": "dev",
+      "navi": "Kea kem leyewla rä'ä si, rutxe.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-116",
+      "group": "dev",
+      "navi": "Lu Tsenur yawnyewla a lam fwa Va'rul pot txìyìng.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-117",
+      "group": "dev",
+      "navi": "Txo nivew fko säro'a sivi, zene nì'awve venga' livu.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-118",
+      "group": "dev",
+      "navi": "Tarontswot peyä frapol sweri.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-119",
+      "group": "dev",
+      "navi": "Lesnonrra tute a swäperi frakrr slu eyktan afpxamo.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-120",
+      "group": "dev",
+      "navi": "Folenge frapol peyä tìhawlit lehangham.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-121",
+      "group": "dev",
+      "navi": "Krra tse'a oel tìfkeytokit txanlokxeyä oey, nal nìtxan mì te'lan.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-122",
+      "group": "dev",
+      "navi": "Pori oe nalsteng.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-123",
+      "group": "dev",
+      "navi": "Po za'u nìfe' ne nari.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-124",
+      "group": "dev",
+      "navi": "Fleyul aylì'uä peyä law slolu frapor.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-125",
+      "group": "dev",
+      "navi": "Fleyulìl pot skola'a.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-126",
+      "group": "dev",
+      "navi": "Tsanivi atxawnula nìfe' hufwemì palolate.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-127",
+      "group": "dev",
+      "navi": "Oey fänut oel fpal frakrr.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-128",
+      "group": "dev",
+      "navi": "Ngal kea tsonit ke fpal kawkrr!",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-129",
+      "group": "dev",
+      "navi": "Zene awnga fayuturtur srung sivi.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-130",
+      "group": "dev",
+      "navi": "Teri kxitx peyä stawm a krr, oe kakzir slolu nìwotx.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-131",
+      "group": "dev",
+      "navi": "Eyktan asìltsan, ken ayskxe mì te'lan, zene kiven frakrr.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-132",
+      "group": "dev",
+      "navi": "Sweylu txo ngal ke txivìng säfpìlit letsim.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-133",
+      "group": "dev",
+      "navi": "Frakrr po fpìl nìtsim nìwotx.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-134",
+      "group": "dev",
+      "navi": "Nìsngä'i fmawnit fo narmew wivan, slä nì'i'a frapor lolonu.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-135",
+      "group": "dev",
+      "navi": "Tìtusaronìri txo new fko slivu tsulfätu, zene smarto livu walak.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-136",
+      "group": "dev",
+      "navi": "Furia sneyä tskoti ngop po kanfpìl.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-137",
+      "group": "dev",
+      "navi": "Txewìl tukrut Loakä narmìn nìfmokx.",
+      "errors": [
+        {
+          "code": "unknown_word",
+          "unit": 2,
+          "message": "\"Loakä\" is not a word the analyzer knows"
+        }
+      ],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": false
+    },
+    {
+      "id": "dev-138",
+      "group": "dev",
+      "navi": "Po tsap'alute soli nìkmar.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-139",
+      "group": "dev",
+      "navi": "Srake pxefo li polähatsem?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-140",
+      "group": "dev",
+      "navi": "Tuteol asipit aytäremä txolula mì na'rìng.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-141",
+      "group": "dev",
+      "navi": "Ranu kilvanmì fyarmufye na tsawla payoang apìsaw.",
+      "errors": [
+        {
+          "code": "unknown_word",
+          "unit": 0,
+          "message": "\"Ranu\" is not a word the analyzer knows"
+        }
+      ],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": false
+    },
+    {
+      "id": "dev-142",
+      "group": "dev",
+      "navi": "Fol ngati spole'e a krr, nga lumpe ke kara?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-143",
+      "group": "dev",
+      "navi": "Tìkara lu ätxäle palukanur.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-144",
+      "group": "dev",
+      "navi": "Pori kangkem lu kawngkem.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-145",
+      "group": "dev",
+      "navi": "Tsakawngkemìri lu oe layl!",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-146",
+      "group": "dev",
+      "navi": "Entul fot ve'kì ulte sänui feyä zolawprrte' nìtokat pone.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-147",
+      "group": "dev",
+      "navi": "Mawkrra fko lie soli tìlenur afpxamo fìtxan, tìrey ke lu teng kawkrr.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-148",
+      "group": "dev",
+      "navi": "Fpängìl oe, txonam oe rolol nìfpxamo.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-149",
+      "group": "dev",
+      "navi": "Pol tìkangkemit tsyolul.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-150",
+      "group": "dev",
+      "navi": "Sìtsyul nìwotx lu ngäzìk.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-151",
+      "group": "dev",
+      "navi": "Tìmuntxamaw lam Ninatur fwa vitra sneyä nolawang hu pum muntxatuä.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-152",
+      "group": "dev",
+      "navi": "Lamaytxal atxan pxaya kelkut skola'änga.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-153",
+      "group": "dev",
+      "navi": "Polpxaya oaret tse'a ngal mì saw pxiset?",
+      "errors": [
+        {
+          "code": "unknown_word",
+          "unit": 0,
+          "message": "\"Polpxaya\" is not a word the analyzer knows"
+        }
+      ],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": false
+    },
+    {
+      "id": "dev-154",
+      "group": "dev",
+      "navi": "Pol polawm tìpawmit a eltur tìtxen si.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-155",
+      "group": "dev",
+      "navi": "Pol polawm tenga tìpawmit a li oel palmawm trram.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-156",
+      "group": "dev",
+      "navi": "Po polawm oeta san srake Ralu holum.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-157",
+      "group": "dev",
+      "navi": "Txo nga ke ivomum, pawm oeta.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-158",
+      "group": "dev",
+      "navi": "Sìpawmìri sneyä aynumeyuä karyu 'eyng.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-159",
+      "group": "dev",
+      "navi": "'Eyng oeru set!",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-160",
+      "group": "dev",
+      "navi": "Tsatìpawmit oel alo amrr polawm, slä po ke 'oleyng.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-161",
+      "group": "dev",
+      "navi": "Nìlun ayioi a'eoio ayeyktanä lu lor frato.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-162",
+      "group": "dev",
+      "navi": "Pori pxunpxaw lu pxawpxun.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-163",
+      "group": "dev",
+      "navi": "Fìrewon ngal lumpe kea hawre'it ke yolemstokx?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-164",
+      "group": "dev",
+      "navi": "Fori mawkrra fa renten ioi säpoli holum.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-165",
+      "group": "dev",
+      "navi": "Sunu oer hawre' a ngal yolemstokx.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-166",
+      "group": "dev",
+      "navi": "Fkxilet a tsawfa poe ioi säpalmi ngolop Va'rul.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-167",
+      "group": "dev",
+      "navi": "Rutxe mehawnvenit 'ivaku.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-168",
+      "group": "dev",
+      "navi": "Pot 'aku fìtsengta!",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-169",
+      "group": "dev",
+      "navi": "Taronyul lehawmpam ska'a sätaronit.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-170",
+      "group": "dev",
+      "navi": "Txo fko tivul mì na'rìng nìhawmpam, stawm ayioang.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-171",
+      "group": "dev",
+      "navi": "Zawr yerikä lu 'ango.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    },
+    {
+      "id": "dev-172",
+      "group": "dev",
+      "navi": "Tsamsiyuri lu tìyora'ä tìnew lekin.",
+      "errors": [],
+      "warnings": [
+        {
+          "code": "unconfirmed",
+          "unit": 0,
+          "message": "tsam is marked unconfirmed in the dictionary"
+        }
+      ],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-173",
+      "group": "dev",
+      "navi": "Lu oer tìnew a tse'a txampayit.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-174",
+      "group": "dev",
+      "navi": "Rutxe tiviam aysrokit tsakrr holpxayti piveng oer.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-175",
+      "group": "dev",
+      "navi": "Spaw Na'vil futa tìyawn Eywayä lu txewluke.",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "unchecked",
+      "allExact": true
+    },
+    {
+      "id": "dev-176",
+      "group": "dev",
+      "navi": "Lumpe lerang Kelutralit Sawtutel?",
+      "errors": [],
+      "warnings": [],
+      "caseCheck": "passed",
+      "allExact": true
+    }
+  ]
+}

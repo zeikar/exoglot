@@ -15,7 +15,7 @@ from Na'viteri (CC BY-SA 2.0, see `LICENSE`). Fields:
 | `navi` | Frommer's Na'vi, as the post gives it |
 | `en` | Frommer's English, as the post gives it |
 | `dialect` | always `forest` in v1 |
-| `split` | `train`, `heldout` or `recent` |
+| `split` | `train`, `heldout`, `recent`, `dev` or `test` |
 | `attribution` | credit line |
 
 Splits are by post: every row of a post shares one split.
@@ -25,8 +25,15 @@ Splits are by post: every row of a post shares one split.
 - `recent`: scored, never in a prompt; the post is dated after the models'
   documented knowledge cutoff (`KNOWLEDGE_CUTOFF` in `src/config.ts`,
   2026-02-16), so the model cannot have learned it.
+- `dev`: for tuning retrieval and the keyword prompt, and read freely while
+  doing it. Never in a prompt, so its rows can be translated and scored
+  without the model being shown their own answer, as `train` rows would be.
+- `test`: kept to confirm what was tuned on `dev`. Scored as totals only;
+  its sentences were not read when it was made, and a row read since is
+  noted in `docs/EVAL.md`.
 
-Only held-out and recent rows are scored. The recent split is as large as the
+The published figures are for held-out and recent rows, unless they name
+`dev` or `test`. The recent split is as large as the
 blog allows: Na'viteri had two posts with full example sentences after the
 cutoff when this set was collected (2026-04-06 and 2026-09-30).
 
@@ -45,9 +52,19 @@ lyrics and poems, translations that offer two readings (`OR`), sentences whose
 translation carries a parenthetical note, two-sentence examples, sentences the
 post later calls non-standard, and anything marked as Reef dialect.
 
+The 171 `dev` and `test` rows (2026-12-16) come from 32 more posts, 19 for
+`dev` and 13 for `test`. 45 unused posts among Reykunyu's `source` links were
+taken in a random order, and every third one set aside for `test` before any
+was read; 13 of the 45 gave no row. There the rules above were
+applied by a script, not by hand: it also left out sentences with digits, kept
+one of several near-identical examples, and took at most 8 rows a post for
+`dev` and 5 for `test`. The `dev` rows were then read, and five more removed
+(near-duplicates and one quoted from a theme park). The `test` rows were
+not, so a few may break a rule a reader would have caught.
+
 Both texts are copied exactly, with two mechanical changes:
 
-- the typographic apostrophe (U+2019) in `navi` is replaced by `'`, since
+- the typographic apostrophe (U+2019, or U+02BC in one post) in `navi` is replaced by `'`, since
   Na'viteri writes the glottal stop with it and the dictionary and validator
   use `'`. `en` keeps its apostrophes as they are;
 - the quotation marks that enclose each translation in the post are removed.

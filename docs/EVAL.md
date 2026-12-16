@@ -4,13 +4,15 @@ What Exoglot's translation is measured on, how, and the numbers so far. Every ta
 
 ## The data
 
-`eval/naviteri.jsonl` holds 60 of Paul Frommer's own sentences from Na'viteri with his English translations (CC BY-SA 2.0), split by post (see `eval/README.md`):
+`eval/naviteri.jsonl` holds 231 of Paul Frommer's own sentences from Na'viteri with his English translations (CC BY-SA 2.0), split by post (see `eval/README.md`):
 
 | split | rows | use |
 | --- | --- | --- |
 | train | 20 | prompts (from Task 8 on) and calibrating the validator; never scored |
 | heldout | 28 | scored |
 | recent | 12 | scored; posted after the models' knowledge cutoff (2026-02-16), so the model cannot have learned them |
+| dev | 116 | added 2026-12-16 for tuning retrieval and the keyword prompt; never in a prompt |
+| test | 55 | added 2026-12-16, unread, to confirm what dev led to; never in a prompt |
 
 `eval/probes.jsonl` holds 18 inputs of the project's own: 10 everyday Korean sentences Na'vi can express, and 8 inputs (4 English, 4 Korean) built around a modern concept Na'vi plausibly has no word for. Probes have no reference translation.
 
@@ -39,7 +41,7 @@ Character n-grams up to 6, recall weighted by beta 2 (`src/eval/chrf.ts`). White
 
 ### Spend
 
-Every model call goes through `src/eval/budget.ts`: answered requests and the model's own failures (timeout, refusal, incomplete or unparseable output) are cached under `.cache/llm/`, so a rerun makes no call for them. A cached timeout is tied to the deadline it ran into: it is replayed only while the call deadline is no longer than that, and under a longer one the request is sent again (and checked against the budget like any other). A day ledger counts this script's tokens per UTC day: each request is reserved at its worst case (UTF-8 bytes of everything sent plus the output limit) before it is sent and replaced by its reported usage after, and a rate-limited request, which OpenAI turned away unprocessed, gives its reservation back; a request that does not fit in what is left of `--max-tokens` (1,000,000 by default) is never sent, and the run stops unfinished. Only a complete run over the default set is written to `eval/results/`; trials (`--limit`, `--split`) and stopped runs go to `.cache/eval/`.
+Every model call goes through `src/eval/budget.ts`: answered requests and the model's own failures (timeout, refusal, incomplete or unparseable output) are cached under `.cache/llm/`, so a rerun makes no call for them. A cached timeout is tied to the deadline it ran into: it is replayed only while the call deadline is no longer than that, and under a longer one the request is sent again (and checked against the budget like any other). A day ledger counts this script's tokens per UTC day: each request is reserved at its worst case (UTF-8 bytes of everything sent plus the output limit) before it is sent and replaced by its reported usage after, and a rate-limited request, which OpenAI turned away unprocessed, gives its reservation back; a request that does not fit in what is left of `--max-tokens` (1,000,000 by default) is never sent, and the run stops unfinished. Only complete runs are written to `eval/results/`: over the default set, or over `--split dev` or `--split test`, each into files of its own (`-dev`, `-test`; for `test` the totals only, its rows go to `.cache/eval/`). Part runs (`--limit`, the other splits) and stopped ones go to `.cache/eval/`.
 
 Reykunyu's analyses are cached in `.cache/reykunyu.json`.
 
@@ -215,7 +217,7 @@ That table is the local English mapping, before 2026-12-15, the file at commit d
 | `gpt-5.6-terra` (production) | 58/65 (89%) | 116/152 (76%) | 17/40 | 11.3 | 3.3 s | 18,379 |
 | `gpt-6.1-sol` | 59/65 (91%) | 124/152 (82%) | 22/40 | 13.0 | 2.6 s | 16,473 |
 
-On train, the split tuning may use, the three are within a word of each other, and a replay of the saved train keywords found that the local mapping, terra and the union of those two miss the same seven words, idioms and concepts no keyword names (`'eko` for rain coming down, `fpxäkìm` for the sun rising, `tawtute` for *Skypeople*); sol found `tawtute` and misses the other six. Held-out and recent differ by up to 8 words, from single runs of a call whose output varies. The terra run's held-out losses were read (the model left out *only* and *also* in *not only... but also*, and kept *Great Mother* as one keyword), so a fix aimed at them would be tuning on held-out rows and is not made; the next step is more train rows ("Known issues"). Production stays on terra for the keyword call.
+On train, the split tuning may use, the three are within a word of each other, and a replay of the saved train keywords found that the local mapping, terra and the union of those two miss the same seven words, idioms and concepts no keyword names (`'eko` for rain coming down, `fpxäkìm` for the sun rising, `tawtute` for *Skypeople*); sol found `tawtute` and misses the other six. Held-out and recent differ by up to 8 words, from single runs of a call whose output varies. The terra run's held-out losses were read (the model left out *only* and *also* in *not only... but also*, and kept *Great Mother* as one keyword), so a fix aimed at them would be tuning on held-out rows and is not made; the next step was more rows to tune on ("A wider keyword prompt" below). Production stays on terra for the keyword call.
 
 The mapping and ranking were tuned on train rows only: the per-keyword limit was swept from 2 to 8 (train recall 85% to 89%, flat from 6 up) and set to 6, and `died` was made to reach `die`. Held-out and recent recall were recorded once, after that, and not tuned against. The later guard on English words that are also Na'vi headwords (Known issues) changed no recall figure on any split; it only dropped the stray `way` ("song") from `train-019`, which is why train's entries per row fell from 11.3 / 29. The train misses are idioms and compounds a word-for-word lookup can't reach: *coming down* for rain (`'eko`), *the sun is rising* (`fpxäkìm`, `taw`), *Skypeople* (`tawtute`), *really* for `nìtxan`.
 
@@ -460,6 +462,39 @@ On the probes, `probe-002` (*나는 형을 정말 사랑해*) now fails case agr
 
 **Time.** The first answer took 13.7 s on the mean (31.6 s at most) against 6.8 s, a repair 6.0 s against 4.6 s, and the keyword call adds 3.2 s (6.7 s at most, 78 calls). Together that is about 19 s for an English sentence, where it was 8.4 s. Only the keyword call is the change's own cost: answers were no longer than before, the model wrote them more slowly that day (about 46 output tokens a second over all translation calls, against 67 to 78 on 2026-12-12 and 13).
 
+### A wider keyword prompt (2026-12-16, not used)
+
+The keyword step was tuned on the 116 new `dev` rows. The production prompt found 78%, 78% and 77% of their content lemmas in three runs (`scored-retrieval-dev.json`, `-trial2`, `-trial3`). Its misses were mostly words it left out as function words (*please*, *of course*, *although*), words of another class than the text's (*enviously* listed as *envious*), and synonyms (the dictionary has *strike*, the keyword was *hit*); the rest were idioms. Two wider prompts asked for the first two kinds and for one (B) or up to three (A) other English words for each meaning, one run each:
+
+| keyword prompt | dev | train | dev rows with every content lemma | entries per row, dev mean / max |
+| --- | --- | --- | --- | --- |
+| production | 358/461 (78%) | 58/65 | 49/116 | 11.4 / 30 |
+| B, one synonym | 388/461 (84%) | 59/65 | 64/116 | 17.5 / 46 |
+| A, up to three | 397/461 (86%) | 60/65 | 69/116 | 24.7 / 60 |
+
+Prompt A, in full; B has "one other English word the dictionary may use for that meaning here, the closest and plainest." in place of its third point. The production prompt asks for up to three equivalents too, but only "where a word has more than one common English equivalent", and gives 4 keywords a row where A gives 13:
+
+> You list English keywords for looking up a text in a Na'vi dictionary whose entries are glossed in English. The text may be in any language, English included.
+>
+> The dictionary is small, about 3,000 entries, so it often has a word's meaning under another English word than the text's. Go through the text and, for each word or phrase that carries meaning, give:
+>
+> - the English word a dictionary would list it under: a verb in its base form without "to", a noun in the singular, an adjective in its plain form, an adverb as it is;
+> - the related words of other kinds it is made from or makes, where they are common: for slowly, slow; for sadness, sad; for translator, translate;
+> - up to three other English words the dictionary may use for that meaning here: synonyms, and a plainer or more general word.
+>
+> Words that carry meaning are nouns, verbs, adjectives, adverbs, numbers and names, and also words of manner, degree, time, politeness and contrast (please, perhaps, very, still, again, therefore, however). For a phrase whose meaning is not that of its words, give words for what it means. For a phrase of several words, also give its main words one by one. Write a name as it is spelled in English. If the text has a Na'vi word in it, list that word as it is written. Leave out only pronouns, articles, plain prepositions and helper verbs.
+
+Also matching the glosses' own plurals and endings (`goggle` to "goggles") added 1 to 3 words of 461 and was left out.
+
+Then production and A translated the same 116 rows, once each, with one repair (production: `scored-grounded-gpt-5.6-terra-to_navi-en-dev.json`; A: `scored-grounded-gpt-5.6-terra-to_navi-en-dev-wide.json`, with the same rows):
+
+| keyword prompt | first answer validated | validated | same / partial / different / unresolved | false flags | tokens per translation |
+| --- | --- | --- | --- | --- | --- |
+| production | 72/116 | 107/116 (92%) | 95 / 8 / 4 / 9 | 14/116 (12%) | 5,561 |
+| A | 72/116 | 100/116 (86%) | 88 / 8 / 3 / 17 | 4/116 (3%) | 5,937 |
+
+A is no better: 9 rows became `same` and 16 stopped being it, which a sign test can't tell from chance (p = 0.23), but nothing here speaks for paying for it. In the 36 rows where it did find more of Frommer's words, `same` went from 24 to 27. What it did do is report fewer gaps that are not there: 12 rows lost a false flag and 2 got one (p = 0.01). A repair of the false flags alone (look a flagged concept up again before showing it) would be a cheaper way to that than doubling every prompt's entries; it has not been tried. Production stays on the narrow prompt, and B was not translated. `test` was not run, since nothing is left to confirm.
+
 ### Prompt size, cache and tokens
 
 The rules block is 2,684 tokens on the current prompt (2,598 on the `kame` one, 2,531 on the `surface` one, 2,449, 8 KB, on the older one). It is above OpenAI's 1,024-token minimum, so with the explicit breakpoint it is cached per model: luna's first request wrote it (`cache_write_tokens` 2,449) and every later one read it; terra reported no cache write at all on 2026-12-12 or 2026-12-13, every generation reading the block from the cache from the first request on, the newer prompts' 2,531, 2,598 and 2,684 tokens included (the reason is not visible from here). The judge's own prompt and the Korean keyword prompt are under 1,024 tokens and are never cached.
@@ -518,7 +553,7 @@ Open:
 - **Words the rules block covers, for recall.** The block's word list holds headwords only (`src/lang/covered.ts`). Derived pronouns the block names (`ayoe`, `ayoeng`, `moe`, `aynga`, `fo`) are not headwords; in the recorded analyses Reykunyu gives them the lemmas `oe`, `nga` and `po`, so recall counts them correctly today, but a pronoun Reykunyu lemmatizes on its own would be counted as a content word. Related, and seen in the misses: the clause marker `fyawa` (2 rows) and the pronoun `pum` (1) are neither in the block nor retrieved.
 - **Genitive of nouns in -ia.** The block gives `-yä` after a vowel and `-ä` after a consonant, o or u; whether it needs the `-ia → -iä` case is unchecked.
 - **Form order beats sense in ranking.** Among a keyword's exact matches, the word as typed ranks before its lighter forms, so `hunting` puts the nouns `tìtaron` and `tìtusaron` (hunting) ahead of the verb `taron` (hunt), which a sentence like *they were hunting* needs.
-- **Keywords miss idioms, and there are too few train rows to tune them on; next, more train rows.** The keyword step was unified on 2026-12-15 because English agent nouns missed their verb: *An interspecies translator for Sawtute and beyond.* came back with the invented `tì'eyngyu`, since `translator` matched no gloss and the local mapping never offered `translate` (`ralpeng`). The keyword prompt now asks for the verb beside such a noun, and the slogan comes back as `Ralpengyu fpi Sawtute`, words verified (one try). What is left on train are idioms (*coming down* for rain). The next step is 50 to 100 more train rows from Na'viteri posts not yet used, split by post, and then work on the keyword prompt against them; telling a 4-point recall difference from noise takes roughly 76 to 300 rows. Before translations are scored on train rows, the example picker has to leave out the row's own post: today it hands the model the row's own reference as an example. A union of the local mapping and the model's keywords was replayed on train and found nothing more, and sending the whole dictionary (3,251 entries, about 100,000 characters) was left out for its size.
+- **More synonyms in the keywords find more entries but do not translate better ("A wider keyword prompt" above).** What is left to gain is in idioms, which no keyword names (*coming down* for rain, *How good is her Na'vi?*), and in how the model uses the entries it has, not in finding more of them. The 55 `test` rows are still unread and unused.
 - **A keyword matches a gloss that negates it.** `hit` stands in one gloss only, that of `hupx` ("miss, not hit a target"), so the keyword brings the opposite word. The model then either says "he will miss" with it, which is right, or puts it after *not be able to*, which reverses the meaning: `heldout-044` (*... so he will not be able to hit the hexapede*) came back as *ke tsayun hivupx* in two of terra's seven grounded answers in `eval/results/` and its history and in luna's one. The current run's answer is one of them, and it validates, as did the site's on 2026-12-15, so the page shows it as "Words verified". The word Frommer used, `takuk`, is glossed "strike, beat, slap" and comes in only when the keyword step also gives `strike`; it did in the current run, and the model still took `hupx`. A likely fix is to skip or rank last a match whose sense has "not" before the keyword; having `takuk` in the list may not be enough.
 - **An affix standing alone passes as a word.** The site answered `recent-058` on 2026-12-15 with *Sawtutel ay sä'ekoti kawkrr tìftang sayi.*, where `ay` should be joined to the noun (`aysä'ekoti`), and showed its words as verified. Reykunyu has entries for affixes (`aff:pre:len`, `aff:in`, `aff:suf`), so a loose `ay` gets exact parses, and a claim with the lemma `ay` and no affixes matches them (replayed against the validator: no error). A likely fix is to leave `aff:` parses out of the ones `checkTokens` accepts; `a`, which is also a particle, keeps its other parse.
 

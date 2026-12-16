@@ -1,0 +1,4029 @@
+{
+  "set": "scored",
+  "config": "retrieval",
+  "model": "gpt-5.6-terra",
+  "split": "dev",
+  "rows": 116,
+  "summary": {
+    "dev": {
+      "rows": 116,
+      "content": {
+        "k": 356,
+        "of": 461
+      },
+      "rules": 260,
+      "fullyCovered": {
+        "k": 50,
+        "of": 116
+      },
+      "meanEntries": 11.172413793103448,
+      "maxEntries": 32,
+      "unmatchedKeywords": 32
+    }
+  },
+  "usage": {
+    "gpt-5.6-terra": {
+      "uncachedInput": 26242,
+      "cachedInput": 0,
+      "cacheWrite": 0,
+      "output": 9765,
+      "total": 36007,
+      "sent": 116,
+      "fromCache": 0
+    }
+  },
+  "records": [
+    {
+      "id": "dev-061",
+      "group": "dev",
+      "en": "You have six children, but I only know five of them.",
+      "keywords": [
+        "six",
+        "child",
+        "know",
+        "five"
+      ],
+      "unmatched": [],
+      "entries": 11,
+      "retrieved": [
+        "pukap",
+        "'eveng",
+        "syawm",
+        "mrr",
+        "nì'eveng",
+        "omùm",
+        "mrrtrr",
+        "kame",
+        "kemùm",
+        "komùm",
+        "newomùm"
+      ],
+      "coverage": {
+        "rules": 5,
+        "content": 6,
+        "retrieved": 3,
+        "missing": [
+          "smon",
+          "pum",
+          "nì'aw"
+        ]
+      }
+    },
+    {
+      "id": "dev-062",
+      "group": "dev",
+      "en": "You are part of the Na’vi.",
+      "keywords": [
+        "part",
+        "na'vi"
+      ],
+      "unmatched": [],
+      "entries": 13,
+      "retrieved": [
+        "Na'vi",
+        "hapxì",
+        "nìNa'vi",
+        "txampxì",
+        "Kapsavan",
+        "hìmpxì",
+        "leNa'vi",
+        "napxì",
+        "Iknimaya",
+        "ka wotx",
+        "kxan'epe",
+        "trrpxì",
+        "Peyral"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-063",
+      "group": "dev",
+      "en": "That yerik is standing on a high ledge.",
+      "keywords": [
+        "yerik",
+        "stand",
+        "high",
+        "ledge"
+      ],
+      "unmatched": [],
+      "entries": 10,
+      "retrieved": [
+        "yerik",
+        "kllkxem",
+        "kxayl",
+        "yì",
+        "lewn",
+        "tsahìk",
+        "sna'o",
+        "kxaylyì",
+        "kllkxem kiven",
+        "se'ayl"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 4,
+        "retrieved": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-064",
+      "group": "dev",
+      "en": "Put your bow on that ledge and come here!",
+      "keywords": [
+        "put",
+        "bow",
+        "ledge",
+        "come"
+      ],
+      "unmatched": [],
+      "entries": 15,
+      "retrieved": [
+        "yem",
+        "tsko",
+        "yì",
+        "za'u",
+        "nopx",
+        "tsko swizaw",
+        "kllza'u",
+        "tong",
+        "fäza'u",
+        "keyn",
+        "wrrza'u",
+        "yemstokx",
+        "srer",
+        "vezeyko",
+        "lesar"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 5,
+        "retrieved": 4,
+        "missing": [
+          "tsakrr|krr"
+        ]
+      }
+    },
+    {
+      "id": "dev-065",
+      "group": "dev",
+      "en": "How good is her Na’vi?",
+      "keywords": [
+        "good",
+        "na'vi"
+      ],
+      "unmatched": [],
+      "entries": 13,
+      "retrieved": [
+        "Na'vi",
+        "sìltsan",
+        "nìNa'vi",
+        "tsìltsan",
+        "Kapsavan",
+        "ftxìlor",
+        "leNa'vi",
+        "tsantu",
+        "Iknimaya",
+        "sayrìp",
+        "kxan'epe",
+        "onlor",
+        "Peyral"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 3,
+        "retrieved": 0,
+        "missing": [
+          "lì'fya",
+          "tok",
+          "yì"
+        ]
+      }
+    },
+    {
+      "id": "dev-066",
+      "group": "dev",
+      "en": "How is that Sky Person’s Na’vi?",
+      "keywords": [
+        "sky",
+        "person",
+        "na'vi"
+      ],
+      "unmatched": [],
+      "entries": 16,
+      "retrieved": [
+        "Na'vi",
+        "taw",
+        "tute",
+        "nìNa'vi",
+        "tautral",
+        "txanro'tu",
+        "Kapsavan",
+        "tawtsngal",
+        "kiantu",
+        "leNa'vi",
+        "txurtu",
+        "Iknimaya",
+        "lomtu",
+        "kxan'epe",
+        "fyeyntu",
+        "Peyral"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 3,
+        "retrieved": 0,
+        "missing": [
+          "lì'fya",
+          "tawtute",
+          "yì"
+        ]
+      }
+    },
+    {
+      "id": "dev-067",
+      "group": "dev",
+      "en": "I’m so-so.",
+      "keywords": [
+        "so-so",
+        "okay",
+        "fine"
+      ],
+      "unmatched": [
+        "so-so"
+      ],
+      "entries": 5,
+      "retrieved": [
+        "tam",
+        "hìno",
+        "tam",
+        "'ivong nìk'ong",
+        "frawzo"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 3,
+        "retrieved": 0,
+        "missing": [
+          "tok",
+          "yì",
+          "kesran"
+        ]
+      }
+    },
+    {
+      "id": "dev-068",
+      "group": "dev",
+      "en": "How good are they at cooking teylu?",
+      "keywords": [
+        "good",
+        "cook",
+        "teylu"
+      ],
+      "unmatched": [],
+      "entries": 11,
+      "retrieved": [
+        "teylu",
+        "sìltsan",
+        "'em",
+        "teylupil",
+        "tsìltsan",
+        "'emyu",
+        "teylu leslukx",
+        "ftxìlor",
+        "tsantu",
+        "sayrìp",
+        "onlor"
+      ],
+      "coverage": {
+        "rules": 5,
+        "content": 4,
+        "retrieved": 2,
+        "missing": [
+          "fnan",
+          "yì"
+        ]
+      }
+    },
+    {
+      "id": "dev-069",
+      "group": "dev",
+      "en": "How fast does your brother run?",
+      "keywords": [
+        "fast",
+        "brother",
+        "run"
+      ],
+      "unmatched": [],
+      "entries": 6,
+      "retrieved": [
+        "win",
+        "tsmukan",
+        "tul",
+        "nìwin",
+        "tìnvi",
+        "win"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "yì"
+        ]
+      }
+    },
+    {
+      "id": "dev-070",
+      "group": "dev",
+      "en": "He runs at an incredible level, faster than anyone else.",
+      "keywords": [
+        "run",
+        "incredible",
+        "level",
+        "fast",
+        "other"
+      ],
+      "unmatched": [
+        "incredible"
+      ],
+      "entries": 15,
+      "retrieved": [
+        "tul",
+        "'engeng",
+        "win",
+        "lahe",
+        "tìnvi",
+        "yì",
+        "nìwin",
+        "fìtsap",
+        "tìmyì",
+        "win",
+        "alu",
+        "kxamyì",
+        "lapo",
+        "kxaylyì",
+        "nì'eng"
+      ],
+      "coverage": {
+        "rules": 5,
+        "content": 4,
+        "retrieved": 2,
+        "missing": [
+          "kawtu",
+          "spaw"
+        ]
+      }
+    },
+    {
+      "id": "dev-071",
+      "group": "dev",
+      "en": "When you meet that famous person, remember that you have to be formally polite, child.",
+      "keywords": [
+        "meet",
+        "famous",
+        "person",
+        "remember",
+        "formally",
+        "polite",
+        "child"
+      ],
+      "unmatched": [],
+      "entries": 16,
+      "retrieved": [
+        "ùltxarun",
+        "txanro'tu",
+        "tute",
+        "zerok",
+        "leheng",
+        "'eveng",
+        "ùltxa",
+        "txanro'a",
+        "henga",
+        "nì'eveng",
+        "nìyewla",
+        "kiantu",
+        "henga",
+        "txurtu",
+        "lomtu",
+        "fyeyntu"
+      ],
+      "coverage": {
+        "rules": 5,
+        "content": 5,
+        "retrieved": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-072",
+      "group": "dev",
+      "en": "Regarding university students, you value uniformity, we value diversity.",
+      "keywords": [
+        "university",
+        "student",
+        "value",
+        "uniformity",
+        "diversity"
+      ],
+      "unmatched": [],
+      "entries": 9,
+      "retrieved": [
+        "nawnumtseng",
+        "numeyu",
+        "ley",
+        "tìtengwotx",
+        "ketengsyon",
+        "mek",
+        "tsyeym",
+        "'eyt",
+        "nayn"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 5,
+        "retrieved": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-073",
+      "group": "dev",
+      "en": "Spitting is disgusting.",
+      "keywords": [
+        "spit",
+        "disgusting"
+      ],
+      "unmatched": [],
+      "entries": 4,
+      "retrieved": [
+        "hiùp",
+        "txavä'",
+        "kxapay",
+        "kxapaytsre'"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-074",
+      "group": "dev",
+      "en": "I’m sorry to say there are sixty-four sick people in my village.",
+      "keywords": [
+        "sorry",
+        "say",
+        "sixty-four",
+        "sick",
+        "person",
+        "village"
+      ],
+      "unmatched": [
+        "sixty-four"
+      ],
+      "entries": 14,
+      "retrieved": [
+        "say",
+        "ngaytxoa",
+        "kaltxì",
+        "spxin",
+        "tute",
+        "tsray",
+        "kezemplltxe",
+        "spxintu",
+        "txanro'tu",
+        "lawk",
+        "kiantu",
+        "txurtu",
+        "lomtu",
+        "fyeyntu"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 3,
+        "retrieved": 2,
+        "missing": [
+          "zam"
+        ]
+      }
+    },
+    {
+      "id": "dev-075",
+      "group": "dev",
+      "en": "Pandora is radiant.",
+      "keywords": [
+        "pandora",
+        "radiant"
+      ],
+      "unmatched": [],
+      "entries": 5,
+      "retrieved": [
+        "Eywa'eveng",
+        "lornusrr",
+        "Eyweveng",
+        "Mo'ara",
+        "trrtxon"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-076",
+      "group": "dev",
+      "en": "It’s not clear why he left.",
+      "keywords": [
+        "clear",
+        "leave"
+      ],
+      "unmatched": [],
+      "entries": 8,
+      "retrieved": [
+        "law",
+        "txìng",
+        "piak",
+        "hùm",
+        "kawkxan",
+        "sweyn",
+        "law",
+        "ropx"
+      ],
+      "coverage": {
+        "rules": 5,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-077",
+      "group": "dev",
+      "en": "I know why he left.",
+      "keywords": [
+        "know",
+        "leave"
+      ],
+      "unmatched": [],
+      "entries": 9,
+      "retrieved": [
+        "syawm",
+        "txìng",
+        "omùm",
+        "hùm",
+        "kame",
+        "sweyn",
+        "kemùm",
+        "komùm",
+        "newomùm"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-078",
+      "group": "dev",
+      "en": "The discovery of why he left saddened me.",
+      "keywords": [
+        "discovery",
+        "leave",
+        "sadden"
+      ],
+      "unmatched": [
+        "sadden"
+      ],
+      "entries": 4,
+      "retrieved": [
+        "tìrun",
+        "txìng",
+        "hùm",
+        "sweyn"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 4,
+        "retrieved": 2,
+        "missing": [
+          "keftxo",
+          "'efu"
+        ]
+      }
+    },
+    {
+      "id": "dev-079",
+      "group": "dev",
+      "en": "This excellent work of yours will not go to waste.",
+      "keywords": [
+        "excellent",
+        "work",
+        "waste",
+        "go"
+      ],
+      "unmatched": [],
+      "entries": 15,
+      "retrieved": [
+        "txantsan",
+        "tìkangkem",
+        "'al",
+        "kä",
+        "tìkangkem",
+        "na fkxen eo fkio",
+        "salew",
+        "kangkem",
+        "lonu",
+        "tìkangkemvi",
+        "nui",
+        "tseovi",
+        "kllkä",
+        "mrrtrr",
+        "fäkä"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "slu"
+        ]
+      }
+    },
+    {
+      "id": "dev-080",
+      "group": "dev",
+      "en": "I’m pleased to say that this year’s harvest was excellent.",
+      "keywords": [
+        "pleased",
+        "glad",
+        "say",
+        "year",
+        "harvest",
+        "excellent"
+      ],
+      "unmatched": [
+        "glad"
+      ],
+      "entries": 13,
+      "retrieved": [
+        "say",
+        "rutxe",
+        "kaltxì",
+        "zìsìt",
+        "sätsawn",
+        "txantsan",
+        "kxìmyu nga",
+        "kezemplltxe",
+        "zìsìtay",
+        "tsawn",
+        "lawk",
+        "zìsìtnun",
+        "zìsìtnuntrr"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-081",
+      "group": "dev",
+      "en": "My father will take revenge on the man who killed the deputy.",
+      "keywords": [
+        "father",
+        "avenge",
+        "revenge",
+        "man",
+        "kill",
+        "deputy"
+      ],
+      "unmatched": [
+        "avenge"
+      ],
+      "entries": 9,
+      "retrieved": [
+        "sempul",
+        "tsefta",
+        "tutan",
+        "tspang",
+        "eyktanay",
+        "tsefta",
+        "koaktan",
+        "tutampe",
+        "pestan"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 5,
+        "retrieved": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-082",
+      "group": "dev",
+      "en": "All people want freedom.",
+      "keywords": [
+        "person",
+        "freedom"
+      ],
+      "unmatched": [],
+      "entries": 9,
+      "retrieved": [
+        "tute",
+        "tìlayro",
+        "txanro'tu",
+        "tsyìmawnùn'i",
+        "kiantu",
+        "tìsyìmawnùn'i",
+        "txurtu",
+        "lomtu",
+        "fyeyntu"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 3,
+        "retrieved": 2,
+        "missing": [
+          "nìwotx"
+        ]
+      }
+    },
+    {
+      "id": "dev-083",
+      "group": "dev",
+      "en": "Ramu isn’t very strong, but surprisingly, he won the game.",
+      "keywords": [
+        "ramu",
+        "very",
+        "strong",
+        "surprisingly",
+        "win",
+        "game"
+      ],
+      "unmatched": [
+        "ramu"
+      ],
+      "entries": 19,
+      "retrieved": [
+        "nìtxan",
+        "txur",
+        "nìloho",
+        "yora'",
+        "uvan",
+        "txanlal",
+        "seykxel",
+        "ti'a",
+        "tìyora'",
+        "uvan letokx",
+        "txasom",
+        "tul",
+        "um'a",
+        "snaytx",
+        "txawew",
+        "seykxel sì nitram",
+        "uvan",
+        "hìkrr",
+        "rùrùr"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 5,
+        "retrieved": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-084",
+      "group": "dev",
+      "en": "This project is only partially complete.",
+      "keywords": [
+        "project",
+        "only",
+        "partially",
+        "complete"
+      ],
+      "unmatched": [],
+      "entries": 8,
+      "retrieved": [
+        "tìkangkemvi",
+        "nì'aw",
+        "napxì",
+        "'änsyem",
+        "le'aw",
+        "ken'aw",
+        "nitram nì'aw",
+        "tsapo"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "hasey"
+        ]
+      }
+    },
+    {
+      "id": "dev-085",
+      "group": "dev",
+      "en": "Where is the antidote for his poisonous words?",
+      "keywords": [
+        "antidote",
+        "poisonous",
+        "word"
+      ],
+      "unmatched": [],
+      "entries": 10,
+      "retrieved": [
+        "wätùm",
+        "txùmnga'",
+        "lì'u",
+        "kali'weya",
+        "räptùlì'u",
+        "yavä'",
+        "pamrìrlì'u",
+        "lì'upe",
+        "tstxolì'ukìngvi",
+        "pelì'u"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "tsenge"
+        ]
+      }
+    },
+    {
+      "id": "dev-086",
+      "group": "dev",
+      "en": "Why are you sighing, sweetie?",
+      "keywords": [
+        "sigh",
+        "sweetie"
+      ],
+      "unmatched": [
+        "sweetie"
+      ],
+      "entries": 2,
+      "retrieved": [
+        "mewn",
+        "sämewn"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 3,
+        "retrieved": 1,
+        "missing": [
+          "pelun|lun",
+          "paskalin"
+        ]
+      }
+    },
+    {
+      "id": "dev-087",
+      "group": "dev",
+      "en": "From the back of the classroom came a loud sigh.",
+      "keywords": [
+        "back",
+        "classroom",
+        "come",
+        "loud",
+        "sigh"
+      ],
+      "unmatched": [],
+      "entries": 16,
+      "retrieved": [
+        "ne'ìm",
+        "numtsengvi",
+        "za'u",
+        "wok",
+        "mewn",
+        "nì'eyng",
+        "kllza'u",
+        "HRH",
+        "sämewn",
+        "txal",
+        "fäza'u",
+        "tìng tseng",
+        "wrrza'u",
+        "hìpey",
+        "srer",
+        "lesar"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 5,
+        "retrieved": 4,
+        "missing": [
+          "käpxì"
+        ]
+      }
+    },
+    {
+      "id": "dev-088",
+      "group": "dev",
+      "en": "Youth vanishes quickly, old age arrives quickly.",
+      "keywords": [
+        "youth",
+        "vanish",
+        "quickly",
+        "old age",
+        "arrive"
+      ],
+      "unmatched": [],
+      "entries": 6,
+      "retrieved": [
+        "tì'ewan",
+        "'ìp",
+        "nìwin",
+        "tìkoak",
+        "pähem",
+        "pate"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 6,
+        "retrieved": 6,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-089",
+      "group": "dev",
+      "en": "From the mouth of a strict teacher comes valuable instruction.",
+      "keywords": [
+        "mouth",
+        "strict",
+        "severe",
+        "teacher",
+        "teach",
+        "come",
+        "valuable",
+        "precious",
+        "instruction"
+      ],
+      "unmatched": [
+        "severe",
+        "valuable",
+        "precious"
+      ],
+      "entries": 16,
+      "retrieved": [
+        "kxa",
+        "kxal",
+        "karyu",
+        "kar",
+        "za'u",
+        "sänume",
+        "yìmkxa",
+        "karyunay",
+        "sänume",
+        "kllza'u",
+        "fäza'u",
+        "tìnvi",
+        "wrrza'u",
+        "numùltxa",
+        "srer",
+        "lesar"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 7,
+        "retrieved": 5,
+        "missing": [
+          "ftumfa",
+          "ley"
+        ]
+      }
+    },
+    {
+      "id": "dev-090",
+      "group": "dev",
+      "en": "Discipline cures apathy.",
+      "keywords": [
+        "discipline",
+        "cure",
+        "apathy"
+      ],
+      "unmatched": [
+        "cure"
+      ],
+      "entries": 3,
+      "retrieved": [
+        "tìkxal",
+        "tìkxäl",
+        "kxäl"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 3,
+        "retrieved": 2,
+        "missing": [
+          "zeyko|zo"
+        ]
+      }
+    },
+    {
+      "id": "dev-091",
+      "group": "dev",
+      "en": "She got on her direhorse and rode away.",
+      "keywords": [
+        "mount",
+        "direhorse",
+        "ride",
+        "away"
+      ],
+      "unmatched": [],
+      "entries": 10,
+      "retrieved": [
+        "fäkä sìn",
+        "pa'li",
+        "makto",
+        "mìso",
+        "pa'liwll",
+        "kämakto",
+        "neto",
+        "alìm",
+        "nopx",
+        "'aku"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "fäkä"
+        ]
+      }
+    },
+    {
+      "id": "dev-092",
+      "group": "dev",
+      "en": "Rini’s hair looks beautiful.",
+      "keywords": [
+        "rini",
+        "hair",
+        "look",
+        "beautiful"
+      ],
+      "unmatched": [],
+      "entries": 14,
+      "retrieved": [
+        "Rini",
+        "nikre",
+        "tìng nari",
+        "yuey",
+        "nikroi",
+        "'ùr",
+        "lor",
+        "fwew",
+        "miklor",
+        "nìn",
+        "narlor",
+        "vewng",
+        "loreyu",
+        "pxorna'lor"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 5,
+        "retrieved": 4,
+        "missing": [
+          "fkan"
+        ]
+      }
+    },
+    {
+      "id": "dev-093",
+      "group": "dev",
+      "en": "Ralu smells like a hexapede to me.",
+      "keywords": [
+        "ralu",
+        "smell",
+        "hexapede"
+      ],
+      "unmatched": [],
+      "entries": 8,
+      "retrieved": [
+        "Ralu",
+        "fahew",
+        "yerik",
+        "hefitswo",
+        "hefi",
+        "syam",
+        "tìng ontu",
+        "atxar"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "fkan"
+        ]
+      }
+    },
+    {
+      "id": "dev-094",
+      "group": "dev",
+      "en": "Hesitation can sometimes be useful.",
+      "keywords": [
+        "hesitation",
+        "sometimes",
+        "useful"
+      ],
+      "unmatched": [],
+      "entries": 6,
+      "retrieved": [
+        "tìhìpey",
+        "krro krro",
+        "lesar",
+        "nìmal",
+        "lesar",
+        "lehìpey"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-095",
+      "group": "dev",
+      "en": "I’m a bit hesitant about using that word.",
+      "keywords": [
+        "bit",
+        "hesitant",
+        "use",
+        "word"
+      ],
+      "unmatched": [],
+      "entries": 18,
+      "retrieved": [
+        "'it",
+        "lehìpey",
+        "sar",
+        "lì'u",
+        "nì'it",
+        "tsaktap",
+        "räptùlì'u",
+        "lì'fyavi",
+        "lì'fyeng",
+        "pamrìrlì'u",
+        "kaw'it",
+        "fngä'",
+        "lì'upe",
+        "mowar",
+        "lesar",
+        "tstxolì'ukìngvi",
+        "plltxe räptùm",
+        "pelì'u"
+      ],
+      "coverage": {
+        "rules": 5,
+        "content": 3,
+        "retrieved": 2,
+        "missing": [
+          "tìhìpey"
+        ]
+      }
+    },
+    {
+      "id": "dev-096",
+      "group": "dev",
+      "en": "A hesitant hunter will aim at a prey forever but never hit it.",
+      "keywords": [
+        "hesitant",
+        "hunter",
+        "hunt",
+        "aim",
+        "prey",
+        "forever",
+        "never",
+        "hit"
+      ],
+      "unmatched": [],
+      "entries": 15,
+      "retrieved": [
+        "lehìpey",
+        "taronyu",
+        "taron",
+        "tìkan",
+        "smar",
+        "tì'i'avay krrä",
+        "kawkrr",
+        "hupx",
+        "taronyutsyìp",
+        "sätaron",
+        "kan",
+        "nìt'iluke",
+        "Uniltaron",
+        "kan",
+        "säfpìl asteng tìkan ateng"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 7,
+        "retrieved": 5,
+        "missing": [
+          "nìlkeftang",
+          "takuk"
+        ]
+      }
+    },
+    {
+      "id": "dev-097",
+      "group": "dev",
+      "en": "This rotten meat has a putrid smell.",
+      "keywords": [
+        "rotten",
+        "meat",
+        "putrid",
+        "smell"
+      ],
+      "unmatched": [],
+      "entries": 11,
+      "retrieved": [
+        "kùng",
+        "tsngan",
+        "fahew",
+        "vey",
+        "kxänäng",
+        "hefitswo",
+        "syewe",
+        "hefi",
+        "syam",
+        "tìng ontu",
+        "atxar"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "snäm"
+        ]
+      }
+    },
+    {
+      "id": "dev-098",
+      "group": "dev",
+      "en": "One must use a bow and arrow regularly to prevent this ability degrading over time.",
+      "keywords": [
+        "use",
+        "bow",
+        "arrow",
+        "regularly",
+        "prevent",
+        "ability",
+        "degrade",
+        "time"
+      ],
+      "unmatched": [],
+      "entries": 20,
+      "retrieved": [
+        "sar",
+        "tsko",
+        "swizaw",
+        "nìtrrtrr",
+        "ftanglen",
+        "tsu'o",
+        "snäm",
+        "krr",
+        "tsaktap",
+        "tsko swizaw",
+        "winzaw",
+        "alo",
+        "lì'fyeng",
+        "hayalo",
+        "fngä'",
+        "hamalo",
+        "lesar",
+        "fralo",
+        "plltxe räptùm",
+        "tìk'ìn"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 7,
+        "retrieved": 6,
+        "missing": [
+          "fteke"
+        ]
+      }
+    },
+    {
+      "id": "dev-099",
+      "group": "dev",
+      "en": "Txewì says that the earthquake was frightening.",
+      "keywords": [
+        "txewì",
+        "say",
+        "earthquake",
+        "frightening"
+      ],
+      "unmatched": [],
+      "entries": 7,
+      "retrieved": [
+        "Txewì",
+        "kaltxì",
+        "kllrikx",
+        "txewm",
+        "kezemplltxe",
+        "txopu sleyku",
+        "lawk"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 6,
+        "retrieved": 3,
+        "missing": [
+          "plltxe",
+          "san",
+          "sìk"
+        ]
+      }
+    },
+    {
+      "id": "dev-100",
+      "group": "dev",
+      "en": "The form of the bow requires a small change.",
+      "keywords": [
+        "form",
+        "shape",
+        "bow",
+        "require",
+        "small",
+        "change"
+      ],
+      "unmatched": [],
+      "entries": 21,
+      "retrieved": [
+        "'on",
+        "'on",
+        "tsko",
+        "fngo'",
+        "hì'i",
+        "latem",
+        "ngenga",
+        "tsko swizaw",
+        "hìm",
+        "sälatem",
+        "ohe",
+        "ko'on",
+        "hìmpxì",
+        "tìlatem",
+        "sa'nu",
+        "'it",
+        "yak",
+        "sempu",
+        "nì'it",
+        "maitan",
+        "tìsyortsyìp"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 5,
+        "retrieved": 4,
+        "missing": [
+          "tìkin"
+        ]
+      }
+    },
+    {
+      "id": "dev-101",
+      "group": "dev",
+      "en": "There are bubbles on the surface of the river.",
+      "keywords": [
+        "bubble",
+        "surface",
+        "river"
+      ],
+      "unmatched": [],
+      "entries": 10,
+      "retrieved": [
+        "txatx",
+        "yo",
+        "kilvan",
+        "kxemyo",
+        "Swotulu",
+        "fyanyo",
+        "Kapsavan",
+        "fwep",
+        "fwum",
+        "heynyì"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-102",
+      "group": "dev",
+      "en": "If you do it like this, you’ll save time.",
+      "keywords": [
+        "like",
+        "save",
+        "time"
+      ],
+      "unmatched": [],
+      "entries": 16,
+      "retrieved": [
+        "pxel",
+        "zong",
+        "krr",
+        "fìfya",
+        "tarep",
+        "alo",
+        "nìayoeng",
+        "'avùn",
+        "hayalo",
+        "tsafya",
+        "tarep",
+        "hamalo",
+        "nìfyeyntu",
+        "fralo",
+        "nì'eveng",
+        "tìk'ìn"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-103",
+      "group": "dev",
+      "en": "Sadly, once the thanator had jumped on her, she could not be rescued.",
+      "keywords": [
+        "sadly",
+        "once",
+        "thanator",
+        "jump",
+        "rescue"
+      ],
+      "unmatched": [],
+      "entries": 10,
+      "retrieved": [
+        "nìkeftxo",
+        "'awlie",
+        "palulukan",
+        "spä",
+        "sätarep",
+        "'awlo",
+        "palukan",
+        "tarep",
+        "kawlo",
+        "ätxäle palulukanur"
+      ],
+      "coverage": {
+        "rules": 5,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "mawkrra"
+        ]
+      }
+    },
+    {
+      "id": "dev-104",
+      "group": "dev",
+      "en": "After the accident, the rescuee wanted to thank his rescuer.",
+      "keywords": [
+        "accident",
+        "rescuee",
+        "thank",
+        "rescuer",
+        "rescue"
+      ],
+      "unmatched": [
+        "rescuer"
+      ],
+      "entries": 8,
+      "retrieved": [
+        "fekem",
+        "tareptu",
+        "irayo",
+        "sätarep",
+        "pìsaw",
+        "irayo",
+        "tarep",
+        "irayo"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 4,
+        "retrieved": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-105",
+      "group": "dev",
+      "en": "In that old movie, the good guy wears a white hat, the bad guy a black one.",
+      "keywords": [
+        "old",
+        "movie",
+        "film",
+        "good",
+        "guy",
+        "man",
+        "wear",
+        "white",
+        "hat",
+        "bad",
+        "black"
+      ],
+      "unmatched": [
+        "wear"
+      ],
+      "entries": 28,
+      "retrieved": [
+        "lal",
+        "rel arusikx",
+        "sìltsan",
+        "tsantu",
+        "tutan",
+        "teyr",
+        "hawre'",
+        "kawng",
+        "layon",
+        "koak",
+        "tsìltsan",
+        "kawngtu",
+        "koaktan",
+        "teyrpin",
+        "fe'",
+        "layompin",
+        "spuwin",
+        "ftxìlor",
+        "tutampe",
+        "neyn",
+        "ftxìvä'",
+        "txanlal",
+        "pestan",
+        "sayrìp",
+        "kawnglan",
+        "koakte",
+        "onlor",
+        "onvä'"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 10,
+        "retrieved": 6,
+        "missing": [
+          "rel",
+          "rikx",
+          "yemstokx",
+          "pum"
+        ]
+      }
+    },
+    {
+      "id": "dev-106",
+      "group": "dev",
+      "en": "Two beautiful leaves were floating on the water.",
+      "keywords": [
+        "two",
+        "beautiful",
+        "leaf",
+        "float",
+        "water"
+      ],
+      "unmatched": [],
+      "entries": 25,
+      "retrieved": [
+        "mune",
+        "yuey",
+        "rìk",
+        "fwum",
+        "pay",
+        "kxakx",
+        "lor",
+        "rìkean",
+        "lìng",
+        "paysyul",
+        "mesrram",
+        "miklor",
+        "yomyo lerìk",
+        "paywll",
+        "mesrram",
+        "narlor",
+        "tsìktak",
+        "paysena",
+        "mestampe",
+        "loreyu",
+        "'ampirikx",
+        "paysmùng",
+        "mestepe",
+        "pxorna'lor",
+        "payìva"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 4,
+        "retrieved": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-107",
+      "group": "dev",
+      "en": "I agree with you one hundred percent.",
+      "keywords": [
+        "agree",
+        "one",
+        "hundred",
+        "percent"
+      ],
+      "unmatched": [],
+      "entries": 8,
+      "retrieved": [
+        "mllte",
+        "'aw",
+        "zam mì zam",
+        "pùm",
+        "pan",
+        "yawntu",
+        "yawnetu",
+        "pupxì"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-108",
+      "group": "dev",
+      "en": "She invited me to come to her home.",
+      "keywords": [
+        "invite",
+        "come",
+        "home"
+      ],
+      "unmatched": [],
+      "entries": 9,
+      "retrieved": [
+        "tsantxäl",
+        "za'u",
+        "kelku",
+        "kllza'u",
+        "tsrul",
+        "fäza'u",
+        "wrrza'u",
+        "srer",
+        "lesar"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-109",
+      "group": "dev",
+      "en": "He’s not only handsome but also, I’m happy to say, loyal.",
+      "keywords": [
+        "only",
+        "handsome",
+        "also",
+        "happy",
+        "say",
+        "loyal"
+      ],
+      "unmatched": [],
+      "entries": 21,
+      "retrieved": [
+        "say",
+        "nì'aw",
+        "sayrìp",
+        "kop",
+        "lefpom",
+        "kaltxì",
+        "le'aw",
+        "nìteng",
+        "nitram",
+        "kezemplltxe",
+        "ken'aw",
+        "släkop",
+        "tìnitramnga'",
+        "lawk",
+        "nitram nì'aw",
+        "kop",
+        "ftxozä",
+        "tsapo",
+        "kxetse sì mikyun kop plltxe",
+        "Mo'ara",
+        "seykxel sì nitram"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 4,
+        "retrieved": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-110",
+      "group": "dev",
+      "en": "Although there’s nothing wrong with your plan, it just doesn’t suit me.",
+      "keywords": [
+        "wrong",
+        "plan",
+        "just",
+        "suit"
+      ],
+      "unmatched": [],
+      "entries": 10,
+      "retrieved": [
+        "keyawr",
+        "tìhawl",
+        "nìyey",
+        "ha'",
+        "kemwiä",
+        "pxiswawam",
+        "tìkxey",
+        "pxiswaway",
+        "ngari peu",
+        "zìma'uyu"
+      ],
+      "coverage": {
+        "rules": 6,
+        "content": 6,
+        "retrieved": 2,
+        "missing": [
+          "hufwa",
+          "kxeyey",
+          "tsalsungay",
+          "nìtam"
+        ]
+      }
+    },
+    {
+      "id": "dev-111",
+      "group": "dev",
+      "en": "The most important characteristic of a warrior is bravery.",
+      "keywords": [
+        "most",
+        "important",
+        "characteristic",
+        "warrior",
+        "bravery",
+        "courage"
+      ],
+      "unmatched": [],
+      "entries": 6,
+      "retrieved": [
+        "txampxì",
+        "letsranten",
+        "syon",
+        "tsamsiyu",
+        "tìtstew",
+        "ka wotx"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "tsranten"
+        ]
+      }
+    },
+    {
+      "id": "dev-112",
+      "group": "dev",
+      "en": "The ran of each thing arises from the totality of its attributes.",
+      "keywords": [
+        "ran",
+        "thing",
+        "arise",
+        "totality",
+        "attribute"
+      ],
+      "unmatched": [
+        "arise"
+      ],
+      "entries": 11,
+      "retrieved": [
+        "ran",
+        "tul",
+        "'u",
+        "wotx",
+        "syon",
+        "tìnvi",
+        "zùm",
+        "smar",
+        "säwäte",
+        "rusey",
+        "tìtxùla"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "ngop"
+        ]
+      }
+    },
+    {
+      "id": "dev-113",
+      "group": "dev",
+      "en": "From the air you can see the grace of the river’s form but from the ground it’s hidden.",
+      "keywords": [
+        "air",
+        "see",
+        "grace",
+        "elegance",
+        "beauty",
+        "river",
+        "form",
+        "shape",
+        "ground",
+        "land",
+        "hidden"
+      ],
+      "unmatched": [
+        "hidden"
+      ],
+      "entries": 32,
+      "retrieved": [
+        "ya",
+        "tse'a",
+        "Kìreysì",
+        "loran",
+        "tìlor",
+        "kilvan",
+        "'on",
+        "'on",
+        "kllte",
+        "atxkxe",
+        "lìng",
+        "kame",
+        "somtìlor",
+        "Swotulu",
+        "ngenga",
+        "merki",
+        "kllpä",
+        "fwopx",
+        "fpivìl",
+        "yuey",
+        "Kapsavan",
+        "ohe",
+        "ko'on",
+        "tìng tseng",
+        "kllwo",
+        "kìyevame",
+        "sa'nu",
+        "reym",
+        "sempu",
+        "klltxay",
+        "maitan",
+        "klltxeykay"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 7,
+        "retrieved": 5,
+        "missing": [
+          "renu",
+          "wan"
+        ]
+      }
+    },
+    {
+      "id": "dev-114",
+      "group": "dev",
+      "en": "Loak is still really just a boy but he can hunt the same as an adult.",
+      "keywords": [
+        "loak",
+        "still",
+        "really",
+        "just",
+        "boy",
+        "hunt",
+        "same",
+        "adult"
+      ],
+      "unmatched": [
+        "loak",
+        "really"
+      ],
+      "entries": 19,
+      "retrieved": [
+        "mi",
+        "nìyey",
+        "'evan",
+        "taron",
+        "teng",
+        "fyeyn",
+        "pxiswawam",
+        "'evengan",
+        "sätaron",
+        "säfpìl asteng tìkan ateng",
+        "fyeyntu",
+        "pxiswaway",
+        "Uniltaron",
+        "tengfya",
+        "nìfyeyntu",
+        "zìma'uyu",
+        "tengkrr",
+        "nìtengfya",
+        "nì'eng"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 6,
+        "retrieved": 4,
+        "missing": [
+          "nìran",
+          "'eveng"
+        ]
+      }
+    },
+    {
+      "id": "dev-115",
+      "group": "dev",
+      "en": "Please don’t let me down.",
+      "keywords": [
+        "disappoint"
+      ],
+      "unmatched": [],
+      "entries": 1,
+      "retrieved": [
+        "yewla"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 2,
+        "retrieved": 0,
+        "missing": [
+          "leyewla",
+          "rutxe"
+        ]
+      }
+    },
+    {
+      "id": "dev-116",
+      "group": "dev",
+      "en": "Tsenu is broken hearted that Va’ru appears to be about to dump her.",
+      "keywords": [
+        "tsenu",
+        "broken-hearted",
+        "heartbroken",
+        "va'ru",
+        "appear",
+        "dump"
+      ],
+      "unmatched": [
+        "heartbroken"
+      ],
+      "entries": 6,
+      "retrieved": [
+        "Tsenu",
+        "yawnyewla",
+        "Va'ru",
+        "srer",
+        "sngeltseng",
+        "lam"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 5,
+        "retrieved": 4,
+        "missing": [
+          "txìng"
+        ]
+      }
+    },
+    {
+      "id": "dev-117",
+      "group": "dev",
+      "en": "If you want to accomplish great things, you first have to be organized.",
+      "keywords": [
+        "accomplish",
+        "achieve",
+        "great",
+        "thing",
+        "first",
+        "organized"
+      ],
+      "unmatched": [],
+      "entries": 23,
+      "retrieved": [
+        "hasey",
+        "mu'ni",
+        "nawm",
+        "'u",
+        "'awve",
+        "venga'",
+        "tuvom",
+        "zùm",
+        "nì'awve",
+        "vezeyko",
+        "säro'a",
+        "smar",
+        "nìsngä'i",
+        "vezo",
+        "nawmtu",
+        "säwäte",
+        "kxìmyu nga",
+        "lawnol",
+        "rusey",
+        "lesngä'i",
+        "torùk",
+        "tìtxùla",
+        "'onglawn"
+      ],
+      "coverage": {
+        "rules": 5,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-118",
+      "group": "dev",
+      "en": "Everyone praises his hunting ability.",
+      "keywords": [
+        "praise",
+        "hunt",
+        "ability"
+      ],
+      "unmatched": [],
+      "entries": 8,
+      "retrieved": [
+        "sweri",
+        "taron",
+        "tsu'o",
+        "tìsweri",
+        "sätaron",
+        "säsweri",
+        "Uniltaron",
+        "tìswäper"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-119",
+      "group": "dev",
+      "en": "An arrogant individual who always praises himself makes a terrible leader.",
+      "keywords": [
+        "arrogant",
+        "individual",
+        "always",
+        "praise",
+        "make",
+        "terrible",
+        "leader",
+        "lead"
+      ],
+      "unmatched": [],
+      "entries": 24,
+      "retrieved": [
+        "lesnonrra",
+        "'awpo",
+        "frakrr",
+        "sweri",
+        "tsam",
+        "fpxamo",
+        "eyktan",
+        "eyk",
+        "se'ayl",
+        "nìfrakrr",
+        "tìsweri",
+        "fyel",
+        "eykyu",
+        "säzärìp",
+        "säsweri",
+        "law",
+        "olo'eyktan",
+        "tìswäper",
+        "ehetx",
+        "olo'eykte",
+        "win",
+        "eyktanay",
+        "steyki",
+        "Eytukan"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 7,
+        "retrieved": 5,
+        "missing": [
+          "tute",
+          "slu"
+        ]
+      }
+    },
+    {
+      "id": "dev-120",
+      "group": "dev",
+      "en": "Everyone ridiculed his ridiculous plan.",
+      "keywords": [
+        "ridicule",
+        "ridiculous",
+        "plan"
+      ],
+      "unmatched": [],
+      "entries": 4,
+      "retrieved": [
+        "tìfenge",
+        "lehangham",
+        "tìhawl",
+        "fenge"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-121",
+      "group": "dev",
+      "en": "When I see the condition of my country, I suffer greatly in my heart.",
+      "keywords": [
+        "see",
+        "condition",
+        "state",
+        "country",
+        "suffer",
+        "greatly",
+        "heart"
+      ],
+      "unmatched": [],
+      "entries": 18,
+      "retrieved": [
+        "tse'a",
+        "tìfkeytok",
+        "txanlokxe",
+        "nal",
+        "txasunu",
+        "txe'lan",
+        "kame",
+        "tìtxen",
+        "ngä'än",
+        "txe'lanti wrrzärìp",
+        "yawnyewla",
+        "fpivìl",
+        "var",
+        "nìftxavang",
+        "kìyevame",
+        "tìkezin",
+        "lehìpey",
+        "tìspxin"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 6,
+        "retrieved": 5,
+        "missing": [
+          "nìtxan|txan"
+        ]
+      }
+    },
+    {
+      "id": "dev-122",
+      "group": "dev",
+      "en": "I feel compassion for him.",
+      "keywords": [
+        "feel",
+        "compassion"
+      ],
+      "unmatched": [],
+      "entries": 7,
+      "retrieved": [
+        "zìm",
+        "tìnalsteng",
+        "'efu",
+        "nalsteng",
+        "zir",
+        "txansngum",
+        "fe'pey"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 1,
+        "retrieved": 1,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-123",
+      "group": "dev",
+      "en": "She looks bad.",
+      "keywords": [
+        "look",
+        "bad"
+      ],
+      "unmatched": [],
+      "entries": 11,
+      "retrieved": [
+        "tìng nari",
+        "kawng",
+        "'ùr",
+        "fe'",
+        "fwew",
+        "ftxìvä'",
+        "nìn",
+        "kawngtu",
+        "vewng",
+        "kawnglan",
+        "onvä'"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 3,
+        "retrieved": 1,
+        "missing": [
+          "za'u",
+          "nari"
+        ]
+      }
+    },
+    {
+      "id": "dev-124",
+      "group": "dev",
+      "en": "The falsity of his words became clear to everyone.",
+      "keywords": [
+        "falsity",
+        "word",
+        "become",
+        "clear"
+      ],
+      "unmatched": [],
+      "entries": 17,
+      "retrieved": [
+        "fleyùl",
+        "lì'u",
+        "slu",
+        "law",
+        "tìtsleng",
+        "räptùlì'u",
+        "nip",
+        "piak",
+        "pamrìrlì'u",
+        "zoslu",
+        "kawkxan",
+        "lì'upe",
+        "nawang",
+        "law",
+        "tstxolì'ukìngvi",
+        "ropx",
+        "pelì'u"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 4,
+        "retrieved": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-125",
+      "group": "dev",
+      "en": "Falsehood destroyed her.",
+      "keywords": [
+        "falsehood",
+        "lie",
+        "destroy"
+      ],
+      "unmatched": [],
+      "entries": 5,
+      "retrieved": [
+        "fleyùl",
+        "txay",
+        "ska'a",
+        "tìtsleng",
+        "klltxay"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-126",
+      "group": "dev",
+      "en": "That poorly constructed hammock fell apart in the wind.",
+      "keywords": [
+        "poorly",
+        "construct",
+        "hammock",
+        "fall apart",
+        "wind"
+      ],
+      "unmatched": [
+        "poorly"
+      ],
+      "entries": 11,
+      "retrieved": [
+        "txùla",
+        "snonivi",
+        "palate",
+        "hufwe",
+        "swaynivi",
+        "pawk",
+        "nivi",
+        "hufwetsyìp",
+        "sye'otxang",
+        "tul",
+        "tìran"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 5,
+        "retrieved": 4,
+        "missing": [
+          "nìfe'|fe'"
+        ]
+      }
+    },
+    {
+      "id": "dev-127",
+      "group": "dev",
+      "en": "I always keep my promises.",
+      "keywords": [
+        "always",
+        "keep",
+        "promise"
+      ],
+      "unmatched": [],
+      "entries": 7,
+      "retrieved": [
+        "frakrr",
+        "sweyn",
+        "pänu",
+        "nìfrakrr",
+        "ekxan",
+        "pänutìng",
+        "latsi"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 3,
+        "retrieved": 2,
+        "missing": [
+          "fpal"
+        ]
+      }
+    },
+    {
+      "id": "dev-128",
+      "group": "dev",
+      "en": "You never fulfill your obligations!",
+      "keywords": [
+        "never",
+        "fulfill",
+        "obligation"
+      ],
+      "unmatched": [],
+      "entries": 4,
+      "retrieved": [
+        "kawkrr",
+        "fpal",
+        "tson",
+        "nìtson"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-129",
+      "group": "dev",
+      "en": "We must help these refugees.",
+      "keywords": [
+        "help",
+        "refugee"
+      ],
+      "unmatched": [],
+      "entries": 4,
+      "retrieved": [
+        "tarep",
+        "utùrtu",
+        "srùng",
+        "srùng"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-130",
+      "group": "dev",
+      "en": "When I heard about her death, I became completely numb.",
+      "keywords": [
+        "hear",
+        "death",
+        "become",
+        "completely",
+        "numb"
+      ],
+      "unmatched": [],
+      "entries": 10,
+      "retrieved": [
+        "stawm",
+        "kxitx",
+        "slu",
+        "zam mì zam",
+        "kakzir",
+        "tìterkùp",
+        "nip",
+        "nìwotx",
+        "zoslu",
+        "nawang"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 6,
+        "retrieved": 5,
+        "missing": [
+          "krr"
+        ]
+      }
+    },
+    {
+      "id": "dev-131",
+      "group": "dev",
+      "en": "A good leader, despite the stones in his heart, must always behave confidently.",
+      "keywords": [
+        "good",
+        "leader",
+        "lead",
+        "stone",
+        "heart",
+        "always",
+        "behave",
+        "confident"
+      ],
+      "unmatched": [],
+      "entries": 29,
+      "retrieved": [
+        "sìltsan",
+        "eyktan",
+        "eyk",
+        "tskxe",
+        "txe'lan",
+        "frakrr",
+        "voìk",
+        "seykxel",
+        "tsìltsan",
+        "eykyu",
+        "säzärìp",
+        "letskxe",
+        "yawnyewla",
+        "nìfrakrr",
+        "ken",
+        "am'ake",
+        "ftxìlor",
+        "olo'eyktan",
+        "epxang",
+        "nìftxavang",
+        "tsantu",
+        "olo'eykte",
+        "malmok",
+        "sayrìp",
+        "eyktanay",
+        "ayrang",
+        "onlor",
+        "Eytukan",
+        "payìl a lipx tskxeti ripx"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 7,
+        "retrieved": 7,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-132",
+      "group": "dev",
+      "en": "You shouldn’t abandon your original idea.",
+      "keywords": [
+        "abandon",
+        "original",
+        "idea"
+      ],
+      "unmatched": [],
+      "entries": 10,
+      "retrieved": [
+        "txìng",
+        "lesngä'i",
+        "säfpìl",
+        "letsim",
+        "kemùm",
+        "nìtsim",
+        "komùm",
+        "yrr",
+        "tìmok",
+        "tìaho"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "sweylu"
+        ]
+      }
+    },
+    {
+      "id": "dev-133",
+      "group": "dev",
+      "en": "Her thinking is always completely original.",
+      "keywords": [
+        "thinking",
+        "always",
+        "completely",
+        "original"
+      ],
+      "unmatched": [],
+      "entries": 12,
+      "retrieved": [
+        "fpìl",
+        "frakrr",
+        "zam mì zam",
+        "lesngä'i",
+        "fpìlfya",
+        "nìfrakrr",
+        "nìwotx",
+        "letsim",
+        "fpivìl",
+        "nìtsim",
+        "säfpìl asteng tìkan ateng",
+        "yrr"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 4,
+        "retrieved": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-134",
+      "group": "dev",
+      "en": "They originally wanted to hide the news, but in the end they revealed it everyone.",
+      "keywords": [
+        "original",
+        "hide",
+        "news",
+        "end",
+        "reveal"
+      ],
+      "unmatched": [],
+      "entries": 15,
+      "retrieved": [
+        "lesngä'i",
+        "wan",
+        "fmawn",
+        "'i'a",
+        "kulat",
+        "letsim",
+        "mip",
+        "txew",
+        "nìtsim",
+        "Nìyu Yorkì",
+        "txìm",
+        "yrr",
+        "tì'i'avay",
+        "tì'i'avay krrä",
+        "nìnu"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 5,
+        "retrieved": 2,
+        "missing": [
+          "nìsngä'i",
+          "nì'i'a",
+          "lonu"
+        ]
+      }
+    },
+    {
+      "id": "dev-135",
+      "group": "dev",
+      "en": "If you want to become a master hunter, you have to be more active than your prey.",
+      "keywords": [
+        "become",
+        "master",
+        "hunter",
+        "hunt",
+        "active",
+        "more",
+        "prey"
+      ],
+      "unmatched": [],
+      "entries": 19,
+      "retrieved": [
+        "slu",
+        "tsùlfä",
+        "taronyu",
+        "taron",
+        "walak",
+        "nì'ul",
+        "smar",
+        "nip",
+        "tsùlfätunay",
+        "taronyutsyìp",
+        "sätaron",
+        "'ul",
+        "zoslu",
+        "tsùlfätu",
+        "Uniltaron",
+        "srankehe",
+        "nawang",
+        "nì'ul'ul",
+        "'awstengyem"
+      ],
+      "coverage": {
+        "rules": 5,
+        "content": 5,
+        "retrieved": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-136",
+      "group": "dev",
+      "en": "He’s concentrating on making his bow.",
+      "keywords": [
+        "concentrate",
+        "make",
+        "bow"
+      ],
+      "unmatched": [],
+      "entries": 9,
+      "retrieved": [
+        "kanfpìl",
+        "tsam",
+        "tsko",
+        "fyel",
+        "tsko swizaw",
+        "law",
+        "ehetx",
+        "win",
+        "steyki"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 3,
+        "retrieved": 2,
+        "missing": [
+          "ngop"
+        ]
+      }
+    },
+    {
+      "id": "dev-137",
+      "group": "dev",
+      "en": "Txewì was eyeing Loak’s spear enviously.",
+      "keywords": [
+        "txewì",
+        "eye",
+        "loak",
+        "spear",
+        "envious"
+      ],
+      "unmatched": [
+        "loak",
+        "envious"
+      ],
+      "entries": 3,
+      "retrieved": [
+        "Txewì",
+        "nari",
+        "tùkru"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 4,
+        "retrieved": 2,
+        "missing": [
+          "nìn",
+          "nìfmokx"
+        ]
+      }
+    },
+    {
+      "id": "dev-138",
+      "group": "dev",
+      "en": "He apologized at the right time.",
+      "keywords": [
+        "apologize",
+        "right",
+        "time"
+      ],
+      "unmatched": [],
+      "entries": 13,
+      "retrieved": [
+        "tsap'alute",
+        "skien",
+        "krr",
+        "eyawr",
+        "alo",
+        "muiä",
+        "hayalo",
+        "kefya srak",
+        "hamalo",
+        "kefyak",
+        "fralo",
+        "eyawrfya",
+        "tìk'ìn"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 2,
+        "retrieved": 1,
+        "missing": [
+          "nìkmar"
+        ]
+      }
+    },
+    {
+      "id": "dev-139",
+      "group": "dev",
+      "en": "I wonder if the three of them have already arrived.",
+      "keywords": [
+        "wonder",
+        "three",
+        "already",
+        "arrive"
+      ],
+      "unmatched": [
+        "wonder"
+      ],
+      "entries": 10,
+      "retrieved": [
+        "pxey",
+        "li",
+        "pähem",
+        "pxelo",
+        "srekrr",
+        "pate",
+        "pxesrram",
+        "pxesrram",
+        "pxestampe",
+        "pxestepe"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-140",
+      "group": "dev",
+      "en": "Someone built a tower of bones in the forest.",
+      "keywords": [
+        "build",
+        "tower",
+        "bone",
+        "forest"
+      ],
+      "unmatched": [],
+      "entries": 11,
+      "retrieved": [
+        "txùla",
+        "asip",
+        "txärem",
+        "na'rìng",
+        "Txärpawk",
+        "ikranay",
+        "nawkx",
+        "utu",
+        "tsawn",
+        "Aranahe",
+        "Kame'tire"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 5,
+        "retrieved": 4,
+        "missing": [
+          "tute"
+        ]
+      }
+    },
+    {
+      "id": "dev-141",
+      "group": "dev",
+      "en": "Ranu was splashing in the river like a big clumsy fish.",
+      "keywords": [
+        "ranu",
+        "splash",
+        "river",
+        "big",
+        "clumsy",
+        "fish"
+      ],
+      "unmatched": [
+        "ranu"
+      ],
+      "entries": 12,
+      "retrieved": [
+        "fyùfye",
+        "kilvan",
+        "tsawl",
+        "pìsaw",
+        "payoang",
+        "Swotulu",
+        "lini",
+        "Kapsavan",
+        "tskxe'eng",
+        "tslikllte",
+        "pekavol",
+        "sloapek"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 5,
+        "retrieved": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-142",
+      "group": "dev",
+      "en": "When they captured you, why didn’t you resist?",
+      "keywords": [
+        "capture",
+        "resist"
+      ],
+      "unmatched": [],
+      "entries": 4,
+      "retrieved": [
+        "spe'e",
+        "kara",
+        "tìspe'e",
+        "nongspe'"
+      ],
+      "coverage": {
+        "rules": 6,
+        "content": 3,
+        "retrieved": 2,
+        "missing": [
+          "krr"
+        ]
+      }
+    },
+    {
+      "id": "dev-143",
+      "group": "dev",
+      "en": "Resistance is futile.",
+      "keywords": [
+        "resistance",
+        "futile"
+      ],
+      "unmatched": [],
+      "entries": 2,
+      "retrieved": [
+        "tìkara",
+        "ätxäle palulukanur"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 3,
+        "retrieved": 1,
+        "missing": [
+          "ätxäle",
+          "palukan"
+        ]
+      }
+    },
+    {
+      "id": "dev-144",
+      "group": "dev",
+      "en": "For him, work is a crime.",
+      "keywords": [
+        "work",
+        "crime"
+      ],
+      "unmatched": [],
+      "entries": 7,
+      "retrieved": [
+        "tìkangkem",
+        "kawngkem",
+        "tìkangkem",
+        "kangkem",
+        "tìkangkemvi",
+        "tseovi",
+        "mrrtrr"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-145",
+      "group": "dev",
+      "en": "I am innocent of that crime!",
+      "keywords": [
+        "innocent",
+        "crime"
+      ],
+      "unmatched": [],
+      "entries": 3,
+      "retrieved": [
+        "layl",
+        "kawngkem",
+        "zawprrte' nìlayl"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-146",
+      "group": "dev",
+      "en": "Entu hates them and their failure brought him pleasure.",
+      "keywords": [
+        "entu",
+        "hate",
+        "failure",
+        "bring",
+        "pleasure"
+      ],
+      "unmatched": [],
+      "entries": 14,
+      "retrieved": [
+        "Entu",
+        "ve'kì",
+        "tìnui",
+        "zamùnge",
+        "tìprrte'",
+        "sänui",
+        "mùnge",
+        "nìprrte'",
+        "sunu",
+        "säsulìn",
+        "kulat",
+        "tewti",
+        "hasey",
+        "'awstengyem"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 5,
+        "retrieved": 3,
+        "missing": [
+          "zawprrte'",
+          "nìtokat|tokat"
+        ]
+      }
+    },
+    {
+      "id": "dev-147",
+      "group": "dev",
+      "en": "After experiencing such a terrible event, life is never the same.",
+      "keywords": [
+        "experience",
+        "terrible",
+        "event",
+        "life",
+        "never",
+        "same"
+      ],
+      "unmatched": [],
+      "entries": 18,
+      "retrieved": [
+        "lie",
+        "fpxamo",
+        "tìlen",
+        "tìrey",
+        "kawkrr",
+        "teng",
+        "lie",
+        "sätsyìl",
+        "rey'eng",
+        "säfpìl asteng tìkan ateng",
+        "limang",
+        "nemrey",
+        "tengfya",
+        "nemrey",
+        "tengkrr",
+        "tì'ewan",
+        "nìtengfya",
+        "nì'eng"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 8,
+        "retrieved": 6,
+        "missing": [
+          "mawkrra",
+          "fìtxan"
+        ]
+      }
+    },
+    {
+      "id": "dev-148",
+      "group": "dev",
+      "en": "Sadly, I think I sang terribly last night.",
+      "keywords": [
+        "sadly",
+        "think",
+        "sing",
+        "terribly",
+        "last",
+        "night"
+      ],
+      "unmatched": [],
+      "entries": 20,
+      "retrieved": [
+        "nìkeftxo",
+        "fpìl",
+        "way",
+        "nìfpxamo",
+        "tor",
+        "txon",
+        "fpivìl",
+        "rol",
+        "syen",
+        "fratxon",
+        "säfpìl asteng tìkan ateng",
+        "tìng lawr",
+        "hamalo",
+        "txonkrr",
+        "reykol",
+        "txonam",
+        "txonay",
+        "muntrram",
+        "vospxìam",
+        "trrtxon"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 4,
+        "retrieved": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-149",
+      "group": "dev",
+      "en": "He began the work.",
+      "keywords": [
+        "begin",
+        "work"
+      ],
+      "unmatched": [],
+      "entries": 7,
+      "retrieved": [
+        "tsyul",
+        "tìkangkem",
+        "tìkangkem",
+        "kangkem",
+        "tìkangkemvi",
+        "tseovi",
+        "mrrtrr"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-150",
+      "group": "dev",
+      "en": "All beginnings are difficult.",
+      "keywords": [
+        "beginning",
+        "difficult"
+      ],
+      "unmatched": [],
+      "entries": 5,
+      "retrieved": [
+        "sngä'itseng",
+        "ngäzìk",
+        "tìtsyul",
+        "sngä'ikrr",
+        "tsyul"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 3,
+        "retrieved": 2,
+        "missing": [
+          "nìwotx"
+        ]
+      }
+    },
+    {
+      "id": "dev-151",
+      "group": "dev",
+      "en": "After her marriage, it seemed to Ninat that her soul had merged with that of her mate.",
+      "keywords": [
+        "marriage",
+        "seem",
+        "ninat",
+        "soul",
+        "merge",
+        "mate"
+      ],
+      "unmatched": [],
+      "entries": 6,
+      "retrieved": [
+        "tìmuntxa",
+        "lam",
+        "Ninat",
+        "vitra",
+        "nawang",
+        "muntxa"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 7,
+        "retrieved": 5,
+        "missing": [
+          "pum",
+          "muntxatu"
+        ]
+      }
+    },
+    {
+      "id": "dev-152",
+      "group": "dev",
+      "en": "The great flood sadly destroyed many homes.",
+      "keywords": [
+        "great",
+        "flood",
+        "sadly",
+        "sad",
+        "destroy",
+        "many",
+        "home"
+      ],
+      "unmatched": [],
+      "entries": 19,
+      "retrieved": [
+        "nawm",
+        "lamaytxa",
+        "nìkeftxo",
+        "tìkeftxonga'",
+        "ska'a",
+        "pxay",
+        "kelku",
+        "tuvom",
+        "keftxo",
+        "nìpxay",
+        "tsrul",
+        "säro'a",
+        "keftxo",
+        "nìhol",
+        "nawmtu",
+        "holpxaype",
+        "lawnol",
+        "polpxay",
+        "torùk"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 5,
+        "retrieved": 4,
+        "missing": [
+          "txan"
+        ]
+      }
+    },
+    {
+      "id": "dev-153",
+      "group": "dev",
+      "en": "How many moons do you see in the sky right now?",
+      "keywords": [
+        "many",
+        "moon",
+        "see",
+        "sky",
+        "right",
+        "now"
+      ],
+      "unmatched": [],
+      "entries": 25,
+      "retrieved": [
+        "pxay",
+        "oare",
+        "tse'a",
+        "taw",
+        "skien",
+        "set",
+        "nìpxay",
+        "kame",
+        "tautral",
+        "eyawr",
+        "pxiset",
+        "nìhol",
+        "fpivìl",
+        "tawtsngal",
+        "muiä",
+        "kay",
+        "holpxaype",
+        "kìyevame",
+        "kefya srak",
+        "mesrray",
+        "polpxay",
+        "kefyak",
+        "mesrray",
+        "eyawrfya",
+        "pxesrray"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-154",
+      "group": "dev",
+      "en": "He asked an interesting question.",
+      "keywords": [
+        "ask",
+        "interesting",
+        "question"
+      ],
+      "unmatched": [],
+      "entries": 7,
+      "retrieved": [
+        "pawm",
+        "tìtxeym",
+        "tìpawm",
+        "vin",
+        "tìtxeymtsim",
+        "eltur tìtxen si",
+        "za'u nì'eng"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-155",
+      "group": "dev",
+      "en": "He asked the same question that I had already asked yesterday.",
+      "keywords": [
+        "ask",
+        "same",
+        "question",
+        "already",
+        "yesterday"
+      ],
+      "unmatched": [],
+      "entries": 17,
+      "retrieved": [
+        "pawm",
+        "teng",
+        "tìpawm",
+        "li",
+        "trram",
+        "vin",
+        "säfpìl asteng tìkan ateng",
+        "srekrr",
+        "rewonam",
+        "tengfya",
+        "kaymam",
+        "tengkrr",
+        "ha'ngiram",
+        "nìtengfya",
+        "mesrram",
+        "nì'eng",
+        "mesrram"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 6,
+        "retrieved": 6,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-156",
+      "group": "dev",
+      "en": "He asked me whether Ralu left.",
+      "keywords": [
+        "ask",
+        "ralu",
+        "leave"
+      ],
+      "unmatched": [],
+      "entries": 6,
+      "retrieved": [
+        "pawm",
+        "Ralu",
+        "txìng",
+        "vin",
+        "hùm",
+        "sweyn"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "san"
+        ]
+      }
+    },
+    {
+      "id": "dev-157",
+      "group": "dev",
+      "en": "If you don’t know, ask me.",
+      "keywords": [
+        "know",
+        "ask"
+      ],
+      "unmatched": [],
+      "entries": 8,
+      "retrieved": [
+        "syawm",
+        "pawm",
+        "omùm",
+        "vin",
+        "kame",
+        "kemùm",
+        "komùm",
+        "newomùm"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-158",
+      "group": "dev",
+      "en": "The teacher responds to his students’ questions.",
+      "keywords": [
+        "teacher",
+        "respond",
+        "student",
+        "question"
+      ],
+      "unmatched": [],
+      "entries": 5,
+      "retrieved": [
+        "karyu",
+        "'eyng",
+        "numeyu",
+        "tìpawm",
+        "karyunay"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 4,
+        "retrieved": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-159",
+      "group": "dev",
+      "en": "Answer me now!",
+      "keywords": [
+        "answer",
+        "now"
+      ],
+      "unmatched": [],
+      "entries": 9,
+      "retrieved": [
+        "'eyng",
+        "set",
+        "tì'eyng",
+        "pxiset",
+        "nì'eyng",
+        "kay",
+        "mesrray",
+        "mesrray",
+        "pxesrray"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-160",
+      "group": "dev",
+      "en": "I asked the question five times, but he didn’t answer.",
+      "keywords": [
+        "ask",
+        "question",
+        "five",
+        "time",
+        "answer"
+      ],
+      "unmatched": [],
+      "entries": 14,
+      "retrieved": [
+        "pawm",
+        "tìpawm",
+        "mrr",
+        "krr",
+        "'eyng",
+        "vin",
+        "mrrtrr",
+        "alo",
+        "tì'eyng",
+        "hayalo",
+        "nì'eyng",
+        "hamalo",
+        "fralo",
+        "tìk'ìn"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 5,
+        "retrieved": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-161",
+      "group": "dev",
+      "en": "Of course the ceremonial wardrobes of the leaders are the most beautiful.",
+      "keywords": [
+        "certainly",
+        "ceremonial",
+        "ceremony",
+        "wardrobe",
+        "clothing",
+        "leader",
+        "most",
+        "beautiful"
+      ],
+      "unmatched": [
+        "certainly",
+        "wardrobe"
+      ],
+      "entries": 24,
+      "retrieved": [
+        "ioi",
+        "sä'eoio",
+        "srä",
+        "eyktan",
+        "txampxì",
+        "yuey",
+        "ohe",
+        "sä'eoio",
+        "pxen",
+        "eykyu",
+        "ka wotx",
+        "lor",
+        "way",
+        "lukpen",
+        "olo'eyktan",
+        "miklor",
+        "fpeio",
+        "yemstokx",
+        "olo'eykte",
+        "narlor",
+        "eyktanay",
+        "loreyu",
+        "Eytukan",
+        "pxorna'lor"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 5,
+        "retrieved": 3,
+        "missing": [
+          "nìlun",
+          "'eoio"
+        ]
+      }
+    },
+    {
+      "id": "dev-162",
+      "group": "dev",
+      "en": "Around his arm is an armband.",
+      "keywords": [
+        "arm",
+        "armband"
+      ],
+      "unmatched": [],
+      "entries": 2,
+      "retrieved": [
+        "pxun",
+        "pxawpxun"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 2,
+        "retrieved": 2,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-163",
+      "group": "dev",
+      "en": "Why didn’t you put on a hat this morning?",
+      "keywords": [
+        "put",
+        "wear",
+        "hat",
+        "morning"
+      ],
+      "unmatched": [
+        "wear"
+      ],
+      "entries": 11,
+      "retrieved": [
+        "yem",
+        "hawre'",
+        "rewon",
+        "nopx",
+        "rewonay",
+        "tong",
+        "rewonam",
+        "keyn",
+        "fìrewon",
+        "yemstokx",
+        "vezeyko"
+      ],
+      "coverage": {
+        "rules": 4,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-164",
+      "group": "dev",
+      "en": "After they put on their goggles, they left.",
+      "keywords": [
+        "put on",
+        "wear",
+        "goggle",
+        "leave"
+      ],
+      "unmatched": [
+        "wear",
+        "goggle"
+      ],
+      "entries": 4,
+      "retrieved": [
+        "yemstokx",
+        "txìng",
+        "hùm",
+        "sweyn"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 4,
+        "retrieved": 1,
+        "missing": [
+          "mawkrra",
+          "renten",
+          "ioi"
+        ]
+      }
+    },
+    {
+      "id": "dev-165",
+      "group": "dev",
+      "en": "I like the hat you’re wearing.",
+      "keywords": [
+        "like",
+        "hat",
+        "wear"
+      ],
+      "unmatched": [
+        "wear"
+      ],
+      "entries": 7,
+      "retrieved": [
+        "pxel",
+        "hawre'",
+        "fìfya",
+        "nìayoeng",
+        "tsafya",
+        "nìfyeyntu",
+        "nì'eveng"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 3,
+        "retrieved": 1,
+        "missing": [
+          "sunu",
+          "yemstokx"
+        ]
+      }
+    },
+    {
+      "id": "dev-166",
+      "group": "dev",
+      "en": "Va’ru is the one who created the necklace she was wearing.",
+      "keywords": [
+        "va'ru",
+        "one",
+        "create",
+        "necklace",
+        "wear"
+      ],
+      "unmatched": [
+        "wear"
+      ],
+      "entries": 9,
+      "retrieved": [
+        "Va'ru",
+        "'aw",
+        "ngop",
+        "fkxile",
+        "pùm",
+        "pan",
+        "yawntu",
+        "yawnetu",
+        "pupxì"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "ioi"
+        ]
+      }
+    },
+    {
+      "id": "dev-167",
+      "group": "dev",
+      "en": "Please take off your shoes.",
+      "keywords": [
+        "take off",
+        "remove",
+        "shoe"
+      ],
+      "unmatched": [],
+      "entries": 3,
+      "retrieved": [
+        "yawo",
+        "'aku",
+        "hawnven"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 3,
+        "retrieved": 2,
+        "missing": [
+          "rutxe"
+        ]
+      }
+    },
+    {
+      "id": "dev-168",
+      "group": "dev",
+      "en": "Get him out of here!",
+      "keywords": [
+        "get",
+        "out"
+      ],
+      "unmatched": [],
+      "entries": 12,
+      "retrieved": [
+        "kanom",
+        "kurakx",
+        "tslolam",
+        "nari",
+        "walew",
+        "ftumfa",
+        "zoslu",
+        "leym",
+        "tsan'ul",
+        "tong",
+        "fe'ul",
+        "may'"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 1,
+        "retrieved": 0,
+        "missing": [
+          "'aku"
+        ]
+      }
+    },
+    {
+      "id": "dev-169",
+      "group": "dev",
+      "en": "A noisy hunter destroys the hunt.",
+      "keywords": [
+        "noisy",
+        "hunter",
+        "hunt",
+        "destroy"
+      ],
+      "unmatched": [],
+      "entries": 7,
+      "retrieved": [
+        "lehawmpam",
+        "taronyu",
+        "taron",
+        "ska'a",
+        "taronyutsyìp",
+        "sätaron",
+        "Uniltaron"
+      ],
+      "coverage": {
+        "rules": 0,
+        "content": 4,
+        "retrieved": 4,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-170",
+      "group": "dev",
+      "en": "If you run noisily in the forest, the animals will hear.",
+      "keywords": [
+        "run",
+        "noisy",
+        "forest",
+        "animal",
+        "hear"
+      ],
+      "unmatched": [],
+      "entries": 16,
+      "retrieved": [
+        "tul",
+        "lehawmpam",
+        "na'rìng",
+        "ioang",
+        "stawm",
+        "tìnvi",
+        "ikranay",
+        "tireaioang",
+        "utu",
+        "tarnioang",
+        "tsawn",
+        "zawr",
+        "Aranahe",
+        "slukx",
+        "Kame'tire",
+        "lini"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 5,
+        "retrieved": 4,
+        "missing": [
+          "nìhawmpam"
+        ]
+      }
+    },
+    {
+      "id": "dev-171",
+      "group": "dev",
+      "en": "The call of the hexapede is quiet.",
+      "keywords": [
+        "call",
+        "hexapede",
+        "quiet"
+      ],
+      "unmatched": [],
+      "entries": 9,
+      "retrieved": [
+        "syaw",
+        "yerik",
+        "tìfnu",
+        "leym",
+        "tìfnunga'",
+        "tìleym",
+        "fnu",
+        "zawr",
+        "rawke"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 3,
+        "retrieved": 2,
+        "missing": [
+          "'ango"
+        ]
+      }
+    },
+    {
+      "id": "dev-172",
+      "group": "dev",
+      "en": "A warrior must have the desire for victory.",
+      "keywords": [
+        "warrior",
+        "fight",
+        "desire",
+        "victory"
+      ],
+      "unmatched": [],
+      "entries": 7,
+      "retrieved": [
+        "tsamsiyu",
+        "wem",
+        "tìnew",
+        "tìyora'",
+        "säwem",
+        "nìnew",
+        "tunutu"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 4,
+        "retrieved": 3,
+        "missing": [
+          "lekin"
+        ]
+      }
+    },
+    {
+      "id": "dev-173",
+      "group": "dev",
+      "en": "I have a desire to see the ocean.",
+      "keywords": [
+        "desire",
+        "see",
+        "ocean"
+      ],
+      "unmatched": [],
+      "entries": 9,
+      "retrieved": [
+        "tìnew",
+        "tse'a",
+        "txampay",
+        "nìnew",
+        "kame",
+        "sum",
+        "tunutu",
+        "fpivìl",
+        "kìyevame"
+      ],
+      "coverage": {
+        "rules": 3,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-174",
+      "group": "dev",
+      "en": "Please count the beads and tell me the number.",
+      "keywords": [
+        "count",
+        "bead",
+        "tell",
+        "number"
+      ],
+      "unmatched": [],
+      "entries": 5,
+      "retrieved": [
+        "tiam",
+        "srok",
+        "peng",
+        "holpxay",
+        "alo"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 6,
+        "retrieved": 4,
+        "missing": [
+          "rutxe",
+          "tsakrr|krr"
+        ]
+      }
+    },
+    {
+      "id": "dev-175",
+      "group": "dev",
+      "en": "The Na’vi believe that Eywa’s love is boundless.",
+      "keywords": [
+        "na'vi",
+        "believe",
+        "eywa",
+        "love",
+        "boundless",
+        "limitless",
+        "infinite"
+      ],
+      "unmatched": [
+        "limitless"
+      ],
+      "entries": 14,
+      "retrieved": [
+        "Na'vi",
+        "nìNa'vi",
+        "spaw",
+        "Eywa",
+        "tìyawn",
+        "txewluke",
+        "ketsùktiam",
+        "Kapsavan",
+        "Eywa ngahu",
+        "txasunu",
+        "leNa'vi",
+        "Iknimaya",
+        "kxan'epe",
+        "Peyral"
+      ],
+      "coverage": {
+        "rules": 2,
+        "content": 5,
+        "retrieved": 5,
+        "missing": []
+      }
+    },
+    {
+      "id": "dev-176",
+      "group": "dev",
+      "en": "Why are the humans exploring Hometree?",
+      "keywords": [
+        "human",
+        "explore",
+        "hometree"
+      ],
+      "unmatched": [],
+      "entries": 5,
+      "retrieved": [
+        "tawtute",
+        "lang",
+        "Kelutral",
+        "pxevotrrpxì",
+        "trrpxì Sawtuteyä"
+      ],
+      "coverage": {
+        "rules": 1,
+        "content": 3,
+        "retrieved": 3,
+        "missing": []
+      }
+    }
+  ]
+}

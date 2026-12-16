@@ -10,7 +10,7 @@ const naviteriRow = z.object({
   navi: z.string().min(1),
   en: z.string().min(1),
   dialect: z.literal('forest'),
-  split: z.enum(['train', 'heldout', 'recent']),
+  split: z.enum(['train', 'heldout', 'recent', 'dev', 'test']),
   attribution: z.string().min(1),
 });
 

@@ -9,10 +9,13 @@
 //   --model <id>               the candidate model (default: the production model)
 //   --direction to_navi|from_navi
 //   --target en|ko             the human language of a scored run
-//   --split heldout|recent     an ad hoc subset; the result goes under .cache/eval/
+//   --split dev|test           the rows for tuning retrieval and the keyword prompt, and the rows kept
+//                              unread to confirm it with; each has result files of its own (`-dev`)
+//   --split train|heldout|recent
+//                              an ad hoc subset; the result goes under .cache/eval/ (train: retrieval only)
 //   --limit <n>                the first n rows; the result goes under .cache/eval/
 //   --max-tokens <n>           the day's budget for this script's own spend (default 1,000,000)
-//   --trial <n>                a repeat of a grounded run (2 on), with its own cache entries and
+//   --trial <n>                a repeat of a retrieval or grounded run (2 on), with its own cache entries and
 //                              its own result file, `-trial<n>`
 //   --rescore <result file>    judge a saved human to Na'vi run's candidates again with the current
 //                              judge, making no generation, and rewrite its verdicts and metrics
@@ -85,16 +88,19 @@ const config = rescoreFile ? ('rescore' as const) : oneOf('config', values.confi
 const scoredOnly = config === 'reference' || config === 'retrieval';
 const model = values.model;
 const target = oneOf('target', values.target, ['en', 'ko'] as const);
-const split = values.split === undefined ? null : oneOf('split', values.split, ['heldout', 'recent'] as const);
+const split = values.split === undefined ? null : oneOf('split', values.split, ['train', 'heldout', 'recent', 'dev', 'test'] as const);
 const limit = values.limit === undefined ? null : positive('limit', values.limit);
 const maxTokens = positive('max-tokens', values['max-tokens']);
 const trial = positive('trial', values.trial);
-if (trial > 1 && config !== 'grounded') fail('--trial repeats a grounded run');
+if (trial > 1 && config !== 'grounded' && config !== 'retrieval') fail('--trial repeats a retrieval or grounded run');
+// The example picker draws on train, so a train row would be shown its own answer.
+if (split === 'train' && config === 'grounded') fail('train rows are the prompt\'s examples; they are never translated here');
 const direction =
   scoredOnly || set === 'probes' || config === 'rescore'
     ? ('to_navi' as const)
     : oneOf('direction', values.direction, ['to_navi', 'from_navi'] as const);
 if (scoredOnly && set === 'probes') fail(`the ${config} config runs on the scored set only: probes have no Na'vi`);
+if (set === 'probes' && split !== null) fail('--split picks scored rows; probes have no splits');
 if (set === 'probes' && values.direction === 'from_navi') fail('probes run human to Na\'vi only');
 if (set === 'scored' && !scoredOnly && direction === 'to_navi' && target === 'ko') {
   fail("Korean to Na'vi has no reference translations; it is covered by the probes (--set probes)");
@@ -104,18 +110,21 @@ if (set === 'scored' && !scoredOnly && direction === 'to_navi' && target === 'ko
 
 function plannedRows(): Row[] {
   const scoredSplits =
-    config === 'retrieval' ? ['train', 'heldout', 'recent'] : target === 'ko' && config !== 'reference' ? ['heldout'] : ['heldout', 'recent'];
+    split !== null ? [split] : config === 'retrieval' ? ['train', 'heldout', 'recent'] : target === 'ko' && config !== 'reference' ? ['heldout'] : ['heldout', 'recent'];
   let rows: Row[] =
     set === 'scored'
       ? loadNaviteri()
-          .filter((r) => scoredSplits.includes(r.split) && (split === null || r.split === split))
+          .filter((r) => scoredSplits.includes(r.split))
           .map((r): Row => ({ kind: 'naviteri', id: r.id, group: r.split, data: r }))
       : loadProbes().map((r): Row => ({ kind: 'probe', id: r.id, group: r.lang, data: r }));
   if (limit !== null) rows = rows.slice(0, limit);
   return rows;
 }
 const rows = plannedRows();
-const full = limit === null && split === null;
+// A set of its own, so a run over all of it is complete.
+const ownSet = split === 'dev' || split === 'test';
+const full = limit === null && (split === null || ownSet);
+const suffix = `${ownSet ? `-${split}` : ''}${trial > 1 ? `-trial${trial}` : ''}`;
 
 // --- Reykunyu, through the disk cache, with a pause before each uncached call.
 
@@ -129,8 +138,14 @@ const morphology = new ReykunyuMorphology(reykunyuCache.source);
 const references = new ReykunyuMorphology(diskCache(path('test/fixtures/reykunyu/eval.json'), null).source);
 const spec: RunSpec = { direction, target, model, morphology, references };
 
+// The test rows stay unread, so only their totals are published; the rows go under .cache/eval/.
 function writeResult(name: string, finished: boolean, body: object): void {
-  const published = full && finished;
+  if (split !== 'test') return writeFile(name, full && finished, finished, body);
+  writeFile(name, false, finished, body);
+  if (full && finished) writeFile(name, true, finished, { ...body, records: undefined });
+}
+
+function writeFile(name: string, published: boolean, finished: boolean, body: object): void {
   const dir = path(published ? 'eval/results/' : '.cache/eval/');
   mkdirSync(dir, { recursive: true });
   const file = `${dir}${name}.json`;
@@ -140,7 +155,7 @@ function writeResult(name: string, finished: boolean, body: object): void {
   console.log(
     published
       ? `\nWrote ${file}`
-      : `\nWrote ${file} (${finished ? 'a partial run: --limit or --split' : 'an unfinished run'}; eval/results/ untouched)`,
+      : `\nWrote ${file} (${!finished ? 'an unfinished run' : split === 'test' ? 'the test rows, not to be read' : 'a partial run: --limit or --split'})`,
   );
 }
 
@@ -161,16 +176,16 @@ async function runReference(): Promise<void> {
   } finally {
     reykunyuCache.flush();
   }
-  const { summary, lines } = referenceReport(records);
+  const { summary, lines } = referenceReport(records, split !== 'test');
   console.log(`\n${lines.join('\n')}`);
-  writeResult('scored-reference', true, { set, config, rows: rows.length, summary, records });
+  writeResult(`scored-reference${suffix}`, true, { set, config, ...(split ? { split } : {}), rows: rows.length, summary, records });
 }
 
 // --- Retrieval: Frommer's English through the keyword call and retrieval, no translation.
 
 async function runRetrieval(): Promise<void> {
   requireKey();
-  const budget = createBudget({ dir: path('.cache/llm/'), maxTokens, seam: callOpenAI });
+  const budget = createBudget({ dir: path('.cache/llm/'), maxTokens, seam: callOpenAI, trial });
   const generate = tapModels(retrying(budget.generate), []);
   const { records, stop } = await runRows(rows, async (row): Promise<RetrievalRecord> => {
     if (row.kind !== 'naviteri') return fail(`${row.id}: the retrieval config runs on Na'viteri rows only`);
@@ -201,7 +216,7 @@ async function runRetrieval(): Promise<void> {
   const usage = budget.usage();
   printUsage(usage, budget);
   // Another model's keywords go to a file of their own, beside the production model's.
-  writeResult(`scored-retrieval${model === MODEL ? '' : `-${model}`}`, stop === null, { set, config, model, rows: records.length, ...(stop ? { stop: stop.message } : {}), summary, usage, records });
+  writeResult(`scored-retrieval${model === MODEL ? '' : `-${model}`}${suffix}`, stop === null, { set, config, model, ...(split ? { split } : {}), rows: records.length, ...(stop ? { stop: stop.message } : {}), summary, usage, records });
   budget.release();
   if (stop) process.exitCode = 2;
 }
@@ -391,7 +406,7 @@ async function runModel(): Promise<void> {
   const usage = budget.usage();
   const dollars = printUsage(usage, budget);
 
-  const name = `${set}-${config}-${model}-${direction}-${set === 'probes' ? 'mixed' : target}${trial > 1 ? `-trial${trial}` : ''}`;
+  const name = `${set}-${config}-${model}-${direction}-${set === 'probes' ? 'mixed' : target}${suffix}`;
   const finished = stop === null && hasUsableResult(records);
   if (stop === null && !finished) console.log('\nEvery call failed: nothing is published (eval/results/ untouched).');
   writeResult(name, finished, {

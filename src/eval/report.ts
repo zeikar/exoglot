@@ -28,7 +28,8 @@ export type ReferenceRecord = Pick<Validation, 'errors' | 'warnings' | 'caseChec
 };
 
 // Frommer's own Na'vi through the validator: every rejection is a false rejection.
-export function referenceReport(records: ReferenceRecord[]) {
+// `listRejected` off leaves the sentences out, for rows that are not to be read.
+export function referenceReport(records: ReferenceRecord[], listRejected = true) {
   const lines = [
     "Reference: Frommer's Na'vi through the validator (every rejection is a false rejection)",
     '',
@@ -54,7 +55,7 @@ export function referenceReport(records: ReferenceRecord[]) {
     );
     return s;
   });
-  const rejected = records.filter((r) => r.errors.length > 0);
+  const rejected = listRejected ? records.filter((r) => r.errors.length > 0) : [];
   if (rejected.length > 0) lines.push('', 'Falsely rejected:');
   for (const r of rejected) {
     lines.push(`- ${r.id} (${r.group}) ${r.navi}`);
@@ -85,9 +86,11 @@ const recallLine = (g: string, groundings: GroundingRecord[]) => {
 
 export function retrievalReport(records: RetrievalRecord[]) {
   const groups = [...new Set(records.map((r) => r.group))];
-  const lines = ['Retrieval recall: the lemmas of Frommer\'s Na\'vi among the entries retrieved for his English (train is the tuning split)', '', ...recallHeader];
+  const lines = ['Retrieval recall: the lemmas of Frommer\'s Na\'vi among the entries retrieved for his English (train and dev are the tuning splits)', '', ...recallHeader];
+  // The two published scored splits also get a line together.
+  const both = groups.includes('heldout') && groups.includes('recent');
   const summary = Object.fromEntries(
-    [...groups, 'scored'].map((g) => {
+    [...groups, ...(both ? ['scored'] : [])].map((g) => {
       const rs = records.filter((r) => (g === 'scored' ? r.group !== 'train' : r.group === g));
       lines.push(recallLine(g === 'scored' ? 'heldout + recent' : g, rs));
       return [g, recall(rs)];

@@ -14,7 +14,7 @@ const labelOf = (code: string) => languageNames.find((l) => l.code === code)?.en
 // What the human side is called when it is the input: any language goes, and none is chosen.
 export const ANY_LANGUAGE = 'Your language';
 
-export const NOTICE = "No private text: OpenAI may keep and train on it; we may read it.";
+export const NOTICE = "Please don't enter anything private. OpenAI may keep your text and train on it, and we may read it.";
 
 // A new-issue page with both texts filled in, for a reader who knows a better translation.
 export function suggestUrl(input: string, output: string): string {

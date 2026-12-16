@@ -67,7 +67,7 @@ describe('before anything is submitted', () => {
   it('shows the sharing notice right beside the input', () => {
     const notice = $('#notice');
     expect(notice.textContent).toBe(NOTICE);
-    expect(NOTICE).toBe("No private text: OpenAI may keep and train on it; we may read it.");
+    expect(NOTICE).toBe("Please don't enter anything private. OpenAI may keep your text and train on it, and we may read it.");
     expect(notice.hidden).toBe(false);
     // The element right after the text field, and read out with it.
     expect(textarea().closest('.text-field')!.nextElementSibling).toBe(notice);

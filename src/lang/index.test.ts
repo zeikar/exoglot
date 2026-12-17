@@ -3,7 +3,7 @@ import { GAP_TIMEOUT_MS, KEYWORD_TIMEOUT_MS } from '../config.ts';
 import { LlmError, type Generate, type GenerateRequest } from '../core/llm.ts';
 import { englishForms, englishWords } from './en.ts';
 import { getLanguage, languages } from './index.ts';
-import { GAP_PREFIX, lookUpGaps, KEYWORD_PREFIX, keywords } from './keywords.ts';
+import { GAP_PREFIX, hasName, isOnlyName, lookUpGaps, KEYWORD_PREFIX, keywords } from './keywords.ts';
 import { languageNames } from './names.ts';
 
 describe('language registry', () => {
@@ -81,6 +81,31 @@ describe('keywords', () => {
       { name: 'New York', navi: 'Nu Yorkì' },
     ]);
     expect(found.map((k) => k.word)).toEqual(expect.arrayContaining(['xavier', 'mug', 'cup']));
+  });
+
+  it('takes a name given alone from a part that has words around it, as the name alone', async () => {
+    const { generate } = model([], [{ part: "McDonald's", english: "McDonald's", navi: 'Mìktänältìsì' }, { part: 'Donald', english: 'Donald', navi: 'Tänältì' }]);
+    expect((await lookUpGaps('x', ["at McDonald's"], { generate, model: 'test-model' })).names).toEqual([{ name: "McDonald's", navi: 'Mìktänältìsì' }]);
+  });
+
+  it.each([
+    ["at McDonald's", "McDonald's", true],
+    ['in New York City', 'New York', true],
+    ['Apple stock', 'Apple', true],
+    ["McDonald's", 'Donald', false],
+    ['pineapple', 'apple', false],
+  ])('finds in %s the name %s: %s', (concept, name, found) => {
+    expect(hasName(concept, name)).toBe(found);
+  });
+
+  it.each([
+    ["at McDonald's", "McDonald's", true],
+    ['an apple', 'Apple', false],
+    ['in the Apple', 'Apple', false],
+    ['Apple stock', 'Apple', false],
+    ['Apple', 'Samsung', false],
+  ])('takes %s for the name %s alone: %s', (concept, name, only) => {
+    expect(isOnlyName(concept, name)).toBe(only);
   });
 
   it.each([

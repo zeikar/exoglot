@@ -10,16 +10,16 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 0,
-      "cachedInput": 0,
+      "uncachedInput": 3101,
+      "cachedInput": 5878,
       "cacheWrite": 0,
-      "output": 0,
-      "total": 0,
-      "sent": 0,
-      "fromCache": 134
+      "output": 786,
+      "total": 9765,
+      "sent": 5,
+      "fromCache": 129
     }
   },
-  "costAtListPrice": 0,
+  "costAtListPrice": 0.016809599999999997,
   "metrics": {
     "heldout": {
       "n": 28,
@@ -230,7 +230,7 @@
     },
     "repair": {
       "n": 12,
-      "meanMs": 5396,
+      "meanMs": 5371,
       "maxMs": 15744
     },
     "judge": {
@@ -727,7 +727,7 @@
       "tokens": {
         "prompt": 3198,
         "cachedInput": 5878,
-        "total": 8171,
+        "total": 8216,
         "calls": 4
       },
       "direction": "to_navi",
@@ -758,7 +758,7 @@
           },
           {
             "unit": 1,
-            "surface": "tskxekeng,",
+            "surface": "tskxekeng",
             "reading": {
               "root": "tskxekeng",
               "pos": "n",
@@ -841,7 +841,7 @@
           }
         ],
         "status": "validated",
-        "sentence": "Luke tskxekeng, kea tìtsan'ul lu.",
+        "sentence": "Luke tskxekeng kea tìtsan'ul lu.",
         "errors": []
       },
       "expectGap": false,
@@ -946,7 +946,7 @@
           "errors": []
         },
         "outcome": "used",
-        "ms": 4481
+        "ms": 3537
       }
     },
     {
@@ -4905,7 +4905,7 @@
       "tokens": {
         "prompt": 3456,
         "cachedInput": 5878,
-        "total": 9044,
+        "total": 9063,
         "calls": 4
       },
       "direction": "to_navi",
@@ -8432,7 +8432,7 @@
       "tokens": {
         "prompt": 3232,
         "cachedInput": 5878,
-        "total": 9366,
+        "total": 9327,
         "calls": 4
       },
       "direction": "to_navi",
@@ -8706,7 +8706,7 @@
           "errors": []
         },
         "outcome": "used",
-        "ms": 4220
+        "ms": 4863
       }
     },
     {

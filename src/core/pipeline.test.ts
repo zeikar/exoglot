@@ -405,6 +405,13 @@ describe('sending a failed answer back', () => {
       expect(repairs).toMatchObject([{ outcome: 'used' }]);
     });
 
+    it('takes off the list a gap that is the name with words around it, and not one that says more', async () => {
+      for (const [concept, left] of [['at Minsu', []], ['Minsu stock', ['Minsu stock']], ['a minsu', ['a minsu']]] as const) {
+        const { result } = await run([{ ...named, untranslatable: [{ concept, reason: 'no form' }] }], strangers, [], 'I see Minsu.', [minsu]);
+        expect(result.untranslatable.map((g) => g.concept)).toEqual(left);
+      }
+    });
+
     it('needs no second answer when the first wrote it right, even if its list still has it', async () => {
       for (const untranslatable of [[], gap]) {
         const { result, calls } = await run([{ ...named, untranslatable }], strangers, [], 'I see Minsu.', [minsu]);
@@ -417,7 +424,7 @@ describe('sending a failed answer back', () => {
       const copied = answer('oel David kameie', [seeYou[0]!, name('David', 'David', []), seeYou[2]!]);
       const spelled = answer('oel Teyvitìti kameie', [seeYou[0]!, name('Teyvitìti', 'Teyvitì', ['-ti']), seeYou[2]!]);
       const { result, calls } = await run([copied, spelled], strangers, [], 'I see David.', [{ part: 'David', english: 'David', navi: 'Teyvitì' }]);
-      expect(calls[1]!.content).toContain('- David: Teyvitì');
+      expect(calls[1]!.content).toContain('- David: Teyvitì (agentive Teyvitìl, patientive Teyvitìt, dative Teyvitìr, genitive Teyvitìyä, topical Teyvitìri)');
       expect(result).toMatchObject({ status: 'validated', sentence: 'oel Teyvitìti kameie' });
     });
 
@@ -428,6 +435,10 @@ describe('sending a failed answer back', () => {
       const copied = answer('oel David kameie', [seeYou[0]!, name('David', 'David', []), seeYou[2]!]);
       const { result } = await run([copied, right], strangers, [], 'I see David.', [{ part: 'David', english: 'David', navi: 'Teyvitì' }]);
       expect(result).toMatchObject({ sentence: 'oel ngati kameie', untranslatable: [{ concept: 'David' }] });
+      // A gap that only has the name among other words is something else (a david, not David).
+      const other = { ...right, untranslatable: [{ concept: 'a david', reason: 'no word' }] };
+      const both = await run([copied, other], strangers, [], 'I see David.', [{ part: 'David', english: 'David', navi: 'Teyvitì' }]);
+      expect(both.result.untranslatable.map((g) => g.concept)).toEqual(['a david', 'David']);
     });
 
     it('is the whole name in order, whatever capitals the list gives it', async () => {

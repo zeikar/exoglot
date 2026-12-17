@@ -5,7 +5,7 @@ import { REPAIR_TIMEOUT_MS } from '../config.ts';
 import { glossProviderFor } from '../gloss/index.ts';
 import type { Keyword, Language } from '../lang/index.ts';
 import { englishForms } from '../lang/en.ts';
-import { keywords as findKeywords, lookUpGaps, sameConcept } from '../lang/keywords.ts';
+import { isOnlyName, keywords as findKeywords, lookUpGaps, sameConcept } from '../lang/keywords.ts';
 import { foldNavi, type LexiconEntry } from '../lexicon/format.ts';
 import { retrieve, type Retrieval } from '../lexicon/retrieve.ts';
 import { fold } from '../morphology/reykunyu.ts';
@@ -137,7 +137,7 @@ async function answered(input: string, deps: PipelineDeps): Promise<ToNaviResult
       const gaps = withoutWritten(first, names, answer.validation).untranslatable;
       second = { ...second, untranslatable: [...second.untranslatable, ...unfilled(gaps, second.untranslatable, added)] };
       // A name that was an error in the first answer is on no list, and has to be on this one.
-      const unlisted = absent.filter((n) => !second.untranslatable.some((g) => sameConcept(g.concept, n.name)));
+      const unlisted = absent.filter((n) => !second.untranslatable.some((g) => isOnlyName(g.concept, n.name)));
       second = { ...second, untranslatable: [...second.untranslatable, ...unlisted.map((n) => ({ concept: n.name, reason: 'The translation leaves this name out.' }))] };
     }
   } catch (error) {
@@ -199,7 +199,7 @@ function unknownNames(output: Translation, { units, errors }: Validation): strin
 // A name that stands in the sentence is no gap, whatever the model's list says.
 function withoutWritten(result: ToNaviResult, names: SoundName[], validation: Validation): ToNaviResult {
   const written = names.filter((n) => isWritten(n, validation));
-  return { ...result, untranslatable: result.untranslatable.filter((g) => !written.some((n) => sameConcept(n.name, g.concept))) };
+  return { ...result, untranslatable: result.untranslatable.filter((g) => !written.some((n) => isOnlyName(g.concept, n.name))) };
 }
 
 const isWritten = ({ navi }: SoundName, { admissible }: Validation) => admissible.flat().some((p) => p.status === 'name' && p.lemma === navi);

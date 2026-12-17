@@ -44,7 +44,7 @@ export const GAP_PREFIX = `You list English words for looking up parts of a text
 
 For each part, give up to eight English words or short phrases the dictionary may list for what it means in this text: its dictionary form (a verb in its base form without "to", a noun in the singular), the related noun, verb, adjective or adverb, synonyms, and a plainer word. Give only words with that meaning, not words for something merely like it or used with it. For a thing with a name of its own, such as an invention, do not give a more general word. Give one plain list for all the parts, each item only the word or phrase itself.
 
-A part that is the name of a person or a place gets no such words. List it under \`names\` instead: \`part\` as it is given, \`english\`, its usual English spelling, and \`navi\`, the name as Na'vi writes it, by its sound. Jake is Tsyeyk, Grace is Kìreysì, Paris is Pari, California is Kälìfornia. Brands, products, languages and everything else with a name are not listed there.
+A part that is the name of a person, a place, a brand, a company or a shop gets no such words. List it under \`names\` instead: \`part\` as it is given, \`english\`, its usual English spelling, and \`navi\`, the name as Na'vi writes it, by its sound. Jake is Tsyeyk, Grace is Kìreysì, Paris is Pari, California is Kälìfornia, Starbucks is Sätapakx. A word that is a brand's name only in another sense (an apple one eats) is not a name. Languages and everything else with a name are not listed there.
 - The vowels are a (father), ä (cat), e (get), i (see), ì (sit), o, u (moon), aw ay ew ey, and the consonants p t k px tx kx ts ' f s h v z m n ng l r w y. Go by how the name is said in its own language, and use the nearest sound for any other consonant: p for b, t for d, k for a hard g, tsy for j and ch, sy for sh.
 - A syllable is a vowel with at most one consonant before and after it; f, s or ts may stand before another consonant at its start. It can end only in p t k px tx kx m n ng l r or '. Where the name has more consonants together, or ends in another, put ì between or after them, or drop one that is hardly heard.`;
 
@@ -58,6 +58,28 @@ export interface GapLookup {
 
 // How a concept is compared, since the model does not always copy its capitals.
 export const sameConcept = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+const wordsOf = (s: string) => s.trim().toLowerCase().split(/\s+/);
+
+// Where a concept has the name among its words (at McDonald's), as the model may list a gap with
+// the words around a name and then give the name alone; -1 if it has not.
+function nameAt(concept: string, name: string): number {
+  const [c, n] = [wordsOf(concept), wordsOf(name)];
+  return c.findIndex((_, i) => n.every((w, k) => c[i + k] === w));
+}
+
+export const hasName = (concept: string, name: string) => nameAt(concept, name) >= 0;
+
+// Words that say only where the name stands, so that a gap of them and a name is that name. Not
+// articles: an apple is the fruit, even where Apple is the company.
+const AROUND = new Set(['at', 'in', 'on', 'to', 'from', 'of', 'for', 'with', 'by', 'into']);
+
+// Whether a concept is the name and nothing more: Apple stock is not Apple.
+export function isOnlyName(concept: string, name: string): boolean {
+  const at = nameAt(concept, name);
+  const rest = wordsOf(concept).filter((_, i) => i < at || i >= at + wordsOf(name).length);
+  return at >= 0 && rest.every((w) => AROUND.has(w));
+}
 
 // `é` and `ù` are a dictionary's marks, not Forest letters, and the model writes `ə` for a sound
 // Na'vi has no letter for (Cheolsu, Tsyəlsu), and at times a `b` or `d` of the English. A hyphen is left over from the English (Heung-min).
@@ -80,9 +102,11 @@ export async function lookUpGaps(text: string, parts: string[], { generate, mode
   const names: SoundName[] = [];
   const entries: LexiconEntry[] = [];
   for (const { part, english, navi } of output.names) {
-    const name = parts.find((p) => sameConcept(p, part));
+    const found = parts.find((p) => sameConcept(p, part)) ?? parts.find((p) => hasName(p, part));
     const spelled = spell(navi);
-    if (name === undefined) continue;
+    if (found === undefined) continue;
+    // The name alone, which its gap may have more words around.
+    const name = sameConcept(found, part) ? found : part.trim();
     const own = properNouns([name, english], spelled);
     if (own.length > 0) entries.push(...own);
     else if (spelled !== '' && spelled.split(' ').every(isPronounceable)) names.push({ name, navi: spelled });

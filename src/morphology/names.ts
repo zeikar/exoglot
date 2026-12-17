@@ -1,4 +1,4 @@
-// Names of people and places the dictionary does not have, written by their sound (Jake is Tsyeyk).
+// Names of people, places, brands, companies and shops the dictionary does not have, written by their sound (Jake is Tsyeyk).
 // The analyzer knows none of them, so the ones a request settled on are read here: the name as it
 // was spelled for this request, bare or with a case ending, and lenited after an adposition that
 // lenites, but nothing else.
@@ -20,6 +20,19 @@ const CASES: { case: Case; form: string; en: string; afterVowel: string[]; after
   { case: 'genitive', form: 'ä', en: '(genitive case: possessive)', afterVowel: ['yä'], afterConsonant: ['ä'] },
   { case: 'topical', form: 'ri', en: '(topical case)', afterVowel: ['ri'], afterConsonant: ['ìri'] },
 ];
+
+// The name with each case ending, as the model is shown it: it tends to take a vowel's ending for
+// a consonant's (Teyvitìit for Teyvitìt).
+export function caseForms(navi: string): string {
+  const root = fold(navi.split(/\s+/).at(-1)!);
+  return CASES.map((c) => `${c.case} ${navi}${endingsOf(c, root)[0]}`).join(', ');
+}
+
+// The endings a case takes on a folded root. After o and u the genitive is -ä, as after a consonant.
+function endingsOf(c: (typeof CASES)[number], root: string): string[] {
+  const vowel = /[aäeiìou]$/.test(root);
+  return vowel && !(c.case === 'genitive' && /[ou]$/.test(root)) ? c.afterVowel : c.afterConsonant;
+}
 
 const LENITED: [RegExp, string][] = [[/^px/, 'p'], [/^tx/, 't'], [/^kx/, 'k'], [/^ts/, 's'], [/^p/, 'f'], [/^t/, 's'], [/^k/, 'h'], [/^'(?!ll|rr)/, '']];
 function lenite(word: string): string {
@@ -51,11 +64,8 @@ function parseOf({ name, navi }: SoundName, words: string[], lenites: boolean): 
     corrected: null,
   });
   if (word === root) return parse('subjective', []);
-  const vowel = /[aäeiìou]$/.test(root);
   for (const c of CASES) {
-    // After o and u the genitive is -ä, as after a consonant.
-    const endings = vowel && !(c.case === 'genitive' && /[ou]$/.test(root)) ? c.afterVowel : c.afterConsonant;
-    if (endings.some((e) => word === root + e)) return parse(c.case, [{ kind: 'suffix', form: c.form, slot: 5, en: c.en, parts: [] }]);
+    if (endingsOf(c, root).some((e) => word === root + e)) return parse(c.case, [{ kind: 'suffix', form: c.form, slot: 5, en: c.en, parts: [] }]);
   }
   return null;
 }

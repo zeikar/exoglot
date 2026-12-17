@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { withNames } from './names.ts';
+import { caseForms, withNames } from './names.ts';
 import type { Morphology, Parse, Unit } from './types.ts';
 
 const adposition = { lemma: 'mì', pos: 'adp:len' } as Parse;
@@ -58,5 +58,13 @@ describe('withNames', () => {
     expect(await units('mì Su Yorkì')).toEqual([['mì', 'mì undefined'], ['Su Yorkì', 'Tu Yorkì subjective']]);
     expect(await units('Yorkì Tu')).toEqual([['Yorkì'], ['Tu']]);
     expect(await units('Tu')).toEqual([['Tu']]);
+  });
+});
+
+describe('caseForms', () => {
+  it.each(['KIA', 'Minsu', "Se'ul", 'Nu Yorkì', 'Tsyeyk'])('gives forms of %s that are all read back as it', async (navi) => {
+    const forms = caseForms(navi).split(', ').map((f) => f.split(' ').slice(1).join(' '));
+    expect(forms).toHaveLength(5);
+    for (const form of forms) expect((await read(form, navi))?.[0]).toBe(navi);
   });
 });

@@ -5,7 +5,7 @@ import type { Language } from '../lang/index.ts';
 import { promptLine, type LexiconEntry } from '../lexicon/format.ts';
 import type { Example } from './examples.ts';
 import type { Translation } from './schema.ts';
-import type { SoundName } from '../morphology/names.ts';
+import { caseForms, type SoundName } from '../morphology/names.ts';
 
 const RULES = `You translate between Na'vi, the language of the Na'vi in Avatar, and human languages. These rules hold for every request; the request follows them.
 
@@ -119,7 +119,7 @@ export function repairContent(content: string, answer: Translation, findings: st
       ? [list('You listed concepts under `untranslatable`. The dictionary was searched again for them, with more words, and has these entries:', found.map(promptLine))]
       : []),
     ...(names.length > 0
-      ? [list("These are names, and Na'vi writes a name by its sound:", names.map((n) => `- ${n.name}: ${n.navi}`))]
+      ? [list("These are names, and Na'vi writes a name by its sound:", names.map((n) => `- ${n.name}: ${n.navi} (${caseForms(n.navi)})`))]
       : []),
     list(`Write the whole answer again, ${tasks.join(' and ')}.`, [
       `- Keep the meaning of the input, and leave everything ${more ? 'else' : 'the findings do not concern'} as it is.`,

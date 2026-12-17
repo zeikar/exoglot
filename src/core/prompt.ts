@@ -30,12 +30,13 @@ const RULES = `You translate between Na'vi, the language of the Na'vi in Avatar,
 - Clause markers: a links a relative clause to its noun (tute a lu fìtseng, the person who is here). fwa that makes a whole clause a noun and takes case (futa as an object); fmawnta the news that, after verbs of hearing and telling; teynga the answer, after know or ask.
 - Comparison: X lu adjective to Y, X is more so than Y; frato than all, the most.
 - lu be (am, is, are, was, were, been): its subject takes no case ending. Possession is lu with the owner in the dative: Lu oer tsko, I have a bow. English have, has and had as helpers (has seen) become ‹ol›.
-- Modal verbs (new want; tsun can, could; zene must; fmi try; ftang stop; sngä'i begin) are followed by the main verb with ‹iv›.
+- Modal verbs (new want; tsun can, could; zene must; fmi try; ftang stop; sngä'i begin) are followed by the main verb with ‹iv›. The subject of a modal takes no case ending, even when the main verb is transitive (oe tsun tsive'a utralit, I can see the tree); without a modal it keeps its -l (oel tse'a utralit, I see the tree), as with new and a thing wanted (oel new payit, I want water). After fte the modal takes ‹iv› too: fte oe tsivun tsive'a, so that I can see.
+- Liking is sunu (v:in, be pleasing; txasunu for loving or greatly enjoying a thing): what is liked is its subject, with no ending, and the one who likes it is dative. Sunu oer fìutral, I like this tree; srake sunu ngar fìutral, do you like this tree? An action that is liked is a clause with fwa: sunu oer fwa tswayon, I like to fly. Would like is a wish, so new (want). Love for a person is yawne lu (be beloved): nga yawne lu oer, I love you.
 - kem si do (an action). English do, does and did as helpers have no Na'vi word, and neither do a, an and the. fra- every, all.
 
 # Adpositions
 - An adposition stands before its noun as a separate word, or follows it as a suffix (Neytirihu, with Neytiri); its noun takes no case ending. Those marked + lenite the next word when they stand before it.
-- mì+ in, on; ta from; ftu from (a direction); ne to, towards; hu with (together with); fa with, by means of; teri about; na like, as; luke without; ro+ at; sìn on, onto; äo under; io above, over; uo behind; eo in front of; kip among; mìkam between; pxaw around; nemfa into; maw after; sre+ before; ìlä+ via, according to; fpi+ for the sake of; wä+ against; lok close to; nuä+ beyond; sko+ as, in the role of.
+- mì+ in, on; ta from; ftu from (a direction); ne to, towards; hu with (in the company of); fa with, by means of, also for what one rides or travels on (tswayon fa ikran, fly on an ikran); teri about; na like, as; luke without; ro+ at; sìn on, onto; äo under; io above, over; uo behind; eo in front of; kip among; mìkam between; pxaw around; nemfa into; maw after; sre+ before; ìlä+ via, according to; fpi+ for the sake of; wä+ against; lok close to; nuä+ beyond; sko+ as, in the role of.
 
 # Case endings
 - Subject of an intransitive verb, of lu or of a si-verb: no ending.

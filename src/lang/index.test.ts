@@ -3,7 +3,7 @@ import { GAP_TIMEOUT_MS, KEYWORD_TIMEOUT_MS } from '../config.ts';
 import { LlmError, type Generate, type GenerateRequest } from '../core/llm.ts';
 import { englishForms, englishWords } from './en.ts';
 import { getLanguage, languages } from './index.ts';
-import { GAP_PREFIX, gapKeywords, KEYWORD_PREFIX, keywords } from './keywords.ts';
+import { GAP_PREFIX, lookUpGaps, KEYWORD_PREFIX, keywords } from './keywords.ts';
 import { languageNames } from './names.ts';
 
 describe('language registry', () => {
@@ -32,11 +32,11 @@ describe('language registry', () => {
 });
 
 describe('keywords', () => {
-  function model(answer: string[]) {
+  function model(answer: string[], names: { part: string; english: string; navi: string }[] = []) {
     const requests: GenerateRequest<unknown>[] = [];
     const generate: Generate = async <T,>(request: GenerateRequest<T>) => {
       requests.push(request);
-      return { output: request.schema.parse({ keywords: answer }), model: request.model, usage: { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 } };
+      return { output: request.schema.parse({ keywords: answer, names }), model: request.model, usage: { uncachedInput: 0, cachedRead: 0, cacheWrite: 0, output: 0 } };
     };
     return { generate, requests };
   }
@@ -62,8 +62,48 @@ describe('keywords', () => {
 
   it('looks a gap up as it stands, then under the words the model gives for it', async () => {
     const { generate, requests } = model(['Certainly', 'of course']);
-    expect((await gapKeywords('Of course.', ['Of course'], { generate, model: 'test-model' })).map((k) => k.word)).toEqual(['of course', 'certainly']);
+    expect((await lookUpGaps('Of course.', ['Of course'], { generate, model: 'test-model' })).keywords.map((k) => k.word)).toEqual(['of course', 'certainly']);
     expect(requests).toEqual([expect.objectContaining({ prefix: GAP_PREFIX, timeoutMs: GAP_TIMEOUT_MS, content: 'Text:\nOf course.\n\nParts:\n- Of course' })]);
+  });
+
+  it('takes the spelling of a name that was asked about and that Na\'vi can say, and looks up the rest', async () => {
+    const { generate } = model(['cup'], [
+      { part: 'minsu', english: 'Minsu', navi: 'Minsu' },
+      { part: '줄리아', english: 'Julia', navi: 'Tsyùliyé ' },
+      { part: 'New York', english: 'New York', navi: 'Nu Yorkì' },
+      { part: 'Xavier', english: 'Xavier', navi: 'Xavier' },
+      { part: 'Someone', english: 'Someone', navi: 'Samwan' },
+    ]);
+    const { names, keywords: found } = await lookUpGaps('x', ['Minsu', '줄리아', 'New York', 'Xavier', 'mug'], { generate, model: 'test-model' });
+    expect(names).toEqual([
+      { name: 'Minsu', navi: 'Minsu' },
+      { name: '줄리아', navi: 'Tsyuliye' },
+      { name: 'New York', navi: 'Nu Yorkì' },
+    ]);
+    expect(found.map((k) => k.word)).toEqual(expect.arrayContaining(['xavier', 'mug', 'cup']));
+  });
+
+  it.each([
+    ['Tsyəlsu', 'Tsyelsu'],
+    ['Yənghwi', 'Yenghìwi'],
+    ['Parìs', 'Parìsì'],
+    ['Son Hìng-min', 'Son Hìngmin'],
+    ['Landon', 'Lanton'],
+    ['Ana  Frants', 'Ana Frantsì'],
+  ])('mends %s, which Na\'vi can not say, into %s', async (navi, mended) => {
+    const { generate } = model([], [{ part: 'x', english: 'x', navi }]);
+    expect((await lookUpGaps('x', ['x'], { generate, model: 'test-model' })).names).toEqual([{ name: 'x', navi: mended }]);
+  });
+
+  it('spells no name the dictionary has, in whatever language it was given, and looks it up', async () => {
+    const { generate } = model([], [
+      { part: '파리', english: 'Paris', navi: 'Palì' },
+      { part: '제이크', english: 'Jaek', navi: 'Tsyeyk' },
+    ]);
+    const { names, entries, keywords: found } = await lookUpGaps('x', ['파리', '제이크'], { generate, model: 'test-model' });
+    expect(names).toEqual([]);
+    expect(entries.map((e) => e.word)).toEqual(['Pari', 'Tsyeyk']);
+    expect(found.map((k) => k.word)).toContain('paris');
   });
 
   it('raises a failed call as the typed provider error', async () => {

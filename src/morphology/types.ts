@@ -30,8 +30,8 @@ export type GrammaticalNumber = 'singular' | 'dual' | 'trial' | 'plural';
 export interface Parse {
   lemma: string;
   pos: string;
-  // Null for an ordinary entry.
-  status: 'unconfirmed' | 'loan' | 'unofficial' | null;
+  // Null for an ordinary entry; `name` is no entry but a name written by its sound (names.ts).
+  status: 'unconfirmed' | 'loan' | 'unofficial' | 'name' | null;
   // From the noun step's slots; null when the parse has no noun step.
   case: Case | null;
   number: GrammaticalNumber | null;

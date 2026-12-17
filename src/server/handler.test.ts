@@ -159,8 +159,8 @@ describe('time budgets', () => {
   };
   const fn = vercel.functions['api/translate.ts']!;
 
-  it('nest: keyword call + generation + gap look-up + repair + both Reykunyu calls < pipeline deadline < function max < browser timeout', () => {
-    expect(KEYWORD_TIMEOUT_MS + LLM_TIMEOUT_MS + GAP_TIMEOUT_MS + REPAIR_TIMEOUT_MS + 2 * REYKUNYU_TIMEOUT_MS).toBeLessThan(PIPELINE_DEADLINE_MS);
+  it('nest: keyword call + generation + gap look-up + repair + the Reykunyu calls < pipeline deadline < function max < browser timeout', () => {
+    expect(KEYWORD_TIMEOUT_MS + LLM_TIMEOUT_MS + GAP_TIMEOUT_MS + REPAIR_TIMEOUT_MS + 3 * REYKUNYU_TIMEOUT_MS).toBeLessThan(PIPELINE_DEADLINE_MS);
     expect(PIPELINE_DEADLINE_MS).toBeLessThan(fn.maxDuration * 1000);
     expect(fn.maxDuration).toBe(FUNCTION_MAX_DURATION_S);
     expect(fn.maxDuration * 1000).toBeLessThan(BROWSER_TIMEOUT_MS);

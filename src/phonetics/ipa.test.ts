@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toIpa } from './ipa.ts';
+import { isPronounceable, toIpa } from './ipa.ts';
 
 const root = (syllables: string, stressed: number, infixes: string | null = null) => ({ syllables, stressed, infixes });
 const infix = (form: string, slot: number | null) => ({ kind: 'infix', form, slot }) as const;
@@ -99,5 +99,16 @@ describe('toIpa', () => {
     expect(toIpa('42', null)).toBeNull();
     expect(toIpa('table', null)).toBeNull();
     expect(toIpa('ts', null)).toBeNull();
+  });
+});
+
+describe('isPronounceable', () => {
+  it.each(["Minsu", "Se'ul", 'Tsyeyk', 'Kìreysì', 'Pari', 'Kälìfornia', 'Teyvitì', 'Neytiri', 'fpom', "'Ìnglìsì", 'kxll', 'Tsumongwi'])('takes %s', (word) => {
+    expect(isPronounceable(word)).toBe(true);
+  });
+
+  // A letter Forest Na'vi lacks, consonants it does not put together, an ending it does not allow.
+  it.each(['David', 'Seoul1', 'Pransì', 'Frants', 'Paris', 'Kall', 'mst', 'mstll', 'prll', ''])('turns %s down', (word) => {
+    expect(isPronounceable(word)).toBe(false);
   });
 });

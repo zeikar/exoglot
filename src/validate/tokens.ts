@@ -86,6 +86,7 @@ const STATUS_MESSAGE = {
   unconfirmed: 'is marked unconfirmed in the dictionary',
   loan: 'is a loanword',
   unofficial: 'is not an official word',
+  name: 'is not in the dictionary',
 } as const;
 
 // Claims are optional so Frommer's own sentences can be validated.

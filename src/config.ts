@@ -9,16 +9,18 @@ export const MAX_OUTPUT_TOKENS = 10_000;
 export const INPUT_CAP = 200;
 export const RETRIEVAL_CAP = 60;
 
-// Time budgets nest: the keyword call, a generation, the look-up of its gaps, its repair and the two
-// Reykunyu calls that check them fit inside the pipeline deadline (25 + 120 + 5 + 10 + 50 + 5 = 215 s < 225 s),
-// the function's max duration is above it, and the browser's timeout is above the function's.
+// Time budgets nest: the keyword call, a generation, the look-up of its gaps, its repair and the three
+// Reykunyu calls (the first answer is checked again once its names are known) fit inside the pipeline
+// deadline (25 + 110 + 5 + 20 + 5 + 50 + 5 = 220 s < 225 s), the function's max duration is above it,
+// and the browser's timeout is above the function's.
 // The model writes about 85 tokens a second, so a text near the input cap needs 30 to 75 s.
-export const LLM_TIMEOUT_MS = 120_000;
+export const LLM_TIMEOUT_MS = 110_000;
 // The keyword call every translation into Na'vi makes: a short list, not a translation. Near the
 // input cap it took up to 11 s.
 export const KEYWORD_TIMEOUT_MS = 25_000;
-// The keyword call for what the first answer left out: a few words. Past it the answer stands as it is.
-export const GAP_TIMEOUT_MS = 10_000;
+// The keyword call for what the first answer left out: a few words, and names to spell, which took up
+// to 10 s. Past it the answer stands as it is.
+export const GAP_TIMEOUT_MS = 20_000;
 // The second generation, asked only when the first one's words or cases did not check out, or the
 // dictionary has more entries for what it left out.
 export const REPAIR_TIMEOUT_MS = 50_000;

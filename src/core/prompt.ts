@@ -5,6 +5,7 @@ import type { Language } from '../lang/index.ts';
 import { promptLine, type LexiconEntry } from '../lexicon/format.ts';
 import type { Example } from './examples.ts';
 import type { Translation } from './schema.ts';
+import type { SoundName } from '../morphology/names.ts';
 
 const RULES = `You translate between Na'vi, the language of the Na'vi in Avatar, and human languages. These rules hold for every request; the request follows them.
 
@@ -98,11 +99,17 @@ ${text}`;
 }
 
 // The same request again with the model's answer and what to do about it: what the analyzer found
-// wrong with it, and the entries found for what it left out. Either may be empty, not both.
-export function repairContent(content: string, answer: Translation, findings: string[], found: LexiconEntry[]): string {
+// wrong with it, the entries found for what it left out, and the names it has no right spelling of.
+// Any may be empty, not all.
+export function repairContent(content: string, answer: Translation, findings: string[], found: LexiconEntry[], names: SoundName[]): string {
   const wrong = findings.length > 0;
   const missing = found.length > 0;
-  const task = !missing ? 'correcting these' : `${wrong ? 'correcting what the analyzer found and ' : ''}adding only what these entries truly have a word for`;
+  const more = missing || names.length > 0;
+  const tasks = [
+    ...(wrong ? [more ? 'correcting what the analyzer found' : 'correcting these'] : []),
+    ...(missing ? ['adding only what these entries truly have a word for'] : []),
+    ...(names.length > 0 ? ['with the names in it'] : []),
+  ];
   const list = (title: string, lines: string[]) => `${title}\n${lines.join('\n')}`;
   return [
     content,
@@ -111,8 +118,11 @@ export function repairContent(content: string, answer: Translation, findings: st
     ...(missing
       ? [list('You listed concepts under `untranslatable`. The dictionary was searched again for them, with more words, and has these entries:', found.map(promptLine))]
       : []),
-    list(`Write the whole answer again, ${task}.`, [
-      `- Keep the meaning of the input, and leave everything ${missing ? 'else' : 'the findings do not concern'} as it is.`,
+    ...(names.length > 0
+      ? [list("These are names, and Na'vi writes a name by its sound:", names.map((n) => `- ${n.name}: ${n.navi}`))]
+      : []),
+    list(`Write the whole answer again, ${tasks.join(' and ')}.`, [
+      `- Keep the meaning of the input, and leave everything ${more ? 'else' : 'the findings do not concern'} as it is.`,
       ...(wrong
         ? [
             '- A word the analyzer does not know, or reaches only by correcting it, is misspelled, has an affix in the wrong place or does not exist: build it again from its dictionary form, or use another word. Take a listed form only if it is the word you meant.',
@@ -121,6 +131,9 @@ export function repairContent(content: string, answer: Translation, findings: st
         : []),
       ...(missing
         ? ['- Many of these entries will not fit: they were found by English words, which can have another meaning (the bank of a river is not a bank for money). Translate a listed concept, and take it off the list, only if an entry means what the input means by it. An entry for something related, more general or merely similar is not a translation: leave that concept on the list and out of the sentence, as before.']
+        : []),
+      ...(names.length > 0
+        ? ["- Put each name where the input has it, spelled exactly as given here, with nothing added but the case ending its role needs; an adposition stands before it as a word of its own, and one marked + lenites it like any noun. Its token has the name as given for `lemma` and n:pr for `pos`; a name of several words has a token for each. Take it off the `untranslatable` list."]
         : []),
     ]),
   ].join('\n\n');

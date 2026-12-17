@@ -229,7 +229,7 @@
         <section aria-labelledby="how">
           <h2 id="how">How the translator works</h2>
           <p>Going into Na'vi, Exoglot looks up your words in a dictionary, then a language model writes the sentence from the matching entries and a set of grammar rules.</p>
-          <p>Reykunyu, a Na'vi dictionary and analyzer, then checks every word. If something doesn't check out, the model gets one chance to fix it. A word Reykunyu still can't parse exactly is marked, and the sentence is shown as a draft.</p>
+          <p>Reykunyu, a Na'vi dictionary and analyzer, then checks every word but a name it doesn't have, which is written by its sound. If something doesn't check out, the model gets one chance to fix it. A word Reykunyu still can't parse exactly is marked, and the sentence is shown as a draft.</p>
           <p>Coming from Na'vi, the check runs first, and words Reykunyu doesn't recognize are left as you wrote them.</p>
           <p>Each Na'vi word also gets a card with its root, prefixes, infixes and suffixes, and what each part means.</p>
         </section>
@@ -249,7 +249,7 @@
           </div>
           <div>
             <h3>What if there is no Na'vi word for something?</h3>
-            <p>Exoglot shows “No verified equivalent found”. The model is told not to invent a word, and if it does anyway, the check marks any word Reykunyu can't parse. Na'vi may still have a word that the lookup missed.</p>
+            <p>Exoglot shows “No verified equivalent found”. The model is told not to invent a word, and if it does anyway, the check marks any word Reykunyu can't parse. The name of a person or place is written by its sound instead, and marked as a name. Na'vi may still have a word that the lookup missed.</p>
           </div>
           <div>
             <h3>Is Na'vi a real language?</h3>

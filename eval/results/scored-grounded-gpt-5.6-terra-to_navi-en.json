@@ -10,16 +10,16 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 43484,
-      "cachedInput": 152828,
+      "uncachedInput": 0,
+      "cachedInput": 0,
       "cacheWrite": 0,
-      "output": 30340,
-      "total": 226652,
-      "sent": 82,
-      "fromCache": 52
+      "output": 0,
+      "total": 0,
+      "sent": 0,
+      "fromCache": 134
     }
   },
-  "costAtListPrice": 0.4816136,
+  "costAtListPrice": 0,
   "metrics": {
     "heldout": {
       "n": 28,
@@ -217,7 +217,7 @@
       "n": 40,
       "meanPrompt": 3332,
       "maxPrompt": 3485,
-      "meanPerTranslation": 5488,
+      "meanPerTranslation": 5506,
       "cachedInput": 152828,
       "outputLimit": 0
     }
@@ -230,7 +230,7 @@
     },
     "repair": {
       "n": 12,
-      "meanMs": 5227,
+      "meanMs": 5396,
       "maxMs": 15744
     },
     "judge": {
@@ -727,7 +727,7 @@
       "tokens": {
         "prompt": 3198,
         "cachedInput": 5878,
-        "total": 8032,
+        "total": 8171,
         "calls": 4
       },
       "direction": "to_navi",
@@ -758,7 +758,7 @@
           },
           {
             "unit": 1,
-            "surface": "tskxekeng",
+            "surface": "tskxekeng,",
             "reading": {
               "root": "tskxekeng",
               "pos": "n",
@@ -841,7 +841,7 @@
           }
         ],
         "status": "validated",
-        "sentence": "Luke tskxekeng kea tìtsan'ul lu.",
+        "sentence": "Luke tskxekeng, kea tìtsan'ul lu.",
         "errors": []
       },
       "expectGap": false,
@@ -946,7 +946,7 @@
           "errors": []
         },
         "outcome": "used",
-        "ms": 3493
+        "ms": 4481
       }
     },
     {
@@ -4905,7 +4905,7 @@
       "tokens": {
         "prompt": 3456,
         "cachedInput": 5878,
-        "total": 8834,
+        "total": 9044,
         "calls": 4
       },
       "direction": "to_navi",
@@ -5205,7 +5205,7 @@
           "errors": []
         },
         "outcome": "used",
-        "ms": 4349
+        "ms": 5393
       }
     },
     {
@@ -8432,7 +8432,7 @@
       "tokens": {
         "prompt": 3232,
         "cachedInput": 5878,
-        "total": 9021,
+        "total": 9366,
         "calls": 4
       },
       "direction": "to_navi",

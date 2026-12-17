@@ -5,9 +5,11 @@ import { REPAIR_TIMEOUT_MS } from '../config.ts';
 import { glossProviderFor } from '../gloss/index.ts';
 import type { Keyword, Language } from '../lang/index.ts';
 import { englishForms } from '../lang/en.ts';
-import { gapKeywords, keywords as findKeywords } from '../lang/keywords.ts';
+import { keywords as findKeywords, lookUpGaps, sameConcept } from '../lang/keywords.ts';
 import { foldNavi, type LexiconEntry } from '../lexicon/format.ts';
 import { retrieve, type Retrieval } from '../lexicon/retrieve.ts';
+import { fold } from '../morphology/reykunyu.ts';
+import { withNames, type SoundName } from '../morphology/names.ts';
 import type { Morphology, UpstreamFailure } from '../morphology/types.ts';
 import { validate, type Claim } from '../validate/index.ts';
 import { affixLabel } from '../validate/tokens.ts';
@@ -87,27 +89,40 @@ async function toNavi(text: string, deps: PipelineDeps): Promise<ToNaviResult> {
     schemaName: SCHEMA_NAME,
   };
   const { output } = await deps.generate(request);
-  const { result: first, validation } = await checkNavi(output, deps);
-  if (!validation) return first;
+  const unnamed = await checkNavi(output, deps);
+  if (!unnamed.validation) return unnamed.result;
+  const { entries: found, names } = await lookUp(input, [...unnamed.result.untranslatable.map((g) => g.concept), ...unknownNames(output, unnamed.validation)], deps);
+  // With the names known, a word the analyzer did not know may be one of them.
+  const named = names.length > 0 ? await checkNavi(output, deps, names) : unnamed;
+  const validation = named.validation ?? unnamed.validation;
+  const first = withoutWritten(named.validation ? named.result : unnamed.result, names, validation);
+  const unwritten = names.filter((n) => !isWritten(n, validation));
+  let lost = false;
   // With no word in it (every concept flagged as a gap) there is nothing to correct.
   const wrong = first.status === 'validated' || rank(first) === 0 ? [] : findings(validation);
-  const found = await entriesForGaps(input, first.untranslatable, deps);
-  if (wrong.length === 0 && found.length === 0) return first;
+  if (wrong.length === 0 && found.length === 0 && unwritten.length === 0) return first;
 
   let second: ToNaviResult;
   try {
     const again = await deps.generate({
       ...request,
-      content: repairContent(request.content, output, wrong, found),
+      content: repairContent(request.content, output, wrong, found, unwritten),
       timeoutMs: REPAIR_TIMEOUT_MS,
     });
-    const checked = await checkNavi(again.output, deps);
-    second = checked.result;
-    if (checked.validation) {
+    const answer = await checkNavi(again.output, deps, names);
+    second = answer.result;
+    if (answer.validation) {
       const before = lemmas(validation);
-      const after = lemmas(checked.validation);
+      const after = lemmas(answer.validation);
       const added = found.filter((e) => after.has(foldNavi(e.word)) && !before.has(foldNavi(e.word)));
-      second = { ...second, untranslatable: [...second.untranslatable, ...unfilled(first.untranslatable, second.untranslatable, added)] };
+      second = withoutWritten(second, names, answer.validation);
+      const absent = names.filter((n) => !isWritten(n, answer.validation!));
+      lost = absent.some((n) => !unwritten.includes(n));
+      const gaps = withoutWritten(first, names, answer.validation).untranslatable;
+      second = { ...second, untranslatable: [...second.untranslatable, ...unfilled(gaps, second.untranslatable, added)] };
+      // A name that was an error in the first answer is on no list, and has to be on this one.
+      const unlisted = absent.filter((n) => !second.untranslatable.some((g) => sameConcept(g.concept, n.name)));
+      second = { ...second, untranslatable: [...second.untranslatable, ...unlisted.map((n) => ({ concept: n.name, reason: 'The translation leaves this name out.' }))] };
     }
   } catch (error) {
     // The first answer is still worth showing, its errors with it. A refused key is everyone's
@@ -116,7 +131,8 @@ async function toNavi(text: string, deps: PipelineDeps): Promise<ToNaviResult> {
     deps.onRepair?.({ first, outcome: error.kind });
     return first;
   }
-  const better = isBetter(second, first);
+  // Nor is an answer better that corrects an error by leaving out a name the first one had.
+  const better = !lost && isBetter(second, first);
   deps.onRepair?.({ first, outcome: better ? 'used' : second.status === 'validation_unavailable' ? 'unchecked' : 'kept' });
   return better ? second : first;
 }
@@ -128,17 +144,73 @@ function isBetter(second: ToNaviResult, first: ToNaviResult): boolean {
   return (second.errors.length - first.errors.length || second.untranslatable.length - first.untranslatable.length) < 0;
 }
 
-// The dictionary's entries for the concepts an answer left out, the request's own among them: it may
-// have overlooked one. None if the look-up fails: the answer can be shown with its gaps.
-async function entriesForGaps(input: string, gaps: Translation['untranslatable'], deps: PipelineDeps): Promise<LexiconEntry[]> {
-  if (gaps.length === 0) return [];
+// The dictionary's entries for what an answer left out, the request's own among them (it may have
+// overlooked one), and the spelling of the names in it. None if the look-up fails: the answer can be
+// shown as it is.
+async function lookUp(input: string, parts: string[], deps: PipelineDeps): Promise<{ entries: LexiconEntry[]; names: SoundName[] }> {
+  if (parts.length === 0) return { entries: [], names: [] };
   try {
-    const keywords = await gapKeywords(input, gaps.map((g) => g.concept), deps);
-    return retrieve(keywords, typedKeywords(keywords, input)).entries;
+    const { keywords, names, entries } = await lookUpGaps(input, parts, deps);
+    return { entries: [...new Set([...entries, ...retrieve(keywords, typedKeywords(keywords, input)).entries])], names };
   } catch (error) {
     if (!(error instanceof LlmError) || error.kind === 'auth') throw error;
-    return [];
+    return { entries: [], names: [] };
   }
+}
+
+const UNREAD = new Set<string>(['unknown_word', 'corrected_form', 'dialect', 'claim_mismatch']);
+
+// The words the model meant as names and the analyzer does not read so: it does not know them, or
+// takes them for another word (Son, a family name, for `son`, duties).
+function unknownNames(output: Translation, { units, errors }: Validation): string[] {
+  const unread = errors.flatMap((e) => (e.unit !== null && UNREAD.has(e.code) ? [units[e.unit]!] : []));
+  // One the analyzer corrects to the name the model meant (Na'viä, to Na'vi) is only misspelled.
+  const isUnknown = (t: Token) =>
+    unread.some((u) => u.tokens.some((w) => fold(w) === fold(t.surface)) && !u.parses.some((p) => foldNavi(p.lemma) === foldNavi(t.lemma)));
+  const found: string[] = [];
+  let goesOn = false;
+  for (const t of output.tokens) {
+    const unknown = isName(t) && isUnknown(t);
+    const lemma = normalize(t.lemma);
+    // A family name and a given name, each a token of its own, are spelled together.
+    if (!unknown || !goesOn) found.push(...(unknown ? [lemma] : []));
+    else if (!found.at(-1)!.split(' ').includes(lemma) && found.at(-1) !== lemma) found.push(`${found.pop()} ${lemma}`);
+    goesOn = unknown && t.intended_affixes.length === 0 && !/[,.!?:;]$/.test(t.surface);
+  }
+  return [...new Set(found)];
+}
+
+// A name that stands in the sentence is no gap, whatever the model's list says.
+function withoutWritten(result: ToNaviResult, names: SoundName[], validation: Validation): ToNaviResult {
+  const written = names.filter((n) => isWritten(n, validation));
+  return { ...result, untranslatable: result.untranslatable.filter((g) => !written.some((n) => sameConcept(n.name, g.concept))) };
+}
+
+const isWritten = ({ navi }: SoundName, { admissible }: Validation) => admissible.flat().some((p) => p.status === 'name' && p.lemma === navi);
+
+// The model calls a name of several words a phrase, and gives each of its words the whole name as
+// its lemma.
+type Token = Translation['tokens'][number];
+const isName = ({ pos, lemma }: Token) => pos === 'n:pr' || (pos === 'phr' && lemma.trim().split(/\s+/).every((w) => /^'?\p{Lu}/u.test(w)));
+
+// What the answer says of its words, with such a name claimed once.
+function claimsOf(tokens: Token[], names: SoundName[]): Claim[] {
+  const claims: Claim[] = [];
+  let left = 0;
+  for (const t of tokens) {
+    const within = left > 0 && claims.at(-1)!.lemma.split(' ').some((w) => sameConcept(w, t.lemma));
+    const name = isName(t) ? names.find((n) => sameConcept(n.navi, t.lemma) || sameConcept(n.name, t.lemma) || (within && n.navi === claims.at(-1)!.lemma)) : undefined;
+    const claim = { surface: t.surface, lemma: name?.navi ?? t.lemma, affixes: t.intended_affixes };
+    const last = claims.at(-1);
+    if (left > 0 && name && last?.lemma === name.navi) {
+      claims[claims.length - 1] = { ...last, surface: `${last.surface} ${t.surface}`, affixes: [...last.affixes, ...claim.affixes] };
+      left--;
+    } else {
+      claims.push(claim);
+      left = name ? name.navi.split(/\s+/).length - normalize(t.surface).split(' ').length : 0;
+    }
+  }
+  return claims;
 }
 
 // The gaps gone from the second answer's list that nothing in it accounts for: those were not
@@ -147,7 +219,7 @@ async function entriesForGaps(input: string, gaps: Translation['untranslatable']
 // known, nor which a newly named gap is another name for, so each stands for one of the rest.
 function unfilled(before: Translation['untranslatable'], after: Translation['untranslatable'], added: LexiconEntry[]): Translation['untranslatable'] {
   const name = (g: { concept: string }) => g.concept.trim().toLowerCase();
-  const missing = (from: typeof before, list: typeof before) => from.filter((g) => !list.some((h) => name(h) === name(g)));
+  const missing = (from: typeof before, list: typeof before) => from.filter((g) => !list.some((h) => sameConcept(h.concept, g.concept)));
   const own = (g: { concept: string }) => new Set(retrieve([{ word: name(g), forms: englishForms(name(g)) }], name(g)).entries);
   const gone = missing(before, after).map((gap) => ({ gap, own: own(gap) }));
   const rest = gone.filter((g) => !added.some((e) => g.own.has(e)));
@@ -156,7 +228,7 @@ function unfilled(before: Translation['untranslatable'], after: Translation['unt
 }
 
 // In the readings the validator accepted: `kur` claimed as "hang" is not `kxu`, "harm".
-const lemmas = ({ admissible }: Validation) => new Set(admissible.flat().map((p) => foldNavi(p.lemma)));
+const lemmas = ({ admissible }: Validation) => new Set(admissible.flat().filter((p) => p.status !== 'name').map((p) => foldNavi(p.lemma)));
 
 // How far an answer got: no words at all (or never checked), a draft, a sentence with errors, validated.
 function rank(result: ToNaviResult): number {
@@ -185,10 +257,12 @@ function findings({ units, errors }: Validation): string[] {
 async function checkNavi(
   output: Translation,
   deps: PipelineDeps,
+  names: SoundName[] = [],
 ): Promise<{ result: ToNaviResult; validation: Validation | null }> {
   const sentence = normalize(output.sentence);
-  const claims: Claim[] = output.tokens.map((t) => ({ surface: t.surface, lemma: t.lemma, affixes: t.intended_affixes }));
-  const validation = await validate(deps.morphology, sentence, claims);
+  const claims = claimsOf(output.tokens, names);
+  const meant = output.tokens.map((t) => ({ surface: t.surface, name: isName(t) }));
+  const validation = await validate(withNames(deps.morphology, names, meant), sentence, claims);
   const { untranslatable } = output;
   if (!validation.ok) {
     const result: ToNaviResult = {

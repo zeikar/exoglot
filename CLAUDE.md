@@ -15,7 +15,7 @@ Pushing to `main` ships both halves: GitHub Actions builds the UI to Pages (`htt
 
 ## Eval spend
 
-`npm run eval` (model configs) draws on OpenAI's complimentary daily token pool, which is org-wide and shared with production traffic (2.5M a day, reset at 00:00 UTC). Its ledger counts only eval calls, so always cap a run with `--max-tokens`. English → Na'vi plus the probes costs about 340k tokens, repairs included, and the `dev` split about 740k more.
+`npm run eval` (model configs) draws on OpenAI's complimentary daily token pool, which is org-wide and shared with production traffic (10M a day on the Launch tier, since 2026-12-17; reset at 00:00 UTC). Its ledger counts only eval calls, so always cap a run with `--max-tokens`. English → Na'vi plus the probes costs about 340k tokens, repairs included, and the `dev` split about 740k more.
 
 ## Code conventions
 

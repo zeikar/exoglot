@@ -48,10 +48,10 @@ Every Na'vi sentence is analyzed by Reykunyu in the Forest dialect, and the vali
 
 Word rules:
 
-- Every word needs an exact parse: one whose form, as Reykunyu would write it, is the word as typed (ignoring capitals and `.,!?:;` at its edges). A word with no parse at all is an unknown word. A word Reykunyu reaches only by correcting it (`ka.meie`, `kaeiyme`) is an error; every correction Reykunyu offers is shown as a hint, since its first one is the closest spelling, not necessarily the word that was meant.
+- Every word but a name written by its sound (below) needs an exact parse: one whose form, as Reykunyu would write it, is the word as typed (ignoring capitals and `.,!?:;` at its edges). A word with no parse at all is an unknown word. A word Reykunyu reaches only by correcting it (`ka.meie`, `kaeiyme`) is an error; every correction Reykunyu offers is shown as a hint, since its first one is the closest spelling, not necessarily the word that was meant.
 - A word Reykunyu had to respell into Forest Na'vi (`bay` for `pxay`) is a dialect error, with the Forest form as its hint.
 - When the model says what each word is (lemma and affixes), one exact parse must match that claim (a case ending may be claimed in the form the word took, `-ti` or `-t`, `-ìl` or `-l`), and the words it lists must spell the sentence. A dictionary phrase the sentence spells exactly (`zola'u nìprrte'`, welcome) is accepted when the model describes it word by word instead of as one entry. A correction or Forest spelling is offered as a replacement only when the claim singles out exactly one of the analyzer's parses.
-- Words marked `unconfirmed`, `loan` or `unofficial` in the dictionary pass with a warning.
+- Words marked `unconfirmed`, `loan` or `unofficial` in the dictionary pass with a warning. So does the name of a person or place written by its sound (`name`), which is in no dictionary: its spelling and case ending are checked, and nothing else.
 - A text with no words at all is an error.
 
 Case rule, for simple clauses only, over the parses the word rules admitted (the one matching the claim, or every exact parse when nothing was claimed). The sentence needs exactly one verb, without a causative `‹eyk›` or reflexive `‹äp›` infix, and no word derived from a verb (participle, gerund, agent noun).
@@ -65,7 +65,7 @@ Case outcomes: `passed` and `failed` are given only on that evidence; everything
 
 The response status:
 
-- `validated`: every word has an exact Forest parse and nothing failed. That means the words were verified, not the meaning; case agreement is reported separately in `caseCheck` (`passed`, `failed` or `unchecked`).
+- `validated`: every word has an exact Forest parse, a name written by its sound excepted (it has a `name` warning), and nothing failed. That means the words were verified, not the meaning; case agreement is reported separately in `caseCheck` (`passed`, `failed` or `unchecked`).
 - `unvalidated`: checked, with errors attached. A sentence is shown as the translation only if every word has an exact Forest parse; otherwise it is a marked draft. A sentence whose words are all verified but whose case marking fails is still shown, with the error marked.
 - `validation_unavailable`: Reykunyu could not be reached, or its answer could not be read, so nothing was checked.
 
@@ -85,7 +85,7 @@ The voice is synthetic and approximate: no Na'vi speaker has checked it. It is [
 
 Every request starts with the same rules block (`src/core/prompt.ts`): the pronouns, common particles and adpositions, case endings, infix positions, lenition and the other grammar a dictionary entry doesn't carry. For input in a human language, the dictionary entries for that input follow it: one small model call lists English keywords for the text, whatever its language (`src/lang/keywords.ts`), with the verb beside a noun made from it (`translator`, `translate`). The keywords are matched against the snapshot's English glosses, and those of them that stand in the input as words against its Na'vi headwords, so a Na'vi word typed into the text is found, Spanish `mi` and German `wo` are not, and neither is a word some gloss has as a sense (English `way` is not the Na'vi `way`, "song"). At most 60 entries go into the first prompt (`src/lexicon/retrieve.ts`). The input's language is never named to the model. Five example translations come with them, the train-split rows closest to the input; held-out and recent rows never enter a prompt. The entries are a part of the dictionary, not all of it, so a concept the model reports as untranslatable means no verified equivalent was found, not that Na'vi has no word for it.
 
-A Na'vi answer that fails the check is sent back to the model once, with what the analyzer found and any readings it has for the words at fault; the second answer is used only if it checks out better (`src/core/pipeline.ts`). A concept the first answer left out as having no Na'vi word is looked up once more, under more words, and entries found for it (60 at most) go back in that same second call. It comes off the list only if one of those entries is then in the answer, as a verified word. Na'vi input is never corrected this way, since the errors in it are the writer's.
+A Na'vi answer that fails the check is sent back to the model once, with what the analyzer found and any readings it has for the words at fault; the second answer is used only if it checks out better (`src/core/pipeline.ts`). A concept the first answer left out as having no Na'vi word is looked up once more, under more words, and entries found for it (60 at most) go back in that same second call. Such a concept comes off the list only if one of those entries is then in the answer, as a verified word, or if it is a name and stands there by its sound. The name of a person or place the dictionary doesn't have is written by its sound, as Na'vi does with *Tsyeyk* (Jake): the same look-up call spells it, the spelling has to be one Na'vi can say (`isPronounceable` in `src/phonetics/ipa.ts`), and the analyzer then accepts that spelling, bare or with a case ending (`src/morphology/names.ts`). Such a word is marked as a name, with a `name` warning, since no dictionary verified it, and a name still missing from the answer is listed as a gap. Na'vi input is never corrected this way, since the errors in it are the writer's.
 
 ## Evaluation
 
@@ -118,7 +118,7 @@ The UI is a static Vite build on GitHub Pages at `https://zeikar.dev/exoglot/` (
 
 ## Cost
 
-Translations run on OpenAI's complimentary daily tokens for organizations that share data with it: 2.5M tokens a day on the owner's tier, shared with every other use of that pool and reset at 00:00 UTC. A translation into Na'vi uses about 5,500 to 6,500 tokens on average, the keyword call and the repair some of them need included, so the pool covers roughly 380 to 450 a day (more if cached input does not count against it). Past the pool, requests are billed at normal rates, and a request that crosses it is billed in full; the project's enforced spend limit is what stops that.
+Translations run on OpenAI's complimentary daily tokens for organizations that share data with it: 10M tokens a day on the owner's tier (Launch), shared with every other use of that pool and reset at 00:00 UTC. A translation into Na'vi uses about 5,500 to 7,000 tokens on average, the keyword call and the repair some of them need included, so the pool covers roughly 1,400 to 1,800 a day (more if cached input does not count against it). Past the pool, requests are billed at normal rates, and a request that crosses it is billed in full; the project's enforced spend limit is what stops that.
 
 ## Privacy
 
@@ -128,7 +128,7 @@ On zeikar.dev the page uses Google Analytics for page views, a `translate` event
 
 ## Known limitations
 
-- A validated sentence has verified words and forms, not a verified meaning.
+- A validated sentence has verified words and forms (a name written by its sound is in no dictionary, and is marked), not a verified meaning.
 - "No verified equivalent found" means retrieval and the model found no word for the concept, not that Na'vi has none.
 - Validation depends on Reykunyu being up; when it is not, the result says so: a translation into Na'vi is shown as an unverified draft, and Na'vi input is not translated.
 - Forest dialect only. Case agreement is checked only for simple clause shapes; other sentences say `unchecked`.

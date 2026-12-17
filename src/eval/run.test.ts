@@ -323,6 +323,29 @@ describe('rescoring a saved run', () => {
     expect({ ...again, judged: null }).toEqual({ ...saved, judged: null });
   });
 
+  it('puts a name written by its sound to the judge as the name it is', async () => {
+    const saved = (await workRow(naviteri('oel ngati kameie', 'I see New York.'), fakeSeam(seeYou).seam, spec('to_navi'))) as ToNaviRecord;
+    const result = saved.result!;
+    const reading = { ...result.breakdown![1]!.reading!, root: 'Nu Yorkì', pos: 'n:pr', gloss: 'New York', status: 'name' as const };
+    const breakdown = result.breakdown!.map((c, i) => (i === 1 ? { ...c, surface: 'Nu Yorkìt', reading } : c));
+    const named = { ...saved, result: { ...result, sentence: 'oel Nu Yorkìt kameie', breakdown } as typeof result };
+    const stranger: Morphology = {
+      analyze: async () => {
+        const analysis = await morphology.analyze('oel ngati kameie');
+        if (!analysis.ok) return analysis;
+        const [oel, , kameie] = analysis.units;
+        return { ok: true, units: [oel!, ...['Nu', 'Yorkìt'].map((w) => ({ tokens: [w], kind: 'word' as const, respelled: null, parses: [] })), kameie!] };
+      },
+    };
+    let asked = '';
+    const seam: TimedSeam = async (r) => {
+      asked = r.content;
+      return fakeSeam(seeYou).seam(r);
+    };
+    expect((await rejudge(named, seam, stranger)).judged).toMatchObject({ verdict: 'same' });
+    expect(asked).toContain('2. Nu Yorkì (n:pr) "New York"; role: patientive');
+  });
+
   it('leaves a probe as it was and withholds a failed candidate without asking the judge', async () => {
     const { seam, calls } = fakeSeam(seeYou);
     const p = (await workRow(probe, seam, spec('to_navi'))) as ToNaviRecord;

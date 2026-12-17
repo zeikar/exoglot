@@ -64,6 +64,22 @@ function divide(word: string[]): string[][] {
   return [0, ...cuts].map((start, i) => word.slice(start, cuts[i]));
 }
 
+const CODAS = new Set(['p', 't', 'k', 'px', 'tx', 'kx', 'm', 'n', 'ng', 'l', 'r', "'"]);
+
+// Whether Na'vi could have a word that sounds like this: Forest letters, in syllables it allows.
+export function isPronounceable(word: string): boolean {
+  const split = letters(word);
+  if (!split?.some(isNucleus)) return false;
+  return divide(split).every((syllable) => {
+    const at = syllable.findIndex(isNucleus);
+    const onset = syllable.slice(0, at);
+    const coda = syllable.slice(at + 1);
+    const opens = onset.length <= 1 || (onset.length === 2 && CLUSTER_FIRST.has(onset[0]!) && CLUSTER_SECOND.has(onset[1]!));
+    if (has(SYLLABIC, syllable[at]!)) return opens && onset.length > 0 && coda.length === 0;
+    return opens && coda.every((l) => CODAS.has(l)) && coda.length <= 1;
+  });
+}
+
 const LENITED: Record<string, string> = { px: 'p', tx: 't', kx: 'k', p: 'f', t: 's', ts: 's', k: 'h' };
 // `ay` turns into `a` and `y` once an infix moves the syllable break (`tsway-on`, `tswi-va-yon`).
 const related = (root: string, surface: string) => LENITED[root] === surface || (has(VOWELS, root) && root[0] === surface);

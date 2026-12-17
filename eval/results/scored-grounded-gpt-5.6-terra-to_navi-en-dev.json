@@ -10,48 +10,48 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 135167,
-      "cachedInput": 490813,
+      "uncachedInput": 0,
+      "cachedInput": 0,
       "cacheWrite": 0,
-      "output": 111336,
-      "total": 737316,
-      "sent": 246,
-      "fromCache": 156
+      "output": 0,
+      "total": 0,
+      "sent": 0,
+      "fromCache": 404
     }
   },
-  "costAtListPrice": 1.7045286000000002,
+  "costAtListPrice": 0,
   "metrics": {
     "dev": {
       "n": 116,
       "failed": 0,
-      "drafts": 8,
+      "drafts": 7,
       "validated": {
-        "k": 102,
+        "k": 103,
         "of": 116
       },
       "categories": {
-        "unknown_word": 7,
+        "unknown_word": 6,
         "claim_mismatch": 6,
         "corrected_form": 1
       },
       "caseOutcomes": {
-        "passed": 38,
+        "passed": 39,
         "failed": 0,
-        "unchecked": 78
+        "unchecked": 77
       },
       "caseAgreement": {
-        "k": 38,
-        "of": 38
+        "k": 39,
+        "of": 39
       },
       "verdicts": {
-        "same": 93,
-        "partial": 6,
+        "same": 96,
+        "partial": 4,
         "different": 5,
-        "unresolved": 12,
+        "unresolved": 11,
         "withheld": 0
       },
       "unresolvedBy": {
-        "preCheck": 8,
+        "preCheck": 7,
         "judge": 4
       },
       "gaps": {
@@ -63,41 +63,41 @@
         "noOutput": 0
       },
       "falseFlags": {
-        "k": 6,
+        "k": 4,
         "of": 116
       }
     },
     "all": {
       "n": 116,
       "failed": 0,
-      "drafts": 8,
+      "drafts": 7,
       "validated": {
-        "k": 102,
+        "k": 103,
         "of": 116
       },
       "categories": {
-        "unknown_word": 7,
+        "unknown_word": 6,
         "claim_mismatch": 6,
         "corrected_form": 1
       },
       "caseOutcomes": {
-        "passed": 38,
+        "passed": 39,
         "failed": 0,
-        "unchecked": 78
+        "unchecked": 77
       },
       "caseAgreement": {
-        "k": 38,
-        "of": 38
+        "k": 39,
+        "of": 39
       },
       "verdicts": {
-        "same": 93,
-        "partial": 6,
+        "same": 96,
+        "partial": 4,
         "different": 5,
-        "unresolved": 12,
+        "unresolved": 11,
         "withheld": 0
       },
       "unresolvedBy": {
-        "preCheck": 8,
+        "preCheck": 7,
         "judge": 4
       },
       "gaps": {
@@ -109,7 +109,7 @@
         "noOutput": 0
       },
       "falseFlags": {
-        "k": 6,
+        "k": 4,
         "of": 116
       }
     },
@@ -132,18 +132,18 @@
       "covered": {
         "n": 49,
         "validated": {
-          "k": 42,
+          "k": 43,
           "of": 49
         },
         "verdicts": {
-          "same": 40,
-          "partial": 2,
+          "same": 42,
+          "partial": 1,
           "different": 0,
-          "unresolved": 7,
+          "unresolved": 6,
           "withheld": 0
         },
         "falseFlags": {
-          "k": 1,
+          "k": 0,
           "of": 49
         }
       },
@@ -154,31 +154,31 @@
           "of": 67
         },
         "verdicts": {
-          "same": 53,
-          "partial": 4,
+          "same": 54,
+          "partial": 3,
           "different": 5,
           "unresolved": 5,
           "withheld": 0
         },
         "falseFlags": {
-          "k": 5,
+          "k": 4,
           "of": 67
         }
       }
     },
     "repairs": {
-      "asked": 51,
-      "used": 41,
+      "asked": 50,
+      "used": 40,
       "failed": 0,
-      "validatedFirst": 74,
-      "validated": 102
+      "validatedFirst": 75,
+      "validated": 103
     },
     "tokens": {
       "n": 116,
       "meanPrompt": 3329,
       "maxPrompt": 3630,
-      "meanPerTranslation": 6204,
-      "cachedInput": 490813,
+      "meanPerTranslation": 6208,
+      "cachedInput": 487874,
       "outputLimit": 0
     }
   },
@@ -189,13 +189,13 @@
       "maxMs": 27562
     },
     "repair": {
-      "n": 51,
-      "meanMs": 6119,
+      "n": 50,
+      "meanMs": 6523,
       "maxMs": 33270
     },
     "judge": {
-      "n": 108,
-      "meanMs": 2858,
+      "n": 109,
+      "meanMs": 2883,
       "maxMs": 9974
     }
   },
@@ -6296,38 +6296,39 @@
       "failure": null,
       "tokens": {
         "prompt": 3433,
-        "cachedInput": 5878,
-        "total": 8732,
+        "cachedInput": 2939,
+        "total": 4960,
         "calls": 3
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
         "caseCheck": "unchecked",
-        "warnings": [],
-        "untranslatable": [
+        "warnings": [
           {
-            "concept": "Ramu",
-            "reason": "No known Na'vi form for this proper name was provided."
+            "code": "name",
+            "unit": 0,
+            "message": "Ramu is not in the dictionary"
           }
         ],
+        "untranslatable": [],
         "glossLanguage": "en",
         "breakdown": [
           {
             "unit": 0,
-            "surface": "Po",
+            "surface": "Ramu",
             "reading": {
-              "root": "po",
-              "pos": "pn",
-              "gloss": "he, she",
+              "root": "Ramu",
+              "pos": "n:pr",
+              "gloss": "Ramu",
               "case": "subjective",
               "attributive": null,
               "morphemes": [],
-              "status": null,
+              "status": "name",
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "po",
+            "pronunciation": "ɾa.mu",
             "unverified": false,
             "errors": []
           },
@@ -6516,18 +6517,18 @@
           }
         ],
         "status": "validated",
-        "sentence": "Po ke lu nìtxan txur, slä ti'a pol yamora' uvanit.",
+        "sentence": "Ramu ke lu nìtxan txur, slä ti'a pol yamora' uvanit.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says he is not very strong, but surprisingly he won the game.",
+        "reason": "The sentence says Ramu is not very strong but surprisingly won the game, with po referring to him.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1684
+          "ms": 2067
         }
       },
       "grounding": {
@@ -6550,225 +6551,7 @@
           "missing": []
         }
       },
-      "repair": {
-        "first": {
-          "direction": "to_navi",
-          "caseCheck": "unchecked",
-          "warnings": [],
-          "untranslatable": [],
-          "glossLanguage": "en",
-          "breakdown": [
-            {
-              "unit": 0,
-              "surface": "Ramu",
-              "reading": null,
-              "otherReadings": [],
-              "pronunciation": null,
-              "unverified": false,
-              "errors": [
-                {
-                  "code": "unknown_word",
-                  "message": "\"Ramu\" is not a word the analyzer knows"
-                }
-              ]
-            },
-            {
-              "unit": 1,
-              "surface": "ke",
-              "reading": {
-                "root": "ke",
-                "pos": "adv",
-                "gloss": "not",
-                "case": null,
-                "attributive": null,
-                "morphemes": [],
-                "status": null,
-                "unmapped": false
-              },
-              "otherReadings": [],
-              "pronunciation": "kɛ",
-              "unverified": false,
-              "errors": []
-            },
-            {
-              "unit": 2,
-              "surface": "lu",
-              "reading": {
-                "root": "lu",
-                "pos": "v:cp",
-                "gloss": "to be",
-                "case": null,
-                "attributive": null,
-                "morphemes": [],
-                "status": null,
-                "unmapped": false
-              },
-              "otherReadings": [],
-              "pronunciation": "lu",
-              "unverified": false,
-              "errors": []
-            },
-            {
-              "unit": 3,
-              "surface": "nìtxan",
-              "reading": {
-                "root": "nìtxan",
-                "pos": "adv",
-                "gloss": "much (abstract), very",
-                "case": null,
-                "attributive": null,
-                "morphemes": [],
-                "status": null,
-                "unmapped": false
-              },
-              "otherReadings": [],
-              "pronunciation": "nɪ.ˈtʼan",
-              "unverified": false,
-              "errors": []
-            },
-            {
-              "unit": 4,
-              "surface": "txur,",
-              "reading": {
-                "root": "txur",
-                "pos": "adj",
-                "gloss": "strong (physically)",
-                "case": null,
-                "attributive": null,
-                "morphemes": [],
-                "status": null,
-                "unmapped": false
-              },
-              "otherReadings": [],
-              "pronunciation": "tʼuɾ",
-              "unverified": false,
-              "errors": []
-            },
-            {
-              "unit": 5,
-              "surface": "slä",
-              "reading": {
-                "root": "slä",
-                "pos": "conj",
-                "gloss": "but",
-                "case": null,
-                "attributive": null,
-                "morphemes": [],
-                "status": null,
-                "unmapped": false
-              },
-              "otherReadings": [],
-              "pronunciation": "slæ",
-              "unverified": false,
-              "errors": []
-            },
-            {
-              "unit": 6,
-              "surface": "ti'a",
-              "reading": {
-                "root": "ti'a",
-                "pos": "adv",
-                "gloss": "surprisingly (for unexpectedly positive outcomes)",
-                "case": null,
-                "attributive": null,
-                "morphemes": [],
-                "status": null,
-                "unmapped": false
-              },
-              "otherReadings": [],
-              "pronunciation": "ˈti.ʔa",
-              "unverified": false,
-              "errors": []
-            },
-            {
-              "unit": 7,
-              "surface": "pol",
-              "reading": {
-                "root": "po",
-                "pos": "pn",
-                "gloss": "he, she",
-                "case": "agentive",
-                "attributive": null,
-                "morphemes": [
-                  {
-                    "kind": "suffix",
-                    "form": "l",
-                    "slot": 5,
-                    "meaning": "(agentive case: subject of transitive verb)"
-                  }
-                ],
-                "status": null,
-                "unmapped": false
-              },
-              "otherReadings": [],
-              "pronunciation": "pol",
-              "unverified": false,
-              "errors": []
-            },
-            {
-              "unit": 8,
-              "surface": "yamora'",
-              "reading": {
-                "root": "yora'",
-                "pos": "v:tr",
-                "gloss": "win",
-                "case": null,
-                "attributive": null,
-                "morphemes": [
-                  {
-                    "kind": "infix",
-                    "form": "am",
-                    "slot": 1,
-                    "meaning": "(past tense)"
-                  }
-                ],
-                "status": null,
-                "unmapped": false
-              },
-              "otherReadings": [],
-              "pronunciation": "ja.mo.ˈɾaʔ",
-              "unverified": false,
-              "errors": []
-            },
-            {
-              "unit": 9,
-              "surface": "uvanit.",
-              "reading": {
-                "root": "uvan",
-                "pos": "n",
-                "gloss": "game",
-                "case": "patientive",
-                "attributive": null,
-                "morphemes": [
-                  {
-                    "kind": "suffix",
-                    "form": "t",
-                    "slot": 5,
-                    "meaning": "(patientive case: direct object of transitive verb)"
-                  }
-                ],
-                "status": null,
-                "unmapped": false
-              },
-              "otherReadings": [],
-              "pronunciation": "u.ˈva.nit̚",
-              "unverified": false,
-              "errors": []
-            }
-          ],
-          "status": "unvalidated",
-          "draft": "Ramu ke lu nìtxan txur, slä ti'a pol yamora' uvanit.",
-          "errors": [
-            {
-              "code": "unknown_word",
-              "unit": 0,
-              "message": "\"Ramu\" is not a word the analyzer knows"
-            }
-          ]
-        },
-        "outcome": "used",
-        "ms": 6432
-      }
+      "repair": null
     },
     {
       "id": "dev-084",
@@ -7308,7 +7091,7 @@
       "tokens": {
         "prompt": 3196,
         "cachedInput": 5878,
-        "total": 7793,
+        "total": 8155,
         "calls": 4
       },
       "direction": "to_navi",
@@ -7533,7 +7316,7 @@
           "errors": []
         },
         "outcome": "used",
-        "ms": 2137
+        "ms": 2386
       }
     },
     {
@@ -8056,7 +7839,7 @@
       "tokens": {
         "prompt": 3417,
         "cachedInput": 5878,
-        "total": 9401,
+        "total": 9923,
         "calls": 4
       },
       "direction": "to_navi",
@@ -8087,31 +7870,6 @@
           },
           {
             "unit": 1,
-            "surface": "karyuä",
-            "reading": {
-              "root": "karyu",
-              "pos": "n",
-              "gloss": "teacher",
-              "case": "genitive",
-              "attributive": null,
-              "morphemes": [
-                {
-                  "kind": "suffix",
-                  "form": "ä",
-                  "slot": 5,
-                  "meaning": "(genitive case: possessive)"
-                }
-              ],
-              "status": null,
-              "unmapped": false
-            },
-            "otherReadings": [],
-            "pronunciation": "ˈkaɾ.ju.æ",
-            "unverified": false,
-            "errors": []
-          },
-          {
-            "unit": 2,
             "surface": "akxal",
             "reading": {
               "root": "kxal",
@@ -8132,6 +7890,31 @@
             },
             "otherReadings": [],
             "pronunciation": "a.ˈkʼal",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "karyuä",
+            "reading": {
+              "root": "karyu",
+              "pos": "n",
+              "gloss": "teacher",
+              "case": "genitive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "ä",
+                  "slot": 5,
+                  "meaning": "(genitive case: possessive)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈkaɾ.ju.æ",
             "unverified": false,
             "errors": []
           },
@@ -8184,31 +7967,63 @@
           },
           {
             "unit": 5,
-            "surface": "alesar",
+            "surface": "a",
             "reading": {
-              "root": "lesar",
-              "pos": "adj",
-              "gloss": "useful",
+              "root": "a",
+              "pos": "part",
+              "gloss": "that (subclause marker)",
               "case": null,
-              "attributive": "postnoun",
-              "morphemes": [
-                {
-                  "kind": "prefix",
-                  "form": "a",
-                  "slot": null,
-                  "meaning": "(attributive prefix, connects an adjective to a noun)"
-                }
-              ],
+              "attributive": null,
+              "morphemes": [],
               "status": null,
               "unmapped": false
             },
-            "otherReadings": [],
-            "pronunciation": "a.lɛ.ˈsaɾ",
+            "otherReadings": [
+              {
+                "root": "a",
+                "pos": "aff:pre",
+                "gloss": "(attributive prefix, connects an adjective to a noun)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              {
+                "root": "a",
+                "pos": "aff:suf",
+                "gloss": "(attributive suffix, connects an adjective to a noun)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              }
+            ],
+            "pronunciation": "a",
             "unverified": false,
             "errors": []
           },
           {
             "unit": 6,
+            "surface": "ley",
+            "reading": {
+              "root": "ley",
+              "pos": "v:in",
+              "gloss": "be of value, have some positive value, be worth something",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "lɛj",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 7,
             "surface": "za'u.",
             "reading": {
               "root": "za'u",
@@ -8227,18 +8042,18 @@
           }
         ],
         "status": "validated",
-        "sentence": "Ta karyuä akxal kxa sänume alesar za'u.",
+        "sentence": "Ta akxal karyuä kxa sänume a ley za'u.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that useful instruction comes from the mouth of a strict teacher.",
+        "reason": "The sentence states that valuable instruction comes from the mouth of a strict teacher.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3568
+          "ms": 4593
         }
       },
       "grounding": {
@@ -8417,7 +8232,7 @@
           "errors": []
         },
         "outcome": "used",
-        "ms": 5753
+        "ms": 9319
       }
     },
     {
@@ -15195,7 +15010,7 @@
       "tokens": {
         "prompt": 3314,
         "cachedInput": 5878,
-        "total": 9524,
+        "total": 9316,
         "calls": 4
       },
       "direction": "to_navi",
@@ -15205,33 +15020,19 @@
         "warnings": [],
         "untranslatable": [
           {
+            "concept": "rank",
+            "reason": "No known Na'vi word supplied or confidently known for this sense."
+          },
+          {
             "concept": "arises from",
-            "reason": "No available Na'vi verb specifically expresses arising or resulting from."
+            "reason": "No known Na'vi verb for arising or resulting from is available."
           }
         ],
         "glossLanguage": "en",
         "breakdown": [
           {
             "unit": 0,
-            "surface": "Klltseng",
-            "reading": {
-              "root": "klltseng",
-              "pos": "n",
-              "gloss": "position",
-              "case": "subjective",
-              "attributive": null,
-              "morphemes": [],
-              "status": null,
-              "unmapped": false
-            },
-            "otherReadings": [],
-            "pronunciation": "ˈkl̩ː.t͡sɛŋ",
-            "unverified": false,
-            "errors": []
-          },
-          {
-            "unit": 1,
-            "surface": "fra'uä",
+            "surface": "Fra'uä",
             "reading": {
               "root": "'u",
               "pos": "n",
@@ -15261,7 +15062,7 @@
             "errors": []
           },
           {
-            "unit": 2,
+            "unit": 1,
             "surface": "syonä",
             "reading": {
               "root": "syon",
@@ -15286,7 +15087,7 @@
             "errors": []
           },
           {
-            "unit": 3,
+            "unit": 2,
             "surface": "wotx",
             "reading": {
               "root": "wotx",
@@ -15305,18 +15106,18 @@
           }
         ],
         "status": "validated",
-        "sentence": "Klltseng fra'uä syonä wotx",
+        "sentence": "Fra'uä syonä wotx",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "The analysis gives a copular-like relation involving the position of every thing and a totality of attributes, but contains no verb meaning “arises from.”",
+        "reason": "The analysis contains only “the totality of every thing’s attributes” and no word for ran or for arising from anything.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 6511
+          "ms": 5068
         }
       },
       "grounding": {
@@ -15437,8 +15238,8 @@
           "sentence": "Fra'uä syonä wotx",
           "errors": []
         },
-        "outcome": "used",
-        "ms": 10001
+        "outcome": "kept",
+        "ms": 5453
       }
     },
     {
@@ -16635,7 +16436,7 @@
       "tokens": {
         "prompt": 3260,
         "cachedInput": 5878,
-        "total": 11037,
+        "total": 10668,
         "calls": 4
       },
       "direction": "to_navi",
@@ -16646,56 +16447,31 @@
         "untranslatable": [
           {
             "concept": "about to",
-            "reason": "No available Na'vi word or construction was supplied for imminent action."
+            "reason": "No available Na'vi word or expression specifically marks imminent action."
           }
         ],
         "glossLanguage": "en",
         "breakdown": [
           {
             "unit": 0,
-            "surface": "Lu",
+            "surface": "Tsenu",
             "reading": {
-              "root": "lu",
-              "pos": "v:cp",
-              "gloss": "to be",
-              "case": null,
+              "root": "Tsenu",
+              "pos": "n:pr",
+              "gloss": "Tsenu (female Na'vi name)",
+              "case": "subjective",
               "attributive": null,
               "morphemes": [],
               "status": null,
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "lu",
+            "pronunciation": "ˈt͡sɛ.nu",
             "unverified": false,
             "errors": []
           },
           {
             "unit": 1,
-            "surface": "Tsenuru",
-            "reading": {
-              "root": "Tsenu",
-              "pos": "n:pr",
-              "gloss": "Tsenu (female Na'vi name)",
-              "case": "dative",
-              "attributive": null,
-              "morphemes": [
-                {
-                  "kind": "suffix",
-                  "form": "r",
-                  "slot": 5,
-                  "meaning": "(dative case: indirect object)"
-                }
-              ],
-              "status": null,
-              "unmapped": false
-            },
-            "otherReadings": [],
-            "pronunciation": "ˈt͡sɛ.nu.ɾu",
-            "unverified": false,
-            "errors": []
-          },
-          {
-            "unit": 2,
             "surface": "yawnyewla",
             "reading": {
               "root": "yawnyewla",
@@ -16713,61 +16489,25 @@
             "errors": []
           },
           {
+            "unit": 2,
+            "surface": "lu",
+            "reading": {
+              "root": "lu",
+              "pos": "v:cp",
+              "gloss": "to be",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "lu",
+            "unverified": false,
+            "errors": []
+          },
+          {
             "unit": 3,
-            "surface": "taluna",
-            "reading": {
-              "root": "taluna",
-              "pos": "conj",
-              "gloss": "because",
-              "case": null,
-              "attributive": null,
-              "morphemes": [],
-              "status": null,
-              "unmapped": false
-            },
-            "otherReadings": [],
-            "pronunciation": "ta.ˈlu.na",
-            "unverified": false,
-            "errors": []
-          },
-          {
-            "unit": 4,
-            "surface": "Va'ru",
-            "reading": {
-              "root": "Va'ru",
-              "pos": "n:pr",
-              "gloss": "Va'ru (male Na'vi name)",
-              "case": "subjective",
-              "attributive": null,
-              "morphemes": [],
-              "status": null,
-              "unmapped": false
-            },
-            "otherReadings": [],
-            "pronunciation": "ˈvaʔ.ɾu",
-            "unverified": false,
-            "errors": []
-          },
-          {
-            "unit": 5,
-            "surface": "lam",
-            "reading": {
-              "root": "lam",
-              "pos": "v:in",
-              "gloss": "seem, appear",
-              "case": null,
-              "attributive": null,
-              "morphemes": [],
-              "status": null,
-              "unmapped": false
-            },
-            "otherReadings": [],
-            "pronunciation": "lam",
-            "unverified": false,
-            "errors": []
-          },
-          {
-            "unit": 6,
             "surface": "tsnì",
             "reading": {
               "root": "tsnì",
@@ -16785,12 +16525,30 @@
             "errors": []
           },
           {
-            "unit": 7,
-            "surface": "pol",
+            "unit": 4,
+            "surface": "nìlam",
             "reading": {
-              "root": "po",
-              "pos": "pn",
-              "gloss": "he, she",
+              "root": "nìlam",
+              "pos": "adv",
+              "gloss": "apparently",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "nɪ.ˈlam",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 5,
+            "surface": "Va'rul",
+            "reading": {
+              "root": "Va'ru",
+              "pos": "n:pr",
+              "gloss": "Va'ru (male Na'vi name)",
               "case": "agentive",
               "attributive": null,
               "morphemes": [
@@ -16805,12 +16563,12 @@
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "pol",
+            "pronunciation": "ˈvaʔ.ɾul",
             "unverified": false,
             "errors": []
           },
           {
-            "unit": 8,
+            "unit": 6,
             "surface": "txìng",
             "reading": {
               "root": "txìng",
@@ -16828,12 +16586,12 @@
             "errors": []
           },
           {
-            "unit": 9,
-            "surface": "Tsenut.",
+            "unit": 7,
+            "surface": "poti.",
             "reading": {
-              "root": "Tsenu",
-              "pos": "n:pr",
-              "gloss": "Tsenu (female Na'vi name)",
+              "root": "po",
+              "pos": "pn",
+              "gloss": "he, she",
               "case": "patientive",
               "attributive": null,
               "morphemes": [
@@ -16848,24 +16606,24 @@
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "ˈt͡sɛ.nut̚",
+            "pronunciation": "ˈpo.ti",
             "unverified": false,
             "errors": []
           }
         ],
         "status": "validated",
-        "sentence": "Lu Tsenuru yawnyewla taluna Va'ru lam tsnì pol txìng Tsenut.",
+        "sentence": "Tsenu yawnyewla lu tsnì nìlam Va'rul txìng poti.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says broken-heartedness is to/for Tsenu because Va’ru seems to be about to abandon her.",
+        "reason": "Tsenu is in a broken-hearted state because Va'ru apparently is going to leave her.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2057
+          "ms": 2225
         }
       },
       "grounding": {
@@ -16967,7 +16725,7 @@
           "errors": []
         },
         "outcome": "used",
-        "ms": 23273
+        "ms": 18125
       }
     },
     {
@@ -19204,7 +18962,7 @@
       "tokens": {
         "prompt": 3326,
         "cachedInput": 5878,
-        "total": 8566,
+        "total": 8831,
         "calls": 4
       },
       "direction": "to_navi",
@@ -23377,7 +23135,7 @@
       "tokens": {
         "prompt": 3315,
         "cachedInput": 5878,
-        "total": 8275,
+        "total": 8574,
         "calls": 4
       },
       "direction": "to_navi",
@@ -23845,7 +23603,7 @@
       "tokens": {
         "prompt": 3281,
         "cachedInput": 5878,
-        "total": 8639,
+        "total": 9080,
         "calls": 4
       },
       "direction": "to_navi",
@@ -23858,25 +23616,7 @@
         "breakdown": [
           {
             "unit": 0,
-            "surface": "Oe",
-            "reading": {
-              "root": "oe",
-              "pos": "pn",
-              "gloss": "I, me",
-              "case": "subjective",
-              "attributive": null,
-              "morphemes": [],
-              "status": null,
-              "unmapped": false
-            },
-            "otherReadings": [],
-            "pronunciation": "ˈo.ɛ",
-            "unverified": false,
-            "errors": []
-          },
-          {
-            "unit": 1,
-            "surface": "newomum",
+            "surface": "Newomum",
             "reading": {
               "root": "newomum",
               "pos": "v:in",
@@ -23893,12 +23633,30 @@
             "errors": []
           },
           {
-            "unit": 2,
-            "surface": "txo",
+            "unit": 1,
+            "surface": "oe",
             "reading": {
-              "root": "txo",
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈo.ɛ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "tsnì",
+            "reading": {
+              "root": "tsnì",
               "pos": "conj",
-              "gloss": "if",
+              "gloss": "that (function word)",
               "case": null,
               "attributive": null,
               "morphemes": [],
@@ -23906,31 +23664,13 @@
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "tʼo",
+            "pronunciation": "t͡snɪ",
             "unverified": false,
             "errors": []
           },
           {
             "unit": 3,
-            "surface": "pxey",
-            "reading": {
-              "root": "pxey",
-              "pos": "num",
-              "gloss": "three",
-              "case": null,
-              "attributive": null,
-              "morphemes": [],
-              "status": null,
-              "unmapped": false
-            },
-            "otherReadings": [],
-            "pronunciation": "pʼɛj",
-            "unverified": false,
-            "errors": []
-          },
-          {
-            "unit": 4,
-            "surface": "fo",
+            "surface": "pxefo",
             "reading": {
               "root": "po",
               "pos": "pn",
@@ -23940,21 +23680,21 @@
               "morphemes": [
                 {
                   "kind": "prefix",
-                  "form": "ay",
+                  "form": "pxe",
                   "slot": 1,
-                  "meaning": "(plural, more than 3)"
+                  "meaning": "(trial)"
                 }
               ],
               "status": null,
               "unmapped": false
             },
             "otherReadings": [],
-            "pronunciation": "fo",
+            "pronunciation": "pʼɛ.ˈfo",
             "unverified": false,
             "errors": []
           },
           {
-            "unit": 5,
+            "unit": 4,
             "surface": "li",
             "reading": {
               "root": "li",
@@ -23972,7 +23712,7 @@
             "errors": []
           },
           {
-            "unit": 6,
+            "unit": 5,
             "surface": "polähem.",
             "reading": {
               "root": "pähem",
@@ -23998,18 +23738,18 @@
           }
         ],
         "status": "validated",
-        "sentence": "Oe newomum txo pxey fo li polähem.",
+        "sentence": "Newomum oe tsnì pxefo li polähem.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "partial",
-        "reason": "It matches the wondering about already arriving, but po is marked ay- as a plural of more than three despite pxey “three.”",
+        "verdict": "same",
+        "reason": "It says that I am curious whether the three of them have already arrived, with perfective aspect on “arrive.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 4365
+          "ms": 2138
         }
       },
       "grounding": {
@@ -24150,7 +23890,7 @@
           ]
         },
         "outcome": "used",
-        "ms": 5153
+        "ms": 12122
       }
     },
     {
@@ -24364,30 +24104,40 @@
       "tokens": {
         "prompt": 3350,
         "cachedInput": 5878,
-        "total": 8079,
-        "calls": 3
+        "total": 8662,
+        "calls": 4
       },
       "direction": "to_navi",
       "result": {
         "direction": "to_navi",
-        "caseCheck": "unchecked",
-        "warnings": [],
+        "caseCheck": "passed",
+        "warnings": [
+          {
+            "code": "name",
+            "unit": 0,
+            "message": "Ranu is not in the dictionary"
+          }
+        ],
         "untranslatable": [],
         "glossLanguage": "en",
         "breakdown": [
           {
             "unit": 0,
             "surface": "Ranu",
-            "reading": null,
+            "reading": {
+              "root": "Ranu",
+              "pos": "n:pr",
+              "gloss": "Ranu",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": "name",
+              "unmapped": false
+            },
             "otherReadings": [],
-            "pronunciation": null,
+            "pronunciation": "ɾa.nu",
             "unverified": false,
-            "errors": [
-              {
-                "code": "unknown_word",
-                "message": "\"Ranu\" is not a word the analyzer knows"
-              }
-            ]
+            "errors": []
           },
           {
             "unit": 1,
@@ -24537,22 +24287,20 @@
             "errors": []
           }
         ],
-        "status": "unvalidated",
-        "draft": "Ranu fyamufye mì hilvan na payoang atsawl apìsaw.",
-        "errors": [
-          {
-            "code": "unknown_word",
-            "unit": 0,
-            "message": "\"Ranu\" is not a word the analyzer knows"
-          }
-        ]
+        "status": "validated",
+        "sentence": "Ranu fyamufye mì hilvan na payoang atsawl apìsaw.",
+        "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "\"Ranu\" has no exact parse",
-        "model": null
+        "verdict": "same",
+        "reason": "Ranu splashed in the river like a big, clumsy fish, and the alternative verb readings cannot serve as the object of the locative adposition mì.",
+        "model": {
+          "requested": "gpt-5.6-terra",
+          "reported": "gpt-5.6-terra",
+          "ms": 5504
+        }
       },
       "grounding": {
         "keywords": [
@@ -24578,23 +24326,33 @@
         "first": {
           "direction": "to_navi",
           "caseCheck": "unchecked",
-          "warnings": [],
+          "warnings": [
+            {
+              "code": "name",
+              "unit": 0,
+              "message": "Ranu is not in the dictionary"
+            }
+          ],
           "untranslatable": [],
           "glossLanguage": "en",
           "breakdown": [
             {
               "unit": 0,
               "surface": "Ranu",
-              "reading": null,
+              "reading": {
+                "root": "Ranu",
+                "pos": "n:pr",
+                "gloss": "Ranu",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": "name",
+                "unmapped": false
+              },
               "otherReadings": [],
-              "pronunciation": null,
+              "pronunciation": "ɾa.nu",
               "unverified": false,
-              "errors": [
-                {
-                  "code": "unknown_word",
-                  "message": "\"Ranu\" is not a word the analyzer knows"
-                }
-              ]
+              "errors": []
             },
             {
               "unit": 1,
@@ -24738,11 +24496,6 @@
           "draft": "Ranu fyufyeam mì hilvan na payoang atsawl apìsaw.",
           "errors": [
             {
-              "code": "unknown_word",
-              "unit": 0,
-              "message": "\"Ranu\" is not a word the analyzer knows"
-            },
-            {
               "code": "corrected_form",
               "unit": 1,
               "message": "\"fyufyeam\" only parses after correction",
@@ -24752,7 +24505,7 @@
           ]
         },
         "outcome": "used",
-        "ms": 2774
+        "ms": 3368
       }
     },
     {
@@ -29411,7 +29164,7 @@
       "tokens": {
         "prompt": 3444,
         "cachedInput": 5878,
-        "total": 8652,
+        "total": 8947,
         "calls": 4
       },
       "direction": "to_navi",
@@ -30476,7 +30229,7 @@
       "tokens": {
         "prompt": 3271,
         "cachedInput": 2939,
-        "total": 4459,
+        "total": 4817,
         "calls": 3
       },
       "direction": "to_navi",
@@ -30606,7 +30359,7 @@
       "tokens": {
         "prompt": 3214,
         "cachedInput": 5878,
-        "total": 8254,
+        "total": 9725,
         "calls": 4
       },
       "direction": "to_navi",
@@ -30614,12 +30367,7 @@
         "direction": "to_navi",
         "caseCheck": "unchecked",
         "warnings": [],
-        "untranslatable": [
-          {
-            "concept": "she was wearing",
-            "reason": "No known Na'vi word for wearing is available with sufficient certainty."
-          }
-        ],
+        "untranslatable": [],
         "glossLanguage": "en",
         "breakdown": [
           {
@@ -30742,7 +30490,7 @@
           },
           {
             "unit": 5,
-            "surface": "fkxilet.",
+            "surface": "fkxilet",
             "reading": {
               "root": "fkxile",
               "pos": "n",
@@ -30764,21 +30512,110 @@
             "pronunciation": "ˈfkʼi.lɛt̚",
             "unverified": false,
             "errors": []
+          },
+          {
+            "unit": 6,
+            "surface": "a",
+            "reading": {
+              "root": "a",
+              "pos": "part",
+              "gloss": "that (subclause marker)",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [
+              {
+                "root": "a",
+                "pos": "aff:pre",
+                "gloss": "(attributive prefix, connects an adjective to a noun)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              {
+                "root": "a",
+                "pos": "aff:suf",
+                "gloss": "(attributive suffix, connects an adjective to a noun)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              }
+            ],
+            "pronunciation": "a",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 7,
+            "surface": "pol",
+            "reading": {
+              "root": "po",
+              "pos": "pn",
+              "gloss": "he, she",
+              "case": "agentive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "l",
+                  "slot": 5,
+                  "meaning": "(agentive case: subject of transitive verb)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "pol",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 8,
+            "surface": "yarmemstokx.",
+            "reading": {
+              "root": "yemstokx",
+              "pos": "v:tr",
+              "gloss": "put on (clothing), don",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "arm",
+                  "slot": 1,
+                  "meaning": "(past tense) + (imperfective aspect)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "jaɾ.ˈmɛm.stokʼ",
+            "unverified": false,
+            "errors": []
           }
         ],
         "status": "validated",
-        "sentence": "Va'ru lu tute a ngamop fkxilet.",
+        "sentence": "Va'ru lu tute a ngamop fkxilet a pol yarmemstokx.",
         "errors": []
       },
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "partial",
-        "reason": "It says Va’ru is the person who created the necklace, but does not express that she was wearing it.",
+        "verdict": "same",
+        "reason": "Va’ru is identified as the person who created the necklace that she had put on.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1676
+          "ms": 3882
         }
       },
       "grounding": {
@@ -30962,8 +30799,8 @@
           "sentence": "Va'ru lu tute a ngamop fkxilet.",
           "errors": []
         },
-        "outcome": "kept",
-        "ms": 2279
+        "outcome": "used",
+        "ms": 20588
       }
     },
     {
@@ -31529,7 +31366,7 @@
       "tokens": {
         "prompt": 3400,
         "cachedInput": 5878,
-        "total": 9064,
+        "total": 9298,
         "calls": 4
       },
       "direction": "to_navi",
@@ -31977,7 +31814,7 @@
           "errors": []
         },
         "outcome": "kept",
-        "ms": 4040
+        "ms": 4536
       }
     },
     {

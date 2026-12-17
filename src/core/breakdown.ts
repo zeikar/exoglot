@@ -23,7 +23,7 @@ export interface CardReading {
   case: Case | null;
   attributive: 'prenoun' | 'postnoun' | null;
   morphemes: CardMorpheme[];
-  status: 'unconfirmed' | 'loan' | 'unofficial' | null;
+  status: Parse['status'];
   // Some of the word's morphology could not be mapped, so `morphemes` may be incomplete.
   unmapped: boolean;
 }

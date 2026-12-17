@@ -91,6 +91,12 @@ function englishSenses(keywords: Keyword[]): Set<string> {
   return senses;
 }
 
+// The dictionary's own entry for a name, found by one of its senses or by its headword.
+export function properNouns(english: string[], navi: string): LexiconEntry[] {
+  const senses = english.flatMap((e) => ranked(e.toLowerCase()).filter((h) => h.key[0] === 0).map((h) => h.item.entry));
+  return [...new Set([...senses, ...(load().byHeadword.get(foldNavi(navi)) ?? [])])].filter((e) => e.type === 'n:pr');
+}
+
 // `input` is the text to look for Na'vi words in: the pipeline passes the keywords that stand in
 // the request's input (`typedKeywords`). Its words are matched against Na'vi headwords, so a
 // Na'vi word typed in it brings its entry. A word that is also a keyword whose form is a gloss's sense is read as English and

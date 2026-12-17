@@ -3,7 +3,7 @@ import { getLanguage } from '../lang/index.ts';
 import { GAP_PREFIX, KEYWORD_PREFIX } from '../lang/keywords.ts';
 import { diskCache } from '../morphology/cache.ts';
 import { ReykunyuMorphology } from '../morphology/reykunyu.ts';
-import type { Morphology } from '../morphology/types.ts';
+import type { Morphology, Unit } from '../morphology/types.ts';
 import { KEYWORD_TIMEOUT_MS, REPAIR_TIMEOUT_MS } from '../config.ts';
 import { LlmError, type Generate, type GenerateRequest } from './llm.ts';
 import { translate, type Grounding, type Repair } from './pipeline.ts';
@@ -44,7 +44,7 @@ function fake(sentence: string, tokens: Token[] = [], untranslatable: Translatio
   const keywordCalls: GenerateRequest<unknown>[] = [];
   const generate: Generate = async (request) => {
     (request.schemaName === 'keywords' ? keywordCalls : calls).push(request);
-    const output = request.schemaName === 'keywords' ? { keywords } : { sentence, tokens, untranslatable };
+    const output = request.schemaName === 'keywords' ? { keywords, names: [] } : { sentence, tokens, untranslatable };
     return { output: request.schema.parse(output), model: request.model, usage };
   };
   return { generate, calls, keywordCalls };
@@ -204,13 +204,13 @@ describe('sending a failed answer back', () => {
   const right = answer('oel ngati kameie', seeYou);
 
   // Gives the answers in order, and fails on a call past the last.
-  async function run(answers: Answer[], morphology: Morphology = replay, gapWords: string[] | Error = [], text = 'I see you.') {
+  async function run(answers: Answer[], morphology: Morphology = replay, gapWords: string[] | Error = [], text = 'I see you.', names: { part: string; english: string; navi: string }[] = []) {
     const calls: GenerateRequest<unknown>[] = [];
     const repairs: Repair[] = [];
     const generate: Generate = async (request) => {
       if (request.prefix === GAP_PREFIX) {
         if (gapWords instanceof Error) throw gapWords;
-        return { output: request.schema.parse({ keywords: gapWords }), model: request.model, usage };
+        return { output: request.schema.parse({ keywords: gapWords, names }), model: request.model, usage };
       }
       if (request.schemaName === 'keywords') return { output: request.schema.parse({ keywords: ['see'] }), model: request.model, usage };
       calls.push(request);
@@ -376,6 +376,122 @@ describe('sending a failed answer back', () => {
       expect((await run([{ ...right, untranslatable: gap('goggles') }], replay, new LlmError('timeout', 'too slow'))).result.untranslatable).toEqual(gap('goggles'));
       expect((await run([{ ...right, untranslatable: gap('goggles') }, caseError])).result).toMatchObject({ status: 'validated', untranslatable: gap('goggles') });
       await expect(run([{ ...right, untranslatable: gap('goggles') }], replay, new LlmError('auth', 'bad key'))).rejects.toThrow('bad key');
+    });
+  });
+
+  describe('a name the dictionary does not have', () => {
+    // `oel ngati kameie` with the names, which the dictionary does not know, in place of its pronouns.
+    const strangers: Morphology = {
+      async analyze(sentence) {
+        const analysis = await replay.analyze('oel ngati kameie');
+        if (!analysis.ok) throw new Error(analysis.failure.detail);
+        const known = (w: string) => analysis.units.find((u) => u.tokens[0] === w);
+        return { ok: true, units: sentence.split(' ').map((w): Unit => known(w) ?? { tokens: [w], kind: 'word', respelled: null, parses: [] }) };
+      },
+    };
+    const name = (surface: string, lemma: string, affixes: string[]) => token(surface, lemma, affixes, 'n:pr');
+    const minsu = { part: 'Minsu', english: 'Minsu', navi: 'Minsu' };
+    const gap = [{ concept: 'Minsu', reason: 'no form' }];
+    const named = answer('oel Minsuti kameie', [seeYou[0]!, name('Minsuti', 'Minsu', ['-ti']), seeYou[2]!]);
+
+    it('is written by its sound when the first answer left it out, and is marked as a name', async () => {
+      const { result, calls, repairs } = await run([{ ...right, untranslatable: gap }, named], strangers, [], 'I see Minsu.', [minsu]);
+      expect(calls[1]!.content).toContain('- Minsu: Minsu');
+      expect(calls[1]!.content).not.toMatch(/analyzer checked it|searched again/);
+      expect(result).toMatchObject({ status: 'validated', caseCheck: 'passed', sentence: 'oel Minsuti kameie', untranslatable: [], warnings: [{ code: 'name', unit: 1 }] });
+      expect(result.breakdown![1]).toMatchObject({ surface: 'Minsuti', reading: { root: 'Minsu', pos: 'n:pr', case: 'patientive', status: 'name', gloss: 'Minsu' }, pronunciation: 'min.su.ti' });
+      expect(repairs).toMatchObject([{ outcome: 'used' }]);
+    });
+
+    it('needs no second answer when the first wrote it right, even if its list still has it', async () => {
+      for (const untranslatable of [[], gap]) {
+        const { result, calls } = await run([{ ...named, untranslatable }], strangers, [], 'I see Minsu.', [minsu]);
+        expect(calls).toHaveLength(1);
+        expect(result).toMatchObject({ status: 'validated', untranslatable: [], warnings: [{ code: 'name' }] });
+      }
+    });
+
+    it('is corrected when the first answer spelled it as Na\'vi can not', async () => {
+      const copied = answer('oel David kameie', [seeYou[0]!, name('David', 'David', []), seeYou[2]!]);
+      const spelled = answer('oel Teyvitìti kameie', [seeYou[0]!, name('Teyvitìti', 'Teyvitì', ['-ti']), seeYou[2]!]);
+      const { result, calls } = await run([copied, spelled], strangers, [], 'I see David.', [{ part: 'David', english: 'David', navi: 'Teyvitì' }]);
+      expect(calls[1]!.content).toContain('- David: Teyvitì');
+      expect(result).toMatchObject({ status: 'validated', sentence: 'oel Teyvitìti kameie' });
+    });
+
+    it('is not lost to a correction, and is listed when no answer has it', async () => {
+      const wrongCase = answer('oe Minsuti kameie', [token('oe', 'oe', [], 'pn'), name('Minsuti', 'Minsu', ['-ti']), seeYou[2]!]);
+      const known: Morphology = { analyze: async (s) => (s.startsWith('oe ') ? { ok: true, units: [((await replay.analyze('oe ngati kameie')) as { units: Unit[] }).units[0]!, { tokens: ['Minsuti'], kind: 'word', respelled: null, parses: [] }, ((await replay.analyze('oe ngati kameie')) as { units: Unit[] }).units[2]!] } : strangers.analyze(s)) };
+      expect((await run([wrongCase, right], known, [], 'I see Minsu.', [minsu])).result).toMatchObject({ sentence: 'oe Minsuti kameie', status: 'unvalidated' });
+      const copied = answer('oel David kameie', [seeYou[0]!, name('David', 'David', []), seeYou[2]!]);
+      const { result } = await run([copied, right], strangers, [], 'I see David.', [{ part: 'David', english: 'David', navi: 'Teyvitì' }]);
+      expect(result).toMatchObject({ sentence: 'oel ngati kameie', untranslatable: [{ concept: 'David' }] });
+    });
+
+    it('is the whole name in order, whatever capitals the list gives it', async () => {
+      const ny = { part: 'New York', english: 'New York', navi: 'Nu Yorkì' };
+      const listed = { ...right, untranslatable: [{ concept: 'New York', reason: 'no form' }] };
+      const two = (a: string, b: string, affixes: string[], lemmas: [string, string], pos: string) => ({
+        ...answer(`oel ${a} ${b} kameie`, [seeYou[0]!, token(a, lemmas[0], [], pos), token(b, lemmas[1], affixes, pos), seeYou[2]!]),
+        untranslatable: [{ concept: 'new york', reason: 'no form' }],
+      });
+      // One noun, so the case rule has its two arguments, however the model describes its words.
+      for (const [lemmas, pos] of [[['Nu Yorkì', 'Nu Yorkì'], 'phr'], [['New York', 'New York'], 'n:pr'], [['Nu', 'Yorkì'], 'n:pr']] as [[string, string], string][]) {
+        const { result } = await run([listed, two('Nu', 'Yorkìt', ['-t'], lemmas, pos)], strangers, [], 'I see New York.', [ny]);
+        expect(result).toMatchObject({ status: 'validated', caseCheck: 'passed', untranslatable: [], warnings: [{ code: 'name', unit: 1 }] });
+        expect(result.breakdown![1]).toMatchObject({ surface: 'Nu Yorkìt', reading: { root: 'Nu Yorkì', case: 'patientive' }, pronunciation: 'nu joɾ.kɪt̚' });
+      }
+      expect((await run([listed, two('Yorkì', 'Nut', ['-t'], ['Yorkì', 'Nu'], 'n:pr')], strangers, [], 'I see New York.', [ny])).result).toMatchObject({ sentence: 'oel ngati kameie', untranslatable: [{ concept: 'New York' }] });
+    });
+
+    it('is asked about whole when the first answer spells one of two words', async () => {
+      const copied = answer('oel York Siti kameie', [seeYou[0]!, token('York', 'York Siti', [], 'phr'), token('Siti', 'York Siti', [], 'phr'), seeYou[2]!]);
+      const { calls } = await run([copied, right], strangers, [], 'I see York City.', [{ part: 'York Siti', english: 'York City', navi: 'Yorkì Sìti' }]);
+      expect(calls[1]!.content).toContain('- York Siti: Yorkì Sìti');
+    });
+
+    it('is asked about when the analyzer takes it for another word\'s spelling', async () => {
+      const bay = answer('bay', [token('bay', 'Bay', [], 'n:pr')]);
+      const { result, calls } = await run([bay, answer('Pey', [name('Pey', 'Pey', [])])], { analyze: async (s) => (s === 'bay' ? replay.analyze(s) : strangers.analyze(s)) }, [], 'Bay.', [{ part: 'Bay', english: 'Bay', navi: 'Pey' }]);
+      expect(calls[1]!.content).toContain('- Bay: Pey');
+      expect(result).toMatchObject({ sentence: 'Pey', warnings: [{ code: 'name', unit: 0 }] });
+    });
+
+    it('is spelled whole when it is two tokens, one of them spelled like another word', async () => {
+      const heungmin = { part: 'Son Heung-min', english: 'Son Heung-min', navi: 'Son Hìng-min' };
+      const sentence = (given: string, lemmas: [string, string]) => answer(`oel Son ${given}ti kameie`, [seeYou[0]!, name('Son', lemmas[0], []), name(`${given}ti`, lemmas[1], ['-ti']), seeYou[2]!]);
+      const duties: Morphology = {
+        async analyze(text) {
+          const analysis = await strangers.analyze(text);
+          const [noun] = ((await replay.analyze('Oe lu tute.')) as { units: Unit[] }).units.filter((u) => u.tokens[0] === 'tute.' || u.tokens[0] === 'tute');
+          return analysis.ok ? { ok: true, units: analysis.units.map((u) => (u.tokens[0] === 'Son' ? { ...noun!, tokens: ['Son'] } : u)) } : analysis;
+        },
+      };
+      for (const lemmas of [['Son', 'Hìngmin'], ['Son Hìngmin', 'Son Hìngmin'], ['Son Hìngmin', 'Hìngmin']] as [string, string][]) {
+        const { result, calls } = await run([sentence('Heungmin', ['Son', 'Heung-min']), sentence('Hìngmin', lemmas)], duties, [], 'I see Son Heung-min.', [heungmin]);
+        expect(calls[1]!.content).toContain('- Son Heung-min: Son Hìngmin');
+        expect(result).toMatchObject({ status: 'validated', caseCheck: 'passed', warnings: [{ code: 'name', unit: 1 }] });
+      }
+    });
+
+    it('fills no other gap, though a word of the dictionary is spelled like it', async () => {
+      const gaps = [{ concept: 'Ran', reason: 'no form' }, { concept: 'password', reason: 'no form' }];
+      const ran = answer('oel Ranit kameie', [seeYou[0]!, name('Ranit', 'Ran', ['-it']), seeYou[2]!]);
+      const { result } = await run([{ ...right, untranslatable: gaps }, ran], strangers, ['ran'], 'I see Ran, password.', [{ part: 'Ran', english: 'Ran', navi: 'Ran' }]);
+      expect(result).toMatchObject({ sentence: 'oel Ranit kameie', untranslatable: [{ concept: 'password' }] });
+    });
+
+    it('leaves a word of the dictionary that is spelled like it', async () => {
+      const is = { ...answer('Oe lu tute.', [token('Oe', 'oe', [], 'pn'), token('lu', 'lu', [], 'v:cp'), token('tute', 'tute')]), untranslatable: [{ concept: 'Lu', reason: 'no form' }] };
+      const { result } = await run([is, is], replay, [], 'Lu, I am a person.', [{ part: 'Lu', english: 'Lu', navi: 'Lu' }]);
+      expect(result).toMatchObject({ caseCheck: 'passed', warnings: [], untranslatable: [{ concept: 'Lu' }] });
+    });
+
+    it('does not excuse another unknown word, nor a word not meant as a name', async () => {
+      const typo = answer('oel Minzuti kameie', [seeYou[0]!, name('Minzuti', 'Minsu', ['-ti']), seeYou[2]!]);
+      expect((await run([{ ...right, untranslatable: gap }, typo], strangers, [], 'I see Minsu.', [minsu])).result).toMatchObject({ sentence: 'oel ngati kameie', untranslatable: gap });
+      const noun = answer('oel minsuti kameie', [seeYou[0]!, token('minsuti', 'minsu', ['-ti']), seeYou[2]!]);
+      expect((await run([noun, noun], strangers, [], 'I see it.', [minsu])).result.status).toBe('unvalidated');
     });
   });
 

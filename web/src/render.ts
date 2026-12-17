@@ -127,6 +127,7 @@ const ISSUE_LABEL: Record<ResultIssue['code'], string> = {
   unconfirmed: 'Unconfirmed word',
   loan: 'Loanword',
   unofficial: 'Unofficial word',
+  name: 'Name written by sound',
   placeholder: 'Untranslated word misplaced',
   upstream: 'Dictionary unavailable',
 };
@@ -256,9 +257,11 @@ function slot(text: Node[] | string, lang: string) {
   return p;
 }
 
-const sentenceStatusNote = (direction: TranslateResult['direction']) =>
+const sentenceStatusNote = (direction: TranslateResult['direction'], named = false) =>
   direction === 'to_navi'
-    ? 'Each word and its form were checked against the dictionary; the meaning was not.'
+    ? named
+      ? 'Each word but the names was checked against the dictionary, with its form; the meaning was not.'
+      : 'Each word and its form were checked against the dictionary; the meaning was not.'
     : "Each Na'vi word you entered and its form were checked against the dictionary; the meaning of the translation was not.";
 
 function draftBlock(draft: string, cards: WordCard[], caption: string) {
@@ -340,6 +343,9 @@ function renderToNavi(result: Extract<TranslateResult, { direction: 'to_navi' }>
   // A sentence means every word has an exact parse; it is still unverified when a word doesn't
   // match the reading the model claimed for it. A case error alone leaves the words verified.
   const wordsVerified = !result.errors.some((e) => WORD_FAILURES.has(e.code));
+  // A name is no dictionary word, so nothing verified it.
+  const named = result.warnings.some((w) => w.code === 'name');
+  const verified = named ? 'Words verified, except names' : 'Words verified';
   return {
     panel: [
       slot(markFailingWords(result.sentence, cards, failing), NAVI_LANG),
@@ -348,15 +354,15 @@ function renderToNavi(result: Extract<TranslateResult, { direction: 'to_navi' }>
         'ul',
         { class: 'verdict', 'aria-label': 'Checks' },
         wordsVerified
-          ? chip('ok', 'check', 'Words verified', { 'data-status': result.status })
+          ? chip('ok', 'check', verified, { 'data-status': result.status })
           : chip('bad', 'cross', 'Not verified', { 'data-status': result.status }),
         caseChip(result),
       ),
-      h('p', { class: 'verdict-note' }, sentenceStatusNote('to_navi')),
+      h('p', { class: 'verdict-note' }, sentenceStatusNote('to_navi', named)),
       issueList(result.errors, cards, 'What failed'),
       warningList(result.warnings, cards),
     ],
-    announce: `${wordsVerified ? 'Words verified' : 'Not verified'}. ${caseAnnouncement(result.caseCheck)}`,
+    announce: `${wordsVerified ? verified : 'Not verified'}. ${caseAnnouncement(result.caseCheck)}`,
   };
 }
 
@@ -510,6 +516,7 @@ const STATUS_FLAG: Record<NonNullable<CardReading['status']>, string> = {
   unconfirmed: 'Unconfirmed',
   loan: 'Loanword',
   unofficial: 'Unofficial',
+  name: 'By sound',
 };
 
 function card(word: WordCard, expanded: boolean) {
@@ -620,8 +627,6 @@ function words(result: TranslateResult, human: string | null, humanName: string 
       h('ol', { class: 'cards', 'aria-labelledby': 'words-heading' }, ...cards.map((c) => card(c, options.expanded))),
     );
   }
-  const gap = gaps(result);
-  if (gap) out.push(gap);
   return out;
 }
 
@@ -700,7 +705,7 @@ export function render(view: View, targets: Targets, options: RenderOptions): st
           'div',
           { class: 'empty' },
           h('p', { class: 'empty-lead' }, "Type in your own language to get Na'vi, or swap and paste Na'vi to read it."),
-          h('p', {}, "Every Na'vi word is checked against the Reykunyu dictionary, and each one is broken down into its parts below."),
+          h('p', {}, "Every Na'vi word is checked against the Reykunyu dictionary, names it doesn't have are marked, and each word is broken down into its parts below."),
         ),
       );
       return '';
@@ -729,6 +734,11 @@ export function render(view: View, targets: Targets, options: RenderOptions): st
       const rendered = result.direction === 'to_navi' ? renderToNavi(result) : renderFromNavi(result, human ?? 'en');
       targets.result.replaceChildren();
       append(targets.result, rendered.panel);
+      // Under the translation and before what was verified, so neither is read as the whole text.
+      const gap = gaps(result);
+      const verdict = targets.result.querySelector('.verdict');
+      if (gap && verdict) verdict.before(gap);
+      else if (gap) targets.result.append(gap);
       targets.words.replaceChildren(...words(result, human, humanName, options));
       const gapCount = result.untranslatable.length;
       return gapCount > 0 ? `${rendered.announce} No verified equivalent found for ${gapCount === 1 ? '1 concept' : `${gapCount} concepts`}.` : rendered.announce;

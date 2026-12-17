@@ -158,6 +158,7 @@ const statusWord = (status: NonNullable<CardReading['status']>, root: string, gl
 });
 export const warnUnconfirmed = statusWord('unconfirmed', 'tsyorina', 'flower (unconfirmed)', 'is marked unconfirmed in the dictionary');
 export const warnLoan = statusWord('loan', 'kunsìp', 'gunship', 'is a loanword');
+export const warnName = statusWord('name', 'Minsu', '민수', 'is not in the dictionary');
 export const warnUnofficial = statusWord('unofficial', 'teswan', 'test word', 'is not an official word');
 
 // Real: "나는 형을 정말 사랑해." ko to navi: validated, English glosses, and a reported gap.

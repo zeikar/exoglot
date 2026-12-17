@@ -4,6 +4,7 @@ import { LlmError, type Usage } from '../core/llm.ts';
 import { SCHEMA_NAME as TRANSLATION_SCHEMA, translate, type Grounding, type PipelineDeps, type Repair } from '../core/pipeline.ts';
 import type { Direction, ToNaviResult } from '../core/types.ts';
 import { getLanguage, type Language } from '../lang/index.ts';
+import { withNames } from '../morphology/names.ts';
 import type { Morphology } from '../morphology/types.ts';
 import { validate } from '../validate/index.ts';
 import type { TimedSeam } from './budget.ts';
@@ -108,7 +109,10 @@ async function judgeCandidate(reference: string, result: ToNaviResult | null, se
   if (!result) return withheld('the translation call failed');
   if (result.status === 'validation_unavailable') return withheld('the dictionary could not check the output');
   // Without claims, so the judge sees every exact parse of each word.
-  const v = await validate(morphology, result.sentence ?? result.draft);
+  const cards = result.breakdown ?? [];
+  const names = cards.flatMap(({ reading }) => (reading?.status === 'name' ? [{ name: reading.gloss ?? reading.root, navi: reading.root }] : []));
+  const meant = cards.map(({ surface, reading }) => ({ surface, name: reading?.status === 'name' }));
+  const v = await validate(withNames(morphology, names, meant), result.sentence ?? result.draft);
   // A rescore must not turn saved verdicts into withheld ones because the dictionary is down.
   if (!v.ok && strict) throw new Error(`the dictionary could not analyze a saved candidate (${v.failure.detail}); rescore stopped`);
   if (v.ok) {

@@ -187,7 +187,7 @@ describe('an empty draft', () => {
     expect(text(diagnostic)).not.toContain('not in the dictionary');
     expect(targets.result.querySelector('.draft')).toBeNull();
     expect(targets.result.querySelector('[data-code="no_words"]')).toBeNull();
-    expect(text(targets.words.querySelector('.gap-title'))).toBe('No verified equivalent found for Wi-Fi password');
+    expect(text(targets.result.querySelector('.gap-title'))).toBe('No verified equivalent found for Wi-Fi password');
     expect(announced).toContain("The model returned no Na'vi words.");
   });
 });
@@ -205,8 +205,8 @@ describe('text from the API', () => {
     expect(document.querySelector('img')).toBeNull();
     expect(seen(slot())).toBe(`Oel ${evil}`);
     expect(text(targets.result.querySelector('.issue-message'))).toBe(capitalized(evil));
-    expect(text(targets.words.querySelector('.gap-title q'))).toBe(evil);
-    expect(text(targets.words.querySelector('.gap-reason'))).toBe(`The model's note: ${evil}`);
+    expect(text(targets.result.querySelector('.gap-title q'))).toBe(evil);
+    expect(text(targets.result.querySelector('.gap-reason'))).toBe(`The model's note: ${evil}`);
   });
 });
 
@@ -243,10 +243,20 @@ describe('word cards', () => {
   });
 });
 
+describe('a name written by its sound', () => {
+  it('is marked, and left out of what the words are said to be', () => {
+    showResult(fx.warnName);
+    expect(text(targets.result.querySelector('.note[data-code="name"] strong'))).toBe('Name written by sound');
+    expect(text(targets.words.querySelector('.flag-status'))).toBe('By sound');
+    expect(text(targets.result.querySelector('[data-status]'))).toBe('Words verified, except names');
+    expect(text(targets.result.querySelector('.verdict-note'))).toContain('but the names');
+  });
+});
+
 describe('gaps and gloss language', () => {
   it('flags a reported gap as "No verified equivalent found", never as Na\'vi lacking the word', () => {
     showResult(fx.draftUnknown);
-    const gap = targets.words.querySelector('.gap')!;
+    const gap = targets.result.querySelector('.gap')!;
     expect(text(gap.querySelector('.gap-title'))).toBe('No verified equivalent found for password');
     expect(text(gap)).toContain('Na\'vi may still have a word for it');
     expect(text(gap.querySelector('.gap-title'))).not.toMatch(/no word|lacks|doesn't have/i);
@@ -255,7 +265,10 @@ describe('gaps and gloss language', () => {
   it('labels English glosses when the human language is Korean', () => {
     showResult(fx.koreanValidatedGap, 'ko', '한국어');
     expect(text(targets.words.querySelector('[data-gloss-lang]'))).toBe('Glosses in English, not 한국어');
-    expect(targets.words.querySelector('.gap')).not.toBeNull();
+    // Between the translation and what was verified.
+    const order = [...targets.result.children].map((el) => el.classList[0]);
+    expect(order.indexOf('gaps')).toBeGreaterThan(order.indexOf('slot'));
+    expect(order.indexOf('gaps')).toBeLessThan(order.indexOf('verdict'));
   });
 
   it('shows no gloss-language label when the glosses are in the chosen language', () => {

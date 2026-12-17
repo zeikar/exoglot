@@ -10,7 +10,8 @@ export type IssueCode =
   | 'no_words'
   | 'unconfirmed'
   | 'loan'
-  | 'unofficial';
+  | 'unofficial'
+  | 'name';
 
 export interface Issue {
   code: IssueCode;

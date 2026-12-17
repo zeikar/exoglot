@@ -290,12 +290,15 @@ async function planningEstimate(budget: Budget): Promise<void> {
         // found wrong with it (taken as no longer than the answer), the entries looked up again for
         // what it left out and the instructions (2 KB). The keyword call for those comes before it.
         // An uncached call that is itself the repair is counted so too, which only overstates it.
-        // After the keyword call for the gaps only the repair and the judge are left.
+        // The judge of the answer is counted wherever it is still to come, after a description call
+        // too; the description calls themselves (src/core/describe.ts) are not, as the budget checks
+        // each call it makes.
         const isGaps = error.request.prefix === GAP_PREFIX;
         const generation = name === TRANSLATION_SCHEMA ? error.worstCase : name === KEYWORD_SCHEMA_NAME ? generationBound(row) : 0;
         const repair = direction === 'to_navi' && generation > 0 ? generation + 2 * BYTES_PER_TOKEN * MAX_OUTPUT_TOKENS + longestEntries() + 2048 : 0;
         const gaps = repair > 0 && !isGaps ? Buffer.byteLength(GAP_PREFIX + (row.kind === 'probe' ? row.data.text : row.data.en)) + (BYTES_PER_TOKEN + 1) * MAX_OUTPUT_TOKENS + REQUEST_OVERHEAD : 0;
-        const bound = gaps + repair + (generation > 0 ? judgeBound(row) : 0) + (name === KEYWORD_SCHEMA_NAME && !isGaps ? generation : 0);
+        const describing = ['plan', 'phrases', 'guess'].includes(name);
+        const bound = gaps + repair + (generation > 0 || describing ? judgeBound(row) : 0) + (name === KEYWORD_SCHEMA_NAME && !isGaps ? generation : 0);
         if (bound > 0) {
           dependent++;
           dependentTokens += bound;
@@ -308,7 +311,7 @@ async function planningEstimate(budget: Budget): Promise<void> {
   const n = (x: number) => x.toLocaleString('en-US');
   console.log(`Plan: ${rows.length} rows, ${set} set, ${config}, ${model}, ${direction}, target ${set === 'probes' ? 'per probe' : target}.`);
   console.log(`  uncached calls with a known prompt: ${known}, worst case ${n(knownTokens)} tokens`);
-  console.log(`  rows with calls whose prompt depends on an answer (a judge, a generation, a repair): ${dependent}, up to ${n(dependentTokens)} tokens`);
+  console.log(`  rows with calls whose prompt depends on an answer (a judge, a generation, a repair): ${dependent}, up to ${n(dependentTokens)} tokens, not counting the description of what is left out`);
   console.log(`  left of today's budget (UTC ${new Date().toISOString().slice(0, 10)}): ${n(budget.left())} of ${n(maxTokens)}`);
 }
 

@@ -314,13 +314,13 @@ function renderToNavi(result: Extract<TranslateResult, { direction: 'to_navi' }>
             'p',
             {},
             result.untranslatable.length > 0
-              ? "The model returned no Na'vi words for this text. The flags below say what had no verified equivalent."
-              : "The model returned no Na'vi words for this text.",
+              ? 'No translation was produced for this text. The flags below say what had no verified equivalent.'
+              : 'No translation was produced for this text.',
           ),
           issueList(result.errors.filter((e) => e.code !== 'no_words'), cards, 'What failed'),
         ),
       ],
-      announce: "No translation. The model returned no Na'vi words.",
+      announce: 'No translation was produced.',
     };
   }
   if (result.draft !== undefined) {
@@ -596,7 +596,9 @@ function gaps(result: TranslateResult) {
           'div',
           {},
           h('p', { class: 'gap-title' }, h('strong', {}, 'No verified equivalent found'), ' for ', h('q', {}, u.concept)),
-          h('p', { class: 'gap-reason' }, `The model's note: ${u.reason}`),
+          u.described
+            ? h('p', { class: 'gap-described' }, 'Could be described in other words as ', h('b', { lang: NAVI_LANG }, u.described.navi), ', word for word ', h('q', {}, u.described.literal), '. It is not used in the translation.')
+            : h('p', { class: 'gap-reason' }, `The model's note: ${u.reason}`),
           h('p', { class: 'gap-scope' }, "Only the dictionary entries looked up for this text were searched; Na'vi may still have a word for it."),
         ),
       ),
@@ -741,7 +743,9 @@ export function render(view: View, targets: Targets, options: RenderOptions): st
       else if (gap) targets.result.append(gap);
       targets.words.replaceChildren(...words(result, human, humanName, options));
       const gapCount = result.untranslatable.length;
-      return gapCount > 0 ? `${rendered.announce} No verified equivalent found for ${gapCount === 1 ? '1 concept' : `${gapCount} concepts`}.` : rendered.announce;
+      const described = result.untranslatable.filter((u) => u.described).length;
+      const said = described > 0 ? ` ${described === gapCount ? (gapCount === 1 ? 'It' : 'They') : described === 1 ? 'One' : described} can be described in other words.` : '';
+      return gapCount > 0 ? `${rendered.announce} No verified equivalent found for ${gapCount === 1 ? '1 concept' : `${gapCount} concepts`}.${said}` : rendered.announce;
     }
   }
 }

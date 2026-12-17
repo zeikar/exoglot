@@ -28,7 +28,10 @@ export interface UpstreamIssue {
 
 export type ResultIssue = Issue | PlaceholderIssue | UpstreamIssue;
 
-export type Untranslatable = Translation['untranslatable'][number];
+// `described` is there when the concept can be said with other words, which a reader who saw only
+// their dictionary meanings recognised (src/core/describe.ts); `literal` gives those meanings word by
+// word. They are not in the sentence, and it is still a concept no equivalent was found for.
+export type Untranslatable = Translation['untranslatable'][number] & { described?: { navi: string; literal: string } };
 
 interface Common {
   caseCheck: CaseOutcome;

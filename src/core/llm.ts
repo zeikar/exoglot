@@ -55,6 +55,11 @@ export const deadlineOf = (request: Pick<GenerateRequest<unknown>, 'timeoutMs'>)
 
 export async function generate<T>(request: GenerateRequest<T>): Promise<Generation<T>> {
   const timeout = deadlineOf(request);
+  // The SDK's own timeout stops once the headers are in; this one holds until the body is read too.
+  const deadline = new AbortController();
+  // Built before the call, so that a fault in it is not taken for the provider's.
+  const format = zodTextFormat(request.schema, request.schemaName);
+  const timer = setTimeout(() => deadline.abort(), timeout);
   let response: OpenAI.Responses.Response;
   try {
     // Built per call so the key is read from the environment at call time.
@@ -76,19 +81,24 @@ export async function generate<T>(request: GenerateRequest<T>): Promise<Generati
         ],
         prompt_cache_options: { mode: 'explicit' },
         // A text format, never a function tool: tool use is outside the complimentary tokens.
-        text: { format: zodTextFormat(request.schema, request.schemaName) },
+        text: { format },
         reasoning: { effort: REASONING_EFFORT },
         max_output_tokens: MAX_OUTPUT_TOKENS,
       },
-      { timeout, maxRetries: 0 },
+      { timeout, maxRetries: 0, signal: deadline.signal },
     );
   } catch (error) {
-    if (error instanceof APIConnectionTimeoutError) throw new LlmError('timeout', `no response within ${timeout} ms`, { cause: error });
+    if (error instanceof APIConnectionTimeoutError || deadline.signal.aborted) throw new LlmError('timeout', `no response within ${timeout} ms`, { cause: error });
     if (error instanceof RateLimitError) throw new LlmError('rate_limit', error.message, { cause: error });
     // A key the provider refuses fails every call alike, so it is a run-wide failure.
     if (error instanceof AuthenticationError || error instanceof PermissionDeniedError) throw new LlmError('auth', error.message, { cause: error });
     if (error instanceof OpenAIError) throw new LlmError('provider', error.message, { cause: error });
+    // A response body cut off on the way (fetch rejects with a TypeError) or not JSON is the
+    // provider's failure, which a caller can stand through.
+    if (error instanceof TypeError || error instanceof SyntaxError) throw new LlmError('provider', error.message, { cause: error });
     throw error;
+  } finally {
+    clearTimeout(timer);
   }
 
   if (response.status === 'incomplete') {

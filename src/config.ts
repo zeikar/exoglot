@@ -25,6 +25,9 @@ export const GAP_TIMEOUT_MS = 20_000;
 // dictionary has more entries for what it left out.
 export const REPAIR_TIMEOUT_MS = 50_000;
 export const REYKUNYU_TIMEOUT_MS = 5_000;
+// Describing what is still left out comes after all of these, and has this long in all, every call
+// in it included; what is not done by then is dropped and the answer stands as it was.
+export const DESCRIBE_BUDGET_MS = 20_000;
 export const PIPELINE_DEADLINE_MS = 225_000;
 // Must stay within the Vercel plan's function duration limit (300 s on Hobby), and match vercel.json.
 export const FUNCTION_MAX_DURATION_S = 235;

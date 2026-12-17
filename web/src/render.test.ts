@@ -183,12 +183,19 @@ describe('an empty draft', () => {
     expect(slot()).toBeNull();
     const diagnostic = targets.result.querySelector('[data-diagnostic="empty-draft"]')!;
     expect(text(diagnostic.querySelector('h3'))).toBe('No translation');
-    expect(text(diagnostic)).toContain("The model returned no Na'vi words for this text.");
+    expect(text(diagnostic)).toContain('No translation was produced for this text.');
     expect(text(diagnostic)).not.toContain('not in the dictionary');
     expect(targets.result.querySelector('.draft')).toBeNull();
     expect(targets.result.querySelector('[data-code="no_words"]')).toBeNull();
     expect(text(targets.result.querySelector('.gap-title'))).toBe('No verified equivalent found for Wi-Fi password');
-    expect(announced).toContain("The model returned no Na'vi words.");
+    expect(announced).toContain('No translation was produced.');
+  });
+
+  it('can still show how the thing left out could be described', () => {
+    const [gap] = fx.emptyDraftGap.untranslatable;
+    showResult({ ...fx.emptyDraftGap, untranslatable: [{ ...gap!, described: { navi: 'tsko a sop', literal: 'bow that travels' } }] });
+    expect(text(targets.result.querySelector('.gap-described'))).toContain('Could be described in other words as tsko a sop');
+    expect(text(targets.result)).not.toContain("no Na'vi words");
   });
 });
 
@@ -260,6 +267,17 @@ describe('gaps and gloss language', () => {
     expect(text(gap.querySelector('.gap-title'))).toBe('No verified equivalent found for password');
     expect(text(gap)).toContain('Na\'vi may still have a word for it');
     expect(text(gap.querySelector('.gap-title'))).not.toMatch(/no word|lacks|doesn't have/i);
+  });
+
+  it('says how a thing with no equivalent could be described, and that none was found', () => {
+    const announced = showResult(fx.describedGap);
+    const [said, missing] = [...targets.result.querySelectorAll('.gap')];
+    expect(text(said!.querySelector('.gap-title'))).toBe('No verified equivalent found for fan');
+    expect(text(said!.querySelector('.gap-described'))).toBe("Could be described in other words as txawnulsrung a 'ärìp yat, word for word machine · that · move · air. It is not used in the translation.");
+    expect(said!.querySelector('.gap-described b')!.getAttribute('lang')).toBe('art-x-navi');
+    expect(said!.querySelector('.gap-reason')).toBeNull();
+    expect(text(missing!.querySelector('.gap-reason'))).toContain('No word.');
+    expect(announced).toContain('No verified equivalent found for 2 concepts. One can be described in other words.');
   });
 
   it('labels English glosses when the human language is Korean', () => {

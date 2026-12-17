@@ -15,6 +15,7 @@ import { validate, type Claim } from '../validate/index.ts';
 import { affixLabel } from '../validate/tokens.ts';
 import type { Validation } from '../validate/types.ts';
 import { buildBreakdown } from './breakdown.ts';
+import { describeGaps } from './describe.ts';
 import { examplesForKeywords, examplesForNavi } from './examples.ts';
 import { LlmError, type Generate, type LlmErrorKind } from './llm.ts';
 import { normalize } from './normalize.ts';
@@ -74,7 +75,22 @@ export function typedKeywords(keywords: Keyword[], input: string): string {
 }
 
 async function toNavi(text: string, deps: PipelineDeps): Promise<ToNaviResult> {
+  const started = Date.now();
   const input = normalize(text);
+  const result = await answered(input, deps);
+  // A draft is not built on, nor an answer the dictionary could not check. One with no word in it
+  // is: the thing left out is all the input says.
+  if (result.status !== 'validated' && (rank(result) > 0 || result.status === 'validation_unavailable')) return result;
+  try {
+    const { generate, model } = deps;
+    return (await describeGaps({ input, result, started, generate, model, check: async (o) => (await checkNavi(o, deps)).validation })) ?? result;
+  } catch (error) {
+    if (!(error instanceof LlmError) || error.kind === 'auth') throw error;
+    return result;
+  }
+}
+
+async function answered(input: string, deps: PipelineDeps): Promise<ToNaviResult> {
   const keywords = await findKeywords(input, deps);
   // Na'vi words are looked for among the keywords only, since words of other languages can be
   // spelled like Na'vi ones (Spanish `mi`, German `wo`).

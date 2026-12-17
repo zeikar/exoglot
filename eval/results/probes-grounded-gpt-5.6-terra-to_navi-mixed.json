@@ -16,7 +16,7 @@
       "output": 0,
       "total": 0,
       "sent": 0,
-      "fromCache": 58
+      "fromCache": 74
     }
   },
   "costAtListPrice": 0,
@@ -200,8 +200,8 @@
       "n": 18,
       "meanPrompt": 3261,
       "maxPrompt": 3430,
-      "meanPerTranslation": 6957,
-      "cachedInput": 88170,
+      "meanPerTranslation": 8153,
+      "cachedInput": 99902,
       "outputLimit": 0
     }
   },
@@ -388,8 +388,8 @@
       "tokens": {
         "prompt": 3216,
         "cachedInput": 5878,
-        "total": 8504,
-        "calls": 4
+        "total": 9082,
+        "calls": 5
       },
       "direction": "to_navi",
       "result": {
@@ -1946,8 +1946,8 @@
       "tokens": {
         "prompt": 3309,
         "cachedInput": 5878,
-        "total": 9513,
-        "calls": 4
+        "total": 10055,
+        "calls": 5
       },
       "direction": "to_navi",
       "result": {
@@ -2403,9 +2403,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3173,
-        "cachedInput": 5878,
-        "total": 8025,
-        "calls": 4
+        "cachedInput": 8811,
+        "total": 13466,
+        "calls": 7
       },
       "direction": "to_navi",
       "result": {
@@ -2598,8 +2598,8 @@
       "tokens": {
         "prompt": 3189,
         "cachedInput": 5878,
-        "total": 7933,
-        "calls": 4
+        "total": 8408,
+        "calls": 5
       },
       "direction": "to_navi",
       "result": {
@@ -2805,9 +2805,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3224,
-        "cachedInput": 5878,
-        "total": 9589,
-        "calls": 4
+        "cachedInput": 8811,
+        "total": 14149,
+        "calls": 7
       },
       "direction": "to_navi",
       "result": {
@@ -2817,7 +2817,11 @@
         "untranslatable": [
           {
             "concept": "microwave",
-            "reason": "No known Na'vi word for a microwave appliance."
+            "reason": "No known Na'vi word for a microwave appliance.",
+            "described": {
+              "navi": "tìsomä syusmung",
+              "literal": "of heat · food tray"
+            }
           }
         ],
         "glossLanguage": "en",
@@ -3049,8 +3053,8 @@
       "tokens": {
         "prompt": 3267,
         "cachedInput": 5878,
-        "total": 8665,
-        "calls": 4
+        "total": 9141,
+        "calls": 5
       },
       "direction": "to_navi",
       "result": {
@@ -3228,8 +3232,8 @@
       "tokens": {
         "prompt": 3222,
         "cachedInput": 5878,
-        "total": 8380,
-        "calls": 4
+        "total": 8867,
+        "calls": 5
       },
       "direction": "to_navi",
       "result": {
@@ -3356,9 +3360,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3200,
-        "cachedInput": 5878,
-        "total": 8369,
-        "calls": 4
+        "cachedInput": 8811,
+        "total": 12705,
+        "calls": 6
       },
       "direction": "to_navi",
       "result": {
@@ -3635,9 +3639,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3172,
-        "cachedInput": 5878,
-        "total": 8050,
-        "calls": 4
+        "cachedInput": 8811,
+        "total": 12678,
+        "calls": 7
       },
       "direction": "to_navi",
       "result": {
@@ -3647,7 +3651,11 @@
         "untranslatable": [
           {
             "concept": "자전거",
-            "reason": "No known Na'vi word for bicycle."
+            "reason": "No known Na'vi word for bicycle.",
+            "described": {
+              "navi": "säkahena mune venuä",
+              "literal": "means of transport · two · of foot"
+            }
           }
         ],
         "glossLanguage": "en",

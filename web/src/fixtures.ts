@@ -159,6 +159,18 @@ const statusWord = (status: NonNullable<CardReading['status']>, root: string, gl
 export const warnUnconfirmed = statusWord('unconfirmed', 'tsyorina', 'flower (unconfirmed)', 'is marked unconfirmed in the dictionary');
 export const warnLoan = statusWord('loan', 'kunsìp', 'gunship', 'is a loanword');
 export const warnName = statusWord('name', 'Minsu', '민수', 'is not in the dictionary');
+// A thing Na'vi has no word for, and how it could be said with words it has.
+export const describedGap: ToNaviResult = {
+  direction: 'to_navi',
+  caseCheck: 'unchecked',
+  status: 'validated',
+  glossLanguage: 'en',
+  errors: [],
+  warnings: [],
+  breakdown: [word(0, 'Kxamakx.', reading({ root: 'kxamakx', pos: 'v:in', gloss: 'break' }))],
+  sentence: 'Kxamakx.',
+  untranslatable: [{ concept: 'fan', reason: "No known Na'vi word for fan.", described: { navi: "txawnulsrung a 'ärìp yat", literal: 'machine · that · move · air' } }, { concept: 'radio', reason: 'No word.' }],
+};
 export const warnUnofficial = statusWord('unofficial', 'teswan', 'test word', 'is not an official word');
 
 // Real: "나는 형을 정말 사랑해." ko to navi: validated, English glosses, and a reported gap.

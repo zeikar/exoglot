@@ -43,6 +43,7 @@ function fake(sentence: string, tokens: Token[] = [], untranslatable: Translatio
   const calls: GenerateRequest<unknown>[] = [];
   const keywordCalls: GenerateRequest<unknown>[] = [];
   const generate: Generate = async (request) => {
+    if (request.schemaName === 'plan') return { output: request.schema.parse({ parts: [] }), model: request.model, usage };
     (request.schemaName === 'keywords' ? keywordCalls : calls).push(request);
     const output = request.schemaName === 'keywords' ? { keywords, names: [] } : { sentence, tokens, untranslatable };
     return { output: request.schema.parse(output), model: request.model, usage };
@@ -213,6 +214,7 @@ describe('sending a failed answer back', () => {
         return { output: request.schema.parse({ keywords: gapWords, names }), model: request.model, usage };
       }
       if (request.schemaName === 'keywords') return { output: request.schema.parse({ keywords: ['see'] }), model: request.model, usage };
+      if (request.schemaName === 'plan') return { output: request.schema.parse({ parts: [] }), model: request.model, usage };
       calls.push(request);
       const next = answers[calls.length - 1];
       if (!next) throw new Error('one call too many');

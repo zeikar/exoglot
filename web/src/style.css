@@ -993,6 +993,9 @@ mark.as-written {
   color: var(--clay);
   font-weight: 650;
 }
+.gap-described {
+  color: var(--text);
+}
 .gap-reason {
   color: var(--text-2);
   font-size: 0.9375rem;

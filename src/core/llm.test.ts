@@ -172,4 +172,38 @@ describe('generate', () => {
     expect(await kindOf(generate({ ...request, timeoutMs: 20 }))).toBe('timeout');
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
+
+  it('types a body cut off or not JSON as a provider error', async () => {
+    fetchMock.mockResolvedValue(
+      new Response(new ReadableStream({ start: (body) => (body.enqueue(new TextEncoder().encode('{"id":')), body.error(new TypeError('terminated'))) }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      }),
+    );
+    expect(await kindOf(generate(request))).toBe('provider');
+    fetchMock.mockResolvedValue(new Response('{"id": ', { status: 200, headers: { 'content-type': 'application/json' } }));
+    expect(await kindOf(generate(request))).toBe('provider');
+    fetchMock.mockResolvedValue(json(respond({ output: {} })));
+    expect(await kindOf(generate(request))).toBe('provider');
+  });
+
+  it('lets a fault in building the request through as it is, before anything is sent', async () => {
+    const broken = { ...request, schema: { ...translationSchema, _def: null } as unknown as typeof translationSchema };
+    const error = await generate(broken).catch((e: unknown) => e);
+    expect(error).not.toBeInstanceOf(LlmError);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('times out at the deadline when the headers come and the body does not', async () => {
+    fetchMock.mockImplementation(
+      async (_, init) =>
+        new Response(new ReadableStream({ start: (body) => init!.signal!.addEventListener('abort', () => body.error(new DOMException('aborted', 'AbortError'))) }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        }),
+    );
+    const started = Date.now();
+    expect(await kindOf(generate({ ...request, timeoutMs: 50 }))).toBe('timeout');
+    expect(Date.now() - started).toBeLessThan(2_000);
+  });
 });

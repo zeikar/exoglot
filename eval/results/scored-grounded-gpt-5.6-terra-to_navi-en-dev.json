@@ -16,7 +16,7 @@
       "output": 0,
       "total": 0,
       "sent": 0,
-      "fromCache": 404
+      "fromCache": 408
     }
   },
   "costAtListPrice": 0,
@@ -177,7 +177,7 @@
       "n": 116,
       "meanPrompt": 3329,
       "maxPrompt": 3630,
-      "meanPerTranslation": 6208,
+      "meanPerTranslation": 6226,
       "cachedInput": 487874,
       "outputLimit": 0
     }
@@ -15010,8 +15010,8 @@
       "tokens": {
         "prompt": 3314,
         "cachedInput": 5878,
-        "total": 9316,
-        "calls": 4
+        "total": 9918,
+        "calls": 5
       },
       "direction": "to_navi",
       "result": {
@@ -16436,8 +16436,8 @@
       "tokens": {
         "prompt": 3260,
         "cachedInput": 5878,
-        "total": 10668,
-        "calls": 4
+        "total": 11152,
+        "calls": 5
       },
       "direction": "to_navi",
       "result": {
@@ -30229,8 +30229,8 @@
       "tokens": {
         "prompt": 3271,
         "cachedInput": 2939,
-        "total": 4817,
-        "calls": 3
+        "total": 5291,
+        "calls": 4
       },
       "direction": "to_navi",
       "result": {
@@ -31366,8 +31366,8 @@
       "tokens": {
         "prompt": 3400,
         "cachedInput": 5878,
-        "total": 9298,
-        "calls": 4
+        "total": 9823,
+        "calls": 5
       },
       "direction": "to_navi",
       "result": {

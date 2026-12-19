@@ -10,16 +10,16 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 17694,
-      "cachedInput": 89772,
-      "cacheWrite": 2987,
-      "output": 14506,
-      "total": 124959,
-      "sent": 41,
-      "fromCache": 28
+      "uncachedInput": 5763,
+      "cachedInput": 5974,
+      "cacheWrite": 0,
+      "output": 1782,
+      "total": 13519,
+      "sent": 12,
+      "fromCache": 53
     }
   },
-  "costAtListPrice": 0.2348819,
+  "costAtListPrice": 0.034104800000000005,
   "metrics": {
     "ko": {
       "n": 14,
@@ -197,8 +197,8 @@
       "n": 18,
       "meanPrompt": 3318,
       "maxPrompt": 3484,
-      "meanPerTranslation": 7575,
-      "cachedInput": 89772,
+      "meanPerTranslation": 7000,
+      "cachedInput": 86785,
       "outputLimit": 0
     }
   },
@@ -1985,8 +1985,8 @@
       "tokens": {
         "prompt": 3274,
         "cachedInput": 5986,
-        "total": 13053,
-        "calls": 7
+        "total": 8724,
+        "calls": 5
       },
       "direction": "to_navi",
       "result": {
@@ -1996,11 +1996,7 @@
         "untranslatable": [
           {
             "concept": "password",
-            "reason": "No known Na'vi word was provided or is certain for this concept.",
-            "described": {
-              "navi": "lì'u a piak si",
-              "literal": "word · that · open"
-            }
+            "reason": "No known Na'vi word was provided or is certain for this concept."
           }
         ],
         "glossLanguage": "en",
@@ -2200,7 +2196,7 @@
       "tokens": {
         "prompt": 3227,
         "cachedInput": 5986,
-        "total": 8947,
+        "total": 8762,
         "calls": 5
       },
       "direction": "to_navi",
@@ -2349,7 +2345,7 @@
       "tokens": {
         "prompt": 3243,
         "cachedInput": 5986,
-        "total": 8562,
+        "total": 8651,
         "calls": 5
       },
       "direction": "to_navi",
@@ -2557,7 +2553,7 @@
       "tokens": {
         "prompt": 3238,
         "cachedInput": 5986,
-        "total": 10003,
+        "total": 9747,
         "calls": 5
       },
       "direction": "to_navi",
@@ -2744,8 +2740,8 @@
       "tokens": {
         "prompt": 3321,
         "cachedInput": 8973,
-        "total": 14956,
-        "calls": 8
+        "total": 13405,
+        "calls": 7
       },
       "direction": "to_navi",
       "result": {
@@ -2757,8 +2753,8 @@
             "concept": "elevator",
             "reason": "No known Na'vi word.",
             "described": {
-              "navi": "sähena a fäkä",
-              "literal": "container · that · go up"
+              "navi": "txawnulsrung a kxeltek sutet",
+              "literal": "machine · that · pick up · person (plural)"
             }
           },
           {
@@ -2870,7 +2866,7 @@
       "tokens": {
         "prompt": 3276,
         "cachedInput": 5986,
-        "total": 9121,
+        "total": 9158,
         "calls": 5
       },
       "direction": "to_navi",
@@ -3006,9 +3002,9 @@
       "failure": null,
       "tokens": {
         "prompt": 3254,
-        "cachedInput": 8973,
-        "total": 12925,
-        "calls": 6
+        "cachedInput": 5986,
+        "total": 8797,
+        "calls": 5
       },
       "direction": "to_navi",
       "result": {
@@ -3291,7 +3287,7 @@
       "tokens": {
         "prompt": 3287,
         "cachedInput": 8973,
-        "total": 13075,
+        "total": 13047,
         "calls": 7
       },
       "direction": "to_navi",
@@ -3302,11 +3298,7 @@
         "untranslatable": [
           {
             "concept": "bicycle",
-            "reason": "No known Na'vi word for bicycle.",
-            "described": {
-              "navi": "säkahena mune venuä",
-              "literal": "means of transport · two · of foot"
-            }
+            "reason": "No known Na'vi word for bicycle."
           }
         ],
         "glossLanguage": "en",

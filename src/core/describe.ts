@@ -22,9 +22,9 @@ export const PLAN_PREFIX = `You help translate into Na'vi, a language with a sma
 
 For each part, give
 - \`part\`: the part's number in the list;
-- \`thing\`: whether it is a thing that is made or found (an object, a tool, a machine, a vehicle, a building, a food or drink, a material, a message or a document), as opposed to an action, a state, an event, a clause, a name or a number;
+- \`thing\`: whether it is a thing that is made or found (an object, a tool, a machine, a vehicle, a building, a food or drink, a material, a message or a document), a kind of person by the work or role they have (a doctor, a pilot, a linguist), or a kind of place by what is done there (a school, a hospital, a bank), as opposed to an action, a state, an event, a clause, a name, a number, or a rule or practice of a society (a tax, a law, an election);
 - \`english\`: the usual English names of the very thing, the most usual first: no broader word (not message for an email, nor vehicle for a car);
-- \`description\`: the shortest English description that would let a reader who does not see the text recognise the very thing: a general noun (machine, box, tool, vehicle, drink, house, message) with what sets it apart from others of its kind, in about two to six plain words. Use words for things in nature, the body, the home, making, moving, heat, cold, water, light and metal; not electricity, engines, pedals or other modern ones;
+- \`description\`: the shortest English description that would let a reader who does not see the text recognise the very thing: a general noun (machine, box, tool, vehicle, drink, house, message, person, place) with what sets it apart from others of its kind, in about two to six plain words; a person by what they do (person who heals teeth), a place by what is done there (house of healing). Use words for things in nature, the body, the home, making, moving, heat, cold, water, light and metal; not electricity, engines, pedals or other modern ones;
 - \`words\`: the English dictionary words the description needs, with one or two plain synonyms of each, one single word per item.
 
 Leave the description and the words empty where no short description would identify the thing, and for anything that is not a thing.`;
@@ -42,9 +42,9 @@ const phrasesSchema = z.object({
 
 // The reader is not told what the description is meant to say, which the writer, who saw the text,
 // could fill in: it reads the words itself.
-export const GUESS_PREFIX = `Someone whose language has no modern words describes a thing from modern everyday life with the words it has. You get, word by word in order, what the dictionary gives for each word of the description and for its endings, and not the words themselves.
+export const GUESS_PREFIX = `Someone whose language has no modern words describes a thing, a kind of person or a place from modern everyday life with the words it has. You get, word by word in order, what the dictionary gives for each word of the description and for its endings, and not the words themselves.
 - \`reading\`: what the words name, as a short English noun phrase in those very meanings and no others; leave out what an ending says only of the noun's place in a sentence (subject, object, to, for). A number counts the noun beside it. A word in the genitive is the possessor, what the other word belongs to or is of: tsmukanä tsko is the brother's bow, never the bow's brother.
-- \`thing\`: the one thing it most likely is, in one or two English words. Leave it empty if it could as well be many other things.`;
+- \`thing\`: the one thing, kind of person or place it most likely is, in one or two English words. Leave it empty if it could as well be many other things.`;
 
 const guessSchema = z.object({ reading: z.string(), thing: z.string() });
 
@@ -159,8 +159,12 @@ function glosses(validation: Validation | null): { text: string[]; shown: string
 }
 
 // A word's first sense, with what its number and a genitive make of it.
+// The first sense, without what parentheses add: a comma inside them (thing (object, fact)) does not
+// end the sense.
+export const firstSense = (gloss: string) => gloss.replace(/\s*\([^)]*\)/g, '').split(/[,;]/)[0]!.trim();
+
 function word(p: Parse): string {
-  const sense = p.gloss.split(/[,;]/)[0]!.replace(/\s*\([^)]*\)/g, '').trim();
+  const sense = firstSense(p.gloss);
   const counted = p.number === 'dual' ? `two ${sense}` : p.number === 'trial' ? `three ${sense}` : p.number === 'plural' ? `${sense} (plural)` : sense;
   return p.case === 'genitive' ? `of ${counted}` : counted;
 }

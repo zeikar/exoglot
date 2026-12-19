@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DESCRIBE_BUDGET_MS, PIPELINE_DEADLINE_MS } from '../config.ts';
 import { GAP_PREFIX } from '../lang/keywords.ts';
 import type { Morphology, Parse, Unit } from '../morphology/types.ts';
-import { GUESS_PREFIX, PLAN_PREFIX } from './describe.ts';
+import { firstSense, GUESS_PREFIX, PLAN_PREFIX } from './describe.ts';
 import { LlmError, type Generate, type GenerateRequest } from './llm.ts';
 import { translate } from './pipeline.ts';
 import type { Translation } from './schema.ts';
@@ -99,6 +99,16 @@ function model(
 }
 
 afterEach(() => vi.restoreAllMocks());
+
+describe('firstSense', () => {
+  it.each([
+    ['thing (object, fact, abstraction)', 'thing'],
+    ['wild, natural (something in its original state)', 'wild'],
+    ['home; house', 'home'],
+  ])('reads %s as %s', (gloss, sense) => {
+    expect(firstSense(gloss)).toBe(sense);
+  });
+});
 
 describe("a thing with no Na'vi word", () => {
   it('is read from every exact reading of a word, not only the one the writer claimed, with a genitive told as the possessor', async () => {

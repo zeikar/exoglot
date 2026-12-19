@@ -10,16 +10,16 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 146352,
-      "cachedInput": 502824,
+      "uncachedInput": 1622,
+      "cachedInput": 0,
       "cacheWrite": 0,
-      "output": 107330,
-      "total": 756506,
-      "sent": 263,
-      "fromCache": 150
+      "output": 127,
+      "total": 1749,
+      "sent": 3,
+      "fromCache": 410
     }
   },
-  "costAtListPrice": 1.6812288,
+  "costAtListPrice": 0.004768,
   "metrics": {
     "dev": {
       "n": 116,
@@ -179,7 +179,7 @@
       "n": 116,
       "meanPrompt": 3377,
       "maxPrompt": 3638,
-      "meanPerTranslation": 6336,
+      "meanPerTranslation": 6337,
       "cachedInput": 502824,
       "outputLimit": 0
     }
@@ -16094,7 +16094,7 @@
       "tokens": {
         "prompt": 3314,
         "cachedInput": 5986,
-        "total": 11525,
+        "total": 11604,
         "calls": 5
       },
       "direction": "to_navi",
@@ -22335,7 +22335,7 @@
       "tokens": {
         "prompt": 3356,
         "cachedInput": 5986,
-        "total": 10971,
+        "total": 11007,
         "calls": 5
       },
       "direction": "to_navi",
@@ -30081,7 +30081,7 @@
       "tokens": {
         "prompt": 3268,
         "cachedInput": 5986,
-        "total": 9415,
+        "total": 9470,
         "calls": 5
       },
       "direction": "to_navi",

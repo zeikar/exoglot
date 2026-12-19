@@ -10,16 +10,16 @@
   "stop": null,
   "usage": {
     "gpt-5.6-terra": {
-      "uncachedInput": 47335,
-      "cachedInput": 173594,
+      "uncachedInput": 0,
+      "cachedInput": 0,
       "cacheWrite": 0,
-      "output": 33116,
-      "total": 254045,
-      "sent": 86,
-      "fromCache": 53
+      "output": 0,
+      "total": 0,
+      "sent": 0,
+      "fromCache": 139
     }
   },
-  "costAtListPrice": 0.5267808,
+  "costAtListPrice": 0,
   "metrics": {
     "heldout": {
       "n": 28,

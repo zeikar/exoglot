@@ -19,7 +19,7 @@
 
 - **Any language into Na'vi.** Just write; there is no input language to choose.
 - **Na'vi into 8 languages.** English, Korean, Spanish, French, German, Portuguese, Japanese or Chinese.
-- **Every Na'vi word checked.** A language model writes the translation from a dictionary-grounded prompt, then a validator checks each word, and the sentence's case marking where it can, against [Reykunyu](https://reykunyu.lu).
+- **Every Na'vi word checked.** A language model writes the translation from a dictionary-grounded prompt, then a validator checks each word, the sentence's case marking where it can, and the `a` of an adjective on a noun, against [Reykunyu](https://reykunyu.lu).
 - **Word by word.** Each word is broken down into its root, prefixes, infixes and suffixes, with their meanings.
 - **Text-to-speech.** A sentence whose words all have a pronunciation gets its IPA and can be played aloud in a synthetic voice (see [Pronunciation](#pronunciation)).
 
@@ -44,7 +44,7 @@ Exoglot is an unofficial fan project. It is not affiliated with, endorsed by or 
 Every Na'vi sentence is analyzed by Reykunyu in the Forest dialect, and the validator (`src/validate/`) reads that analysis. Reykunyu decides the units: a si-verb (`kaltxì si`) or a multi-word entry is checked as one unit, and standalone punctuation is skipped.
 
 <details>
-<summary><b>The word rules and the case rule in full</b></summary>
+<summary><b>The word rules, the case rule and the attributive rule in full</b></summary>
 
 Word rules:
 
@@ -61,12 +61,14 @@ Case rule, for simple clauses only, over the parses the word rules admitted (the
 
 Case outcomes: `passed` and `failed` are given only on that evidence; everything else is `unchecked`. The shapes not judged: no verb or more than one; a modal, `si` alone or a verb of unknown type; a causative or reflexive; a verb-derived word; a dropped subject or object (`ngati kameie`); a transitive clause with an adposition, `ma` or a conjunction, or with more or fewer than two core arguments; an intransitive clause with no noun or pronoun; any word with no admitted parse or whose claim doesn't match; claimed words that don't spell the sentence; and any word whose admitted parses disagree on part of speech, case, verb type, derivation or a causative or reflexive infix (`kur` as "lie" or as `kxu` with `-ay` and `-r`), since no reading is picked just because it would pass.
 
+Attributive rule, over the same parses. An adjective beside a noun takes `a` on the side facing it (`lora utral`, `utral alor`), so a bare one beside a noun is an `attributive` error, and the message gives both forms to choose from. A bare adjective is left alone where it can be what `lu` (or `slu`) says something is: in a clause with a copula and at most one unmarked noun or pronoun, two joined by `-sì` counting as one (`utral lu lor`, `utral lor lu`). Clauses end at punctuation, a conjunction (`fwa` among them), `san`/`sìk` and a relative `a`. Never flagged bare: adjectives made with `le-` or `kel-`, before or after the noun (`lì'fya leNa'vi`), `kea`, adjectives that start or end in `a` (the analyzer reads their `a`-forms, `aapxa`, only as misspellings), and adverbs made with `nì-` even when claimed as their adjective. An `a` written apart between any adjective and a noun (`lor a utral`, `leNa'vi a lì'fya`) is an error too, as Reykunyu reads it as the `a` of a relative clause, unless the copula comes right before the adjective (`lu lor a tute`, the person who is beautiful), or an adjective that may stand bare follows a noun (`lì'fya leNa'vi a tutel plltxe`, the Na'vi language, which people speak). Participles and pronouns are not looked at; nor is a clause with a copula and one subject, so *oeru lu lor tsko* (I have a beautiful bow) passes.
+
 </details>
 
 The response status:
 
 - `validated`: every word has an exact Forest parse, a name written by its sound excepted (it has a `name` warning), and nothing failed. That means the words were verified, not the meaning; case agreement is reported separately in `caseCheck` (`passed`, `failed` or `unchecked`).
-- `unvalidated`: checked, with errors attached. A sentence is shown as the translation only if every word has an exact Forest parse; otherwise it is a marked draft. A sentence whose words are all verified but whose case marking fails is still shown, with the error marked.
+- `unvalidated`: checked, with errors attached. A sentence is shown as the translation only if every word has an exact Forest parse; otherwise it is a marked draft. A sentence whose words are all verified but whose case marking or attributive `a` fails is still shown, with the error marked.
 - `validation_unavailable`: Reykunyu could not be reached, or its answer could not be read, so nothing was checked.
 
 A Na'vi input whose words all lack an exact parse comes back as written, with its errors and hints and no model call.

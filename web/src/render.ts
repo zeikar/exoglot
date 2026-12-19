@@ -123,6 +123,7 @@ const ISSUE_LABEL: Record<ResultIssue['code'], string> = {
   claim_mismatch: "Doesn't match the intended word",
   structure: "Words don't line up",
   case_agreement: 'Case marking',
+  attributive: 'Adjective without a',
   no_words: 'No words',
   unconfirmed: 'Unconfirmed word',
   loan: 'Loanword',
@@ -192,6 +193,12 @@ function caseChip(result: TranslateResult) {
       return chip('neutral', 'dash', 'Case marking not checked for this sentence shape', { 'data-case': 'unchecked' });
   }
 }
+
+// Shown only when it fails: most sentences have no adjective beside a noun to check.
+const hasAttributiveError = (result: TranslateResult) => result.errors.some((e) => e.code === 'attributive');
+const attributiveChip = (result: TranslateResult) =>
+  hasAttributiveError(result) ? chip('bad', 'cross', 'Adjective without a', { 'data-attributive': 'failed' }) : null;
+const attributiveAnnouncement = (result: TranslateResult) => (hasAttributiveError(result) ? ' Adjective without a.' : '');
 
 // These messages only restate the word and the label, so the word stands in for them.
 const SAYS_ONLY_THE_WORD = new Set<ResultIssue['code']>(['unknown_word', 'corrected_form', 'dialect']);
@@ -341,7 +348,8 @@ function renderToNavi(result: Extract<TranslateResult, { direction: 'to_navi' }>
   }
   const failing = new Set(result.errors.flatMap((e) => (e.unit === null ? [] : [e.unit])));
   // A sentence means every word has an exact parse; it is still unverified when a word doesn't
-  // match the reading the model claimed for it. A case error alone leaves the words verified.
+  // match the reading the model claimed for it. A case or attributive error alone leaves the words
+  // verified.
   const wordsVerified = !result.errors.some((e) => WORD_FAILURES.has(e.code));
   // A name is no dictionary word, so nothing verified it.
   const named = result.warnings.some((w) => w.code === 'name');
@@ -357,12 +365,13 @@ function renderToNavi(result: Extract<TranslateResult, { direction: 'to_navi' }>
           ? chip('ok', 'check', verified, { 'data-status': result.status })
           : chip('bad', 'cross', 'Not verified', { 'data-status': result.status }),
         caseChip(result),
+        attributiveChip(result),
       ),
       h('p', { class: 'verdict-note' }, sentenceStatusNote('to_navi', named)),
       issueList(result.errors, cards, 'What failed'),
       warningList(result.warnings, cards),
     ],
-    announce: `${wordsVerified ? verified : 'Not verified'}. ${caseAnnouncement(result.caseCheck)}`,
+    announce: `${wordsVerified ? verified : 'Not verified'}. ${caseAnnouncement(result.caseCheck)}${attributiveAnnouncement(result)}`,
   };
 }
 
@@ -425,6 +434,7 @@ function renderFromNavi(result: Extract<TranslateResult, { direction: 'from_navi
           ? chip('ok', 'check', 'Words verified', { 'data-status': result.status })
           : chip('bad', 'cross', 'Not all words verified', { 'data-status': result.status }),
         caseChip(result),
+        attributiveChip(result),
       ),
       h('p', { class: 'verdict-note' }, sentenceStatusNote('from_navi')),
       result.unverifiedInput.length > 0
@@ -433,7 +443,7 @@ function renderFromNavi(result: Extract<TranslateResult, { direction: 'from_navi
       issueList(others, cards, 'What failed'),
       warningList(result.warnings, cards),
     ],
-    announce: `${wordsVerified ? 'Words verified' : 'Not all words verified'}. ${caseAnnouncement(result.caseCheck)}`,
+    announce: `${wordsVerified ? 'Words verified' : 'Not all words verified'}. ${caseAnnouncement(result.caseCheck)}${attributiveAnnouncement(result)}`,
   };
 }
 
@@ -467,7 +477,8 @@ function listen(cards: WordCard[]) {
   );
 }
 
-// Errors about a word itself, as opposed to the sentence's case marking or a lost placeholder.
+// Errors about a word itself, as opposed to the sentence's case marking, an adjective's a or a lost
+// placeholder.
 const WORD_FAILURES = new Set<ResultIssue['code']>(['unknown_word', 'corrected_form', 'dialect', 'claim_mismatch', 'structure']);
 
 const caseAnnouncement = (c: TranslateResult['caseCheck']) =>

@@ -54,7 +54,7 @@ const RULES = `You translate between Na'vi, the language of the Na'vi in Avatar,
 - Lenition: px, tx, kx become p, t, k; p, t, k become f, s, h; ts becomes s; a leading ' drops. It follows ay+, me+, pxe+, pe+, fay+, tsay+ and the adpositions marked +.
 
 # Adjectives and adverbs
-- An adjective on a noun takes a on the side facing the noun: lora utral or utral alor, a beautiful tree. With lu it takes none: utral lu lor.
+- An adjective on a noun takes a on the side facing the noun: lora utral or utral alor, a beautiful tree. The a is written on the adjective, never on the noun and never standing apart (not lor autral, not lor a utral). Only an adjective that is itself what lu says goes without: utral lu lor. On a noun after lu it still takes a: Na'vi lu lì'fya alor.
 - le- makes adjectives (leNa'vi), nì- adverbs (nìtxan very, much).
 
 # Verbs

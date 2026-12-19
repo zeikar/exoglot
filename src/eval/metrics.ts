@@ -101,7 +101,7 @@ export interface ToNaviMetrics {
   n: number;
   failed: number;
   drafts: number;
-  // Status `validated`: every word and the case marking checked, no error.
+  // Status `validated`: every word, the case marking and adjectives' a checked, no error.
   validated: Count;
   // Rows with at least one error of each code, the failure categories; `call_failed` for a
   // failed call.

@@ -262,8 +262,8 @@ function findings({ units, errors }: Validation): string[] {
     const readings = new Set(
       parses.map((p) => `${p.corrected ?? tokens.join(' ')} = ${[p.lemma, ...p.morphemes.map(affixLabel)].join(' ')} (${p.pos}, ${p.gloss})`),
     );
-    // A case error is about the word's role, not its reading.
-    const listed = e.code !== 'case_agreement' && readings.size > 0 ? `. Readings: ${[...readings].join('; ')}` : '';
+    // A case or attributive error is about the word's role, not its reading.
+    const listed = e.code !== 'case_agreement' && e.code !== 'attributive' && readings.size > 0 ? `. Readings: ${[...readings].join('; ')}` : '';
     const forest = e.code === 'dialect' && e.hint ? `. Forest spelling: ${e.hint}` : '';
     return `In "${tokens.join(' ')}": ${e.message}${forest}${listed}`;
   });

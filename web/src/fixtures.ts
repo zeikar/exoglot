@@ -86,6 +86,25 @@ export const caseFailed: ToNaviResult = {
   ],
 };
 
+// Made up: every word verified, an adjective without its a.
+const attributiveError = { code: 'attributive' as const, message: 'the adjective "lor" stands beside the noun "utral" without a' };
+export const attributiveFailed: ToNaviResult = {
+  direction: 'to_navi',
+  caseCheck: 'unchecked',
+  warnings: [],
+  untranslatable: [],
+  glossLanguage: 'en',
+  status: 'unvalidated',
+  sentence: 'Oel tse\'a lor utral.',
+  errors: [{ ...attributiveError, unit: 2 }],
+  breakdown: [
+    oel,
+    word(1, "tse'a", reading({ root: "tse'a", pos: 'v:tr', gloss: 'see' })),
+    word(2, 'lor', reading({ root: 'lor', pos: 'adj', gloss: 'beautiful' }), { errors: [attributiveError] }),
+    word(3, 'utral.', reading({ root: 'utral', pos: 'n', gloss: 'tree', case: 'subjective' })),
+  ],
+};
+
 // Real: "I forgot my password again." en to navi, a draft with an invented word and a gap.
 export const draftUnknown: ToNaviResult = {
   direction: 'to_navi',

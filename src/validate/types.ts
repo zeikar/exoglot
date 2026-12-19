@@ -6,6 +6,7 @@ export type IssueCode =
   | 'claim_mismatch'
   | 'structure'
   | 'case_agreement'
+  | 'attributive'
   | 'dialect'
   | 'no_words'
   | 'unconfirmed'
@@ -36,7 +37,7 @@ export type CaseOutcome = 'passed' | 'failed' | 'unchecked';
 
 export interface Validation {
   units: Unit[];
-  // Per unit: the parses the case rule and the breakdown may read, and nothing else.
+  // Per unit: the parses the case and attributive rules and the breakdown may read, and nothing else.
   admissible: Parse[][];
   errors: Issue[];
   warnings: Issue[];

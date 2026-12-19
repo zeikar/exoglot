@@ -58,6 +58,14 @@ describe('a sentence in the result slot', () => {
     expect(announced).toBe('Words verified. Case marking failed.');
   });
 
+  it('names an adjective without its a in the checks and the announcement', () => {
+    const announced = showResult(fx.attributiveFailed);
+    expect(text(targets.result.querySelector('[data-status]'))).toBe('Words verified');
+    expect(text(targets.result.querySelector('[data-attributive]'))).toBe('Adjective without a');
+    expect(text(targets.result.querySelector('.issues [data-code="attributive"]'))).toContain('Adjective without a');
+    expect(announced).toBe('Words verified. Case marking not checked. Adjective without a.');
+  });
+
   it('says not verified when a word is not the one the model claimed', () => {
     const announced = showResult(fx.claimMismatch);
     expect(seen(slot())).toBe('Oel ngati kameie.');

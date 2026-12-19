@@ -142,7 +142,8 @@ export async function describeGaps(d: DescribeInput): Promise<ToNaviResult | nul
 // and not only the one the writer claimed, with the phrase as shown; null if the phrase did not pass
 // the check, or has a proper noun in it.
 function glosses(validation: Validation | null): { text: string[]; shown: string; literal: string } | null {
-  // The case rule is not asked of a phrase that stands outside a sentence.
+  // The case rule is not asked of a phrase that stands outside a sentence; an adjective on a noun
+  // needs its a there as anywhere.
   if (!validation || validation.errors.some((e) => e.code !== 'case_agreement')) return null;
   const units = validation.units.flatMap((u, i) => (u.kind === 'word' ? [{ u, exact: u.parses.filter((p) => p.exact), claimed: validation.admissible[i]![0]! }] : []));
   // A proper noun says nothing of what the thing is.

@@ -52,15 +52,15 @@
         "of": 46
       },
       "verdicts": {
-        "same": 103,
-        "partial": 5,
-        "different": 2,
-        "unresolved": 6,
+        "same": 105,
+        "partial": 3,
+        "different": 1,
+        "unresolved": 7,
         "withheld": 0
       },
       "unresolvedBy": {
         "preCheck": 1,
-        "judge": 5
+        "judge": 6
       },
       "gaps": {
         "expected": 0,
@@ -97,15 +97,15 @@
         "of": 46
       },
       "verdicts": {
-        "same": 103,
-        "partial": 5,
-        "different": 2,
-        "unresolved": 6,
+        "same": 105,
+        "partial": 3,
+        "different": 1,
+        "unresolved": 7,
         "withheld": 0
       },
       "unresolvedBy": {
         "preCheck": 1,
-        "judge": 5
+        "judge": 6
       },
       "gaps": {
         "expected": 0,
@@ -144,9 +144,9 @@
         },
         "verdicts": {
           "same": 52,
-          "partial": 1,
+          "partial": 0,
           "different": 0,
-          "unresolved": 2,
+          "unresolved": 3,
           "withheld": 0
         },
         "falseFlags": {
@@ -161,9 +161,9 @@
           "of": 61
         },
         "verdicts": {
-          "same": 51,
-          "partial": 4,
-          "different": 2,
+          "same": 53,
+          "partial": 3,
+          "different": 1,
           "unresolved": 4,
           "withheld": 0
         },
@@ -202,8 +202,8 @@
     },
     "judge": {
       "n": 115,
-      "meanMs": 2684,
-      "maxMs": 9256
+      "meanMs": 2664,
+      "maxMs": 16306
     }
   },
   "records": [
@@ -441,12 +441,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "partial",
-        "reason": "It says that you have six children and that I know only five children, but it does not explicitly state that the five are among your children.",
+        "verdict": "same",
+        "reason": "It says that six children are yours, but I know only five children.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3836
+          "ms": 3053
         }
       },
       "grounding": {
@@ -777,11 +777,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that you are a part belonging to the Na’vi.",
+        "reason": "It states that you are a part possessed by the Na’vi, i.e. part of the Na’vi.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1542
+          "ms": 2054
         }
       },
       "grounding": {
@@ -945,12 +945,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "same",
-        "reason": "The sentence states that that yerik is standing on a high ledge.",
+        "verdict": "unresolved",
+        "reason": "sìn yields the reference meaning, but the grammatically possible plural noun tìn yields a different reading.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 4506
+          "ms": 2014
         }
       },
       "grounding": {
@@ -1177,11 +1177,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence tells singular you to put your bow onto that ledge and come here; the alternative “activity” reading does not fit the placement construction.",
+        "reason": "The sentence commands placing your bow on that ledge and then coming here; the alternative readings do not form a fitting grammatical construction.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3379
+          "ms": 5122
         }
       },
       "grounding": {
@@ -1355,11 +1355,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It asks how good her Na’vi language is; the alternative plural abstract-noun reading is not compatible with the predicate structure.",
+        "reason": "The sentence asks how good her Na’vi language is; only the adjective reading of sìltsan fits the copular predicate.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1928
+          "ms": 2032
         }
       },
       "grounding": {
@@ -1660,11 +1660,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence asks how that Sky Person’s Na’vi language is, matching the reference.",
+        "reason": "It asks how that Sky Person’s Na’vi language is, with the Sky Person marked as singular possessor.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2096
+          "ms": 2135
         }
       },
       "grounding": {
@@ -1898,11 +1898,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that I am so-so.",
+        "reason": "The sentence says “I am so-so,” with oe as subject, lu as copula, and kesran as predicate adjective.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1888
+          "ms": 1864
         }
       },
       "grounding": {
@@ -2132,11 +2132,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "unresolved",
-        "reason": "The adjective reading gives “How good are they when they cook teylu?”, but the grammatically possible plural noun reading means goodnesses rather than good.",
+        "reason": "The adjective reading gives “How good are they when they cook teylu?”, but the alternative plural noun reading means goodness rather than good.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 7000
+          "ms": 8858
         }
       },
       "grounding": {
@@ -2290,11 +2290,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It asks how fast your brother runs, with nga as the possessor and tsmukan as the runner.",
+        "reason": "It asks how quickly your brother runs; both listed readings of nìwin express “fast/quickly.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2092
+          "ms": 2848
         }
       },
       "grounding": {
@@ -2580,11 +2580,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that he runs on an extraordinary level and is faster than every other person.",
+        "reason": "It says that he runs at an extraordinary level and is fast compared with every other person.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1941
+          "ms": 3674
         }
       },
       "grounding": {
@@ -2888,11 +2888,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says that when you intentionally meet that celebrity, you must remember to behave formally politely, addressing a child.",
+        "reason": "It states that when you meet that famous person, you must behave formally politely, addressing a child.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1962
+          "ms": 2216
         }
       },
       "grounding": {
@@ -3152,11 +3152,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says that, regarding the university’s students/learners, uniformity has value to you and diversity has value to us.",
+        "reason": "The topical university students/learners are contrasted correctly: uniformity is valuable to you and diversity to us.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 5745
+          "ms": 4977
         }
       },
       "grounding": {
@@ -3284,11 +3284,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The noun-like active participle “spitting” is the subject of “is disgusting.”",
+        "reason": "The noun formed from “spit” is the subject of “to be,” modified by “disgusting.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1857
+          "ms": 1954
         }
       },
       "grounding": {
@@ -3489,11 +3489,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states, with negative affect, that sixty-four sick people are in my village.",
+        "reason": "It states, with negative affect, that sixty-four sick people are in my village.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2597
+          "ms": 1879
         }
       },
       "grounding": {
@@ -3610,11 +3610,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Eywa'eveng is the subject, lu means “is,” and lornusrr means “radiant.”",
+        "reason": "It states that Pandora is radiant.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2576
+          "ms": 1716
         }
       },
       "grounding": {
@@ -3797,11 +3797,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that it is not clear why he left, with hum marked past tense.",
+        "reason": "The sentence says that it is not clear why he left, with the leaving marked as past.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2011
+          "ms": 1904
         }
       },
       "grounding": {
@@ -3983,11 +3983,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that I know the answer to why he left.",
+        "reason": "It states that I know the answer to the indirect question of why he left.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1693
+          "ms": 1828
         }
       },
       "grounding": {
@@ -4302,11 +4302,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says that I was saddened because of the discovery concerning why he left.",
+        "reason": "It states that I was sad because of the discovery concerning why he had left.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 4815
+          "ms": 4057
         }
       },
       "grounding": {
@@ -4501,11 +4501,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that this excellent work of yours will not go to waste, with future tense and negation.",
+        "reason": "The only grammatical reading has future kä “go” with ke and the waste idiom, so this excellent work of yours will not go to waste.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1911
+          "ms": 3573
         }
       },
       "grounding": {
@@ -4722,11 +4722,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says that I happily state that this year's harvest was excellent.",
+        "reason": "It says that I gladly say that this year's harvest was excellent.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2039
+          "ms": 1746
         }
       },
       "grounding": {
@@ -4979,11 +4979,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that my father will take revenge against the man who killed the deputy.",
+        "reason": "The grammatical readings give “my father” as the future avenger against the man who killed the deputy.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1794
+          "ms": 16306
         }
       },
       "grounding": {
@@ -5121,11 +5121,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "fra-tute means all people, and new takes freedom as its object.",
+        "reason": "Fra- makes tute mean all people, and they want freedom as the patient.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2215
+          "ms": 2325
         }
       },
       "grounding": {
@@ -5392,11 +5392,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Ramu is negated as very strong, and he surprisingly won the game.",
+        "reason": "Ramu is stated not to be very strong, but he surprisingly won the game.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1860
+          "ms": 2035
         }
       },
       "grounding": {
@@ -5552,11 +5552,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that this project is complete only in part.",
+        "reason": "It states that this project is complete only partially.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1999
+          "ms": 1910
         }
       },
       "grounding": {
@@ -5748,11 +5748,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It asks where the antidote is for his poisonous words, with the words marked as the beneficiary/purpose.",
+        "reason": "It asks where the antidote is, specifying that it is for his poisonous words.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2735
+          "ms": 1940
         }
       },
       "grounding": {
@@ -5906,7 +5906,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1654
+          "ms": 1727
         }
       },
       "grounding": {
@@ -6096,11 +6096,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that a loud sigh came from the classroom's rear, with past tense marked.",
+        "reason": "The sentence describes a loud sigh coming from the rear of the classroom, with past tense marked on “come.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2675
+          "ms": 1873
         }
       },
       "grounding": {
@@ -6390,11 +6390,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Youth is the subject of vanishing and old age the subject of arriving, with both actions modified as happening quickly.",
+        "reason": "It states that youth vanishes quickly and old age arrives quickly.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1947
+          "ms": 1951
         }
       },
       "grounding": {
@@ -6648,7 +6648,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 4092
+          "ms": 5383
         }
       },
       "grounding": {
@@ -6937,11 +6937,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The agentive discipline causatively heals the patientive apathy.",
+        "reason": "Discipline is the transitive agent curing/healing apathy, its patient.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1764
+          "ms": 2302
         }
       },
       "grounding": {
@@ -7435,11 +7435,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Rini’s hair is the subject and is described as visually beautiful.",
+        "reason": "Rini’s hair is the subject and is described as beautiful.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1524
+          "ms": 1864
         }
       },
       "grounding": {
@@ -7601,11 +7601,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that I smell Ralu, and that Ralu smells like a yerik/hexapede.",
+        "reason": "The sentence means that I smell Ralu as/like a yerik (hexapede).",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1665
+          "ms": 1924
         }
       },
       "grounding": {
@@ -7780,11 +7780,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "With tsun as the modal verb and lesar as the adjective, the sentence says that hesitation can sometimes be useful.",
+        "reason": "The modal reading of tsun with subjunctive lu gives “hesitation can sometimes be useful.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 8748
+          "ms": 4557
         }
       },
       "grounding": {
@@ -8021,11 +8021,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The only grammatically viable reading is “I use that word,” so the sentence means “I am a bit hesitant about using that word.”",
+        "reason": "The only grammatically viable reading is “I am a bit hesitant about my using that word.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1869
+          "ms": 4157
         }
       },
       "grounding": {
@@ -8287,11 +8287,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "partial",
-        "reason": "It says the hesitant hunter will aim at prey forever and miss it, but “as always” does not explicitly mean “never.”",
+        "reason": "It says the hesitant hunter will aim at the prey forever and miss, but “as always” does not express the reference’s explicit “never” hit.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3202
+          "ms": 5915
         }
       },
       "grounding": {
@@ -8470,11 +8470,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "different",
-        "reason": "The meat is marked dative rather than as the subject/thing described, while the unmarked subject is the putrid smell.",
+        "reason": "The meat is marked dative rather than as the subject/possessor, so the analysis does not express that this meat has the smell.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1985
+          "ms": 1999
         }
       },
       "grounding": {
@@ -8814,11 +8814,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says that one must regularly use a bow and arrow in order to prevent this ability from degrading over time.",
+        "reason": "It states that one must regularly use a bow and arrow in order to prevent this ability from degrading over time.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1990
+          "ms": 3053
         }
       },
       "grounding": {
@@ -9015,11 +9015,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "unresolved",
-        "reason": "The subject could be Txewì or “the edge,” and both readings fit the transitive verb.",
+        "reason": "The first word can be either the name Txewì or “edge,” and both can grammatically serve as the speaker.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2005
+          "ms": 2455
         }
       },
       "grounding": {
@@ -9197,11 +9197,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The bow’s form is the agent requiring a small modification as the patient.",
+        "reason": "The bow’s form is the subject that requires a small modification.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2019
+          "ms": 1899
         }
       },
       "grounding": {
@@ -9367,11 +9367,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that plural bubbles exist on the surface possessed by the river.",
+        "reason": "It states that plural bubbles are on the surface of the river.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1786
+          "ms": 1846
         }
       },
       "grounding": {
@@ -9686,11 +9686,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that if you do it like this, you will save time.",
+        "reason": "The conditional says that if you do it this way, you will save time.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1992
+          "ms": 1585
         }
       },
       "grounding": {
@@ -10139,11 +10139,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says sadly that when the thanator had jumped onto her, no one could rescue her.",
+        "reason": "It says sadly that when the thanator had jumped onto her, no unspecified agent could rescue her.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 5587
+          "ms": 3271
         }
       },
       "grounding": {
@@ -10382,11 +10382,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says that after the accident, the rescuee wanted to thank his rescuer.",
+        "reason": "The rescuee wanted, after the accident, to thank the person who rescued him.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2188
+          "ms": 1870
         }
       },
       "grounding": {
@@ -10755,11 +10755,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says that in that old moving picture a white hat is on the good guy and a black hat is on the bad guy; the alternative “activities” readings do not form the required locative construction.",
+        "reason": "The sentence describes an old moving picture in which a white hat is on the good guy and a black hat is on the bad guy; the alternative noun readings do not fit this construction.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 9086
+          "ms": 6708
         }
       },
       "grounding": {
@@ -11249,12 +11249,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "The second word can be “beautiful” modifying the leaves, but it can also be a grammatical dative “for/to a time,” which would not match the reference.",
+        "verdict": "same",
+        "reason": "The dual leaves are modified by the post-nominal attributive adjective “beautiful” and floated on the water in the past imperfective.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3956
+          "ms": 6436
         }
       },
       "grounding": {
@@ -11389,11 +11389,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that I agree with you completely.",
+        "reason": "It states that I agree with you completely.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1748
+          "ms": 1634
         }
       },
       "grounding": {
@@ -11649,11 +11649,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "She invited me, with the purpose that I come to her home.",
+        "reason": "The sentence says she invited me so that I would come to her home.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1921
+          "ms": 1995
         }
       },
       "grounding": {
@@ -11876,12 +11876,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "same",
-        "reason": "It says that he is not only handsome but also, with positive affect, loyal.",
+        "verdict": "unresolved",
+        "reason": "nìteng can mean “also,” matching the reference, or “equally,” which adds a different comparison.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2524
+          "ms": 6386
         }
       },
       "grounding": {
@@ -12144,11 +12144,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says your plan is not wrong, but it simply does not suit me.",
+        "reason": "It says that your plan is not wrong, but it does not suit me, with nìyey meaning “just.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2656
+          "ms": 1791
         }
       },
       "grounding": {
@@ -12338,11 +12338,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that the most important characteristic of a warrior is courage/bravery; both listed readings of tsamsiyu denote a warrior.",
+        "reason": "It states that the most important characteristic possessed by a warrior is courage/bravery.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2827
+          "ms": 2751
         }
       },
       "grounding": {
@@ -12571,7 +12571,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3637
+          "ms": 5273
         }
       },
       "grounding": {
@@ -12930,11 +12930,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that you can see the grace of the river’s form from the air, but that it is hidden from the ground.",
+        "reason": "It says that you can see the river’s form/grace from the air, but that it is hidden from the ground.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2947
+          "ms": 6284
         }
       },
       "grounding": {
@@ -13233,11 +13233,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says Lo'ak is still only a very young boy, but he can hunt like an adult.",
+        "reason": "The sentence states that Lo'ak is still only a boy but can hunt like an adult; tsun is grammatically the modal verb here, not the noun “heel.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3960
+          "ms": 2084
         }
       },
       "grounding": {
@@ -13382,11 +13382,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It is a negative polite command not to disappoint me, with oe as the affected dative participant.",
+        "reason": "It is a negative polite command not to disappoint me, with me as the dative affected person.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2227
+          "ms": 1927
         }
       },
       "grounding": {
@@ -13627,11 +13627,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Tsenu is sad because Va’ru appears about to leave/abandon her, with near-future marking.",
+        "reason": "Tsenu is sad because Va’ru appears to be about to leave her.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1644
+          "ms": 1812
         }
       },
       "grounding": {
@@ -13938,11 +13938,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that if you want to accomplish great things, you must first be organized.",
+        "reason": "It expresses that if you want to achieve great things, you must first be organized.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2131
+          "ms": 2700
         }
       },
       "grounding": {
@@ -14125,11 +14125,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Everyone is the agent praising, and the object is his hunting ability.",
+        "reason": "Every person is the agent of praising his hunting ability, with the hunting noun reading fitting the possessive phrase.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1680
+          "ms": 2043
         }
       },
       "grounding": {
@@ -14389,11 +14389,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence describes an arrogant person who always praises himself as being a terrible leader.",
+        "reason": "It describes an arrogant person who always praises himself as being a terrible leader.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 5381
+          "ms": 2784
         }
       },
       "grounding": {
@@ -14589,11 +14589,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Everyone is the agent of past ridiculing, directed at his ridiculous plan.",
+        "reason": "Everyone is the agent, ridiculed is past transitive, and his ridiculous plan is the patient.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1732
+          "ms": 2212
         }
       },
       "grounding": {
@@ -14901,11 +14901,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says that when I see the condition of my country, I suffer emotionally very much in my heart.",
+        "reason": "It says that when I see my country's condition, I suffer emotionally very much in my heart.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3328
+          "ms": 2007
         }
       },
       "grounding": {
@@ -15294,11 +15294,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that I feel empathy or compassion for him/her, with the pronoun in the dative marking the recipient.",
+        "reason": "The subject is I, the verb is feel compassion, and he/she is the dative recipient.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2425
+          "ms": 2142
         }
       },
       "grounding": {
@@ -15405,11 +15405,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says that she appears/seems bad.",
+        "reason": "The sentence says that she appears bad, matching “She looks bad.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1559
+          "ms": 1869
         }
       },
       "grounding": {
@@ -15619,11 +15619,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says that the falsity of his words became clear to everyone; the alternative readings do not fit this copular construction.",
+        "reason": "The sentence states that the falsity of his words became clear to everyone.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1970
+          "ms": 1733
         }
       },
       "grounding": {
@@ -15921,11 +15921,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Falsehood is the singular transitive subject, destroyed is past tense, and the singular patient pronoun can mean her.",
+        "reason": "Falsehood is the transitive subject, destroyed is past tense, and she is the direct object.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2254
+          "ms": 2026
         }
       },
       "grounding": {
@@ -16117,11 +16117,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that that badly constructed hammock fell apart in the wind.",
+        "reason": "It describes that hammock, badly constructed, falling apart in the wind, with past tense marked on the verb.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3945
+          "ms": 2094
         }
       },
       "grounding": {
@@ -16301,11 +16301,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says that I always keep my promises, with the alternative time-noun reading not fitting the construction.",
+        "reason": "The sentence says that I always keep my promises, with the plural promises as the object.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1957
+          "ms": 1975
         }
       },
       "grounding": {
@@ -16478,11 +16478,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that you never fulfill your plural obligations.",
+        "reason": "The sentence says that you never fulfill your plural obligations.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1622
+          "ms": 1722
         }
       },
       "grounding": {
@@ -16642,11 +16642,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The plural speaker must help the plural nearby refugees, with the refugees correctly marked as the beneficiaries.",
+        "reason": "The plural first-person subject must help the plural nearby/these refugees, with the refugees correctly marked as the beneficiaries.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2070
+          "ms": 2073
         }
       },
       "grounding": {
@@ -17012,7 +17012,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1766
+          "ms": 2092
         }
       },
       "grounding": {
@@ -17326,12 +17326,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "partial",
-        "reason": "The required confident behavior is expressed, but the good leader is marked dative rather than as the one who must behave.",
+        "verdict": "same",
+        "reason": "The sentence describes a good leader who, despite stones in his heart, must always behave confidently.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 9256
+          "ms": 1814
         }
       },
       "grounding": {
@@ -17769,7 +17769,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1803
+          "ms": 1763
         }
       },
       "grounding": {
@@ -17947,7 +17947,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1887
+          "ms": 1858
         }
       },
       "grounding": {
@@ -18314,11 +18314,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "They first wanted to hide the news, but at the end they revealed that news to every person.",
+        "reason": "They originally wanted to hide the news, but later revealed that news to everyone.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1967
+          "ms": 4131
         }
       },
       "grounding": {
@@ -18964,11 +18964,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that if you want to become a master of hunting, you must be active/energetic compared with your prey.",
+        "reason": "It states that if you want to become an expert in hunting, you must be more active than your prey.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 4143
+          "ms": 2384
         }
       },
       "grounding": {
@@ -19194,11 +19194,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "He is focusing on the subclause in which he creates his own bow.",
+        "reason": "He is focusing on the subclause of creating his own bow.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1720
+          "ms": 1822
         }
       },
       "grounding": {
@@ -19372,12 +19372,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "same",
-        "reason": "Txewì is the singular agent looking imperfectively at Lo'ak’s spear, with envy.",
+        "verdict": "unresolved",
+        "reason": "The agentive first word can be either Txewì or “edge,” and both readings fit the transitive verb grammatically.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3653
+          "ms": 2379
         }
       },
       "grounding": {
@@ -19540,11 +19540,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says that he apologized in the past at an appropriate time.",
+        "reason": "It states that he apologized in the past at an appropriate time.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1746
+          "ms": 1650
         }
       },
       "grounding": {
@@ -19723,11 +19723,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence means that I wonder whether the three of them have already arrived.",
+        "reason": "The sentence expresses that I wonder whether the three of them have already arrived.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1853
+          "ms": 1637
         }
       },
       "grounding": {
@@ -20032,11 +20032,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "A person built a tower, possessed/made of plural bones, in the forest.",
+        "reason": "A person built a tower of bones in the forest, with all participants and roles matching the reference.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1861
+          "ms": 2139
         }
       },
       "grounding": {
@@ -20265,11 +20265,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The only grammatically fitting reading after mì is “river,” yielding Ranu splashing in the river like a big clumsy fish.",
+        "reason": "Only the noun reading of kilvan can serve as the complement of mì, yielding Ranu splashing in the river like a big clumsy fish.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2927
+          "ms": 2850
         }
       },
       "grounding": {
@@ -20516,11 +20516,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that when plural they captured you, why you did not resist.",
+        "reason": "They captured you in the past, and the sentence asks why you did not resist in the past.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2692
+          "ms": 1844
         }
       },
       "grounding": {
@@ -20826,11 +20826,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that resistance is useless or in vain.",
+        "reason": "The sentence states that resistance is useless or in vain, matching “Resistance is futile.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1822
+          "ms": 1859
         }
       },
       "grounding": {
@@ -20981,11 +20981,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that work is a crime for him, with po in the dative marking ‘for him.’",
+        "reason": "It states that work is a crime for him.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2053
+          "ms": 1496
         }
       },
       "grounding": {
@@ -21123,11 +21123,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The topicalized phrase means “as for that crime,” and the sentence states that I am innocent.",
+        "reason": "The topic is that crime, and the sentence states that I am innocent.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1948
+          "ms": 1701
         }
       },
       "grounding": {
@@ -21407,7 +21407,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1935
+          "ms": 1874
         }
       },
       "grounding": {
@@ -21864,11 +21864,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that after experiencing that terrible event, life is never the same.",
+        "reason": "It says that after experiencing that terrible event, life is never the same.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2482
+          "ms": 3581
         }
       },
       "grounding": {
@@ -22094,11 +22094,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says sadly I think that I sang terribly last night; the alternative mountain reading cannot fit the clause.",
+        "reason": "The sentence says sadly that I think I sang terribly last night.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2847
+          "ms": 1743
         }
       },
       "grounding": {
@@ -22230,11 +22230,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that he began the work, with he as agent and work as direct object.",
+        "reason": "The singular agent began the singular work, with past tense marked.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2131
+          "ms": 1894
         }
       },
       "grounding": {
@@ -22352,7 +22352,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1754
+          "ms": 1887
         }
       },
       "grounding": {
@@ -22691,12 +22691,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "Each possessive po can mean either “his” or “her,” so the marriage, soul, and mate are not unambiguously Ninat’s.",
+        "verdict": "same",
+        "reason": "It states that after her marriage, Ninat perceived that her soul had merged with her spouse's soul.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 5347
+          "ms": 1715
         }
       },
       "grounding": {
@@ -22913,11 +22913,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that the large flood sadly destroyed many homes.",
+        "reason": "The sentence states that a large flood sadly destroyed many homes, with matching agent, action, object, and past tense.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1919
+          "ms": 1781
         }
       },
       "grounding": {
@@ -23285,11 +23285,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "unresolved",
-        "reason": "The sentence can mean the reference with taw “sky,” but tsa'u “that thing” is also grammatically possible.",
+        "reason": "The ambiguous word can mean either “sky,” matching the reference, or “that thing,” which would not.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2150
+          "ms": 2095
         }
       },
       "grounding": {
@@ -23477,11 +23477,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "He is the singular agent of past asking, and the singular question is marked as interesting.",
+        "reason": "He asked a question, and the attributive marker with “be interesting” makes the question interesting.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1795
+          "ms": 1961
         }
       },
       "grounding": {
@@ -23760,11 +23760,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says that he asked the same question that I had already asked yesterday.",
+        "reason": "He asked the same question, and the subclause states that I had already asked it yesterday.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1839
+          "ms": 1630
         }
       },
       "grounding": {
@@ -23974,11 +23974,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says that he asked me whether Ralu had left.",
+        "reason": "He asked me whether Ralu had left; the perfective on “ask” and past on “leave” fit the reference.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1687
+          "ms": 1859
         }
       },
       "grounding": {
@@ -24156,11 +24156,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It means “If you do not know, ask me,” with you as the knower and me as the person asked.",
+        "reason": "It says “if you do not know, ask me,” with you as the knower and me as the person asked.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1824
+          "ms": 1768
         }
       },
       "grounding": {
@@ -24336,11 +24336,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "A singular teacher responds to the plural questions belonging to his plural students.",
+        "reason": "The teacher is the subject and responds to the plural questions belonging to his students.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2516
+          "ms": 1844
         }
       },
       "grounding": {
@@ -24588,11 +24588,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says to answer/respond to me, with “now” explicitly included.",
+        "reason": "It says to answer/respond to me now, with oe in the dative.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1859
+          "ms": 2002
         }
       },
       "grounding": {
@@ -24839,7 +24839,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2517
+          "ms": 1769
         }
       },
       "grounding": {
@@ -25023,11 +25023,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that the leaders’ ceremonial apparel is beautiful above all, with an emphatic “truly/of course.”",
+        "reason": "The sentence states that the leaders’ ceremonial apparel is truly the most beautiful.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2213
+          "ms": 1967
         }
       },
       "grounding": {
@@ -25188,11 +25188,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that an armband is around his/her arm, matching the reference.",
+        "reason": "The sentence states that an armband is around his arm.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1945
+          "ms": 2377
         }
       },
       "grounding": {
@@ -25374,11 +25374,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence asks why you did not put on a hat this morning, with the past tense and all participants matching.",
+        "reason": "It asks why you did not put on a hat this morning, with the past tense and negation correctly expressed.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1946
+          "ms": 1877
         }
       },
       "grounding": {
@@ -25627,12 +25627,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "partial",
-        "reason": "The actions and plural actors match, but the goggles are marked as possessed by a singular reflexive (“his/her own”) rather than by the plural group (“their”).",
+        "verdict": "same",
+        "reason": "They put on their own goggles and then left, matching the reference.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 6082
+          "ms": 1824
         }
       },
       "grounding": {
@@ -25986,12 +25986,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "different",
-        "reason": "It says the hat is pleasing to me and that you praise it, not that you are wearing it.",
+        "verdict": "partial",
+        "reason": "It says that the hat you praise is pleasing to me, changing the reference’s wearing relation to praising.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2438
+          "ms": 3703
         }
       },
       "grounding": {
@@ -26286,11 +26286,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "partial",
-        "reason": "Va’ru is identified as the person who created the necklace, but the final clause gives “rhyme” rather than saying that she was wearing it.",
+        "reason": "It identifies Va’ru as the person who created the necklace, but the final word means “rhyme,” not that she was wearing it.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 5967
+          "ms": 5115
         }
       },
       "grounding": {
@@ -26684,11 +26684,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says “please remove/take off your shoes,” with you as possessor and plural shoes as the object.",
+        "reason": "It politely commands removing shoes possessed by you, with the shoes as the plural direct object.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1820
+          "ms": 1882
         }
       },
       "grounding": {
@@ -26830,11 +26830,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It commands driving him or her out of this place/here.",
+        "reason": "It commands driving him out from this place, i.e. getting him out of here.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1523
+          "ms": 1884
         }
       },
       "grounding": {
@@ -26981,11 +26981,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The singular noisy hunter is the transitive agent and destroys the singular hunt as patient.",
+        "reason": "The singular noisy hunter is the agent who destroys the singular hunt.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1827
+          "ms": 1876
         }
       },
       "grounding": {
@@ -27204,11 +27204,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The conditional states that you run noisily in the forest and that the plural animals will hear.",
+        "reason": "The conditional says that if you run noisily in the forest, the plural animals will hear.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1917
+          "ms": 1804
         }
       },
       "grounding": {
@@ -27343,11 +27343,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Yerik is the genitive possessor of the animal call, which is stated to be quiet.",
+        "reason": "Yerik is the genitive possessor of zawr “animal call,” which is stated to be quiet.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1685
+          "ms": 1825
         }
       },
       "grounding": {
@@ -27524,11 +27524,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that a warrior must have a desire for victory, with the warrior marked as the dative experiencer/possessor.",
+        "reason": "The sentence states that a warrior must have desire for victory; the alternate first-word reading also forms “warrior.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 4112
+          "ms": 2112
         }
       },
       "grounding": {
@@ -27813,11 +27813,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that I want to see the ocean, with the ocean as the object of seeing.",
+        "reason": "It means “I want to see the ocean,” with the ocean as the object of seeing.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1706
+          "ms": 2265
         }
       },
       "grounding": {
@@ -28027,11 +28027,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The only grammatically viable reading is “tell,” with me as dative recipient and the number as object.",
+        "reason": "The sentence asks to count the beads and tell me the number; the alternative beak reading cannot fit the grammatical roles.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2432
+          "ms": 3023
         }
       },
       "grounding": {
@@ -28229,11 +28229,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The Na’vi believe that Eywa’s love is described as boundless or without limit.",
+        "reason": "The sentence says that the Na'vi believe Eywa’s love is boundless; the alternative analysis is not grammatically viable here.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3463
+          "ms": 1893
         }
       },
       "grounding": {
@@ -28392,11 +28392,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It asks why the plural humans are imperfectively exploring Hometree.",
+        "reason": "It asks why the plural human agents are imperfectively exploring Hometree as the direct object.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2037
+          "ms": 1963
         }
       },
       "grounding": {
@@ -28416,5 +28416,19 @@
       },
       "repair": null
     }
-  ]
+  ],
+  "rescored": {
+    "date": "2026-12-27T04:09:27.616Z",
+    "usage": {
+      "gpt-5.6-terra": {
+        "uncachedInput": 0,
+        "cachedInput": 0,
+        "cacheWrite": 0,
+        "output": 0,
+        "total": 0,
+        "sent": 0,
+        "fromCache": 115
+      }
+    }
+  }
 }

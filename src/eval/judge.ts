@@ -27,6 +27,8 @@ export const NAVI_PREFIX = `You judge whether a Na'vi sentence means what an Eng
 
 You are not given the Na'vi text. You are given a dictionary analysis of each of its words, in sentence order, and you judge from that analysis alone. For each word: its dictionary form (lemma), part of speech and English gloss; for a noun or pronoun, the role its case gives it and its number; for an adjective, which side of its noun it stands on; and every affix with its meaning. Na'vi word order is free: the roles come from the case endings, not from the order.
 
+Na'vi doubles its negation: a negative word such as kea "no", kawtu "no one", ke'u "nothing" or kawkrr "never" goes with ke "not" before the verb, and the two are one negation, never a positive. "No one" with "not know" means that no one knows. A sentence with only one of the two is negative as well; one with neither has lost the negation of a negative reference, and is different.
+
 A word may have more than one reading. All of them are listed.
 
 Verdicts:

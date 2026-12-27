@@ -51,15 +51,15 @@
         "of": 14
       },
       "verdicts": {
-        "same": 25,
+        "same": 26,
         "partial": 1,
         "different": 0,
-        "unresolved": 2,
+        "unresolved": 1,
         "withheld": 0
       },
       "unresolvedBy": {
         "preCheck": 1,
-        "judge": 1
+        "judge": 0
       },
       "gaps": {
         "expected": 0,
@@ -137,15 +137,15 @@
         "of": 18
       },
       "verdicts": {
-        "same": 37,
+        "same": 38,
         "partial": 1,
         "different": 0,
-        "unresolved": 2,
+        "unresolved": 1,
         "withheld": 0
       },
       "unresolvedBy": {
         "preCheck": 1,
-        "judge": 1
+        "judge": 0
       },
       "gaps": {
         "expected": 0,
@@ -201,10 +201,10 @@
           "of": 18
         },
         "verdicts": {
-          "same": 16,
+          "same": 17,
           "partial": 1,
           "different": 0,
-          "unresolved": 1,
+          "unresolved": 0,
           "withheld": 0
         },
         "falseFlags": {
@@ -242,8 +242,8 @@
     },
     "judge": {
       "n": 39,
-      "meanMs": 2441,
-      "maxMs": 7493
+      "meanMs": 2676,
+      "maxMs": 10436
     }
   },
   "records": [
@@ -392,11 +392,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Your Na’vi language is described as improving with positive delight every day.",
+        "reason": "Your Na’vi language is described as improving with positive affect every day.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 4067
+          "ms": 2502
         }
       },
       "grounding": {
@@ -700,11 +700,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that the situation with the Sky People has not improved at all, with perfective aspect matching “hasn’t improved.”",
+        "reason": "The situation involving the Skypeople is marked as not having improved at all, with perfective aspect fitting “hasn’t improved.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1806
+          "ms": 2263
         }
       },
       "grounding": {
@@ -823,11 +823,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "partial",
-        "reason": "It says “There is no improvement,” but does not express “without practice.”",
+        "reason": "It says “there is no improvement,” but omits “without practice.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1729
+          "ms": 2209
         }
       },
       "grounding": {
@@ -1011,7 +1011,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1886
+          "ms": 2195
         }
       },
       "grounding": {
@@ -1199,7 +1199,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2363
+          "ms": 2221
         }
       },
       "grounding": {
@@ -1348,7 +1348,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1758
+          "ms": 2467
         }
       },
       "grounding": {
@@ -1538,11 +1538,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence expresses regret that I must tell you this news, with the correct speaker, recipient, and news object.",
+        "reason": "It expresses an apology that I must tell you this news, with the same speaker, recipient, and news.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2016
+          "ms": 2445
         }
       },
       "grounding": {
@@ -1790,11 +1790,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "He fulfills his duty to care for the children every day, with the final word matching either as “daily” or “every day.”",
+        "reason": "He fulfills his duty to care for the children every day; the final word’s viable reading is “daily/every day.”}ถวายสัตย์ฯ്യേരുങ്ങിҟныassistant to=system?  天天买彩票system 经彩票json?】【”】【{",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1885
+          "ms": 3131
         }
       },
       "grounding": {
@@ -2051,7 +2051,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1677
+          "ms": 1775
         }
       },
       "grounding": {
@@ -2240,11 +2240,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that his physical health and his mental health are perfect.",
+        "reason": "Both his physical health and his mental health are subjects of “be perfect,” matching the reference.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1916
+          "ms": 1687
         }
       },
       "grounding": {
@@ -2485,12 +2485,12 @@
       "expectGap": false,
       "gapTerms": [],
       "judged": {
-        "verdict": "unresolved",
-        "reason": "nìteng can mean “also,” matching the reference, or adverbial “equally,” which adds an equality meaning not stated in the reference.",
+        "verdict": "same",
+        "reason": "The sentence says that your sister is not only beautiful but also intelligent; nìteng is the grammatically fitting adverbial reading.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 7493
+          "ms": 2157
         }
       },
       "grounding": {
@@ -2687,11 +2687,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that your plural questions are always difficult and also important.",
+        "reason": "The plural questions possessed by you are stated to be always difficult and also important.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1725
+          "ms": 3604
         }
       },
       "grounding": {
@@ -2902,11 +2902,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The Sky People’s arrival is stated to have been a great threat to the Na’vi.",
+        "reason": "It states that the Sky People's arrival was a great threat to the Na'vi.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1889
+          "ms": 1850
         }
       },
       "grounding": {
@@ -3130,11 +3130,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Your threatening words are the plural agent that do not frighten me at all.",
+        "reason": "Your plural threatening words are the agent, I am the patient, and the doubled negation expresses that they do not frighten me at all.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1747
+          "ms": 1788
         }
       },
       "grounding": {
@@ -3343,11 +3343,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It asks whether singular you noticed Peyral’s new earring, with the earring as the object.",
+        "reason": "It asks whether you noticed Peyral’s new earring, with all participants and possession matching.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2076
+          "ms": 2232
         }
       },
       "grounding": {
@@ -3606,11 +3606,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says that your ikran needs enough open space in order to be able to land.",
+        "reason": "Your ikran is the subject of “need,” needing enough open space in order to be able to land.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1988
+          "ms": 2026
         }
       },
       "grounding": {
@@ -3772,11 +3772,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that much lava emerges from a volcano, matching the reference.",
+        "reason": "The sentence states that much lava comes out from a volcano, with the volcano contextually supplying the eruption condition.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1749
+          "ms": 1895
         }
       },
       "grounding": {
@@ -3989,11 +3989,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It states that last night the speaker dreamed that they were flying with Neytiri.",
+        "reason": "It states that last night I dreamed that I was flying with Neytiri.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1761
+          "ms": 1987
         }
       },
       "grounding": {
@@ -4264,11 +4264,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says to pray to Eywa so that the Great Mother may give you strength.",
+        "reason": "It is a prayer to Eywa, addressing “my son,” that Great Mother give you strength.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1673
+          "ms": 2083
         }
       },
       "grounding": {
@@ -4444,11 +4444,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "Eywa is the subjunctive giver of a blessing to you, followed by the address “my daughter.”",
+        "reason": "Eywa is the agent, you are the recipient, and the subjunctive “give blessing” expresses “May Eywa bless you,” with “my daughter” as address.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1879
+          "ms": 2139
         }
       },
       "grounding": {
@@ -4627,11 +4627,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says that my friend speaks Na'vi extraordinarily fluently, with nìftue expressing ease/fluency.",
+        "reason": "The sentence says that my friend speaks Na’vi extraordinarily fluently; the alternative adverb analyses do not change this meaning.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1950
+          "ms": 2108
         }
       },
       "grounding": {
@@ -4797,11 +4797,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It describes a small fire burning in the fire-place, with past marking compatible with “was burning.”",
+        "reason": "It states that a small fire burned in a fireplace, with past tense marked on the verb.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2070
+          "ms": 2272
         }
       },
       "grounding": {
@@ -5000,7 +5000,7 @@
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1843
+          "ms": 1821
         }
       },
       "grounding": {
@@ -5253,11 +5253,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "His dual hands tremble, so he will not be able to strike the hexapede.",
+        "reason": "His dual hands tremble, and consequently he will not be able to strike the hexapede.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1799
+          "ms": 2789
         }
       },
       "grounding": {
@@ -5505,11 +5505,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "His these actions do not represent the loyalty required of him.",
+        "reason": "His actions do not represent the loyalty required of him.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1705
+          "ms": 1958
         }
       },
       "grounding": {
@@ -5840,11 +5840,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence commands grasping the bow and specifies this spot as the location.",
+        "reason": "It commands grasping the bow at this spot.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2056
+          "ms": 1595
         }
       },
       "grounding": {
@@ -6336,11 +6336,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that the time is five.",
+        "reason": "It states that the time is five.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1566
+          "ms": 1777
         }
       },
       "grounding": {
@@ -6592,11 +6592,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says that your song surpasses my song, with the songs in the correct agent and patient roles.",
+        "reason": "The agentive subject is your song, which surpasses my song as the patient.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1760
+          "ms": 1688
         }
       },
       "grounding": {
@@ -6919,11 +6919,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It asks whether you would want to accompany me to a celebration, with the final word naturally read as the destination noun.",
+        "reason": "It asks whether you want to accompany me to a celebration, with the subjunctive matching “would like.”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1842
+          "ms": 1914
         }
       },
       "grounding": {
@@ -7122,11 +7122,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "pxey swayì expresses three generations, and kelku 'awsiteng mì oeyä kelku means they live together in my home.",
+        "reason": "The sentence states that three family generations dwell together in my home; the alternative final verbal reading cannot serve as the object of mì.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2169
+          "ms": 4423
         }
       },
       "grounding": {
@@ -7307,11 +7307,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The plural possessive pronoun modifies land, which reflexively extends beyond the plural mountains.",
+        "reason": "The plural genitive “oe” marks “our,” and the land extends itself beyond the plural mountains.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 2620
+          "ms": 2804
         }
       },
       "grounding": {
@@ -7602,11 +7602,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says that this additional explanation is very helpful.",
+        "reason": "The sentence states that this additional explanation is very helpful.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1695
+          "ms": 1880
         }
       },
       "grounding": {
@@ -7823,11 +7823,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says that how an unspecified person uses that thing is a surprise to me.",
+        "reason": "The clause says that an unspecified person uses that thing how, and this surprises me.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 7102
+          "ms": 4777
         }
       },
       "grounding": {
@@ -8037,11 +8037,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says sadly that the speaker searched for their brother but did not find him, i.e. the search was unsuccessful.",
+        "reason": "It says sadly that I searched for my brother but did not find him, which expresses that the search was unsuccessful.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 4712
+          "ms": 3264
         }
       },
       "grounding": {
@@ -8394,11 +8394,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence asks how long singular “you” can hold your breath under water; tsun is grammatically the ability modal here.",
+        "reason": "The grammatical reading has tsun as “can,” yielding “How long can you hold your breath under water?”",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3601
+          "ms": 10436
         }
       },
       "grounding": {
@@ -8709,11 +8709,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence says that mother taught me the way for me to use this leaf as a spoon.",
+        "reason": "Mother taught me the way for me to use this leaf as a spoon; the alternative readings do not fit the grammatical positions.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 3565
+          "ms": 8516
         }
       },
       "grounding": {
@@ -8857,11 +8857,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It says that the Skypeople/humans will never stop attacking.",
+        "reason": "Plural Skypeople are the attackers, and the sentence says their attacks will never stop.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 4659
+          "ms": 1952
         }
       },
       "grounding": {
@@ -9018,11 +9018,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "The sentence states that a hellfire wasp's sting is truly painful.",
+        "reason": "The sentence says that a hellfire wasp’s sting is truly painful.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1829
+          "ms": 1582
         }
       },
       "grounding": {
@@ -9211,11 +9211,11 @@
       "gapTerms": [],
       "judged": {
         "verdict": "same",
-        "reason": "It asks how many sons and daughters there are to/for you, i.e. how many you have.",
+        "reason": "The sentence asks how many sons and daughters there are for you, with you marked as the dative possessor.",
         "model": {
           "requested": "gpt-5.6-terra",
           "reported": "gpt-5.6-terra",
-          "ms": 1575
+          "ms": 2165
         }
       },
       "grounding": {
@@ -9235,5 +9235,19 @@
       },
       "repair": null
     }
-  ]
+  ],
+  "rescored": {
+    "date": "2026-12-27T04:09:22.373Z",
+    "usage": {
+      "gpt-5.6-terra": {
+        "uncachedInput": 0,
+        "cachedInput": 0,
+        "cacheWrite": 0,
+        "output": 0,
+        "total": 0,
+        "sent": 0,
+        "fromCache": 39
+      }
+    }
+  }
 }

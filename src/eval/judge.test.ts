@@ -65,6 +65,10 @@ describe('the Na\'vi judge', () => {
     expect(NAVI_PREFIX).toMatch(/rules out/);
   });
 
+  it('is told that a doubled negation is one negation', () => {
+    expect(NAVI_PREFIX).toMatch(/kawtu "no one".* goes with ke "not".*one negation, never a positive/);
+  });
+
   it('calls a candidate with an unparsed word unresolved without asking the judge', async () => {
     const { seam, calls } = fakeJudge('same');
     const verdict = await judgeNavi('Something.', await parsed('zorkanit'), seam);

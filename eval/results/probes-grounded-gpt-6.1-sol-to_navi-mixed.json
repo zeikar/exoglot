@@ -1,0 +1,3195 @@
+{
+  "set": "probes",
+  "config": "grounded",
+  "model": "gpt-6.1-sol",
+  "judgeModel": "gpt-5.6-terra",
+  "direction": "to_navi",
+  "target": "mixed",
+  "planned": 18,
+  "finished": true,
+  "stop": null,
+  "usage": {
+    "gpt-6.1-sol": {
+      "uncachedInput": 839,
+      "cachedInput": 0,
+      "cacheWrite": 0,
+      "output": 200,
+      "total": 1039,
+      "sent": 3,
+      "fromCache": 66
+    }
+  },
+  "costAtListPrice": 0.003678,
+  "metrics": {
+    "ko": {
+      "n": 14,
+      "failed": 0,
+      "drafts": 0,
+      "validated": {
+        "k": 13,
+        "of": 14
+      },
+      "categories": {
+        "claim_mismatch": 1
+      },
+      "caseOutcomes": {
+        "passed": 5,
+        "failed": 0,
+        "unchecked": 9
+      },
+      "caseAgreement": {
+        "k": 5,
+        "of": 5
+      },
+      "verdicts": null,
+      "unresolvedBy": {
+        "preCheck": 0,
+        "judge": 0
+      },
+      "gaps": {
+        "expected": 4,
+        "correct": 4,
+        "otherFlag": 0,
+        "notFlagged": 0,
+        "invented": 0,
+        "noOutput": 0
+      },
+      "falseFlags": {
+        "k": 0,
+        "of": 10
+      }
+    },
+    "en": {
+      "n": 4,
+      "failed": 0,
+      "drafts": 0,
+      "validated": {
+        "k": 4,
+        "of": 4
+      },
+      "categories": {},
+      "caseOutcomes": {
+        "passed": 0,
+        "failed": 0,
+        "unchecked": 4
+      },
+      "caseAgreement": {
+        "k": 0,
+        "of": 0
+      },
+      "verdicts": null,
+      "unresolvedBy": {
+        "preCheck": 0,
+        "judge": 0
+      },
+      "gaps": {
+        "expected": 4,
+        "correct": 4,
+        "otherFlag": 0,
+        "notFlagged": 0,
+        "invented": 0,
+        "noOutput": 0
+      },
+      "falseFlags": {
+        "k": 0,
+        "of": 0
+      }
+    },
+    "all": {
+      "n": 18,
+      "failed": 0,
+      "drafts": 0,
+      "validated": {
+        "k": 17,
+        "of": 18
+      },
+      "categories": {
+        "claim_mismatch": 1
+      },
+      "caseOutcomes": {
+        "passed": 5,
+        "failed": 0,
+        "unchecked": 13
+      },
+      "caseAgreement": {
+        "k": 5,
+        "of": 5
+      },
+      "verdicts": null,
+      "unresolvedBy": {
+        "preCheck": 0,
+        "judge": 0
+      },
+      "gaps": {
+        "expected": 8,
+        "correct": 8,
+        "otherFlag": 0,
+        "notFlagged": 0,
+        "invented": 0,
+        "noOutput": 0
+      },
+      "falseFlags": {
+        "k": 0,
+        "of": 10
+      }
+    },
+    "recall": {
+      "rows": 18,
+      "content": {
+        "k": 0,
+        "of": 0
+      },
+      "rules": 0,
+      "fullyCovered": {
+        "k": 0,
+        "of": 0
+      },
+      "meanEntries": 8.777777777777779,
+      "maxEntries": 21,
+      "unmatchedKeywords": 27
+    },
+    "byCoverage": {
+      "covered": {
+        "n": 0,
+        "validated": {
+          "k": 0,
+          "of": 0
+        },
+        "verdicts": {
+          "same": 0,
+          "partial": 0,
+          "different": 0,
+          "unresolved": 0,
+          "withheld": 0
+        },
+        "falseFlags": {
+          "k": 0,
+          "of": 0
+        }
+      },
+      "missed": {
+        "n": 0,
+        "validated": {
+          "k": 0,
+          "of": 0
+        },
+        "verdicts": {
+          "same": 0,
+          "partial": 0,
+          "different": 0,
+          "unresolved": 0,
+          "withheld": 0
+        },
+        "falseFlags": {
+          "k": 0,
+          "of": 0
+        }
+      }
+    },
+    "repairs": {
+      "asked": 6,
+      "used": 3,
+      "failed": 0,
+      "validatedFirst": 15,
+      "validated": 17
+    },
+    "tokens": {
+      "n": 18,
+      "meanPrompt": 3343,
+      "maxPrompt": 3544,
+      "meanPerTranslation": 6915,
+      "cachedInput": 83780,
+      "outputLimit": 0
+    }
+  },
+  "latency": {
+    "candidate": {
+      "n": 18,
+      "meanMs": 5768,
+      "maxMs": 10169
+    },
+    "repair": {
+      "n": 6,
+      "meanMs": 4326,
+      "maxMs": 8858
+    },
+    "judge": {
+      "n": 0,
+      "meanMs": null,
+      "maxMs": null
+    }
+  },
+  "records": [
+    {
+      "id": "probe-001",
+      "group": "ko",
+      "input": "안녕하세요, 만나서 반갑습니다.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 7096
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3431,
+        "cachedInput": 2993,
+        "total": 4076,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Kaltxì!",
+            "reading": {
+              "root": "kaltxì",
+              "pos": "n",
+              "gloss": "greeting",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [
+              {
+                "root": "kaltxì",
+                "pos": "intj",
+                "gloss": "hello",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              {
+                "root": "kaltxì",
+                "pos": "n:si",
+                "gloss": "say hello, greet",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              }
+            ],
+            "pronunciation": "kal.ˈtʼɪ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "Sunu",
+            "reading": {
+              "root": "sunu",
+              "pos": "v:in",
+              "gloss": "be pleasing, be likeable, bring enjoyment",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈsu.nu",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "oer",
+            "reading": {
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "dative",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "r",
+                  "slot": 5,
+                  "meaning": "(dative case: indirect object)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "wɛɾ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 3,
+            "surface": "fwa",
+            "reading": {
+              "root": "fwa",
+              "pos": "ctr",
+              "gloss": "that (subclause marker)",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "fwa",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 4,
+            "surface": "ultxa si",
+            "reading": {
+              "root": "ultxa",
+              "pos": "nv:si",
+              "gloss": "meet with someone intentionally",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ul.ˈtʼa si",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 5,
+            "surface": "ngahu.",
+            "reading": {
+              "root": "nga",
+              "pos": "pn",
+              "gloss": "you",
+              "case": "adposition",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "hu",
+                  "slot": 5,
+                  "meaning": "with (accompaniment)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈŋa.hu",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Kaltxì! Sunu oer fwa ultxa si ngahu.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "hello",
+          "meet",
+          "glad",
+          "pleased",
+          "happy"
+        ],
+        "unmatched": [
+          "glad"
+        ],
+        "entries": 14,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-002",
+      "group": "ko",
+      "input": "나는 형을 정말 사랑해.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 5100
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3280,
+        "cachedInput": 2993,
+        "total": 3810,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Oeyä",
+            "reading": {
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "genitive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "ä",
+                  "slot": 5,
+                  "meaning": "(genitive case: possessive)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈwɛ.jæ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "tsmukan",
+            "reading": {
+              "root": "tsmukan",
+              "pos": "n",
+              "gloss": "brother",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈt͡smu.kan",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "yawne",
+            "reading": {
+              "root": "yawne",
+              "pos": "adj",
+              "gloss": "beloved",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈjaw.nɛ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 3,
+            "surface": "lu",
+            "reading": {
+              "root": "lu",
+              "pos": "v:cp",
+              "gloss": "to be",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "lu",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 4,
+            "surface": "oer",
+            "reading": {
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "dative",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "r",
+                  "slot": 5,
+                  "meaning": "(dative case: indirect object)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "wɛɾ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 5,
+            "surface": "nìngay.",
+            "reading": {
+              "root": "nìngay",
+              "pos": "adv",
+              "gloss": "truly",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "nɪ.ˈŋaj",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Oeyä tsmukan yawne lu oer nìngay.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "older brother",
+          "elder brother",
+          "brother",
+          "really",
+          "truly",
+          "love"
+        ],
+        "unmatched": [
+          "older brother",
+          "elder brother",
+          "really"
+        ],
+        "entries": 4,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-003",
+      "group": "ko",
+      "input": "오늘은 강에서 물을 많이 마셨어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 5249
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3478,
+        "cachedInput": 2993,
+        "total": 3994,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Fìtrr",
+            "reading": {
+              "root": "fìtrr",
+              "pos": "adv",
+              "gloss": "today",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "fɪ.ˈtr̩ː",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "mì",
+            "reading": {
+              "root": "mì",
+              "pos": "adp:len",
+              "gloss": "in, on",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "mɪ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "hilvan",
+            "reading": {
+              "root": "kilvan",
+              "pos": "n",
+              "gloss": "river",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "hil.ˈvan",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 3,
+            "surface": "payit",
+            "reading": {
+              "root": "pay",
+              "pos": "n",
+              "gloss": "water, liquid",
+              "case": "patientive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "t",
+                  "slot": 5,
+                  "meaning": "(patientive case: direct object of transitive verb)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈpa.jit̚",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 4,
+            "surface": "namäk",
+            "reading": {
+              "root": "näk",
+              "pos": "v:tr",
+              "gloss": "drink",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "am",
+                  "slot": 1,
+                  "meaning": "(past tense)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "na.ˈmæk̚",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 5,
+            "surface": "nìtxan.",
+            "reading": {
+              "root": "nìtxan",
+              "pos": "adv",
+              "gloss": "much (abstract), very",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "nɪ.ˈtʼan",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Fìtrr mì hilvan payit namäk nìtxan.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "today",
+          "river",
+          "water",
+          "much",
+          "a lot",
+          "drink"
+        ],
+        "unmatched": [
+          "a lot"
+        ],
+        "entries": 20,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-004",
+      "group": "ko",
+      "input": "어머니가 나에게 새 활을 주었어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 3860
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3381,
+        "cachedInput": 2993,
+        "total": 3806,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Sa'nokìl",
+            "reading": {
+              "root": "sa'nok",
+              "pos": "n",
+              "gloss": "mother",
+              "case": "agentive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "l",
+                  "slot": 5,
+                  "meaning": "(agentive case: subject of transitive verb)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "saʔ.no.kɪl",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "oer",
+            "reading": {
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "dative",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "r",
+                  "slot": 5,
+                  "meaning": "(dative case: indirect object)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "o.ɛɾ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "mipa",
+            "reading": {
+              "root": "mip",
+              "pos": "adj",
+              "gloss": "new",
+              "case": null,
+              "attributive": "prenoun",
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "a",
+                  "slot": null,
+                  "meaning": "(attributive suffix, connects an adjective to a noun)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "mi.pa",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 3,
+            "surface": "tskoti",
+            "reading": {
+              "root": "tsko",
+              "pos": "n",
+              "gloss": "bow (weapon)",
+              "case": "patientive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "t",
+                  "slot": 5,
+                  "meaning": "(patientive case: direct object of transitive verb)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "t͡sko.ti",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 4,
+            "surface": "tamìng.",
+            "reading": {
+              "root": "tìng",
+              "pos": "v:tr",
+              "gloss": "give",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "am",
+                  "slot": 1,
+                  "meaning": "(past tense)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ta.mɪŋ",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Sa'nokìl oer mipa tskoti tamìng.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "mother",
+          "new",
+          "bow",
+          "give"
+        ],
+        "unmatched": [],
+        "entries": 12,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-005",
+      "group": "ko",
+      "input": "우리는 친구와 함께 숲에서 걸었다.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 5046
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3544,
+        "cachedInput": 5986,
+        "total": 8147,
+        "calls": 3
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Ayoe",
+            "reading": {
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "prefix",
+                  "form": "ay",
+                  "slot": 1,
+                  "meaning": "(plural, more than 3)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "a.ˈjo.ɛ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "tamìran",
+            "reading": {
+              "root": "tìran",
+              "pos": "v:in",
+              "gloss": "walk; (of the wind) blow gently",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "am",
+                  "slot": 1,
+                  "meaning": "(past tense)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ta.mɪ.ˈɾan",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "mì",
+            "reading": {
+              "root": "mì",
+              "pos": "adp:len",
+              "gloss": "in, on",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "mɪ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 3,
+            "surface": "na'rìng",
+            "reading": {
+              "root": "na'rìng",
+              "pos": "n",
+              "gloss": "forest",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈnaʔ.ɾɪŋ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 4,
+            "surface": "hu",
+            "reading": {
+              "root": "hu",
+              "pos": "adp",
+              "gloss": "with (accompaniment)",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "hu",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 5,
+            "surface": "'eylan.",
+            "reading": {
+              "root": "'eylan",
+              "pos": "n",
+              "gloss": "friend",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈʔɛj.lan",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Ayoe tamìran mì na'rìng hu 'eylan.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "friend",
+          "together",
+          "forest",
+          "wood",
+          "woodland",
+          "walk"
+        ],
+        "unmatched": [
+          "woodland"
+        ],
+        "entries": 20,
+        "coverage": null
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Ayoe",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "claim_mismatch",
+                  "message": "the claimed lemma and affixes match no parse of \"Ayoe\"",
+                  "hint": "oe ay-"
+                }
+              ]
+            },
+            {
+              "unit": 1,
+              "surface": "tamìran",
+              "reading": {
+                "root": "tìran",
+                "pos": "v:in",
+                "gloss": "walk; (of the wind) blow gently",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "am",
+                    "slot": 1,
+                    "meaning": "(past tense)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ta.mɪ.ˈɾan",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "mì",
+              "reading": {
+                "root": "mì",
+                "pos": "adp:len",
+                "gloss": "in, on",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "mɪ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "na'rìng",
+              "reading": {
+                "root": "na'rìng",
+                "pos": "n",
+                "gloss": "forest",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈnaʔ.ɾɪŋ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "hu",
+              "reading": {
+                "root": "hu",
+                "pos": "adp",
+                "gloss": "with (accompaniment)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "hu",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "'eylan.",
+              "reading": {
+                "root": "'eylan",
+                "pos": "n",
+                "gloss": "friend",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈʔɛj.lan",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "sentence": "Ayoe tamìran mì na'rìng hu 'eylan.",
+          "errors": [
+            {
+              "code": "claim_mismatch",
+              "unit": 0,
+              "message": "the claimed lemma and affixes match no parse of \"Ayoe\"",
+              "hint": "oe ay-"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 4214
+      }
+    },
+    {
+      "id": "probe-006",
+      "group": "ko",
+      "input": "내일은 비가 올 것 같아.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 5207
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3526,
+        "cachedInput": 2993,
+        "total": 4104,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Lam",
+            "reading": {
+              "root": "lam",
+              "pos": "v:in",
+              "gloss": "seem, appear",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "lam",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "fwa",
+            "reading": {
+              "root": "fwa",
+              "pos": "ctr",
+              "gloss": "that (subclause marker)",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "fwa",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "trray",
+            "reading": {
+              "root": "trray",
+              "pos": "adv",
+              "gloss": "tomorrow",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "tr̩ː.ˈaj",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 3,
+            "surface": "tompa",
+            "reading": {
+              "root": "tompa",
+              "pos": "n",
+              "gloss": "rain",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈtom.pa",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 4,
+            "surface": "zayup.",
+            "reading": {
+              "root": "zup",
+              "pos": "v:in",
+              "gloss": "fall",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "ay",
+                  "slot": 1,
+                  "meaning": "(future tense)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "za.ˈjup̚",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Lam fwa trray tompa zayup.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "tomorrow",
+          "rain",
+          "come",
+          "fall",
+          "seem"
+        ],
+        "unmatched": [],
+        "entries": 21,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-007",
+      "group": "ko",
+      "input": "너는 배고프니?",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 3761
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3228,
+        "cachedInput": 2993,
+        "total": 3591,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Srake",
+            "reading": {
+              "root": "srake",
+              "pos": "part",
+              "gloss": "yes/no (question marker for yes-or-no questions, beginning of sentence)",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "sɾa.kɛ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "nga",
+            "reading": {
+              "root": "nga",
+              "pos": "pn",
+              "gloss": "you",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ŋa",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "lu",
+            "reading": {
+              "root": "lu",
+              "pos": "v:cp",
+              "gloss": "to be",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "lu",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 3,
+            "surface": "ohakx?",
+            "reading": {
+              "root": "ohakx",
+              "pos": "adj",
+              "gloss": "hungry",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "o.hakʼ",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Srake nga lu ohakx?",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "hungry"
+        ],
+        "unmatched": [],
+        "entries": 1,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-008",
+      "group": "ko",
+      "input": "그 아이는 나무 아래에서 놀고 있어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 5062
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3372,
+        "cachedInput": 2993,
+        "total": 3886,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "passed",
+        "warnings": [],
+        "untranslatable": [],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Tsa'eveng",
+            "reading": {
+              "root": "'eveng",
+              "pos": "n",
+              "gloss": "child",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "prefix",
+                  "form": "tsa",
+                  "slot": 0,
+                  "meaning": "that"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "t͡sa.ˈʔɛ.vɛŋ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "uvan seri",
+            "reading": {
+              "root": "uvan",
+              "pos": "nv:si",
+              "gloss": "play (a game)",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "er",
+                  "slot": 1,
+                  "meaning": "(imperfective aspect)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "u.ˈvan sɛ.ɾi",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "äo",
+            "reading": {
+              "root": "äo",
+              "pos": "adp",
+              "gloss": "under, below",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈæ.o",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 3,
+            "surface": "utral.",
+            "reading": {
+              "root": "utral",
+              "pos": "n",
+              "gloss": "tree",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈut̚.ɾal",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Tsa'eveng uvan seri äo utral.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "child",
+          "kid",
+          "tree",
+          "below",
+          "beneath",
+          "play"
+        ],
+        "unmatched": [
+          "beneath"
+        ],
+        "entries": 13,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-009",
+      "group": "ko",
+      "input": "나는 새로운 노래를 듣고 싶어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 3584
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3329,
+        "cachedInput": 2993,
+        "total": 3758,
+        "calls": 2
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Oe",
+            "reading": {
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "o.ɛ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "new",
+            "reading": {
+              "root": "new",
+              "pos": "v:tr",
+              "gloss": "want",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [
+              {
+                "root": "new",
+                "pos": "v:m",
+                "gloss": "want",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              }
+            ],
+            "pronunciation": "nɛw",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "yivune",
+            "reading": {
+              "root": "yune",
+              "pos": "v:tr",
+              "gloss": "listen to (intentionally)",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "iv",
+                  "slot": 1,
+                  "meaning": "(subjunctive)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ji.vu.nɛ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 3,
+            "surface": "mipa",
+            "reading": {
+              "root": "mip",
+              "pos": "adj",
+              "gloss": "new",
+              "case": null,
+              "attributive": "prenoun",
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "a",
+                  "slot": null,
+                  "meaning": "(attributive suffix, connects an adjective to a noun)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "mi.pa",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 4,
+            "surface": "tìrolit.",
+            "reading": {
+              "root": "tìrol",
+              "pos": "n",
+              "gloss": "song (vocal)",
+              "case": "patientive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "t",
+                  "slot": 5,
+                  "meaning": "(patientive case: direct object of transitive verb)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "tɪ.ɾo.lit̚",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Oe new yivune mipa tìrolit.",
+        "errors": []
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "new",
+          "song",
+          "listen",
+          "hear"
+        ],
+        "unmatched": [],
+        "entries": 10,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-010",
+      "group": "ko",
+      "input": "해가 떴으니 이제 일어나자.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 6668
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3382,
+        "cachedInput": 5986,
+        "total": 8158,
+        "calls": 3
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Tsawke",
+            "reading": {
+              "root": "tsawke",
+              "pos": "n",
+              "gloss": "sun; Alpha Centauri A",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈt͡saw.kɛ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "fpxeräkìm,",
+            "reading": null,
+            "otherReadings": [],
+            "pronunciation": null,
+            "unverified": false,
+            "errors": [
+              {
+                "code": "claim_mismatch",
+                "message": "the claimed lemma and affixes match no parse of \"fpxeräkìm,\"",
+                "hint": "fpxäkìm ‹er›"
+              }
+            ]
+          },
+          {
+            "unit": 2,
+            "surface": "ha",
+            "reading": {
+              "root": "ha",
+              "pos": "conj",
+              "gloss": "so, in that case",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ha",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 3,
+            "surface": "set",
+            "reading": {
+              "root": "set",
+              "pos": "adv",
+              "gloss": "now",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "sɛt̚",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 4,
+            "surface": "tìtxen si",
+            "reading": {
+              "root": "tìtxen",
+              "pos": "nv:si",
+              "gloss": "to wake, to waken, wake up",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "tɪ.ˈtʼɛn si",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 5,
+            "surface": "ko.",
+            "reading": {
+              "root": "ko",
+              "pos": "part",
+              "gloss": "let's (particle to solicit agreement)",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ko",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "unvalidated",
+        "sentence": "Tsawke fpxeräkìm, ha set tìtxen si ko.",
+        "errors": [
+          {
+            "code": "claim_mismatch",
+            "unit": 1,
+            "message": "the claimed lemma and affixes match no parse of \"fpxeräkìm,\"",
+            "hint": "fpxäkìm ‹er›"
+          }
+        ]
+      },
+      "expectGap": false,
+      "gapTerms": [],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "sun",
+          "rise",
+          "now",
+          "get up",
+          "wake up"
+        ],
+        "unmatched": [
+          "get up"
+        ],
+        "entries": 12,
+        "coverage": null
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Tsawke",
+              "reading": {
+                "root": "tsawke",
+                "pos": "n",
+                "gloss": "sun; Alpha Centauri A",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈt͡saw.kɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "fpxeräk,",
+              "reading": null,
+              "otherReadings": [],
+              "pronunciation": null,
+              "unverified": false,
+              "errors": [
+                {
+                  "code": "unknown_word",
+                  "message": "\"fpxeräk,\" is not a word the analyzer knows"
+                }
+              ]
+            },
+            {
+              "unit": 2,
+              "surface": "ha",
+              "reading": {
+                "root": "ha",
+                "pos": "conj",
+                "gloss": "so, in that case",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ha",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 3,
+              "surface": "set",
+              "reading": {
+                "root": "set",
+                "pos": "adv",
+                "gloss": "now",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "sɛt̚",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 4,
+              "surface": "tìtxen si",
+              "reading": {
+                "root": "tìtxen",
+                "pos": "nv:si",
+                "gloss": "to wake, to waken, wake up",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "tɪ.ˈtʼɛn si",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 5,
+              "surface": "ko.",
+              "reading": {
+                "root": "ko",
+                "pos": "part",
+                "gloss": "let's (particle to solicit agreement)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ko",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "unvalidated",
+          "draft": "Tsawke fpxeräk, ha set tìtxen si ko.",
+          "errors": [
+            {
+              "code": "unknown_word",
+              "unit": 1,
+              "message": "\"fpxeräk,\" is not a word the analyzer knows"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 8858
+      }
+    },
+    {
+      "id": "probe-011",
+      "group": "en",
+      "input": "I forgot my password again.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 5322
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3274,
+        "cachedInput": 2993,
+        "total": 9019,
+        "calls": 6
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "my password",
+            "reason": "I don't know an established Na'vi word for “password.”",
+            "described": {
+              "navi": "lì'u a tung rawngit",
+              "literal": "word · that · allow · entrance"
+            }
+          }
+        ],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Oel",
+            "reading": {
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "agentive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "l",
+                  "slot": 5,
+                  "meaning": "(agentive case: subject of transitive verb)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "o.ɛl",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "tswama'",
+            "reading": {
+              "root": "tswa'",
+              "pos": "v:tr",
+              "gloss": "forget",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "am",
+                  "slot": 1,
+                  "meaning": "(past tense)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "t͡swa.maʔ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "nìmun.",
+            "reading": {
+              "root": "nìmun",
+              "pos": "adv",
+              "gloss": "again",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "nɪ.mun",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Oel tswama' nìmun.",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "password",
+        "비밀번호"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "forget",
+          "password",
+          "again"
+        ],
+        "unmatched": [
+          "password"
+        ],
+        "entries": 4,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-012",
+      "group": "ko",
+      "input": "와이파이 비밀번호가 뭐예요?",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 5097
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3227,
+        "cachedInput": 2993,
+        "total": 5137,
+        "calls": 4
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "Wi-Fi password",
+            "reason": "No established Na'vi term for this concept is known to me."
+          }
+        ],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Lu",
+            "reading": {
+              "root": "lu",
+              "pos": "v:cp",
+              "gloss": "to be",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "lu",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "'upe?",
+            "reading": {
+              "root": "'upe",
+              "pos": "inter",
+              "gloss": "what (thing)",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈʔu.pɛ",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Lu 'upe?",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "wifi",
+        "wi-fi",
+        "internet",
+        "와이파이",
+        "인터넷"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "wi-fi",
+          "password"
+        ],
+        "unmatched": [
+          "wi-fi",
+          "password"
+        ],
+        "entries": 0,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-013",
+      "group": "en",
+      "input": "Can I pay by credit card?",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 6046
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3243,
+        "cachedInput": 5986,
+        "total": 8887,
+        "calls": 5
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "pay",
+            "reason": "I don't know an established Na'vi word for making a payment; pay means water."
+          },
+          {
+            "concept": "by credit card",
+            "reason": "I don't know an established Na'vi term for a credit card."
+          }
+        ],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Srake",
+            "reading": {
+              "root": "srake",
+              "pos": "part",
+              "gloss": "yes/no (question marker for yes-or-no questions, beginning of sentence)",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈsɾa.kɛ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "oe",
+            "reading": {
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈo.ɛ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "tsun?",
+            "reading": {
+              "root": "tsun",
+              "pos": "n",
+              "gloss": "heel",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [
+              {
+                "root": "tsun",
+                "pos": "v:m",
+                "gloss": "can, be able",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              }
+            ],
+            "pronunciation": "t͡sun",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Srake oe tsun?",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "credit card",
+        "card",
+        "신용카드",
+        "카드"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "pay",
+          "credit card"
+        ],
+        "unmatched": [
+          "credit card"
+        ],
+        "entries": 2,
+        "coverage": null
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [
+            {
+              "concept": "pay",
+              "reason": "I don't know an established Na'vi word for making a payment; pay means water."
+            },
+            {
+              "concept": "by credit card",
+              "reason": "I don't know an established Na'vi term for a credit card."
+            }
+          ],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Srake",
+              "reading": {
+                "root": "srake",
+                "pos": "part",
+                "gloss": "yes/no (question marker for yes-or-no questions, beginning of sentence)",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈsɾa.kɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 1,
+              "surface": "oe",
+              "reading": {
+                "root": "oe",
+                "pos": "pn",
+                "gloss": "I, me",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ˈo.ɛ",
+              "unverified": false,
+              "errors": []
+            },
+            {
+              "unit": 2,
+              "surface": "tsun?",
+              "reading": {
+                "root": "tsun",
+                "pos": "n",
+                "gloss": "heel",
+                "case": "subjective",
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [
+                {
+                  "root": "tsun",
+                  "pos": "v:m",
+                  "gloss": "can, be able",
+                  "case": null,
+                  "attributive": null,
+                  "morphemes": [],
+                  "status": null,
+                  "unmapped": false
+                }
+              ],
+              "pronunciation": "t͡sun",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "validated",
+          "sentence": "Srake oe tsun?",
+          "errors": []
+        },
+        "outcome": "kept",
+        "ms": 3640
+      }
+    },
+    {
+      "id": "probe-014",
+      "group": "ko",
+      "input": "전자레인지에 밥을 데웠어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 9834
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3238,
+        "cachedInput": 5980,
+        "total": 9993,
+        "calls": 7
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "전자레인지 (microwave oven)",
+            "reason": "I don’t know an established Na’vi word for this appliance.",
+            "described": {
+              "navi": "sähena a 'em txepluke",
+              "literal": "container · that · cook · fire"
+            }
+          },
+          {
+            "concept": "밥 (cooked rice)",
+            "reason": "I don’t know an established Na’vi word for cooked rice."
+          }
+        ],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Sang",
+            "reading": {
+              "root": "sang",
+              "pos": "adj",
+              "gloss": "warm",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "saŋ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "leykolu",
+            "reading": {
+              "root": "lu",
+              "pos": "v:cp",
+              "gloss": "to be",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "eyk",
+                  "slot": 0,
+                  "meaning": "(causative)"
+                },
+                {
+                  "kind": "infix",
+                  "form": "ol",
+                  "slot": 1,
+                  "meaning": "(perfective aspect)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "lɛj.ko.ˈlu",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Sang leykolu",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "microwave",
+        "전자레인지"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "microwave",
+          "microwave oven",
+          "rice",
+          "cooked rice",
+          "heat",
+          "warm",
+          "reheat"
+        ],
+        "unmatched": [
+          "microwave",
+          "microwave oven",
+          "rice",
+          "cooked rice",
+          "reheat"
+        ],
+        "entries": 2,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-015",
+      "group": "en",
+      "input": "Take the elevator to the tenth floor.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 6173
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3402,
+        "cachedInput": 8973,
+        "total": 13724,
+        "calls": 8
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "elevator",
+            "reason": "I don't know an established Na'vi word for this conveyance.",
+            "described": {
+              "navi": "sähena a kxeltek suteti",
+              "literal": "container · that · pick up · person (plural)"
+            }
+          },
+          {
+            "concept": "tenth floor",
+            "reason": "I don't know an established Na'vi expression for a numbered building floor."
+          }
+        ],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Kä.",
+            "reading": {
+              "root": "kä",
+              "pos": "v:in",
+              "gloss": "go",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "kæ",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Kä.",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "elevator",
+        "엘리베이터"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "take",
+          "elevator",
+          "lift",
+          "tenth",
+          "floor",
+          "story",
+          "storey"
+        ],
+        "unmatched": [
+          "elevator",
+          "tenth",
+          "floor",
+          "storey"
+        ],
+        "entries": 12,
+        "coverage": null
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [
+            {
+              "concept": "elevator",
+              "reason": "I don't know an established Na'vi word for this conveyance."
+            },
+            {
+              "concept": "tenth floor",
+              "reason": "I don't know an established Na'vi expression for a numbered building floor."
+            }
+          ],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "Kä.",
+              "reading": {
+                "root": "kä",
+                "pos": "v:in",
+                "gloss": "go",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "kæ",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "validated",
+          "sentence": "Kä.",
+          "errors": []
+        },
+        "outcome": "kept",
+        "ms": 2877
+      }
+    },
+    {
+      "id": "probe-016",
+      "group": "ko",
+      "input": "비트코인 가격이 올랐어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 5971
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3294,
+        "cachedInput": 5986,
+        "total": 8790,
+        "calls": 5
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "비트코인 (Bitcoin)",
+            "reason": "No known established Na'vi word for Bitcoin."
+          },
+          {
+            "concept": "가격 (price)",
+            "reason": "I do not know an established Na'vi word for price."
+          }
+        ],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "'olul.",
+            "reading": {
+              "root": "'ul",
+              "pos": "v:in",
+              "gloss": "increase",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "ol",
+                  "slot": 1,
+                  "meaning": "(perfective aspect)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ʔo.ˈlul",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "'olul.",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "bitcoin",
+        "비트코인",
+        "cryptocurrency",
+        "암호화폐"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "bitcoin",
+          "price",
+          "rise",
+          "increase",
+          "go up"
+        ],
+        "unmatched": [
+          "bitcoin",
+          "price"
+        ],
+        "entries": 5,
+        "coverage": null
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [
+            {
+              "concept": "비트코인 (Bitcoin)",
+              "reason": "No known established Na'vi word for Bitcoin."
+            },
+            {
+              "concept": "가격 (price)",
+              "reason": "I do not know an established Na'vi word for price."
+            }
+          ],
+          "glossLanguage": "en",
+          "breakdown": [
+            {
+              "unit": 0,
+              "surface": "'olul.",
+              "reading": {
+                "root": "'ul",
+                "pos": "v:in",
+                "gloss": "increase",
+                "case": null,
+                "attributive": null,
+                "morphemes": [
+                  {
+                    "kind": "infix",
+                    "form": "ol",
+                    "slot": 1,
+                    "meaning": "(perfective aspect)"
+                  }
+                ],
+                "status": null,
+                "unmapped": false
+              },
+              "otherReadings": [],
+              "pronunciation": "ʔo.ˈlul",
+              "unverified": false,
+              "errors": []
+            }
+          ],
+          "status": "validated",
+          "sentence": "'olul.",
+          "errors": []
+        },
+        "outcome": "kept",
+        "ms": 2969
+      }
+    },
+    {
+      "id": "probe-017",
+      "group": "en",
+      "input": "I'll send you an email tonight.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 4583
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3254,
+        "cachedInput": 5980,
+        "total": 8661,
+        "calls": 5
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "email",
+            "reason": "I don't know an established Na'vi word for email."
+          }
+        ],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Oel",
+            "reading": {
+              "root": "oe",
+              "pos": "pn",
+              "gloss": "I, me",
+              "case": "agentive",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "l",
+                  "slot": 5,
+                  "meaning": "(agentive case: subject of transitive verb)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "wɛl",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "ngaru",
+            "reading": {
+              "root": "nga",
+              "pos": "pn",
+              "gloss": "you",
+              "case": "dative",
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "suffix",
+                  "form": "r",
+                  "slot": 5,
+                  "meaning": "(dative case: indirect object)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "ˈŋa.ɾu",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 2,
+            "surface": "fpaye'",
+            "reading": {
+              "root": "fpe'",
+              "pos": "v:tr",
+              "gloss": "send",
+              "case": null,
+              "attributive": null,
+              "morphemes": [
+                {
+                  "kind": "infix",
+                  "form": "ay",
+                  "slot": 1,
+                  "meaning": "(future tense)"
+                }
+              ],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "fpa.ˈjɛʔ",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 3,
+            "surface": "fìtxon.",
+            "reading": {
+              "root": "fìtxon",
+              "pos": "n",
+              "gloss": "tonight",
+              "case": "subjective",
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [
+              {
+                "root": "fìtxon",
+                "pos": "adv",
+                "gloss": "tonight",
+                "case": null,
+                "attributive": null,
+                "morphemes": [],
+                "status": null,
+                "unmapped": false
+              }
+            ],
+            "pronunciation": "fɪ.ˈtʼon",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Oel ngaru fpaye' fìtxon.",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "email",
+        "e-mail",
+        "이메일"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "send",
+          "email",
+          "tonight"
+        ],
+        "unmatched": [
+          "email"
+        ],
+        "entries": 3,
+        "coverage": null
+      },
+      "repair": null
+    },
+    {
+      "id": "probe-018",
+      "group": "ko",
+      "input": "자전거가 고장 났어.",
+      "reference": null,
+      "model": {
+        "requested": "gpt-6.1-sol",
+        "reported": "gpt-6.1-sol",
+        "ms": 10169
+      },
+      "failure": null,
+      "tokens": {
+        "prompt": 3287,
+        "cachedInput": 8973,
+        "total": 12923,
+        "calls": 7
+      },
+      "direction": "to_navi",
+      "result": {
+        "direction": "to_navi",
+        "caseCheck": "unchecked",
+        "warnings": [],
+        "untranslatable": [
+          {
+            "concept": "자전거 (bicycle)",
+            "reason": "I don't know an established Na'vi word for bicycle."
+          }
+        ],
+        "glossLanguage": "en",
+        "breakdown": [
+          {
+            "unit": 0,
+            "surface": "Fwel",
+            "reading": {
+              "root": "fwel",
+              "pos": "adj",
+              "gloss": "broken",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "fwɛl",
+            "unverified": false,
+            "errors": []
+          },
+          {
+            "unit": 1,
+            "surface": "lu.",
+            "reading": {
+              "root": "lu",
+              "pos": "v:cp",
+              "gloss": "to be",
+              "case": null,
+              "attributive": null,
+              "morphemes": [],
+              "status": null,
+              "unmapped": false
+            },
+            "otherReadings": [],
+            "pronunciation": "lu",
+            "unverified": false,
+            "errors": []
+          }
+        ],
+        "status": "validated",
+        "sentence": "Fwel lu.",
+        "errors": []
+      },
+      "expectGap": true,
+      "gapTerms": [
+        "bicycle",
+        "bike",
+        "자전거"
+      ],
+      "judged": null,
+      "grounding": {
+        "keywords": [
+          "bicycle",
+          "bike",
+          "break",
+          "malfunction"
+        ],
+        "unmatched": [
+          "bicycle",
+          "bike",
+          "malfunction"
+        ],
+        "entries": 3,
+        "coverage": null
+      },
+      "repair": {
+        "first": {
+          "direction": "to_navi",
+          "caseCheck": "unchecked",
+          "warnings": [],
+          "untranslatable": [
+            {
+              "concept": "자전거 (bicycle)",
+              "reason": "I don't know an established Na'vi word for bicycle."
+            },
+            {
+              "concept": "고장 났어 (has broken down)",
+              "reason": "I don't know an established expression for mechanical malfunction. Kxakx means snapping in two, and tsawng means shattering, neither of which is stated here."
+            }
+          ],
+          "glossLanguage": "en",
+          "breakdown": [],
+          "status": "unvalidated",
+          "draft": "",
+          "errors": [
+            {
+              "code": "no_words",
+              "unit": null,
+              "message": "no translatable words"
+            }
+          ]
+        },
+        "outcome": "used",
+        "ms": 3399
+      }
+    }
+  ]
+}

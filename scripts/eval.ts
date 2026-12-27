@@ -47,9 +47,10 @@ const path = (p: string) => new URL(p, root).pathname;
 const REYKUNYU_PAUSE_MS = 1000;
 const RATE_LIMIT_RETRIES = 3;
 const RATE_LIMIT_PAUSE_MS = 20_000;
-// List prices per 1M tokens (platform.openai.com/docs/models, read 2026-12-11). Cache writes are
+// List prices per 1M tokens (platform.openai.com/docs/models, read 2026-12-11; sol's 2026-12-26). Cache writes are
 // billed at 1.25x the uncached input rate.
 const PRICES: Record<string, { input: number; cached: number; output: number }> = {
+  'gpt-6.1-sol': { input: 2, cached: 0.1, output: 10 },
   'gpt-5.6-terra': { input: 2, cached: 0.2, output: 12 },
   'gpt-5.6-luna': { input: 0.2, cached: 0.02, output: 1.2 },
 };
@@ -216,7 +217,8 @@ async function runRetrieval(): Promise<void> {
   const usage = budget.usage();
   printUsage(usage, budget);
   // Another model's keywords go to a file of their own, beside the production model's.
-  writeResult(`scored-retrieval${model === MODEL ? '' : `-${model}`}${suffix}`, stop === null, { set, config, model, ...(split ? { split } : {}), rows: records.length, ...(stop ? { stop: stop.message } : {}), summary, usage, records });
+  // The files without a model in their name are terra's, production's model when they were made.
+  writeResult(`scored-retrieval${model === 'gpt-5.6-terra' ? '' : `-${model}`}${suffix}`, stop === null, { set, config, model, ...(split ? { split } : {}), rows: records.length, ...(stop ? { stop: stop.message } : {}), summary, usage, records });
   budget.release();
   if (stop) process.exitCode = 2;
 }

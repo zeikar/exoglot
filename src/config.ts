@@ -1,8 +1,8 @@
 // Constants shared by the server and the UI. Nothing here is a secret.
 
-export const MODEL = 'gpt-5.6-terra';
+export const MODEL = 'gpt-6.1-sol';
 export const REASONING_EFFORT = 'low';
-// Reasoning included. A sentence takes about 700, but a text near the input cap took up to 6,500
+// Reasoning included. On gpt-5.6-terra a sentence took about 700, but a text near the input cap up to 6,500
 // (docs/EVAL.md, "Long inputs"), and an answer cut off at the limit is lost whole.
 export const MAX_OUTPUT_TOKENS = 10_000;
 
@@ -13,7 +13,8 @@ export const RETRIEVAL_CAP = 60;
 // Reykunyu calls (the first answer is checked again once its names are known) fit inside the pipeline
 // deadline (25 + 110 + 5 + 20 + 5 + 50 + 5 = 220 s < 225 s), the function's max duration is above it,
 // and the browser's timeout is above the function's.
-// The model writes about 85 tokens a second, so a text near the input cap needs 30 to 75 s.
+// gpt-5.6-terra wrote about 85 tokens a second, so a text near the input cap needed 30 to 75 s;
+// gpt-6.1-sol took 13 to 31 s on eight long ones.
 export const LLM_TIMEOUT_MS = 110_000;
 // The keyword call every translation into Na'vi makes: a short list, not a translation. Near the
 // input cap it took up to 11 s.
@@ -39,7 +40,8 @@ export const ALLOWED_ORIGINS = [
   'http://127.0.0.1:5173',
 ] as const;
 
-// Models' documented knowledge cutoff; eval rows published after it are the "recent" split.
+// gpt-5.6-terra's documented knowledge cutoff, which the "recent" split was made with: its rows were
+// published after it. gpt-6.1-sol's is 2026-04-30, so it may have seen the 4 of 12 from 2026-04-06.
 export const KNOWLEDGE_CUTOFF = '2026-02-16';
 
 export const REYKUNYU_URL = 'https://reykunyu.lu';

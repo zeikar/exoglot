@@ -22,9 +22,11 @@ Splits are by post: every row of a post shares one split.
 
 - `train`: examples for prompts and for calibrating the validator.
 - `heldout`: scored, never in a prompt, never used to tune the validator.
-- `recent`: scored, never in a prompt; the post is dated after the models'
-  documented knowledge cutoff (`KNOWLEDGE_CUTOFF` in `src/config.ts`,
-  2026-02-16), so the model cannot have learned it.
+- `recent`: scored, never in a prompt; the post is dated after
+  `gpt-5.6-terra`'s documented knowledge cutoff (`KNOWLEDGE_CUTOFF` in
+  `src/config.ts`, 2026-02-16), so terra cannot have learned it.
+  `gpt-6.1-sol`'s is 2026-04-30, so it may have seen the 4 rows from
+  2026-04-06, not the 8 from 2026-09-30.
 - `dev`: for tuning retrieval and the keyword prompt, and read freely while
   doing it. Never in a prompt, so its rows can be translated and scored
   without the model being shown their own answer, as `train` rows would be.

@@ -18,7 +18,9 @@ export type Seam = <T>(request: GenerateRequest<T>) => Promise<Generation<T>>;
 export type Answer<T> = Generation<T> & { ms: number | null };
 export type TimedSeam = <T>(request: GenerateRequest<T>) => Promise<Answer<T>>;
 
-export const DEFAULT_MAX_TOKENS = 1_000_000;
+// Half of the daily free pool production's model has: the pool is shared, and once an eval has used it
+// up, visitors' translations are billed until 00:00 UTC.
+export const DEFAULT_MAX_TOKENS = 500_000;
 
 // Framing tokens per request beyond the text itself (roles, message boundaries), set high.
 export const REQUEST_OVERHEAD = 64;

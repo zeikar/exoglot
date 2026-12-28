@@ -14,7 +14,7 @@
 //   --split train|heldout|recent
 //                              an ad hoc subset; the result goes under .cache/eval/ (train: retrieval only)
 //   --limit <n>                the first n rows; the result goes under .cache/eval/
-//   --max-tokens <n>           the day's budget for this script's own spend (default 1,000,000)
+//   --max-tokens <n>           the day's budget for this script's own spend (default 500,000)
 //   --trial <n>                a repeat of a retrieval or grounded run (2 on), with its own cache entries and
 //                              its own result file, `-trial<n>`
 //   --rescore <result file>    judge a saved human to Na'vi run's candidates again with the current

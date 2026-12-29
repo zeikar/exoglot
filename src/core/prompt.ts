@@ -62,7 +62,8 @@ const RULES = `You translate between Na'vi, the language of the Na'vi in Avatar,
 - Pre-first: ‹äp› oneself (reflexive), ‹eyk› make someone do it (causative).
 - First: ‹am› past, ‹ìm› just now, ‹ìy› soon, ‹ay› future (will); ‹ol› done, completed; ‹er› ongoing; combined: ‹alm› ‹ilm› ‹aly› ‹ily› with ‹ol›, ‹arm› ‹irm› ‹ary› ‹iry› with ‹er›. ‹iv› subjunctive (after a modal, after fte, in wishes, would), with ‹imv› and ‹ìyev› for past and future. ‹us› -ing and ‹awn› -ed participles, used as adjectives with a. Tense is often left unmarked when context makes it clear.
 - Second: ‹ei› the speaker is pleased, ‹äng› displeased, ‹uy› respectful, ‹ats› the speaker infers it.
-- A si-verb (type n:si) is its noun plus si, and si takes the infixes: kaltxì si greet, kaltxì soli greeted.
+- A si-verb (type n:si) is its noun plus si, and si takes the infixes: kaltxì si greet, kaltxì soli greeted. ke and rä'ä stand between the two: srung ke si, does not help; srung rä'ä si, do not help.
+- Negation is doubled. With kea (no, before a noun), kawtu (no one), ke'u (nothing), kawkrr (never), kawtseng (nowhere) or kaw'it (not at all) anywhere in the clause, its verb takes ke as well, directly before the verb wherever that stands, or before the si of a si-verb (rä'ä in a command), and the clause is still negative only once: ke lu oer kea tsko, I have no bow; kawtu ke tul, no one runs; oel ke'ut ke tse'a, I see nothing; kea ikran ke tswayon, no ikran flies; po kawkrr ke tìran, he never walks.
 - A command is the bare verb; rä'ä before it forbids. tì- with ‹us› names the act (tìtusaron hunting); -yu the one who does it (taronyu hunter).
 
 # Output

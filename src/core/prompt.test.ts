@@ -67,6 +67,20 @@ describe('the rules block', () => {
   });
 });
 
+describe('the negation rule', () => {
+  it('gives the verb of a clause with a negative word its ke', () => {
+    // Without the rule the model wrote "Kea 'eveng hahaw fìtseng" for "No child sleeps here", and it validated.
+    const line = block.split('\n').find((l) => l.startsWith('- Negation is doubled.'))!;
+    for (const word of ['kea', 'kawtu', "ke'u", 'kawkrr', 'kawtseng', "kaw'it"]) expect(hasWord(line, word), word).toBe(true);
+    expect(line).toMatch(/its verb takes ke as well/);
+  });
+
+  it('puts ke and rä\'ä between the noun and si of a si-verb', () => {
+    expect(block).toMatch(/srung ke si/);
+    expect(block).toMatch(/srung rä'ä si/);
+  });
+});
+
 describe('the affix claim rule', () => {
   it('tells the model to list an unspoken ay- on a short plural', () => {
     expect(block).toMatch(/sute[^.]*ay-/);

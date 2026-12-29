@@ -128,7 +128,7 @@ Translations run on OpenAI's complimentary daily tokens for organizations that s
 
 Do not enter anything private. Your text goes to OpenAI, which may train on it, since the project has data sharing on, and keeps it with the translation in the project's logs, where the maintainer may read them to improve Exoglot. The function itself logs status, lengths, timings and how a repair ended, never the text. Na'vi text, what you type or the translation, is also sent to [Reykunyu](https://reykunyu.lu) to be analysed; text in a human language is not.
 
-On zeikar.dev the page uses Google Analytics for page views, a `translate` event with the direction, the output language (`any` into Na'vi) and the result status, and a `translate_feedback` event that adds a rating, never the text. The button after a bad rating opens a GitHub issue with both texts filled in, public once submitted.
+On zeikar.dev the page uses Google Analytics for page views, a `translate` event with the direction, the output language (`any` into Na'vi) and the result status, a `translate_feedback` event that adds a rating, and a `listen` event that says whether a sentence, a word or a common phrase was played, never the text. The button after a bad rating opens a GitHub issue with both texts filled in, public once submitted.
 
 ## Known limitations
 

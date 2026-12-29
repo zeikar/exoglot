@@ -3,7 +3,7 @@ import { INPUT_CAP } from '../../src/config.ts';
 import { normalize } from '../../src/core/normalize.ts';
 import { languageNames } from '../../src/lang/names.ts';
 import type { Direction } from '../../src/core/types.ts';
-import { trackFeedback, trackTranslate } from './analytics.ts';
+import { trackFeedback, trackListen, trackTranslate } from './analytics.ts';
 import { createClient, type ApiOutcome, type TranslateRequest } from './api.ts';
 import { feedback, LISTEN, LISTEN_NOTE, listenButton, NAVI_LANG, outputOf, render, type View } from './render.ts';
 import { createSpeaker, type Speaker } from './speech.ts';
@@ -278,6 +278,7 @@ export function mountApp(root: HTMLElement, deps: AppDeps) {
     const listen = listens;
     // Only the sentence has a note, and only its sound is the one on the strip.
     const note = button.parentElement!.querySelector('.listen-note');
+    trackListen(note ? 'sentence' : root.contains(button) ? 'word' : 'phrase');
     button.classList.remove('failed');
     button.removeAttribute('title');
     if (note) {

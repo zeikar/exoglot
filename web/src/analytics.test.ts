@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { FromNaviResult } from '../../src/core/types.ts';
+import type { FromNaviResult, TranslateResult } from '../../src/core/types.ts';
 import type { ApiOutcome } from './api.ts';
 import { resultLabel, trackTranslate } from './analytics.ts';
 import * as fx from './fixtures.ts';
@@ -78,5 +78,45 @@ describe('the app', () => {
     document.querySelector<HTMLButtonElement>('.rate-bad')!.click();
     document.querySelector<HTMLButtonElement>('.rate-bad')!.click();
     expect(gtag.mock.calls).toEqual([['event', 'translate_feedback', { rating: 'bad', direction: 'from_navi', lang: 'en', result: 'validated' }]]);
+  });
+
+  it('says where a sound was started, not when one is stopped', async () => {
+    const gtag = vi.fn();
+    window.gtag = gtag;
+    document.body.innerHTML = '<main id="root"></main><table id="phrases"><tr><th data-ipa="i.ˈɾa.jo |">Irayo.</th></tr></table>';
+    mountApp(document.getElementById('root')!, {
+      translate: async () => ok(fx.validatedPassed),
+      // A sound that goes on until it is stopped.
+      speaker: { prepare: async () => ({ rate: 1, samples: new Float32Array() }), speak: () => new Promise(() => {}), stop: () => {} },
+      phrases: document.getElementById('phrases'),
+    });
+    document.querySelector<HTMLTextAreaElement>('#text')!.value = 'I see you';
+    document.querySelector<HTMLFormElement>('#form')!.requestSubmit();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    gtag.mockClear();
+    const press = (selector: string) => document.querySelector<HTMLButtonElement>(selector)!.click();
+    press('.listen button');
+    press('.listen button');
+    press('#words button[data-ipa]');
+    press('#phrases button[data-ipa]');
+    expect(gtag.mock.calls).toEqual([
+      ['event', 'listen', { placement: 'sentence' }],
+      ['event', 'listen', { placement: 'word' }],
+      ['event', 'listen', { placement: 'phrase' }],
+    ]);
+  });
+
+  it("calls the Na'vi a visitor typed a sentence too, though its button is among the word cards", async () => {
+    const gtag = vi.fn();
+    window.gtag = gtag;
+    document.body.innerHTML = '<main id="root"></main>';
+    mountApp(document.getElementById('root')!, { translate: async () => ok({ ...fx.fromNaviValidated, breakdown: fx.validatedPassed.breakdown } as TranslateResult), speaker: { prepare: async () => ({ rate: 1, samples: new Float32Array() }), speak: async () => {}, stop: () => {} } });
+    document.querySelector<HTMLButtonElement>('#swap')!.click();
+    document.querySelector<HTMLTextAreaElement>('#text')!.value = 'Oel ngati kameie';
+    document.querySelector<HTMLFormElement>('#form')!.requestSubmit();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    gtag.mockClear();
+    document.querySelector<HTMLButtonElement>('#words .listen button')!.click();
+    expect(gtag.mock.calls).toEqual([['event', 'listen', { placement: 'sentence' }]]);
   });
 });

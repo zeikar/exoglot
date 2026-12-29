@@ -1,5 +1,5 @@
-// The two custom GA4 events. gtag exists only on zeikar.dev (the inline script in index.html), so
-// they are no-ops in dev, preview and tests. Neither carries the text, its length or the output.
+// The custom GA4 events. gtag exists only on zeikar.dev (the inline script in index.html), so
+// they are no-ops in dev, preview and tests. None carries the text, its length or the output.
 import type { Direction } from '../../src/core/types.ts';
 import type { ApiFailure, ApiOutcome } from './api.ts';
 import type { Rating } from './render.ts';
@@ -36,4 +36,13 @@ export function trackTranslate(direction: Direction, lang: string | null, outcom
 
 export function trackFeedback(rating: Rating, direction: Direction, lang: string | null, outcome: Finished) {
   window.gtag?.('event', 'translate_feedback', { rating, ...paramsOf(direction, lang, outcome) });
+}
+
+// What a Listen button speaks: the whole Na'vi sentence (typed or translated), one word's card, or a phrase in the page's own text.
+export type Placement = 'sentence' | 'word' | 'phrase';
+
+// Counts presses that start a sound, whether or not the voice then loads. `placement` is already a
+// custom dimension of the property, so it shows in reports without being registered.
+export function trackListen(placement: Placement) {
+  window.gtag?.('event', 'listen', { placement });
 }

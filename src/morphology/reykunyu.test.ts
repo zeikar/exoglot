@@ -230,6 +230,46 @@ describe('Reykunyu fetch and guard (stubbed)', () => {
     });
   });
 
+  it('asks about a quoted or bracketed word without its marks, and keeps them on the unit', async () => {
+    // Reykunyu knows no `"kameie"` and no `(oel`: it drops only .,!?:; before lookup.
+    const bare = await units('Ulte oel ngati kameie.');
+    for (const [open, close] of [['"', '"'], ['\u201c', '\u201d'], ['\u00ab', '\u00bb'], ['\u201e', '\u201c'], ['(', ')'], ['[', ']'], ['', '\u2026'], ['"(', ')"']]) {
+      const quoted = await units(`Ulte ${open}oel ngati kameie.${close}`);
+      expect(quoted.map((u) => u.tokens), open).toEqual([['Ulte'], [`${open}oel`], ['ngati'], [`kameie.${close}`]]);
+      expect(quoted.map((u) => [u.kind, u.respelled, u.parses]), open).toEqual(bare.map((u) => [u.kind, u.respelled, u.parses]));
+    }
+  });
+
+  it('reads the case forms of tupe and pesu, which Reykunyu does not know', () => {
+    const read = (word: string) => {
+      const analysis = mapResponse(word, [{ tìpawm: word, "sì'eyng": [], aysämok: [] }]);
+      if (!analysis.ok) throw new Error(analysis.failure.detail);
+      return analysis.units[0]!.parses.map((p) => [p.lemma, p.case, p.exact]);
+    };
+    expect(read('Tupel')).toEqual([['tupe', 'agentive', true]]);
+    expect(read('tupeti?')).toEqual([['tupe', 'patientive', true]]);
+    expect(read('tupeyä')).toEqual([['tupe', 'genitive', true]]);
+    expect(read('pesur')).toEqual([['pesu', 'dative', true]]);
+    expect(read('pesuä')).toEqual([['pesu', 'genitive', true]]);
+    // The genitive of a pronoun (peyä) is not that of who.
+    for (const wrong of ['pesuyä', 'tupeä', 'tupeìl', 'tupu']) expect(read(wrong), wrong).toEqual([]);
+  });
+
+  it('reads pesur as who before which flavor, the one reading Reykunyu has', async () => {
+    expect((await units("Tolìng nga pesur fì'ut?"))[2]!.parses.map((p) => p.lemma)).toEqual(['pesu', 'sur']);
+  });
+
+  it('keeps a mark standing alone, so the units still line up', async () => {
+    const asked: string[] = [];
+    const morphology = new ReykunyuMorphology(async (s) => {
+      asked.push(s);
+      return { ok: true, response: s.split(' ').map((w) => ({ tìpawm: w, "sì'eyng": [], aysämok: [] })) };
+    });
+    const analysis = await morphology.analyze('" oe "');
+    expect(asked).toEqual(['" oe "']);
+    expect(analysis.ok && analysis.units.map((u) => u.kind)).toEqual(['punctuation', 'word', 'punctuation']);
+  });
+
   it('answers an empty sentence without asking Reykunyu', async () => {
     const { calls, fetchImpl } = stub(async () => new Response('[]'));
     const morphology = new ReykunyuMorphology((s) => fetchFwew(s, fetchImpl));

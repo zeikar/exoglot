@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DESCRIBE_BUDGET_MS, PIPELINE_DEADLINE_MS } from '../config.ts';
 import { GAP_PREFIX } from '../lang/keywords.ts';
+import { bareWord } from './normalize.ts';
 import type { Morphology, Parse, Unit } from '../morphology/types.ts';
 import { firstSense, GUESS_PREFIX, PLAN_PREFIX } from './describe.ts';
 import { LlmError, type Generate, type GenerateRequest } from './llm.ts';
@@ -47,7 +48,7 @@ const analyzer: Morphology = {
   analyze: async (sentence) => ({
     ok: true,
     units: sentence.split(' ').map((t): Unit => {
-      const word = t.replace(/[.,!?]$/, '').toLowerCase();
+      const word = bareWord(t).toLowerCase();
       return { tokens: [t], kind: 'word', respelled: null, parses: TWO[word] ?? (word in WORDS ? [parse(word)] : []) };
     }),
   }),
@@ -120,6 +121,13 @@ describe("a thing with no Na'vi word", () => {
   it('is shown with the meanings of its words in order, the genitive as "of", whatever the reader made of them', async () => {
     const { run } = model(broke, [phrase(1, 'tsmukanä kxe')], [{ reading: "apple's brother", thing: 'fan' }]);
     expect((await run()).untranslatable[0]!.described).toEqual({ navi: 'tsmukanä kxe', literal: 'of brother · apple' });
+  });
+
+  it('is shown without the quotation marks its writer put around it', async () => {
+    const { run } = model(broke, [{ part: 1, navi: '"tsmukanä kxe"', tokens: tokens('tsmukanä kxe') }], [{ reading: "apple's brother", thing: 'fan' }]);
+    expect((await run()).untranslatable[0]!.described!.navi).toBe('tsmukanä kxe');
+    const inside = model(broke, [{ part: 1, navi: 'tsmukanä (kxe)', tokens: tokens('tsmukanä kxe') }], [{ reading: "apple's brother", thing: 'fan' }]);
+    expect((await inside.run()).untranslatable[0]!.described!.navi).toBe('tsmukanä kxe');
   });
 
   it('is not read when the phrase fails the check, as when its tokens do not match its words', async () => {

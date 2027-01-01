@@ -13,7 +13,7 @@ import { affixLabel } from '../validate/tokens.ts';
 import type { Parse } from '../morphology/types.ts';
 import type { Validation } from '../validate/types.ts';
 import { LlmError, type Generate } from './llm.ts';
-import { normalize } from './normalize.ts';
+import { bareWord, normalize, withoutMarks } from './normalize.ts';
 import { rulesBlock } from './prompt.ts';
 import { translationSchema, type Translation } from './schema.ts';
 import type { ToNaviResult, Untranslatable } from './types.ts';
@@ -151,7 +151,7 @@ function glosses(validation: Validation | null): { text: string[]; shown: string
   return {
     // Meanings only: how the writer spelled the words is not the reader's to go on.
     text: units.map(({ exact }) => exact.map(meaning).join(' / ')),
-    shown: normalize(units.map(({ u }) => u.tokens.join(' ')).join(' ')).replace(/[.,!?:;]+$/, ''),
+    shown: bareWord(withoutMarks(normalize(units.map(({ u }) => u.tokens.join(' ')).join(' ')))),
     // What is shown as its meaning is the dictionary's, word by word, and not the reader's account,
     // which can turn a genitive round (a house of books as "house's many books").
     literal: units.map(({ claimed }) => word(claimed)).join(' · '),

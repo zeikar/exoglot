@@ -202,6 +202,13 @@ describe('validate', () => {
     });
   });
 
+  it('reads who with a case ending as the word it is, and holds it to the case rule', async () => {
+    const claims = [claim('Tupel', 'tupe', ['-l']), claim('tspolang', 'tspang', ['‹ol›']), claim('ioangit', 'ioang', ['-it'])];
+    expect(await validate(replay, 'Tupel tspolang ioangit?', claims)).toMatchObject({ errors: [], caseCheck: 'passed', allExact: true });
+    // The one who sees has no -l.
+    expect(await validate(replay, "Tupeti nga tse'a?")).toMatchObject({ errors: [{ code: 'case_agreement' }], allExact: true });
+  });
+
   it('raises no_words for an empty text', async () => {
     expect(await validate(replay, '  ')).toMatchObject({ ok: true, errors: [{ code: 'no_words' }], allExact: false });
   });

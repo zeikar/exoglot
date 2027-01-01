@@ -30,6 +30,14 @@ describe('attributive a, replayed from cases.json', () => {
     expect(issues[0]!.message).toContain(`"${adjective}" stands beside the noun "${noun}"`);
   });
 
+  it('takes a quoted word for a clause of its own, not for an adjective on the noun before it', async () => {
+    expect(await judge('Poltxe oeyä tsmukan "Txantsan!"')).toEqual([]);
+    expect(await judge('Poltxe oeyä tsmukan txantsan.')).toHaveLength(1);
+    // Nor is an a before the quotation the adjective's own.
+    expect(await judge('Oel tse\'a lor a "utralit".')).toEqual([]);
+    expect(await judge("Oel tse'a lor a utralit.")).toHaveLength(1);
+  });
+
   it('flags an a written apart from its adjective, naming the noun after it', async () => {
     const issues = await judge("Oel tse'a lor a utralit.");
     expect(issues).toHaveLength(1);

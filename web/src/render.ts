@@ -4,6 +4,7 @@
 import type { CardIssue, CardMorpheme, CardReading, WordCard } from '../../src/core/breakdown.ts';
 import type { ResultIssue, TranslateResult, UnverifiedSpan } from '../../src/core/types.ts';
 import { BROWSER_TIMEOUT_MS } from '../../src/config.ts';
+import { bareWord } from '../../src/core/normalize.ts';
 import { languageNames } from '../../src/lang/names.ts';
 import type { Issue } from '../../src/validate/types.ts';
 import type { ApiFailure } from './api.ts';
@@ -79,8 +80,6 @@ function icon(name: keyof typeof ICONS): SVGSVGElement {
 }
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-// The analyzer keeps the sentence's punctuation on a unit's text (`kameie,`); a card shows the word.
-const bare = (surface: string) => surface.replace(/^[.,!?:;"“”]+|[.,!?:;"“”]+$/g, '');
 // Affix meanings come wrapped in parentheses: "(positive affect)".
 const unwrap = (s: string) => s.replace(/^\((.*)\)$/, '$1');
 
@@ -171,7 +170,7 @@ function markFailingWords(sentence: string, cards: WordCard[], failing: Set<numb
     if (at < 0) continue;
     cursor = at + card.surface.length;
     if (!failing.has(card.unit)) continue;
-    const word = bare(card.surface);
+    const word = bareWord(card.surface);
     const start = at + card.surface.indexOf(word);
     const label = card.errors.map((e) => ISSUE_LABEL[e.code]).join(', ');
     spans.push({ start, end: start + word.length, note: label, mark: () => h('mark', { class: 'flag', title: label, 'data-unit': String(card.unit) }) });
@@ -229,7 +228,7 @@ function issueList(issues: ResultIssue[], cards: WordCard[], heading: string) {
   if (issues.length === 0) return null;
   const surfaceOf = (unit: number | null) => {
     const card = unit === null ? undefined : cards.find((c) => c.unit === unit);
-    return card ? bare(card.surface) : null;
+    return card ? bareWord(card.surface) : null;
   };
   return h(
     'section',
@@ -251,7 +250,7 @@ function warningList(warnings: Issue[], cards: WordCard[]) {
         { class: 'note', 'data-code': w.code },
         icon('alert'),
         h('strong', {}, ISSUE_LABEL[w.code]),
-        card ? h('span', { lang: NAVI_LANG }, bare(card.surface)) : null,
+        card ? h('span', { lang: NAVI_LANG }, bareWord(card.surface)) : null,
         h('span', { class: 'issue-message' }, capitalize(w.message)),
       );
     }),
@@ -466,7 +465,7 @@ function listen(cards: WordCard[]) {
   if (cards.length === 0 || cards.some((c) => !c.pronunciation)) return null;
   const shown = cards.map((c) => c.pronunciation).join(' ');
   // `|` is a pause, where the sentence has punctuation.
-  const spoken = cards.map((c) => `${c.pronunciation}${/[.,!?:;]$/.test(c.surface) ? ' |' : ''}`).join(' ');
+  const spoken = cards.map((c) => `${c.pronunciation}${/[.,!?:;…]["“”»)\]]*$/.test(c.surface) ? ' |' : ''}`).join(' ');
   return h(
     'div',
     { class: 'listen' },
@@ -538,7 +537,7 @@ function card(word: WordCard, expanded: boolean) {
   if (reading?.status) flags.push(h('span', { class: 'flag-badge flag-status' }, icon('alert'), STATUS_FLAG[reading.status]));
 
   const summaryParts: Child[] = [
-    h('span', { class: 'surface', lang: NAVI_LANG }, bare(word.surface)),
+    h('span', { class: 'surface', lang: NAVI_LANG }, bareWord(word.surface)),
     h(
       'span',
       { class: 'sum' },
@@ -580,7 +579,7 @@ function card(word: WordCard, expanded: boolean) {
   ].filter(Boolean);
   const unit = String(word.unit);
   // Beside the card, not in its summary: a press there would open or close the card too.
-  const speak = word.pronunciation ? listenButton(word.pronunciation, bare(word.surface)) : null;
+  const speak = word.pronunciation ? listenButton(word.pronunciation, bareWord(word.surface)) : null;
   // A word with nothing more to show is a plain row; there is nothing to open.
   if (body.length === 0) {
     return h('li', { class: 'card-item' }, speak, h('div', { class: 'card card-flat', 'data-unit': unit }, h('div', { class: 'card-head' }, ...summaryParts)));

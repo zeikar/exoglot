@@ -78,6 +78,15 @@ describe('a sentence in the result slot', () => {
 describe('listening', () => {
   const button = () => document.querySelector<HTMLButtonElement>('.listen button');
 
+  it('pauses at punctuation inside a closing quotation mark too', () => {
+    const quoted = structuredClone(fx.validatedPassed);
+    if (quoted.direction !== 'to_navi') throw new Error('expected a translation into Na\'vi');
+    const last = quoted.breakdown!.at(-1)!;
+    last.surface = `${last.surface.replace(/[.,!?:;]+$/, '')}."`;
+    showResult(quoted);
+    expect(button()!.dataset.ipa).toBe('wɛl ˈŋa.ti ˈka.mɛ.i.ɛ |');
+  });
+
   it("puts the Na'vi sentence's IPA and a button under it, with a pause at punctuation", () => {
     showResult(fx.validatedPassed);
     expect(targets.result.contains(button())).toBe(true);

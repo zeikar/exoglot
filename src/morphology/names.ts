@@ -3,6 +3,7 @@
 // was spelled for this request, bare or with a case ending, and lenited after an adposition that
 // lenites, but nothing else.
 import { normalize } from '../core/normalize.ts';
+import { CASE_ENDINGS, endingsOf } from './case-endings.ts';
 import { fold, PUNCTUATION_ONLY } from './reykunyu.ts';
 import type { Case, Morphology, Parse, Unit } from './types.ts';
 
@@ -12,26 +13,11 @@ export interface SoundName {
   navi: string;
 }
 
-// As Reykunyu lists them: one form for each case, whatever the noun's ending made of it.
-const CASES: { case: Case; form: string; en: string; afterVowel: string[]; afterConsonant: string[] }[] = [
-  { case: 'agentive', form: 'l', en: '(agentive case: subject of transitive verb)', afterVowel: ['l'], afterConsonant: ['ìl'] },
-  { case: 'patientive', form: 't', en: '(patientive case: direct object of transitive verb)', afterVowel: ['t', 'ti'], afterConsonant: ['it', 'ti'] },
-  { case: 'dative', form: 'r', en: '(dative case: indirect object)', afterVowel: ['r', 'ru'], afterConsonant: ['ur'] },
-  { case: 'genitive', form: 'ä', en: '(genitive case: possessive)', afterVowel: ['yä'], afterConsonant: ['ä'] },
-  { case: 'topical', form: 'ri', en: '(topical case)', afterVowel: ['ri'], afterConsonant: ['ìri'] },
-];
-
 // The name with each case ending, as the model is shown it: it tends to take a vowel's ending for
 // a consonant's (Teyvitìit for Teyvitìt).
 export function caseForms(navi: string): string {
   const root = fold(navi.split(/\s+/).at(-1)!);
-  return CASES.map((c) => `${c.case} ${navi}${endingsOf(c, root)[0]}`).join(', ');
-}
-
-// The endings a case takes on a folded root. After o and u the genitive is -ä, as after a consonant.
-function endingsOf(c: (typeof CASES)[number], root: string): string[] {
-  const vowel = /[aäeiìou]$/.test(root);
-  return vowel && !(c.case === 'genitive' && /[ou]$/.test(root)) ? c.afterVowel : c.afterConsonant;
+  return CASE_ENDINGS.map((c) => `${c.case} ${navi}${endingsOf(c, root)[0]}`).join(', ');
 }
 
 const LENITED: [RegExp, string][] = [[/^px/, 'p'], [/^tx/, 't'], [/^kx/, 'k'], [/^ts/, 's'], [/^p/, 'f'], [/^t/, 's'], [/^k/, 'h'], [/^'(?!ll|rr)/, '']];
@@ -64,7 +50,7 @@ function parseOf({ name, navi }: SoundName, words: string[], lenites: boolean): 
     corrected: null,
   });
   if (word === root) return parse('subjective', []);
-  for (const c of CASES) {
+  for (const c of CASE_ENDINGS) {
     if (endingsOf(c, root).some((e) => word === root + e)) return parse(c.case, [{ kind: 'suffix', form: c.form, slot: 5, en: c.en, parts: [] }]);
   }
   return null;

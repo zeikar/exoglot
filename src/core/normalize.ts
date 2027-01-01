@@ -11,3 +11,19 @@ const APOSTROPHES = new RegExp(
 export function normalize(text: string): string {
   return text.normalize('NFC').replace(APOSTROPHES, "'").replace(/\s+/g, ' ').trim();
 }
+
+// Quotation marks, brackets and the ellipsis. Reykunyu takes one for a part of the word it touches.
+const MARKS = '"\u201c\u201d\u201e\u00ab\u00bb()\\[\\]\u2026';
+const EDGE = new RegExp(`^[.,!?:;${MARKS}]+|[.,!?:;${MARKS}]+$`, 'g');
+const MARK = new RegExp(`[${MARKS}]`, 'g');
+
+// A word without the punctuation around it.
+export const bareWord = (token: string) => token.replace(EDGE, '');
+
+// The sentence with the marks around its words left out, one token for each it had: a mark standing
+// alone stays, and so do .,!?:; which Reykunyu drops itself.
+export const withoutMarks = (sentence: string) =>
+  sentence
+    .split(' ')
+    .map((token) => token.replace(EDGE, (edge) => edge.replace(MARK, '')) || token)
+    .join(' ');

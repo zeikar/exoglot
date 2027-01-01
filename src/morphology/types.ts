@@ -19,7 +19,7 @@ export interface Unit {
   // Punctuation stands alone in the text and has no parses; a word with no parses is unknown.
   kind: 'word' | 'punctuation';
   // The Forest spelling the analyzer looked up, when it rewrote the token (`bay` as `pxay`),
-  // folded like the token is for comparison: lowercase, `.,!?:;` dropped at the word edges.
+  // folded like the token is for comparison: lowercase, punctuation dropped at the word edges.
   respelled: string | null;
   parses: Parse[];
 }

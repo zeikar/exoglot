@@ -10,11 +10,14 @@
 // a, and is flagged as the adjective's own, whatever the adjective, unless lu comes before it (lu
 // lor a tute, the person who is beautiful), or one that may stand bare follows its noun (lì'fya
 // leNa'vi a tutel plltxe, the Na'vi language, which people speak).
+import { bareWord } from '../core/normalize.ts';
 import type { Parse, Unit } from '../morphology/types.ts';
 import type { Issue } from './types.ts';
 
 // Punctuation stays on the token it follows (`lì'fya,`, `lor."`); a final ' is a Na'vi letter.
 const CLAUSE_END = /[.,!?;:…—–"“”«»()[\]]+$/;
+// A quotation or a bracket opens on the token it comes before (`"Txantsan!"`).
+const CLAUSE_START = /^["“”„«([]/;
 // Besides conjunctions (fwa and its kin are typed ctr), a quotation (san ... sìk) and a relative
 // clause (a) are clauses of their own.
 const MARKERS = new Set(['san', 'sìk', 'a']);
@@ -51,17 +54,19 @@ export function checkAttributive(units: Unit[], admissible: Parse[][], errors: I
       clauses.push([]);
       continue;
     }
+    if (CLAUSE_START.test(u.tokens[0]!)) clauses.push([]);
     clauses.at(-1)!.push(i);
     if (CLAUSE_END.test(u.tokens.at(-1)!)) clauses.push([]);
   }
 
-  const text = (i: number) => units[i]!.tokens.join(' ').replace(CLAUSE_END, '');
+  const text = (i: number) => bareWord(units[i]!.tokens.join(' ').replace(CLAUSE_END, ''));
   const issues: Issue[] = [];
   const detached = new Set<number>();
   for (const [i, u] of units.entries()) {
     const [a, noun] = [units[i + 1], units[i + 2]];
     if (u.kind !== 'word' || a?.kind !== 'word' || noun?.kind !== 'word') continue;
     if (CLAUSE_END.test(u.tokens.at(-1)!) || CLAUSE_END.test(a.tokens.at(-1)!)) continue;
+    if (CLAUSE_START.test(a.tokens[0]!) || CLAUSE_START.test(noun.tokens[0]!)) continue;
     // Even an adjective that may stand bare (leNa'vi) takes no a standing apart.
     if (!plainAdjective(admissible[i]!) || !isRelativeA(admissible[i + 1]!) || !isNoun(admissible[i + 2]!)) continue;
     const before = i > 0 && units[i - 1]!.kind === 'word' ? admissible[i - 1]! : [];

@@ -2,7 +2,8 @@
 // The response shape follows Reykunyu's src/reykunyu.ts and src/affixList.ts (read 2026-12-11).
 import { z } from 'zod';
 import { REYKUNYU_TIMEOUT_MS, REYKUNYU_URL, USER_AGENT } from '../config.ts';
-import { normalize } from '../core/normalize.ts';
+import { bareWord, normalize, withoutMarks } from '../core/normalize.ts';
+import { CASE_ENDINGS, endingsOf } from './case-endings.ts';
 import type {
   Analysis,
   Case,
@@ -137,10 +138,9 @@ export async function fetchFwew(sentence: string, fetchImpl: typeof fetch = fetc
 
 // --- Map.
 
-// Reykunyu drops these anywhere in a token before lookup; the comparison drops them at the edges
-// only, so `ka.meie` is not taken for a clean `kameie`.
-const EDGE_PUNCTUATION = /^[.,!?:;]+|[.,!?:;]+$/g;
-export const fold = (token: string) => token.toLowerCase().replace(EDGE_PUNCTUATION, '');
+// Reykunyu drops .,!?:; anywhere in a token before lookup; the comparison drops punctuation at the
+// edges only, so `ka.meie` is not taken for a clean `kameie`.
+export const fold = (token: string) => bareWord(token.toLowerCase());
 export const PUNCTUATION_ONLY = /^\p{P}+$/u;
 
 // affixList.ts lists a noun step's slots in this order, a verb step's in slot order.
@@ -219,6 +219,35 @@ function mapParse(e: Entry, folded: string): Parse {
   };
 }
 
+// Reykunyu lists tupe and pesu (who) bare only. It knows no `tupel`, which Frommer calls canonical
+// (naviteri.org, April 2026), nor `pesuä` (Horen Lenavi 3.4.1.1), and takes `pesur` for pe- and sur
+// alone, "which flavor". Their case forms are read here, ahead of that.
+const WHO = [
+  { lemma: 'tupe', syllables: 'tu-pe', stressed: 1 },
+  { lemma: 'pesu', syllables: 'pe-su', stressed: 2 },
+];
+
+function whoParses(folded: string): Parse[] {
+  return WHO.flatMap(({ lemma, syllables, stressed }) =>
+    CASE_ENDINGS.filter((c) => endingsOf(c, lemma).some((e) => folded === lemma + e)).map((c) => ({
+      lemma,
+      pos: 'inter',
+      status: null,
+      case: c.case,
+      number: null,
+      attributive: null,
+      morphemes: [{ kind: 'suffix' as const, form: c.form, slot: 5, en: c.en, parts: [] }],
+      steps: [],
+      unmapped: false,
+      gloss: 'who',
+      pronunciation: { syllables, stressed, infixes: null },
+      licenses: [folded],
+      exact: true,
+      corrected: null,
+    })),
+  );
+}
+
 // Units line up with the sentence by position and word count: a span keeps capitals and
 // punctuation, and Reykunyu rewrites non-Forest spellings before lookup (`bay` comes back as `pxay`).
 export function mapResponse(sentence: string, response: FwewResponse): Analysis {
@@ -238,7 +267,7 @@ export function mapResponse(sentence: string, response: FwewResponse): Analysis 
       tokens: unitTokens,
       kind: punctuation ? 'punctuation' : 'word',
       respelled: forest === folded ? null : forest,
-      parses: entries.map((e) => mapParse(e, folded)),
+      parses: [...whoParses(folded), ...entries.map((e) => mapParse(e, folded))],
     });
   }
   if (at !== tokens.length) {
@@ -257,7 +286,7 @@ export class ReykunyuMorphology implements Morphology {
   async analyze(sentence: string): Promise<Analysis> {
     const text = normalize(sentence);
     if (text === '') return { ok: true, units: [] };
-    const fetched = await this.source(text);
+    const fetched = await this.source(withoutMarks(text));
     return fetched.ok ? mapResponse(text, fetched.response) : fetched;
   }
 }
